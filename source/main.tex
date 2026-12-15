@@ -3365,12 +3365,12 @@ Comments on the manuscript suggested a nine-shell estimate, a dilation example a
 
 \paragraph{Materials.} The \href{https://github.com/sunyrain/Planar-LJ-Crystallization}{project repository} hosts the manuscript and code. Original material is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Third-party dependencies retain their own licenses.
 
-\paragraph{Verification data.} The \href{https://github.com/Knitua/LJ-Crystallization/tree/e01602b45c5613d33670c6629b4d46332fa258d4}{generator and certificates} are accompanied by an extended set of \href{https://github.com/Knitua/LJ-Crystallization/tree/029d9045a127b10d1a1a6df13efe64b328936603}{audit tests}. The file \texttt{anc/SHA256SUMS.txt} lists the scripts and both records. Its SHA-256 digest is
+\paragraph{Verification data.} The \href{https://github.com/Knitua/LJ-Crystallization/tree/e01602b45c5613d33670c6629b4d46332fa258d4}{generator and certificates} are accompanied by an extended set of \href{https://github.com/Knitua/LJ-Crystallization/tree/029d9045a127b10d1a1a6df13efe64b328936603}{audit tests}. The file \texttt{calculations/SHA256SUMS.txt} lists the scripts and both records. Its SHA-256 digest is
 \begin{center}\small\ttfamily
 f8c8b97a8769cdb93b2fb138025d82b4d6e33481589177d4110f7a1e2889435b
 \end{center}
 
-\paragraph{Reproduction.} Run \texttt{python anc/reproduce.py} at the repository root with assertions enabled. The file \texttt{verification-log.txt} records the Python, python-flint, FLINT, NumPy and Node.js environment. See \texttt{anc/README.txt} for individual commands.
+\paragraph{Reproduction.} Run \texttt{python verify.py --full} at the repository root with assertions enabled. The file \texttt{checks/verification.txt} records the Python, python-flint, FLINT, NumPy and Node.js environment. See \texttt{calculations/README.txt} for individual commands.
 
 \paragraph{Scope.} Regeneration reproduces both records byte for byte. The 384-bit audit checks all 2,129 terminal intervals per certificate. At each precision it rejects 40 numerical or structural changes before checking digests. Only the digest detects an equivalent change of notation. A separate JavaScript program checks principal estimates in fixed-point arithmetic. The checks in E.2 and G.3 concern rational bounds after the geometric reductions.
 

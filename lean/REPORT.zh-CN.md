@@ -81,7 +81,7 @@ Lean 先由三边误差证明单次转向的单位向量误差至多 $6\delta$�
 
 ## 6　如何复验
 
-工程入口为 `WindowAudit.lean`。运行命令和定理索引见随包 `README.md`，完整公理输出见 `verification.log`。
+工程入口为 `WindowAudit.lean`。运行命令和定理索引见随包 `README.md`，完整公理输出见 `checks.txt`。
 
 Lean 版本来自 [官方 4.24.0 发布页](https://github.com/leanprover/lean4/releases/tag/v4.24.0)，[Mathlib 固定提交](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) 和依赖版本均列入 lake-manifest.json。复验从空项目编译目录启动，复用工具链及第三方依赖缓存。
 

@@ -1,11 +1,11 @@
 Single-crystal selection and the Wulff shape for the planar Lennard-Jones potential
 Research preprint | Verification materials | 15 December 2026
 Source based on 4167d3d49e8abb6e40d8a0278a619f15985ee608
-Command: python anc/reproduce.py
+Command: python calculations/reproduce.py
 Timings include subprocess startup and byte comparisons. Environment setup is excluded.
 The programs check finite calculations. The bounds in E and G use geometric inputs.
-SHA-256 main.tex: d171245f5000d1678600bfe6eedf52d5227954b5e8ffc3bf13ac3b0265aa9985
-SHA-256 Planar_LJ.pdf: b6ef20fc5e3b34de1b5df7e4106336b9f15bb1194c6a5ba308cbb756527e6d36
+SHA-256 source/main.tex: 889ec0f3da58f7be262b93283bd74b6d16ff25201e37a2522ab0e87335ce57bc
+SHA-256 Planar-LJ-Crystallization.pdf: 3b4710bbbafccccb35b8a6b920d38152cad790042bd03775d9b10dd79be93dcb
 
 Planar Lennard-Jones verification
 Windows 11 AMD64 Python 3.12.10 python-flint 0.9.0 FLINT 3.6.0 NumPy 1.26.4 Node.js v24.18.0
@@ -17,32 +17,32 @@ PASS shifted320.json release SHA-256, 384-bit solve, 2129 terminal intervals, or
 PASS D.1/E.2: 1.0605 < alpha < 1.0611, Z6 < 6.4, symbol coefficient > 4
 PASS E.2: 13 shells B > 0.42525, weighted Taylor coefficient < 57
 PASS E.4: saving > 91/100000 per unit length, liminf gap > 3/1000
-Elapsed 1.725 s
+Elapsed 1.787 s
 
 > python test_audit.py -v
 test_certificates (__main__.AuditTests.test_certificates) ... ok
 test_release_identity (__main__.AuditTests.test_release_identity) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 2.397s
+Ran 2 tests in 2.456s
 
 OK
 224 bits: 40 mutations rejected before digest verification
 320 bits: 40 mutations rejected before digest verification
-Elapsed 2.492 s
+Elapsed 2.560 s
 
 > python bounds.py
 shells x 1e6: [1154735, 154106, 75939, 37745, 10077, 4911, 8041, 2393, 3115, 2425] sum 1453487
 full upper 1.4654380875553035
 PASS: c6 < 17/200, c6 M < 1/8, net gap at least 1/24
 PASS G.3: 5/352 for cuts, 5r/(352-15r) for finite support, 5/161 at r=2
-Elapsed 0.030 s
+Elapsed 0.029 s
 
 > python verify_surface_bound.py
 PASS D.1/E.2: 1.0605 < alpha < 1.0611, Z6 < 6.4, symbol coefficient > 4
 PASS E.2: 13 shells B > 0.42525, weighted Taylor coefficient < 57
 PASS E.4: saving > 91/100000 per unit length, liminf gap > 3/1000
-Elapsed 0.030 s
+Elapsed 0.028 s
 
 > python shifted.py --bits 224 --out <temp>\rerun224.json
 lattice [0.99019363628735518712396297934057679310550005099249045950 +/- 3.52e-57] [-3.3821234786110663019763765601646281253601015655075257391 +/- 7.23e-56]
@@ -61,7 +61,7 @@ profile jet 3
 profile right 577
 profile outer 114
 PASS
-Elapsed 8.227 s
+Elapsed 6.683 s
 Byte-identical 224 bits. SHA-256 76b37bda5d311261073f03935bf41eed922a667f53ead084eea16fd827385a0f
 
 > python shifted.py --bits 320 --out <temp>\rerun320.json
@@ -81,7 +81,7 @@ profile jet 3
 profile right 577
 profile outer 114
 PASS
-Elapsed 9.964 s
+Elapsed 7.879 s
 Byte-identical 320 bits. SHA-256 e0ed553aa8394de4eed8ac051598146ef35898c01187b1c10d9a0082904a071b
 
 > python audit.py <temp>\rerun224.json <temp>\rerun320.json
@@ -90,7 +90,7 @@ PASS <temp>\rerun320.json release SHA-256, 384-bit solve, 2129 terminal interval
 PASS D.1/E.2: 1.0605 < alpha < 1.0611, Z6 < 6.4, symbol coefficient > 4
 PASS E.2: 13 shells B > 0.42525, weighted Taylor coefficient < 57
 PASS E.4: saving > 91/100000 per unit length, liminf gap > 3/1000
-Elapsed 1.848 s
+Elapsed 1.779 s
 
 > python packing_check.py
 angle grid, radial count, score, initial credit 720 166 21013107 260975
@@ -103,7 +103,7 @@ test thresholds including escape and single-site deletion
 84 2.4743507670849425 3.5942289310435367
 85 2.118307155124031 3.320595437677452
 PASS 2677927145145986528997/844072380199772500000
-Elapsed 0.966 s
+Elapsed 0.957 s
 
 > python flux.py
 central terms, degree 13792 52
@@ -133,7 +133,7 @@ range 2.07 2.1 56
 range 2.1 2.24 43
 3d outside PASS 11723
 ALL CHECKS PASS
-Elapsed 1.263 s
+Elapsed 1.249 s
 
 > node lj_check.js
 A {
@@ -187,7 +187,7 @@ G {
   externalSaving: '1/8',
   gap: '1/24'
 }
-Elapsed 26.666 s
+Elapsed 20.395 s
 
-PASS | All finite checks and both byte comparisons | 53.215 s
+PASS | All finite checks and both byte comparisons | 43.351 s
 Analytic and geometric arguments require separate review.

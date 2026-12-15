@@ -6,7 +6,7 @@ The companion project checks 206 public theorems in 27 modules. They include the
 
 ## Reproduction
 
-Use [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0). The manifest fixes Mathlib to f897ebcf72cd16f89ab4577d0c826cd14afaafc7. From an extracted copy, install the pinned dependencies and obtain their compiled cache with the following commands.
+Use [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0). The manifest fixes Mathlib to f897ebcf72cd16f89ab4577d0c826cd14afaafc7. From this directory, install the pinned dependencies and obtain their compiled cache with the following commands.
 
 ```sh
 lake exe cache get Mathlib.Analysis.Real.Pi.Bounds Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls Mathlib.MeasureTheory.Measure.Lebesgue.Complex Mathlib.Analysis.PSeries Mathlib.Analysis.Normed.Ring.InfiniteSum Mathlib.Tactic.LinearCombination Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Tactic.Push Mathlib.Tactic.NormNum Mathlib.Tactic.GCongr Mathlib.MeasureTheory.Measure.Real
@@ -20,7 +20,7 @@ For an independent replay of all local modules in a fresh object directory, use 
 lake env python verify.py
 ```
 
-The replay uses Lean and the pinned external dependencies. It omits all previous project build directories from LEAN_PATH. It checks every public theorem for unexpected axioms and reports the digest of each compiled Lean source. Compare the output with [verification.log](verification.log). Existing external dependency caches are allowed. No manuscript PDF or interval certificate is loaded by the Lean proofs. If a compiled dependency is unavailable from the cache, build the imported Mathlib modules from the pinned source.
+The replay uses Lean and the pinned external dependencies. It omits all previous project build directories from LEAN_PATH. It checks every public theorem for unexpected axioms and reports the digest of each compiled Lean source. Compare the output with [checks.txt](checks.txt). Existing external dependency caches are allowed. No manuscript PDF or interval certificate is loaded by the Lean proofs. If a compiled dependency is unavailable from the cache, build the imported Mathlib modules from the pinned source.
 
 ## Main declarations
 

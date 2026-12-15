@@ -1,7 +1,7 @@
 """Add Unicode lookups for unmapped Type 1 math fonts in the XeLaTeX PDF.
 
 Optional packaging step. Requires PyMuPDF, tested with 1.28.0.
-    python docs/math_text.py built.pdf Planar_LJ.pdf
+    python docs/math_text.py built.pdf Planar-LJ-Crystallization.pdf
 No page drawing instructions, font programs or equation positions change.
 Only standard Computer Modern/AMS fonts with their built-in encoding
 and no existing /ToUnicode map qualify. Use the TeX for exact formulas.
