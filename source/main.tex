@@ -862,7 +862,7 @@ The choice $t=L^{1/3}$ balances the strip error $1/t$ with the end error $t^2/L$
 \subsection{The exterior lower bound and polygonal recovery}
 
 At almost every point of the reduced boundary the interior trace has orientation $i$, the exterior trace is zero and blow-up gives a planar jump \cite{AFP}. Put $\ell=\cH^1\llcorner\partial^*\Omega$ and decompose
-$\mu\llcorner\partial^*\Omega=a\ell+\mu_s$ with $\mu_s\perp\ell$. Orient centred squares by the exterior normal and use the Lipschitz weight
+$\mu\llcorner\partial^*\Omega=a\ell+\mu_s$ with $\mu_s\perp\ell$. The remaining measure $\mu\llcorner(\mathbb R^2\setminus\partial^*\Omega)$ is also singular to $\ell$. Its total variation and $|\mu_s|$ have zero derivative with respect to $\ell$ at $\ell$-almost every point. Centred squares of any fixed orientation inherit this estimate by comparison with circumscribed balls and the linear density of $\ell$. Orient centred squares by the exterior normal and use the Lipschitz weight
 
 \eqn{}{%
 W_0(y)=\int_1^2\rho(s)\mathbf{1}_{C_s}(y)\,ds.%
@@ -1216,7 +1216,7 @@ Each norm is the maximum of finitely many linear forms. For each chain the minim
 
 \subsection{Level sets and area loss}
 
-Let $\Omega_t=\{\tau>t\}$ retain the original labels. Denote its area by $V_t$, total energy by $P_t$ and exterior energy by $E_t$. Use a finite conforming triangulation refining the affine pieces, phase boundaries and small polygons. Call the values of $\tau$ at its vertices exceptional times. At all other positive times each cut triangle contributes one straight segment with endpoints in the relative interiors of two different edges. Each cut edge has a nonzero tangential derivative and exactly two adjoining segments. The compact front is therefore a finite disjoint union of simple polygonal loops.
+Let $\Omega_t=\{\tau>t\}$ retain the original labels. Denote its area by $V_t$, total energy by $P_t$ and exterior energy by $E_t$. Use a finite conforming triangulation refining the affine pieces, phase boundaries and small polygons. Call the values of $\tau$ at its vertices exceptional times. At all other positive times each cut triangle contributes one straight segment with endpoints in the relative interiors of two different edges. Each cut edge has a nonzero tangential derivative and exactly two adjoining segments. The compact front is therefore a finite disjoint union of simple polygonal loops. If $V_t>0$, choose a point with $\tau>t$ and join it to the exterior where $\tau=0$. Continuity forces a crossing of level $t$. At a regular time it lies on a cut segment, since no vertex or constant triangle has this value. Thus at least one loop remains.
 
 \paragraph{Why every loop has positive turn.} For every point of $\{\tau\le t\}$ a minimizing path back to the connected initial exterior stays in $\{\tau\le t\}$ by prefix optimality. Thus the closed complement is path connected. A clockwise loop would enclose vacuum separated from infinity by a solid collar, since the finitely many regular loops are disjoint. Each loop with solid on its left therefore has turning number one.
 
@@ -1401,14 +1401,14 @@ If one label vanishes, equality holds between the first and last expressions. Fo
 \mathbb E\, |D_e z_\delta|(\mathbb R^2)\le |D_e z|(\mathbb R^2).%
 }
 
-Indeed distributional convergence of the quotients gives lower semicontinuity on the left and the integrated translation difference on the right is at most $h$ times the directional variation. The two coordinate directions give BV almost surely. Integrate in direction. By the rank-one property in Section 4.4, each such field $v$ satisfies
+Indeed distributional convergence of the quotients gives lower semicontinuity on the left and the integrated translation difference on the right is at most $h$ times the directional variation. The two coordinate directions give BV almost surely. Take half-open arcs and a Borel representative of $z$. The shifted field is jointly measurable in the shift and position. The directional variation is the supremum of the absolute pairings with directional derivatives of a countable $C^1$-dense family of compactly supported vector tests of sup norm at most one, exhausting space by balls. It is therefore jointly measurable in the shift and direction angle. Tonelli's theorem allows integration in direction. By the rank-one property in Section 4.4, each such field $v$ satisfies
 
 \eqn{}{%
 \int_0^{2\pi}|D_{(\cos t,\sin t)}v|(\mathbb R^2)\,dt
 =4|Dv|(\mathbb R^2).%
 }
 
-Both fields have exterior jump magnitude one, so their full variations equal their interior variations plus the same perimeter. Subtracting yields \eqref{eq:33}. By taking traces of the pointwise approximation bound the interior labels differ by at most $\delta/2$ along the exterior. Support functions are uniformly continuous in orientation. Take expectations in the finite-label inequality and let $\delta\to0$ to get \eqref{eq:32}. \qedm
+For either field $v$, the set outside $\omint$, $\omext$ and $\partial^*\Omega$ is $\cH^1$-null by the finite-perimeter structure theorem and hence $|Dv|$-null. On $\omext$ the precise value is zero and the diffuse derivative vanishes there by BV locality. No jump is possible at such a point. Both fields have exterior jump magnitude one, so their full variations equal their interior variations plus the same perimeter. Subtracting yields \eqref{eq:33}. By taking traces of the pointwise approximation bound the interior labels differ by at most $\delta/2$ along the exterior. Support functions are uniformly continuous in orientation. Take expectations in the finite-label inequality and let $\delta\to0$ to get \eqref{eq:32}. \qedm
 
 \paragraph{Unbounded support of finite area.} For an integrable BV field truncate at regular radii tending to infinity where the length of the solid trace tends to zero. Such radii exist by polar integration and the trace theorem. Interior variation can only decrease and the added exterior cost is at most $M$ times that length. Passage to the limit proves \eqref{eq:32} in this case too.
 
@@ -1464,7 +1464,7 @@ Appendix~H gives $M<7179/5000$ and $c_6<84641/10^6$, hence $c_6 M<35/288$. Thus
 \]
 Thus $T(z)=0$ and the energy expansion holds. The argument applies on every subsequence with convergent scaled energy. Equality identifies $\mu$ with the exterior energy measure and forces $\omega$ in the interior and $\lambda$ in vacuum to vanish.
 
-\paragraph{Could vacuum separate the grains?} Two pieces separated by vacuum can have different orientations and still have $T(z)=0$. To exclude this, we also use equality in the area bound. If $z$ is nonconstant on $\Omega$, some real or imaginary component $u$ is nonconstant there. For a level $t$ between its essential bounds split $\Omega$ into $E=\Omega\cap\{u>t\}$ and $B=\Omega\setminus E$. Both have positive area. By BV coarea and $T(z)=0$, almost every such level gives $E$ zero perimeter in $\omint$. Also avoid levels on which the interior trace equals $t$ over positive length.
+\paragraph{Could vacuum separate the grains?} Two pieces separated by vacuum can have different orientations and still have $T(z)=0$. To exclude this, we also use equality in the area bound. If $z$ is nonconstant on $\Omega$, some real or imaginary component $u$ is nonconstant there. For a level $t$ between its essential bounds split $\Omega$ into $E=\Omega\cap\{u>t\}$ and $B=\Omega\setminus E$. Both have positive area. By BV coarea and $T(z)=0$, almost every such level gives $E$ zero perimeter in $\omint$. Also avoid levels on which the interior trace equals $t$ over positive length. In fact $E\triangle\{u>t\}\subset\Omega^c$, even when $t<0$ and the zero extension exceeds $t$. At density-one points of $\Omega$ the symmetric difference has density zero, so the half-space blow-ups and the reduced boundaries agree there up to $\cH^1$-null sets.
 
 The cut adds no interface length and distributes the old exterior between the two traces. Each restricted field still has zero interior variation. Applying \eqref{eq:32} to the two pieces gives the contradiction
 
@@ -2573,7 +2573,7 @@ Use \eqref{eq:32} in the finite-area, possibly unbounded case proved at the end 
 
 The constant depends only on $W$ and the strict margin for interior variation. In particular $\mathcal{D}=0$ fixes a common orientation and the corresponding shape.
 
-\paragraph{Cutting by values of the label.} Take either coordinate $u$ of $z$ and a median $a$ for area on $\Omega$. For $t>a$ take $E=\Omega\cap\{u>t\}$ and for $t<a$ take $E=\Omega\cap\{u<t\}$. Let $E^{\prime}=\Omega\setminus E$ be the remaining solid, $v=|E|\le V/2$ and $I(t)$ the perimeter of $E$ on $\omint$. By coarea,
+\paragraph{Cutting by values of the label.} Take either coordinate $u$ of $z$ and a median $a$ for area on $\Omega$. For $t>a$ take $E=\Omega\cap\{u>t\}$ and for $t<a$ take $E=\Omega\cap\{u<t\}$. Let $E^{\prime}=\Omega\setminus E$ be the remaining solid, $v=|E|\le V/2$ and $I(t)$ the perimeter of $E$ on $\omint$. As in Section 8.3, intersecting either level set with $\Omega$ does not change its perimeter on $\omint$. For almost every lower level $\{u<t\}$ also agrees up to null sets with the complement of $\{u>t\}$, so both choices have the same interior perimeter density in the coarea formula. Thus
 
 \eqn{}{%
 \int_{-1}^1 I(t)\,dt=|Du|(\Omega^{(1)})\le T(z).%
