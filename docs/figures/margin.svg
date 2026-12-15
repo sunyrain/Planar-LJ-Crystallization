@@ -2,7 +2,7 @@
 <title id="title">The net cost of changing orientation</title>
 <desc id="desc">For positive T, the cost is at least four blocks and the saving is below three. Each block represents T/24.</desc>
 <rect width="1120" height="265" fill="#f8fafb"/>
-<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<g font-family="Arial, sans-serif">
 <text x="43" y="72" text-anchor="start" font-size="27" font-weight="600" fill="#14334b">Interior cost</text>
 <text x="334" y="72" text-anchor="end" font-size="29" font-weight="600" fill="#14334b">≥ T/6</text>
 <rect x="366" y="37" width="164" height="52" rx="5" fill="#14334b"/>

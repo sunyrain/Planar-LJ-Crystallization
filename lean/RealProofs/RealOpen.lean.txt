@@ -1,0 +1,11 @@
+import SelectionThree
+open PlanarLJ.Model PlanarLJ.Analysis PlanarLJ.RealCheck
+
+-- Deliberately incomplete diagnosis. The remaining input propositions are printed.
+example : RealTarget := by
+  apply selection_three
+  intro B hb
+  rotate_left
+  intro B hb sharp S hS
+  rotate_left
+  intro B hb sharp F hF S hS

@@ -19,6 +19,7 @@ def check_files():
             raise SystemExit(f"SHA-256 mismatch: {name}")
         seen.add(path)
     for name in ("Planar-LJ-Crystallization.pdf", "source/main.tex", "README.md", "CITATION.cff",
+                 "lean/RealProofs/SelectionThree.lean", "lean/RealProofs/replay.py",
                  "lean/lean-toolchain", "lean/checks.txt", "verify.py"):
         if ROOT / name not in seen:
             raise SystemExit(f"Missing manifest entry: {name}")
@@ -38,6 +39,7 @@ def main():
         subprocess.run([*python, "calculations/reproduce.py"], cwd=ROOT, check=True)
     if args.lean:
         subprocess.run(["lake", "env", *python, "verify.py"], cwd=ROOT / "lean", check=True)
+        subprocess.run([*python, "replay.py"], cwd=ROOT / "lean/RealProofs", check=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,164 @@
+name = "planar_lj_review"
+version = "0.1.0"
+defaultTargets = ["SelectionThree", "PolyChoice"]
+
+[[lean_lib]]
+name = "LJ"
+
+[[lean_lib]]
+name = "GridBridge"
+
+[[lean_lib]]
+name = "GridConvergence"
+
+[[lean_lib]]
+name = "BodyMeasure"
+
+[[lean_lib]]
+name = "LabelMeasure"
+
+[[lean_lib]]
+name = "JointLebesgue"
+
+[[lean_lib]]
+name = "RealSelection"
+
+[[lean_lib]]
+name = "Recovery"
+
+[[lean_lib]]
+name = "Spectrum"
+
+[[lean_lib]]
+name = "PackingTable"
+
+[[lean_lib]]
+name = "Application"
+
+[[lean_lib]]
+name = "SlopeTable"
+
+[[lean_lib]]
+name = "SlopeMoment"
+
+[[lean_lib]]
+name = "SlopeSector"
+
+[[lean_lib]]
+name = "SlopeTail"
+
+[[lean_lib]]
+name = "DirectionalCap"
+
+[[lean_lib]]
+name = "SharpMargin"
+
+[[lean_lib]]
+name = "RayBarrier"
+
+[[lean_lib]]
+name = "VacantCount"
+
+[[lean_lib]]
+name = "RectFrame"
+
+[[lean_lib]]
+name = "LabelCover"
+
+[[lean_lib]]
+name = "RectMeasure"
+
+[[lean_lib]]
+name = "RectangleLower"
+
+[[lean_lib]]
+name = "RectangleBridge"
+
+[[lean_lib]]
+name = "ArcKernel"
+
+[[lean_lib]]
+name = "ArcWitness"
+
+[[lean_lib]]
+name = "ArcPolynomial"
+
+[[lean_lib]]
+name = "ArcMass"
+
+[[lean_lib]]
+name = "ArcRounding"
+
+[[lean_lib]]
+name = "ArcWidth"
+
+[[lean_lib]]
+name = "ArcRadial"
+
+[[lean_lib]]
+name = "ArcDisjoint"
+
+[[lean_lib]]
+name = "ArcBudget"
+
+[[lean_lib]]
+name = "ArcPacking"
+
+[[lean_lib]]
+name = "ContactStrength"
+
+[[lean_lib]]
+name = "GlueLattice"
+
+[[lean_lib]]
+name = "GlueCopies"
+
+[[lean_lib]]
+name = "GlueRim"
+
+[[lean_lib]]
+name = "GlueCover"
+
+[[lean_lib]]
+name = "GlueRows"
+
+[[lean_lib]]
+name = "GlueLocal"
+
+[[lean_lib]]
+name = "GlueUnion"
+
+[[lean_lib]]
+name = "GlueCounts"
+
+[[lean_lib]]
+name = "GlueUpper"
+
+[[lean_lib]]
+name = "GlueSweep"
+
+[[lean_lib]]
+name = "GluePath"
+
+[[lean_lib]]
+name = "GlueLower"
+
+[[lean_lib]]
+name = "GlueScale"
+
+[[lean_lib]]
+name = "GlueBridge"
+
+[[lean_lib]]
+name = "SelectionThree"
+
+[[lean_lib]]
+name = "PolyFrame"
+
+[[lean_lib]]
+name = "PolyChoice"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"

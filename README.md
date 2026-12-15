@@ -3,7 +3,9 @@
 **Jiangjie Qiu · Yijun Li · Wentao Li · Honghao Chen**<br>
 Department of Chemical Engineering, Tsinghua University · 15 December 2026 · Candidate computer-assisted proof
 
-[Paper · 85 pages](Planar-LJ-Crystallization.pdf) · [简体中文](README.zh-CN.md) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Verification guide](supplement/README.md)
+[Paper · 87 pages](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Verification guide](supplement/README.md)
+
+[Appendix H](source/main.tex#L3360-L3406) gives $M<1.4358$. Under the hypotheses of (35), the saving at the surface is at most $35T/288$, leaving an energy gap of at least $13T/288$ in units of $\sqrt N$. The diagram uses blocks of $T/24$ for scale.
 
 **Rotate a whole crystal by 30°. Its energy stays exactly the same. What if only one grain has that orientation?**
 
@@ -38,12 +40,12 @@ The key is to use **the same $T$** for both effects. For $T \gt 0$, count in blo
 ![Interior cost of at least four blocks compared with an exterior saving of less than three blocks. Each block represents T divided by 24.](docs/figures/margin.svg)
 
 - **At least four blocks inside.** The [atomic estimates](source/main.tex#L666-L712) give a cost of at least $T/6$.
-- **Less than three blocks saved outside.** The [polycrystalline isoperimetric inequality](source/main.tex#L978-L1001) bounds the saving by $c_6 M T$. The constant $c_6 \lt 17/200$ comes from matching sectors of equal area. The relaxed Wulff body has circumradius $M \lt 22/15$. Hence $c_6 M \lt 1/8$.
+- **Less than three blocks saved outside.** The [polycrystalline isoperimetric inequality](source/main.tex#L978-L1001) bounds the saving by $c_6 M T$. Matching sectors of equal area gives $c_6$, which [Appendix H](source/main.tex#L3404-L3406) bounds by $84641/10^6$. The relaxed Wulff body has circumradius $M \lt 7179/5000$. Hence $c_6 M \lt 35/288 \lt 1/8$.
 - **At least one block left.** For bounded rescaled support and sixfold labels converging in $L^1$, [equation (35)](source/main.tex#L1520-L1583) gives the following lower bound on the energy gap above the free minimum.
 
 ```math
 \liminf_{N\to\infty}\frac{E(X_N)-F_N}{\sqrt N}
-\ge \left(\frac16-c_6M\right)T\ge\frac{T}{24}.
+\ge \left(\frac16-c_6M\right)T\ge\frac{13T}{288}.
 ```
 
 Return to the 30° interface and give it rescaled length one. It contributes 2 to $T$. Even after allowing exterior relaxation, the normalized gap has lower limit at least **1/12**. This bound concerns the entire sample. The microscopic grain-boundary tension remains unknown.
@@ -75,7 +77,7 @@ For the limiting solid $\Omega$, write $P$ for the exterior energy. On the conve
 ```math
 \liminf_{N\to\infty}\frac{E(X_N)-Ne_\ast}{\sqrt N}
  \ge P+\frac{T}{6}
- \ge 2\sqrt{|W|\cdot|\Omega|}+\frac{T}{24}.
+ \ge 2\sqrt{|W|\cdot|\Omega|}+\frac{13T}{288}.
 ```
 
 The [matching upper bound](source/main.tex#L964-L976) forces $T=0$ for a minimizing limit of area $b$. A split by orientation rules out coexistence across vacuum. A [separate argument](source/main.tex#L1477-L1518) excludes even one atom a macroscopic distance away. When the interface stays deep inside the solid, the [depth-weighted estimate](source/main.tex#L1520-L1539) gives a further positive term.
@@ -141,9 +143,9 @@ For a tolerance $0<\eta\le1$, dividing the right side by $\eta^2$ bounds the num
 | How does geometry limit the saving? | [Sector comparison](source/main.tex#L978-L1171), [propagation and changes of topology](source/main.tex#L1173-L1364) and [BV extension](source/main.tex#L1370-L1431) |
 | How do small energy gaps affect a sample? | [§9](source/main.tex#L1586-L1662) and [Theorems F.3–F.4](source/main.tex#L2710-L2856) distinguish mass, outliers and growing windows. |
 | Does one orientation give a common lattice translation? | [Proposition F.5 in §F.7](source/main.tex#L2931-L3010) constructs near-minimizers for which a single translated lattice fails. The corresponding question for exact minimizers remains open. |
-| Which arguments are independent? | [Verification and proof dependencies](source/main.tex#L3360-L3388) |
+| Which arguments are independent? | [Verification and proof dependencies](source/main.tex#L3408-L3435) |
 
-[Colbrook](https://doi.org/10.5281/zenodo.23835694) gives the bulk energy. [He](https://doi.org/10.5281/zenodo.24958981) identifies complete triangular lattices in the microscopic limit, allowing mixtures. [Yue](https://github.com/steinlong/Mathematics/blob/edf4029102f28330210392f4474f38d8cedbcf5f/Planar-Lennard-Jones/Crystallization_for_the_Planar_Lennard_Jones_Potential.tex#L1891-L1924) obtains quantitative local order, the frozen coefficient and strict surface relaxation and asks about common orientation, the free surface coefficient and the limiting shape.
+[Colbrook](https://doi.org/10.5281/zenodo.23835694) gives the bulk energy. [He](https://doi.org/10.5281/zenodo.24958981) identifies complete triangular lattices in the microscopic limit, allowing mixtures. [Yue](https://github.com/steinlong/Mathematics/blob/edf4029102f28330210392f4474f38d8cedbcf5f/Planar-Lennard-Jones/Crystallization_for_the_Planar_Lennard_Jones_Potential.tex#L1898-L1931) obtains quantitative local order, the frozen coefficient and strict surface relaxation and asks about common orientation, the free surface coefficient and the limiting shape.
 
 ## Reproduce the finite calculations
 
@@ -171,25 +173,13 @@ The generator and both JSON records are unchanged from [e01602b45c56](https://gi
 
 Both sign computations use Arb. A tolerance of $10^{-30}$ checks consistency of reported numerical estimates. The sign tests use rigorous intervals. The finite checks leave the passage to an infinite system, localization, gluing, the geometric inequality and limiting arguments to mathematical review.
 
-The [Lean project](lean/README.md) includes reproduction instructions for Lean 4.24.0. It checks 206 named results in 27 modules, including auxiliary lemmas and conditional implications. The count describes the library. The checks now include the two-sided fit under local triangle assumptions and the weighted annulus sums in (F7a). The main theorem has no complete Lean proof.
+The [Lean guide](lean/README.md) covers two projects using Lean 4.24.0. The window project checks 206 named results. The [real-variable project](lean/RealProofs/README.md) checks 1,145, including conditional implications. Its reduction of the main theorem still requires a comparison kernel, recovery on polygons and limiting profiles.
 
 ## Typesetting and diagrams
 
-Run the following command three times in a separate copy to stabilize references and the contents. The file includes the TikZ figures and bibliography. No shell escape is required.
+Run `python source/build.py` with XeLaTeX and PyMuPDF installed. The script runs XeLaTeX three times and saves the result as `build/Planar-LJ-Crystallization.pdf`. The archived PDF stays at the repository root. The [Unicode mapping step](docs/math_text.py) checks that adding font maps preserves the content streams and page renderings. Use the TeX source for exact formulas. Embedded timestamps can change on rebuilding.
 
-```sh
-xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode -jobname=Planar-LJ-Crystallization source/main.tex
-```
-
-The distributed PDF also includes Unicode lookups for otherwise unmapped Computer Modern and AMS math fonts. After the final XeLaTeX pass, this optional packaging step can be repeated using [math_text.py](docs/math_text.py) and PyMuPDF 1.28.0. Use a fresh output name.
-
-```sh
-python docs/math_text.py Planar-LJ-Crystallization.pdf with-text.pdf
-```
-
-The script compares the page content streams and the rendering before and after adding the maps. For exact formulas use the TeX. Embedded timestamps and checksums can change on rebuilding.
-
-The README figures are explanatory schematics. Run `python docs/figures.py` to regenerate the English and Chinese SVGs from [their geometric construction](docs/figures.py) with the Python standard library.
+The README figures are explanatory schematics. Run `python docs/figures.py` to regenerate the SVGs from [their geometric construction](docs/figures.py) with the Python standard library.
 
 ## Use of large language models (LLMs)
 
@@ -199,7 +189,7 @@ OpenAI Codex assisted with drafting, typesetting, mathematical derivations and v
 
 Copyright 2026 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen.
 
-All original material in this repository, including the manuscript, LaTeX source, figures, verification programs, tests, certificates and documentation, is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the terms. Please credit the authors, link to the license and indicate changes. For attribution, cite the title and authors above and identify the Git commit. Third-party dependencies retain their own licenses. Earlier releases retain the terms under which they were distributed.
+All original material in this repository, including the manuscript, LaTeX source, figures, verification programs, tests, certificates and documentation, is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the terms. Please credit the authors, link to the license and indicate changes. For attribution, cite the title and authors above and identify the archive used. Third-party dependencies retain their own licenses. Earlier releases retain the terms under which they were distributed.
 
 ## Other papers in this project
 

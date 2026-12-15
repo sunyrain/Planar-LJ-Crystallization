@@ -77,7 +77,7 @@
 {\small 15 December 2026\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
 \end{center}
 \begingroup\small\noindent\textbf{Abstract.}\enspace
-A typical atom in a planar cluster can have a triangular neighbourhood even when distant grains have different orientations. We present a candidate computer-assisted proof that free ground states of the full 12--6 Lennard--Jones potential select one macroscopic orientation. The argument compares the interior cost of changing orientation with the saving from exposing cheaper facets. In units of $\sqrt N$ the former is at least $T/6$ and the latter at most $T/8$, where $T$ is the interior variation of the limiting sixfold orientation field. For sequences with bounded rescaled support and $L^1$ convergence of these fields, the normalized energy gap above the free minimum therefore has lower limit at least $T/24$. At the minimum the selected orientation fixes the rotation of the relaxed Wulff body. The entire rescaled point set converges to this body up to rigid motions, and its surface energy gives the coefficient of $\sqrt N$ in the minimum energy.
+A typical atom in a planar cluster can have a triangular neighbourhood even when distant grains have different orientations. We present a candidate computer-assisted proof that free ground states of the full 12--6 Lennard--Jones potential select one macroscopic orientation. The argument compares the interior cost of changing orientation with the saving from exposing cheaper facets. In units of $\sqrt N$ the former is at least $T/6$ and the latter at most $35T/288$, where $T$ is the interior variation of the limiting sixfold orientation field. For sequences with bounded rescaled support and $L^1$ convergence of these fields, the normalized energy gap above the free minimum therefore has lower limit at least $13T/288$. At the minimum the selected orientation fixes the rotation of the relaxed Wulff body. The entire rescaled point set converges to this body up to rigid motions, and its surface energy gives the coefficient of $\sqrt N$ in the minimum energy.
 \par\endgroup
 \medskip
 \begingroup\small\noindent\textbf{Keywords.}\enspace Crystallization, Lennard--Jones potential, grain boundaries, Wulff construction, functions of bounded variation.\par\endgroup
@@ -112,8 +112,8 @@ Choose an atom deep inside each of two grains. In both views the six nearest nei
 In a triangular lattice, angles differing by $60^\circ$ are equivalent. Write $z=e^{6\mathrm i\theta}$ and let $T$ be its total variation inside the limiting solid. In units of $\sqrt N$, the guaranteed margin is
 \[
  \underbrace{\frac{T}{6}}_{\text{lower bound on interior cost}}
- -\underbrace{\frac{T}{8}}_{\text{upper bound on surface saving}}
- \ =\ \underbrace{\frac{T}{24}}_{\text{net lower bound}},
+ -\underbrace{\frac{35T}{288}}_{\text{upper bound on surface saving}}
+ \ =\ \underbrace{\frac{13T}{288}}_{\text{net lower bound}},
 %
 \]
 with both estimates evaluated on the same field. The two grains pay a net cost if they share an interface. Separating them creates extra free surface. Section~8 quantifies both alternatives.
@@ -234,17 +234,17 @@ For the limits considered in Section~8, the two estimates needed are
  \begin{aligned}
   \liminf_{N\to\infty}\frac{\Delta(X_N)}{\sqrt N}-P
      &\ge \tfrac16 T &&\text{(cost in the interior)},\\
-  [\sigma-P]_+ &\le c_6 M T\le\tfrac18 T &&\text{(possible saving on the exterior)} .
+  [\sigma-P]_+ &\le c_6 M T\le\tfrac{35}{288}T &&\text{(possible saving on the exterior)} .
  \end{aligned}
 \]
 Here $M$ is the circumradius of $W$ and $c_6$ is the geometric constant in Section~6. The first estimate must leave the exterior energy available in full. The second follows from Theorem~7 for finite partitions and Lemma~10 for general admissible fields.
 
-Both estimates use the same $T$. Since $c_6M<1/8$, no field with $T>0$ reaches the single-crystal value. Two further facts are essential. We must realize that value with free atoms, and we must exclude distinct orientations separated by vacuum, which can have $T=0$. These are the roles of \eqref{eq:21} and Section~8.3.
+Both estimates use the same $T$. By Appendix~H, $c_6M<35/288$. Thus no field with $T>0$ reaches the single-crystal value. Two further facts are essential. We must realize that value with free atoms, and we must exclude distinct orientations separated by vacuum, which can have $T=0$. These are the roles of \eqref{eq:21} and Section~8.3.
 
 \paragraph{A criterion beyond this potential.}
 For a fixed $W$, let $\kappa_c(W)$ be the supremum of the exterior saving per unit of interior variation over admissible fields with $T>0$, as in \eqref{eq:G1}. A lower bound $\kappa T$ for the interior cost suffices for selection if $\kappa>\kappa_c(W)$, under the compactness and matching upper-bound hypotheses of Section~G.1. For the present potential we only need
 \[
-  \kappa_c(W)\le c_6M<1/8<1/6=\kappa.
+  \kappa_c(W)\le c_6M<35/288<1/6=\kappa.
 \]
 The exact value of the threshold may depend on the full shape of $W$.
 
@@ -369,7 +369,7 @@ For fixed $px$ and endpoint $p$, the angle $xpy$ lies between $90^\circ$ and $11
 
 \pf Induct on $N$ starting at one particle. Placing two smaller minimizers sufficiently far apart makes every cross interaction strictly negative and yields strict subadditivity. Repulsion excludes collisions on a minimizing sequence. If diameters diverge, pass to a subsequence on which each distance is bounded or tends to infinity. Group by bounded distance. Intergroup interactions vanish, contradicting strict subadditivity. Compactness up to translation gives existence.
 
-Take an endpoint of a closest pair of length $s$. At zero force the estimates of Appendix B imply that its interaction $U$ with all other atoms satisfies $U>0$ for $s\le0.82$ and $U>e_*$ for $s\le s_0$. Moving the atom to infinity rules out the first case for a minimizer.
+Take an endpoint of a closest pair of length $s$. At zero force the estimates of Appendix B imply that its interaction $U$ with all other atoms satisfies $U>0$ for $s\le0.82$ and $U>e_*$ for $s\le s_0$. Moving the atom to infinity rules out the first case for a minimizer. The independent packing argument in Appendix~H strengthens the separation to $s>0.823$. We keep $s_0$ unchanged in the kernel comparison.
 
 \paragraph{Very close pairs.} Normalize distances by $s$. There are at most $(2t+1)^2$ sites within normalized radius $t$. The other sites at normalized distances $r$ from the chosen endpoint satisfy
 
@@ -920,14 +920,14 @@ Apply \eqref{eq:15} to the recovery sequence \eqref{eq:18} for a rectangle of le
 \[
  \frac{2L+2}{6}\le 2L c_i(\nu)+2c_i(\nu^\perp).
 \]
-Divide by $2L$ and let $L\to\infty$ to get $c_i(\nu)\ge1/6$. Without assuming convexity of the cell cost, define
+Divide by $2L$ and let $L\to\infty$ to get $c_i(\nu)\ge1/6$. Appendix~H also gives $c_i(\nu)\ge89/262$ directly from the comparison and the cell definition. Without assuming convexity of the cell cost, define
 
 \eqn{19}{%
 W_i=\bigcap_{|\nu|=1}\{x:x\cdot\nu\le c_i(\nu)\},
 \qquad h_i(\nu)=\max_{x\in W_i}x\cdot\nu.%
 }
 
-The $W_i$ are rotations of a body $W$ at zero orientation. Let $M,m$ be their outer and inner radii about the origin. The convex hull of six farthest points gives $m\ge bM$ with $b=\sqrt3/2$. To bound the exterior saving by $T/8$ we use the following explicit upper bound on $M$.
+The $W_i$ are rotations of a body $W$ at zero orientation. Let $M,m$ be their outer and inner radii about the origin. The convex hull of six farthest points gives $m\ge bM$ with $b=\sqrt3/2$. We first give an elementary upper bound on $M$. Appendix~H sharpens it by retaining the direction in \eqref{eq:20}.
 
 \paragraph{An exact strip width.}
 Fix any translated copy of the lattice of orientation $i$. Take a lattice displacement $p$ with $d=p\cdot\nu>0$. Let $N_p$ count the sites in a rectangle of tangential length $l$ and normal width $d$, using half-open intervals in both coordinates. Then
@@ -1441,15 +1441,15 @@ Finally choose, for each mesh size in \eqref{eq:33}, a shift with $T(z_\delta)\l
 Subtracting the single-orientation benchmark leaves two nonnegative terms,
 \[
  P(z)+\tfrac16T(z)-2\sqrt{A|\Omega|}
- =D_W(z)+\underbrace{\left(\tfrac16-c_6 M\right)}_{>\,1/24} T(z).
+ =D_W(z)+\underbrace{\left(\tfrac16-c_6 M\right)}_{>\,13/288} T(z).
 \]
-Indeed $c_6 M<(17/200)(22/15)=187/1500<1/8$. Thus
+Appendix~H gives $M<7179/5000$ and $c_6<84641/10^6$, hence $c_6 M<35/288$. Thus
 
 \eqn{34}{%
 \begin{aligned}
 \liminf\varepsilon\Delta&\ge P(z)+\tfrac16 T(z)\\
 &\ge 2\sqrt{A|\Omega|}+\left(\tfrac16-c_6 M\right)T(z)\\
-&\ge 2\sqrt{A|\Omega|}+\tfrac1{24}T(z).
+&\ge 2\sqrt{A|\Omega|}+\tfrac{13}{288}T(z).
 \end{aligned}%
 }
 
@@ -1457,7 +1457,7 @@ Indeed $c_6 M<(17/200)(22/15)=187/1500<1/8$. Thus
 
 \paragraph{Exact minimizers.} Lemma 3 uses boundedly many edits. Initial separation exceeds $0.82$ and all operations preserve separation of at least $1/2$, so the energy change is $O(1)$. Section 2.3 gives bounded macroscopic support, and \eqref{eq:7} gives $|\Omega|=b$. For any subsequence on which the field converges, \eqref{eq:34} and the single-crystal construction \eqref{eq:21} give
 \[
- \sigma+\tfrac1{24}T(z)\ \le\
+ \sigma+\tfrac{13}{288}T(z)\ \le\
  \liminf_N\frac{a_N}{\sqrt N}\ \le\
  \limsup_N\frac{a_N}{\sqrt N}\ \le\ \sigma,
  \qquad \sigma=2\sqrt{Ab}.
@@ -1523,7 +1523,7 @@ For configurations with bounded macroscopic support and labels converging to $z$
 
 \eqn{35}{%
 \liminf_N\frac{E(X_N)-F_N}{\sqrt N}\ \ge\
-\left(\tfrac16-c_6 M\right)T(z)\ \ge\ \tfrac1{24}T(z).%
+\left(\tfrac16-c_6 M\right)T(z)\ \ge\ \tfrac{13}{288}T(z).%
 }
 
 If the depth of the interface is known, \eqref{eq:32a} allows the additional term
@@ -2564,7 +2564,7 @@ C_A=2\sqrt A,\qquad
 d=\mathcal{D}/\sqrt V.%
 }
 
-Use \eqref{eq:32} in the finite-area, possibly unbounded case proved at the end of Section 8.1, both here and for the two restrictions below. Since $M<22/15$, the deficit satisfies $\mathcal{D}\ge(1/6-c_6 M)T(z)\ge T(z)/24$. There exist a unit label $q$ and a corresponding translated and scaled Wulff body $K$ of area $V$ such that
+Use \eqref{eq:32} in the finite-area, possibly unbounded case proved at the end of Section 8.1, both here and for the two restrictions below. By Appendix~H, the deficit satisfies $\mathcal{D}\ge(1/6-c_6 M)T(z)\ge 13T(z)/288$. There exist a unit label $q$ and a corresponding translated and scaled Wulff body $K$ of area $V$ such that
 
 \eqn{F1}{%
 \frac{\|z-q\|_{L^2(\Omega)}}{\sqrt V}
@@ -2653,7 +2653,7 @@ Let $R\to\infty$ and use Lemma F.1 on the local limit of area $V=b\alpha$, writi
 
 \eqn{F3}{%
 d\ge \mathcal{D}+2\sqrt{Ab}\big[\sqrt\alpha+\sqrt{1-\alpha}-1\big],
-\qquad \mathcal{D}\ge T(z)/24 .%
+\qquad \mathcal{D}\ge 13T(z)/288 .%
 }
 
 Rationalizing the cost of the lost mass gives
@@ -3207,7 +3207,7 @@ Apply \eqref{eq:7} to the compressed sets, whose counts are $N-O(\sqrt N)$. Afte
 Indeed strong $L^1$ convergence and \eqref{eq:G10} identify the pushforward under the injective map $\iota$. For the inequality use $\Delta(X_N)\ge\Delta(\widetilde Y_N)$, \eqref{eq:34} and \eqref{eq:2}, keeping the original factor $N^{-1/2}$. Comparing excesses accounts for the change of cardinality.
 
 \paragraph{Step 3. A cut for a general law.}
-Put $M_0=22/15$, $\tau=1/8>c_6M_0$, $\gamma=1/6-\tau=1/24$ and $H=P(z)+\tau T(z)-\sigma$. By \eqref{eq:32}, $H\ge0$ and Step~2 gives $d\ge H+\gamma T(z)$. Both estimates below use the same elementary comparison. For $a,c\ge0$,
+For the following explicit estimates we retain the coarser constants. Put $M_0=22/15$, $\tau=1/8>c_6M_0$, $\gamma=1/6-\tau=1/24$ and $H=P(z)+\tau T(z)-\sigma$. By \eqref{eq:32}, $H\ge0$ and Step~2 gives $d\ge H+\gamma T(z)$. Both estimates below use the same elementary comparison. For $a,c\ge0$,
 \[
  aH+cT(z)\le\max\{a,c/\gamma\}\,[H+\gamma T(z)]
  \le\max\{a,c/\gamma\}\,d .
@@ -3357,11 +3357,59 @@ Conversely apply the second to each scaled competitor, divide by $t^2$ and let $
 \paragraph{Below the optimal density.} For $0<t<1$, equality at $e_*$ is impossible by periodic rigidity. As in \cite[Section~3.1]{Yue}, repeat the $m^2$ sites of an $m$ by $m$ patch of $\Lambda$ with period lattice $mt^{-1/6}\Lambda$. Distinct copies are separated by at least $bm(t^{-1/6}-1)$, so all interactions across copies are negative for large $m$. The patch estimate in Section~2.2 yields $\Phi(\rho)\le e_*+O(m^{-1})$. Thus the infimum is $e_*$ and is unattained. The periodic calculation does not address finite windows with prescribed boundaries.
 
 \clearpage
+\section{Sharper estimates from discrete comparisons}\label{sec:sharpest}
+
+We give the estimates used in Sections~2, 5 and 8. The accompanying Lean archive contains their proofs over the reals. Its real-variable project uses the namespace \texttt{PlanarLJ.RealCheck}. The comparison of Appendix~A enters the lower bound on the cell cost. Neither the packing bound nor the directional upper bound requires that comparison.
+
+\subsection{A circular packing certificate}
+Use the normalization of Appendix~B. Place the chosen pair at $0$ and $(1,0)$. For all finite unit-separated sets with these two sites and all $\beta\ge107/40$ we obtain
+\[
+ \sum_{1\le r\le11}'W_\beta(r,\theta)\le 3.14,\qquad
+ \sum_{r\ge1}'W_\beta(r,\theta)\le3.1456 .
+\]
+The prime excludes the fixed neighbour. There is no restriction on the number of sites. Here are the details of the finite certificate.
+
+A test circle of radius $t$ carries a nonnegative density
+$a+b_1\cos u+b_2\cos(2u)+b_3\cos(3u)$.
+Charge to each site half the integral on the arc inside its open disc of radius $1/2$. For a site at $(r,\theta)$ in polar coordinates, the arc has half-angle
+$\phi=\arccos((r^2+t^2-1/4)/(2rt))$ when it is nonempty. These arcs are disjoint on a full turn. The total charge is at most $\pi a$, from which we deduct the charge of the fixed neighbour.
+
+The file \texttt{rings.json} gives 69 circles and 560 radial bands. On $[l,h]$ a rational $q\in[0,1]$ defines an inner arc of half-angle $2\arctan q$ whenever
+\[
+ q^2\big((r+t)^2-1/4\big)\le1/4-(r-t)^2
+\]
+at both endpoints. Convexity gives the same test throughout the band. In the primitive of the density we use $\arctan q\ge q-q^3/3$ and the rational sine and cosine of the inner angle. The nonconstant Chebyshev coefficients are rounded down in units of $10^{-11}$. Subtracting three further units from the constant term covers both signs of each basis function.
+
+Write $P(x)$ for the resulting lower bound on the summed charges, $x=\cos\theta$. Separation from the fixed neighbour gives $x\le r/2$. For $-1\le x\le\min(1,h/2)$ the certificate checks
+\[
+ P(x)l^{12}(13r-12l)+\tfrac{107}{40}(r+0.72x)-r^6(2r+0.72x)\ge0
+\]
+at the two radial endpoints. The left side is concave in $r$. The tangent factor is positive and at most $r^{13}$. Using nonnegativity of the actual charges gives the required majorant inside the band. Each cubic sign test uses the values of its symmetric multiaffine polarization at the vertices of subdivided intervals. The integer checks, including the total budget, are proved by kernel reduction in \texttt{ArcWitness.lean}. Monotonicity in $\beta$ finishes the bounded part. Beyond radius 11, the site tail estimate adds at most $0.0056$.
+
+\clearpage
+\paragraph{Separation.} At zero force this yields
+$U\ge\beta(1.72\beta-5.8656)$ for $\beta\ge107/40$. For $s\le0.823$ one has $\beta\ge3.414$, giving $U>0$ and excluding the pair in a finite minimizer. For $s\le0.857$ one has $\beta\ge2.67789$ and $U-e_*>1/125$. This last exclusion requires stability under deletion, $U\le e_*$. The two conclusions are distinguished in \texttt{ContactStrength.lean}.
+
+\subsection{A direct lower bound for the cell}
+Assume the comparison of Appendix~A. In a generic sweep of the short Gabriel graph, each transverse section meeting a directed edge has a free slot on each side. To see this, choose the highest crossing edge and follow its right endpoint, or the first vertex above the edge between the cut and that endpoint. A claim on the upper slot would cross the chosen edge or put a higher crossing edge above the cut. Reflection gives the lower slot. The two possible orders of the competing endpoints are treated in \texttt{RayBarrier.lean}. Counting the slots in the degree deficit, an interval of projected width $w$ crossed by bond chains costs at least $2Dw/R_0=(89/131)w$. The shear used to remove ties tends to zero.
+
+Choose lattice translations within two units in each frame coordinate of the tangential step $L-8$ and of the normal displacement $-L+8$, respectively. Place $2N+1$ copies of the cell along the first step and a second row of half-turned copies displaced by the second vector. Count coincident sites once. Points of distinct copies at distance at most one must lie within 14 units of a fixed edge, hence on the same lattice. The resulting configuration remains separated. Chains in the bottom collars cover a projected interval of width $2(N-1)(L-10)$.
+
+For an integer $m\ge20$ with $m+20\le\sqrt L$ and $2m+100\le L$, all nearby exterior sites are supplied by adjacent copies except in two corner boxes and at the ends. The omitted tail costs at most $5000/m^4$ per site. This also bounds the negative part of a duplicated row by comparison with a full lattice row. There are at most $144L^2$ sites per cell and $648m^2$ in the corner boxes. A crude exterior allowance of 23 per exceptional site suffices. Thus, for truncated cell energy $Q_k$, the total excess is at most
+\[
+ 2(2N+1)\big[Q_k+720000L^2/m^4+14904m^2\big]+13248L^2 .
+\]
+Compare with the projected lower bound and let $N\to\infty$. This gives $Q_k\ge(89/262)(L-10)-720000L^2/m^4-14904m^2$. Take $m=\lfloor L^{1/3}\rfloor$ for $L\ge8000$. The loss is $o(L)$ uniformly in $k$. The exterior limit, the cell infimum and the lower limit give $c_i(\nu)\ge89/262$. This proof uses no polygonal recovery sequence.
+
+\subsection{Retaining the directional moment}
+Rotate the normal into the sector $(x,y/\sqrt3)$ with $|y|\le x$. On the coefficient square $[-32,32]^2$, interpolate the unnormalized directional sum in \eqref{eq:20} at slopes $-1,-1/5,0,1/5,1$. Convexity and the dual norm on $3x^2+y^2=3$ give an upper bound $4.9733$ by the five integer sums in \texttt{SlopeTable.lean}. The shell at index $j$ contributes at most $36/j^4$, so the remaining sum is at most $12/32^3$. Division by $4b$ gives $M<7179/5000$. The formula in Section~6 gives $c_6<84641/10^6$, hence $1/6-c_6M>13/288$. The last implication in \eqref{eq:34} retains the atomic and geometric hypotheses.
+
+\clearpage
 \section*{Acknowledgements and verification}\label{sec:verification}
 \addcontentsline{toc}{section}{Acknowledgements and verification}
 Comments on the manuscript suggested a nine-shell estimate, a dilation example and audit tests. A Lean audit of an earlier argument suggested counting lattice rows and approaching the target count from below. Here a two-sided strip estimate also handles surface displacements at fixed translation.
 
-\paragraph{Use of large language models (LLMs).} OpenAI Codex assisted with drafting, mathematical derivations and verification code, including the sector and depth bounds, the frozen-lattice proof, the window estimates, stability examples and the Lean checks.
+\paragraph{Use of large language models (LLMs).} OpenAI Codex assisted with drafting, typesetting, mathematical derivations and verification code, including the sector and depth bounds, the frozen-lattice proof, the window estimates, stability examples and the Lean checks.
 
 \paragraph{Materials.} The \href{https://github.com/sunyrain/Planar-LJ-Crystallization}{project repository} hosts the manuscript and code. Original material is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Third-party dependencies retain their own licenses.
 
@@ -3374,7 +3422,7 @@ f8c8b97a8769cdb93b2fb138025d82b4d6e33481589177d4110f7a1e2889435b
 
 \paragraph{Scope.} Regeneration reproduces both records byte for byte. The 384-bit audit checks all 2,129 terminal intervals per certificate. At each precision it rejects 40 numerical or structural changes before checking digests. Only the digest detects an equivalent change of notation. A separate JavaScript program checks principal estimates in fixed-point arithmetic. The checks in E.2 and G.3 concern rational bounds after the geometric reductions.
 
-Lean checks local results and conditional implications, including the marked-area estimate and the two-sided fit in Section~3.2 under local triangle hypotheses. Theorem~1 has no complete Lean proof. The full argument requires independent mathematical review.
+The accompanying Lean archive includes the proofs described in Appendix~H. Lean~4.24.0 also checks local results and conditional implications, including the marked-area estimate and the two-sided fit in Section~3.2 under local triangle hypotheses. Theorem~1 has no complete Lean proof. The full argument requires independent mathematical review.
 \paragraph{Which conclusions depend on which proofs?}
 
 \begin{itemize}

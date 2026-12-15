@@ -2,7 +2,7 @@
 <title id="title">Local order and common orientation</title>
 <desc id="desc">The highlighted neighbour shells differ by 30 degrees on the left and agree on the right. Both outlines are schematic.</desc>
 <rect width="1120" height="412" fill="#f8fafb"/>
-<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<g font-family="Arial, sans-serif">
 <path d="M560 35L560 385" stroke="#c8d7df" stroke-width="2"/>
 <text x="280" y="51" text-anchor="middle" font-size="32" font-weight="600" fill="#14334b">Two orientations</text>
 <path transform="translate(280,226)" d="M-60 -149H60 Q86 -149 99 -126.5L159 -22.5 Q172 0 159 22.5L99 126.5 Q86 149 60 149H-60 Q-86 149 -99 126.5L-159 22.5Q-172 0 -159 -22.5L-99 -126.5 Q-86 -149 -60 -149Z" fill="#ffffff" stroke="#90a8b6" stroke-width="2.2"/>

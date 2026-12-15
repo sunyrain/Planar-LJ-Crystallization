@@ -1,16 +1,16 @@
 # Reproducing the paper
 
-[Paper](../Planar-LJ-Crystallization.pdf) · [Overview](../README.md) · [简体中文](../README.zh-CN.md) · [Citation](../CITATION.cff)
+[Paper](../Planar-LJ-Crystallization.pdf) · [Overview](../README.md) · [Citation](../CITATION.cff)
 
 The numerical tests regenerate both interval certificates and audit their terminal intervals. Lean checks local geometry and conditional implications. Theorem 1 remains a candidate computer-assisted proof requiring independent mathematical review.
 
-[Certificate instructions](../calculations/README.txt) · [Independent audit](../calculations/audit.py) · [Lean scope in Chinese](../lean/REPORT.zh-CN.md)
+[Certificate instructions](../calculations/README.txt) · [Independent audit](../calculations/audit.py) · [Lean scope](../lean/REPORT.md)
 
 ## Run the checks
 
 For the two Zenodo ZIP files, extract both into the same parent directory so that `lean/` sits beside `calculations/` before verifying the full inventory.
 
-Run these commands at the repository root using Python 3.12 with assertions enabled. The first command uses only the standard library. The calculations use the pinned packages in a separate Python environment. Install Node.js before the full run.
+Run these commands at the repository root using Python 3.12 with assertions enabled. The first command checks the inventory and uses only the standard library. The calculations use the pinned packages in a separate Python environment. Install Node.js before the full run.
 
 ```sh
 python verify.py
@@ -18,9 +18,9 @@ python -m pip install -r requirements.txt
 python verify.py --full
 ```
 
-For formal verification, install the toolchain and Mathlib cache described in the [Lean guide](../lean/README.md). Then run `python verify.py --lean`. The [recorded audit](../lean/checks.txt) covers 206 public theorems, including intermediate results.
+With Lean 4.24.0 and the compiled dependencies in place, run `python verify.py --lean` from the project root. See the [setup instructions](../lean/README.md), [window audit](../lean/checks.txt) and [real-variable audit](../lean/RealProofs/logs/all-axioms.txt).
 
-### Additional check
+### Finite checks without Lean
 
 ```sh
 python calculations/reproduce.py

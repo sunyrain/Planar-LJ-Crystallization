@@ -1,0 +1,22 @@
+import LJ
+
+namespace PlanarLJ.Model
+open PlanarLJ.Analysis
+
+/-- Entry point for the unconditioned statement, keeping all outstanding
+proof obligations visible in Lean's error output. -/
+theorem paperVerified : AbstractPaperTarget := by
+  apply reduceAbstractTarget
+  intro K _ _ _ _ _ _ root hr
+  constructor
+  rotate_left
+  intro B hb
+  constructor
+  rotate_left
+  intro sharp F hm c hc
+  constructor
+  rotate_left
+  intro A hs
+  constructor
+
+end PlanarLJ.Model

@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 OUT = Path(__file__).resolve().parent / "figures"
 INK, TEAL, RUST = "#14334b", "#007973", "#bf561e"
 PAPER, RULE = "#f8fafb", "#c8d7df"
-FONT = "Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"
+FONT = "Arial, sans-serif"
 
 
 def text(x, y, s, size=27, color=INK, anchor="middle", weight=600):
@@ -30,17 +30,16 @@ def circle(x, y, r, fill, edge="none", width=1):
             f'stroke="{edge}" stroke-width="{width}"/>')
 
 
-def save(name, lang, h, title, desc, items):
+def save(name, h, title, desc, items):
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{h}" '
-        f'viewBox="0 0 1120 {h}" role="img" aria-labelledby="title desc" xml:lang="{lang}">',
+        f'viewBox="0 0 1120 {h}" role="img" aria-labelledby="title desc" xml:lang="en">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(desc)}</desc>',
         f'<rect width="1120" height="{h}" fill="{PAPER}"/>',
         f'<g font-family="{FONT}">', *items, "</g>", "</svg>", "",
     ]
-    suffix = "" if lang == "en" else "-zh"
-    (OUT / f"{name}{suffix}.svg").write_bytes("\n".join(svg).encode("utf-8"))
+    (OUT / f"{name}.svg").write_bytes("\n".join(svg).encode("utf-8"))
 
 
 def lattice(cx, side, angle, color):
@@ -87,11 +86,10 @@ def lattice(cx, side, angle, color):
         yield line(cx + 181*s, cy, cx + 155*s, cy, color, 2)
 
 
-def orientations(lang):
-    zh = lang != "en"
+def orientations():
     items = [line(560, 35, 560, 385)]
-    for cx, label in [(280, "两种晶向" if zh else "Two orientations"),
-                      (840, "共同晶向" if zh else "One orientation")]:
+    for cx, label in [(280, "Two orientations"),
+                      (840, "One orientation")]:
         items.append(text(cx, 51, label, 32))
         # A rounded, sixfold-symmetric envelope, not a computed Wulff contour.
         items.append(f'<path transform="translate({cx},226)" '
@@ -103,21 +101,19 @@ def orientations(lang):
     items.extend(lattice(280, -1, 0, TEAL))
     items.extend(lattice(280, 1, pi / 6, RUST))
     items.extend(lattice(840, 0, 0, TEAL))
-    save("orientations", lang, 412,
-         "局部有序与共同晶向" if zh else "Local order and common orientation",
-         "左边的两个近邻六边形相差 30°，右边的两个方向相同。轮廓仅作示意。" if zh else
-         "The highlighted neighbour shells differ by 30 degrees on the left and agree "
-         "on the right. Both outlines are schematic.", items)
+    save("orientations", 412,
+         "Local order and common orientation",
+         ("The highlighted neighbour shells differ by 30 degrees on the left and agree "
+         "on the right. Both outlines are schematic."), items)
 
 
-def margin(lang):
-    zh = lang != "en"
+def margin():
     items = []
     # For T > 0, one block is T/24. Show the two guaranteed bounds.
     x, pitch, width = 366, 173, 164
     for y, n, label, sign, color in (
-        (37, 4, "内部代价" if zh else "Interior cost", "≥ T/6", INK),
-        (115, 3, "外表面节能" if zh else "Surface saving", "< T/8", RUST),
+        (37, 4, "Interior cost", "≥ T/6", INK),
+        (115, 3, "Surface saving", "< T/8", RUST),
     ):
         items += [text(43, y+35, label, 27, INK, "start"),
                   text(x-32, y+35, sign, 29, color, "end")]
@@ -130,23 +126,21 @@ def margin(lang):
         line(a, 97, a, 180, TEAL, 2, "5 5"), line(b, 97, b, 180, TEAL, 2, "5 5"),
         line(a, 180, b, 180, TEAL, 3), line(a, 170, a, 182, TEAL, 3),
         line(b, 170, b, 182, TEAL, 3),
-        text(43, 229, "每格 = T / 24" if zh else "One block = T / 24", 24, "#496476", "start", 400),
+        text(43, 229, "One block = T / 24", 24, "#496476", "start", 400),
         text((a+b)/2, 144, "T / 24", 27, TEAL),
-        text(b, 229, "净代价至少为一格" if zh else "Net cost of at least one block", 26, TEAL, "end"),
+        text(b, 229, "Net cost of at least one block", 26, TEAL, "end"),
     ]
-    save("margin", lang, 265,
-         "取向变化的净代价" if zh else "The net cost of changing orientation",
-         "当 T 大于零时，内部代价至少四格，外表面节能小于三格。每格代表 T/24。" if zh else
-         "For positive T, the cost is at least four blocks and the saving is below "
-         "three. Each block represents T/24.", items)
+    save("margin", 265,
+         "The net cost of changing orientation",
+         ("For positive T, the cost is at least four blocks and the saving is below "
+         "three. Each block represents T/24."), items)
 
 
-def surface(lang):
-    zh = lang != "en"
+def surface():
     items = [line(560, 34, 560, 296)]
     d, y0, shift = 53, 155, 50
-    for cx, label, move in [(280, "冻结晶格" if zh else "Frozen lattice", False),
-                            (840, "表层外移" if zh else "Trial displacement", True)]:
+    for cx, label, move in [(280, "Frozen lattice", False),
+                            (840, "Trial displacement", True)]:
         items.append(text(cx, 50, label, 32))
         for j in range(4):
             y = y0 + d*j*sqrt(3)/2
@@ -161,16 +155,14 @@ def surface(lang):
                     items.append(circle(x, y-shift, 10, RUST))
                 else:
                     items.append(circle(x, y, 10, RUST))
-    save("surface", lang, 338,
-         "表面松弛试探构型" if zh else "Trial displacement of a surface layer",
-         "两边的内部晶格相同。右侧外层原子沿法向外移，位移已放大。" if zh else
-         "The interiors agree. On the right the outer row moves along the outward "
-         "normal. The displacement is exaggerated.", items)
+    save("surface", 338,
+         "Trial displacement of a surface layer",
+         ("The interiors agree. On the right the outer row moves along the outward "
+         "normal. The displacement is exaggerated."), items)
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    for language in ("en", "zh-CN"):
-        orientations(language)
-        margin(language)
-        surface(language)
+    orientations()
+    margin()
+    surface()

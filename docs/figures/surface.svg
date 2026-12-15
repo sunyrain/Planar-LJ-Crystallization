@@ -2,7 +2,7 @@
 <title id="title">Trial displacement of a surface layer</title>
 <desc id="desc">The interiors agree. On the right the outer row moves along the outward normal. The displacement is exaggerated.</desc>
 <rect width="1120" height="338" fill="#f8fafb"/>
-<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<g font-family="Arial, sans-serif">
 <path d="M560 34L560 296" stroke="#c8d7df" stroke-width="2"/>
 <text x="280" y="50" text-anchor="middle" font-size="32" font-weight="600" fill="#14334b">Frozen lattice</text>
 <circle cx="68.00" cy="155.00" r="10" fill="#bf561e" stroke="none" stroke-width="1"/>

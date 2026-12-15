@@ -2,9 +2,15 @@
 
 **Lean 4.24.0 · Mathlib v4.24.0 · CC BY 4.0**
 
-The companion project checks 206 public theorems in 27 modules. They include the fixed-window counterexample, its repair under explicit energy hypotheses and selected estimates from §§2, 4, 6, 7 and Appendices D–G. The central geometric and variational theorems of the preprint remain candidate proofs. The theorem count measures library size and includes auxiliary statements. See the [Chinese scope report](REPORT.zh-CN.md) and the [full list of theorem names](Audit.lean).
+The window project in this directory checks 206 public theorems in 27 modules. They include the fixed-window counterexample, its repair under explicit energy hypotheses and selected estimates from §§2, 4, 6, 7 and Appendices D–G. The central geometric and variational theorems of the preprint remain candidate proofs. The theorem count measures library size and includes auxiliary statements. See the [scope report](REPORT.md) and the [full list of theorem names](Audit.lean).
 
-## Reproduction
+The [real-variable project](RealProofs/README.md) contains the discrete estimates in Appendix H. Its [audit](RealProofs/logs/all-axioms.txt) covers 1,145 public declarations. The [conditional selection theorem](RealProofs/SelectionThree.lean) requires a comparison kernel, polygonal recovery and limiting profiles.
+
+## Replaying both projects
+
+Use Lean 4.24.0, Python 3.12 and Git. The projects share the same pinned Mathlib revision. Run `lake exe cache get` in this directory to obtain compiled dependencies. Run `python verify.py --lean` from the **repository root**. The second project reuses `lean/.lake/packages` unless `MATHLIB_PACKAGES` points to a separate copy. To check its integer witness alone, run `python arc_data.py` from `lean/RealProofs`.
+
+## Replaying only the window project
 
 Use [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0). The manifest fixes Mathlib to f897ebcf72cd16f89ab4577d0c826cd14afaafc7. From this directory, install the pinned dependencies and obtain their compiled cache with the following commands.
 
