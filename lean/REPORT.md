@@ -76,4 +76,4 @@ Other formal results include convergence and positivity of $Z_6,Z_{12}$, optimal
 
 Start at [WindowAudit.lean](WindowAudit.lean). See the [instructions and theorem index](README.md) and the [audit log](checks.txt). The project uses [Lean 4.24.0](https://github.com/leanprover/lean4/releases/tag/v4.24.0) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/f897ebcf72cd16f89ab4577d0c826cd14afaafc7) pinned in [lake-manifest.json](lake-manifest.json). The replay uses a fresh project build directory and can reuse third-party caches.
 
-OpenAI Codex assisted with implementation, testing and translation of this report. Original models, notes and checking scripts are licensed under CC BY 4.0. Third-party dependencies retain their own licenses.
+OpenAI Codex assisted with implementation, testing and documentation. Original models, notes and checking scripts are licensed under CC BY 4.0. Third-party dependencies retain their own licenses.
