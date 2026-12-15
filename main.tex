@@ -67,63 +67,71 @@ for the planar Lennard--Jones potential\par}
 \vspace{.55em}
 Department of Chemical Engineering, Tsinghua University, Beijing, China\par
 \vspace{.9em}
-{\small\textit{Revised research preprint \quad$\cdot$\quad 15 December 2026 \quad$\cdot$\quad Revision 2.2}\par}
+{\small\textit{Revised research preprint \quad$\cdot$\quad 15 December 2026 \quad$\cdot$\quad Revision 2.3}\par}
 \end{center}
 \begin{abstract}
-A typical atom can see a perfect triangular lattice even when distant grains have different orientations. Why should an energy minimizer select one orientation throughout the sample? We present a candidate computer-assisted proof for free clusters with the full planar 12--6 Lennard--Jones potential. We compare the cost of changing orientation in the interior with the largest saving that the same change can achieve on the free boundary. A strict inequality between these two quantities selects a common orientation and the corresponding relaxed Wulff shape. We also determine the proposed surface coefficient, bound the cost of prescribed mixtures of orientations and quantify the energy saved by relaxing a single surface layer.
+A typical atom in a large cluster may see a triangular lattice even when distant parts of the sample disagree on its orientation. We present a candidate computer-assisted proof that free ground states of the full planar 12--6 Lennard--Jones potential select a common macroscopic orientation. The key step compares two effects of a change of orientation. It costs energy in the interior but can expose cheaper facets at the free surface. A polycrystalline isoperimetric inequality bounds this saving strictly below the interior cost. The net cost in units of $\sqrt N$ is at least $T/50$, where $T$ is the interior variation of the sixfold orientation field. The same comparison gives the surface term in the minimum energy and selects the relaxed Wulff shape with the crystal's orientation. After rescaling, the entire point set converges to that shape up to rigid motions.
 \end{abstract}
 \medskip
 \noindent\textbf{Keywords.} Crystallization, Lennard--Jones potential, grain boundaries, Wulff construction, functions of bounded variation.
 \medskip\par
-\guide{The prediction for a free cluster.}
-Let $F_N$ be the minimum energy of $N$ particles and $e_*$ the optimal triangular-lattice energy per particle. In units of the optimal lattice spacing, one lattice cell has area $b=\sqrt3/2$. If $W$ is the Wulff body obtained by allowing surface atoms to relax, Theorem~1 gives
-\[
- F_N=Ne_*+\sigma\sqrt N+o(\sqrt N),\qquad \sigma=2\sqrt{b|W|}.
-\]
-After rescaling lengths by $N^{-1/2}$, the entire point set approaches a copy of $W$ of area $b$. Its rotation agrees with the limiting crystal orientation. Local lattice translations may still differ.
+\guide{Two views of the same sample.}
+Choose an atom deep inside each of two grains. In both views the six nearest neighbours form a regular hexagon. The second hexagon is rotated by $30^\circ$ relative to the first. Both local fits are perfect. Can a free cluster minimize its energy with these two orientations?
 
-\guide{Why one orientation?}
-Represent a lattice angle $\theta$ by $e^{6\mathrm i\theta}$, so rotations by $60^\circ$ are equivalent. Let $T$ be the total variation of this label inside the solid. In surface units, the two competing effects satisfy
+\begin{center}
+\begin{tikzpicture}[ljfig,x=1cm,y=1cm]
+  \foreach \shiftx/\angle/\tone in {-2.55/0/ljsea,2.55/30/ljrust}{
+    \begin{scope}[shift={(\shiftx,0)},rotate=\angle]
+      \foreach \a in {0,60,...,300}{
+        \draw[\tone!32,line width=.6pt] (\a:.69)--(\a:1.38)
+           (\a:.69)--({\a+30}:1.195)--({\a+60}:.69);
+        \fill[\tone!38] (\a:1.38) circle (1.55pt)
+                            ({\a+30}:1.195) circle (1.55pt);
+      }
+      \foreach \a in {0,60,...,300}{
+        \draw[\tone,line width=.9pt] (0,0)--(\a:.69)--({\a+60}:.69);
+        \fill[\tone] (\a:.69) circle (2.65pt);
+      }
+      \fill[ljink] (0,0) circle (3pt);
+    \end{scope}
+  }
+  \draw[ljguide] (0,-1.23)--(0,1.23);
+  \node[align=center,text=ljsea] at (-5.38,0) {$\theta=0^\circ$\\[2pt]$z=+1$};
+  \node[align=center,text=ljrust] at (5.38,0) {$\theta=30^\circ$\\[2pt]$z=-1$};
+\end{tikzpicture}
+\end{center}
+
+\guide{The competition at the boundary.}
+In the triangular lattice, angles that differ by $60^\circ$ are equivalent. Write $z=e^{6\mathrm i\theta}$ and let $T$ measure the total variation of this label inside the solid. In units of $\sqrt N$, the proposed bounds give
 \[
  \underbrace{\frac{T}{6}}_{\text{lower bound on interior cost}}
- -\underbrace{\frac{MT}{10}}_{\text{upper bound on exterior saving}}
- \ \ge\ \frac{T}{50},
- \qquad M=\max_{w\in W}|w|<\frac{22}{15}.
+ -\underbrace{\frac{MT}{10}}_{\text{upper bound on surface saving}}
+ \ \ge\ \frac{T}{50},\qquad
+ M=\max_{w\in W}|w|<\frac{22}{15},
 \]
-Even a small change of orientation has a positive net cost. Separate grains divided by vacuum are ruled out by a second comparison of their perimeters.
-
-\guide{Two quantitative consequences.}
-For two fixed distinct orientations, the least gap above $F_N$ in units of $\sqrt N$ has order $\sqrt p$ as the minority fraction $p$ tends to zero after $N\to\infty$ (Proposition~G.3). Independently of the selection argument, a trial displacement of the outer layer gives
-\[
- \liminf_{N\to\infty}\frac{F_N^{\fr}-F_N}{\sqrt N}>\frac1{500},
-\]
-where $F_N^{\fr}$ restricts all atoms to one ideal lattice of optimal spacing.
+where $W$ is the Wulff body for the relaxed surface tension. The two grains therefore pay a net cost if they share an interface. Separating them to remove the interface creates extra free surface. Section~8 quantifies both alternatives.
 \vfill
 \noindent\rule{.32\linewidth}{.4pt}\par
 {\small\noindent The programs in \texttt{anc/} check finite estimates. The analytic and geometric arguments require independent review. \href{https://creativecommons.org/licenses/by/4.0/}{\textcopyright\ 2026 the authors. CC BY 4.0.}\par}
 \clearpage
 
 \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
-\subsection*{How to read the proof}
+\subsection*{A route through the proof}
 \begingroup\small
-\noindent The two main estimates have different sources. Both concern the \emph{same} limiting field $z$ in a solid $\Omega$. Write $P$ for its exterior energy and $T$ for its interior variation.
-\[
- \begin{array}{lll}
- \text{Atoms to a field} & \liminf (E-Ne_*)/\sqrt N\ \ge P+T/6 & \text{Sections 2--5}\\[3pt]
- \text{Field to a shape} & P+MT/10\ \ge 2\sqrt{|W||\Omega|} & \text{Sections 6--8}
- \end{array}
-\]
-For a first reading, compare \eqref{eq:21} with \eqref{eq:34} and follow the equality argument in Section~8.3. The two main points to check separately are the joining of translated lattices in Lemma~6a and the motion of a boundary across a grain interface in Lemmas~9a--9b.
+\noindent\textbf{The question.} Section~1.3 compares two experiments. In the first, each observed atom gets its own best orientation. In the second, a single orientation must fit the whole sample. Section~1.4 explains which energy estimate can distinguish them.
 
-\smallskip\noindent\textit{Other questions.}
-Appendix~E gives the independent trial bound \eqref{eq:E8}. Appendix~F distinguishes convergence of the whole sample from matching on growing windows. Appendix~G relates \eqref{eq:2} and \eqref{eq:G5} to the questions in \cite[Sections~10.2--10.4]{Yue} and gives the mixture bounds (G8)--\eqref{eq:G9}. The final verification section lists the inputs to each conclusion.
+\smallskip\noindent\textbf{The comparison.} Read \eqref{eq:21} and \eqref{eq:34} together. The first constructs a crystal with one orientation. The second bounds the cost of every competing orientation field. The key steps are the construction of the field in Section~3, localization in Section~4, the joining of translated lattices in Lemma~6a and the control of a moving boundary in Lemmas~9a--9b.
+
+\smallskip\noindent\textbf{The answer.} Section~8.3 treats grains that touch and grains separated by vacuum. Section~8.5 returns to the $30^\circ$ example. Section~9 asks what can move once the orientation is fixed.
+
+\smallskip\noindent\textbf{Beyond the ground state.} Appendix~G.1 isolates a selection criterion for other surface energies. Sections~G.2--G.3 turn the two experiments into particle tests and ask how much it costs to maintain a mixture of orientations. The final verification section separates the finite checks from the analytic arguments.
 \par\endgroup
 
 \clearpage
 
-\section{Why bulk energy leaves the orientation undetermined}
+\section{From local triangular order to one orientation}
 
-Two large pieces of a triangular lattice can have different orientations and the same energy per particle in the bulk. Joining them creates an internal boundary. It can also expose more favourable facets on the outside. Both effects occur at order $\sqrt N$ in a cluster of $N$ particles. To decide between one crystal and several grains, we must compare their coefficients.
+A rotation of a triangular lattice preserves every pair distance. This symmetry explains why the bulk energy cannot determine which way a grain points. The puzzle is why a free cluster should choose the \emph{same} orientation in distant regions. To answer it, we keep the first correction to the bulk energy.
 
 \subsection{The model and the choice of units}
 
@@ -151,7 +159,7 @@ Henceforth lengths are in units of $a_*$ and energies are unchanged. Write $\alp
 \end{aligned}%
 }
 
-At the scale of the whole cluster we use $\eps=N^{-1/2}$ and positions $\eps x$. The sixfold label $e^{6\mathrm i\theta}$ records an angle modulo $\pi/3$. Section~3 assigns these labels to triangles, with zero in the unlabelled region. Section~5 defines the relaxed Wulff body $W$ at angle zero. Put $A=|W|$ and $\sigma=2\sqrt{Ab}$.
+Set $\eps=N^{-1/2}$. On the macroscopic scale $\eps X$, Section~3 assigns the sixfold label $e^{6\mathrm i\theta}$ to a locally triangular region and zero to the unlabelled region. Section~5 allows the surface atoms to rearrange and constructs the Wulff body $W$ for orientation zero. Write $A=|W|$ and $\sigma=2\sqrt{Ab}$.
 
 \subsection{Main result}
 
@@ -172,32 +180,71 @@ Here $d_H$ denotes Hausdorff distance. More precisely, every subsequence has a f
 z_\varepsilon\to e^{6\mathrm{i}\theta}\mathbf{1}_K\quad\text{in }L^1.%
 }
 
-The angle $\theta$ determines both limits. The assertion allows local defects and different translations in different microscopic windows.
+The same angle $\theta$ appears in the limit of the orientation field and in the rotation of the shape. The absolute angle is free. The conclusion allows local defects and different lattice translations in different windows.
 
-\subsection{Two energy differences and the proof strategy}
-Write $a_N=F_N-Ne_*$ and $g_N=E(X_N)-F_N$. For any $N$-point configuration,
+\clearpage
+\subsection{Two ways to test a sample}
+
+Recenter the sample at a uniformly chosen atom $x$. Let $\nu_{X_N,x}$ count the points of $X_N-x$, let $\nu_q$ count the points of the ideal lattice of label $q$ through zero, and let $d_{\rm v}$ be a bounded metric for vague convergence. With $d_x(q)=d_{\rm v}(\nu_{X_N,x},\nu_q)$, compare
+\[
+ \underbrace{\frac1N\sum_{x\in X_N}\inf_{q\in S^1}d_x(q)}
+             _{\text{choose after seeing the atom}}
+ \qquad\text{and}\qquad
+ \underbrace{\inf_{q\in S^1}\frac1N\sum_{x\in X_N}d_x(q)}
+             _{\text{choose once for the sample}} .
+\]
+The first test asks whether a typical neighbourhood is crystalline. The second asks whether distant neighbourhoods agree.
+
+\paragraph{An equal mixture.} Suppose the two ideal views on the first page occur with equal probability. The first test has mean error zero. For the second test the triangle inequality gives
+\[
+ \inf_{q\in S^1}\frac{d_{\rm v}(\nu_1,\nu_q)+d_{\rm v}(\nu_{-1},\nu_q)}{2}
+ =\frac12d_{\rm v}(\nu_1,\nu_{-1})>0 .
+\]
+Indeed $q=1$ attains the lower bound. Thus even perfect local order leaves a measurable disagreement. Section~G.2 applies the tests to actual particle configurations.
+
+\paragraph{Which energy controls which test?}
+Write $a_N=F_N-Ne_*$ and $g_N=E(X_N)-F_N$. Then
 \[
  \underbrace{\Delta(X_N)}_{\text{excess over bulk}}=
  \underbrace{a_N}_{\text{minimum surface excess}}+
  \underbrace{g_N}_{\text{gap above the free minimum}} .
 \]
-For bounded rescaled support, $\Delta=O(\sqrt N)$ gives compactness after the edits in Lemma~3. The stronger condition $g_N=o(\sqrt N)$ will force a common orientation. To prove this, Sections~2--4 control defects and their location, Section~5 identifies the exterior cost, and Sections~6--8 compare it with the price of internal variation. Section~9 explains how the conclusion changes with the observation scale.
+The first test tends to zero if $\Delta=o(N)$. The second can stay positive even if $\Delta=O(\sqrt N)$, as in Yue's two-grain example \cite[Section~10.1]{Yue}. Proposition~G.2 gives convergence of the second test to zero for $g_N=o(\sqrt N)$. The distinction is whether a configuration can afford an extra cost on the scale of the surface.
 
-\paragraph{Related work.}
+\paragraph{The question for the full potential.}
+Colbrook \cite{Col} gives the bulk bound. He \cite[Theorem~1]{He} identifies complete triangular lattices in the law seen from a typical atom, with mixing allowed. Yue \cite[Main Theorem and Theorems~1.4--1.5]{Yue} obtains a quantitative exceptional-site bound, surface-order excess, macroscopic compactness, the frozen coefficient and strict free relaxation.
 
+The questions in \cite[Sections~10.2--10.4]{Yue} concern common orientation, the limiting free surface energy and the optimal shape. In the present argument the three answers come from equality in a single comparison. Section~G.4 relates the two systems of units.
+
+\clearpage
+\subsection{When can a free surface select one orientation?}
+
+Fix a limiting solid $\Omega$ of area $b$. If all grains have the same orientation, the least exterior energy is $\sigma=2\sqrt{Ab}$ by the Wulff inequality. When the orientation varies, let $P$ be the exterior energy computed with the local orientation and $T=|Dz|(\omint)$ the variation on its density-one points. With $[s]_+=\max(s,0)$, the quantity $[\sigma-P]_+$ measures how much an arrangement of grains could save relative to the best single crystal.
+
+\paragraph{One comparison, two estimates.}
+For the limits considered in Section~8, the two estimates needed are
+\[
+ \begin{aligned}
+  \liminf_{N\to\infty}\frac{\Delta(X_N)}{\sqrt N}-P
+     &\ge \tfrac16 T &&\text{(cost in the interior)},\\
+  [\sigma-P]_+ &\le\tfrac M{10}T &&\text{(possible saving on the exterior)} .
+ \end{aligned}
+\]
+The first requires an atomic estimate that leaves the exterior energy available in full. The second is a geometric statement about all competing partitions and, ultimately, all admissible orientation fields. It is here that Theorem~7 enters.
+
+Both estimates use the same $T$. Since $M/10<1/6$, no field with $T>0$ reaches the single-crystal value. Two further facts are essential. We must realize that value with free atoms, and we must exclude distinct orientations separated by vacuum, which can have $T=0$. These are the roles of \eqref{eq:21} and Section~8.3.
+
+\paragraph{A criterion beyond this potential.}
+For a fixed $W$, let $\kappa_c(W)$ be the supremum of the exterior saving per unit of interior variation over admissible fields with $T>0$, as in \eqref{eq:G1}. A lower bound $\kappa T$ for the interior cost suffices for selection if $\kappa>\kappa_c(W)$, under the compactness and matching upper-bound hypotheses of Section~G.1. For the present potential we only need
+\[
+ \kappa_c(W)\le M/10<1/6=\kappa.
+\]
+The exact value of the threshold may depend on the full shape of $W$.
+
+\paragraph{Relation to other models.}
 For the crystallization problem see Blanc and Lewin \cite{BL}. Theil \cite{Theil} identified the limiting energy per particle for a class of planar pair potentials and proved triangular order under suitable boundary conditions. Flatley and Theil \cite{FT} studied the three-dimensional face-centred cubic problem with two- and three-body interactions. For planar short-range models, see Au Yeung, Friesecke and Schmidt \cite{AYFS} on the Wulff shape and Mainini, Piovano and Stefanelli \cite{MPS} on square crystallization. Davoli, Piovano and Stefanelli \cite{DPS} quantified deviations from a hexagon in the triangular-lattice edge-isoperimetric problem.
 
 For sticky discs, surface-order bounds already permit polycrystalline limits \cite{DNP,FKS}. Kreutz and Ziereis \cite{KZ} derive an interfacial limit for locally rigid models. Here the $r^{-6}$ tail couples sites across a cut at every distance, the surface can relax off the lattice, and compactness allows diffuse variation of the orientation. We therefore need a comparison for general circle-valued BV labels inside the solid.
-
-For the full planar potential, Colbrook \cite{Col} gives the bulk bound. He \cite[Theorem~1]{He} identifies complete triangular lattices in the law seen from a typical particle, with mixing allowed. Yue \cite[Main Theorem and Theorems~1.4--1.5]{Yue} obtains a quantitative exceptional-site bound, surface-order excess, macroscopic compactness, the frozen coefficient and strict free relaxation. Section~G.4 compares the surface coefficients in the two systems of units.
-
-To see the distinction, recenter the configuration at $x$. Let $\nu_{X_N,x}$ count its sites, $\nu_q$ count the sites of the lattice of label $q$ through zero, and $d_{\rm v}$ be a bounded metric for vague convergence. Compare
-\[
- \frac1N\sum_{x\in X_N}\inf_{q\in S^1}d_{\rm v}(\nu_{X_N,x},\nu_q)
- \quad\text{and}\quad
- \inf_{q\in S^1}\frac1N\sum_{x\in X_N}d_{\rm v}(\nu_{X_N,x},\nu_q).
-\]
-The first expression allows each atom its own orientation and vanishes when $\Delta=o(N)$. The second requires a single orientation. It can stay positive for $\Delta=O(\sqrt N)$ \cite[Sections~10.1--10.2]{Yue}. Proposition~G.2 treats the second expression for $g_N=o(\sqrt N)$.
 
 \paragraph{Construction and dependencies.} For Fourier interpolation in other dimensions see Cohn et al.\ \cite{CKMRV}. We use the Gaussian splitting of \cite{Col} and the triangular-lattice basis of \cite{OAI}. Appendix~A derives \eqref{eq:3} for the shifted kernel without assuming the bulk-energy or universal-optimality conclusions of those works.
 
@@ -219,9 +266,9 @@ $B_N,\ \mathcal D$ & Separation energy and continuum deficit & F\\
 \end{tabular}
 \end{center}
 
-\section{From pair energy to local defects}
+\section{How many defects can the surface energy pay for?}
 
-We show that a budget of order $\sqrt N$ permits only $O(\sqrt N)$ defective sites. The key estimate is \eqref{eq:5}. First a comparison kernel converts the excess into a sum of bond costs. A local modification then removes abnormally close pairs. Both estimates are uniform in the number of particles.
+The two-grain example suggests a difficulty. A row of $O(\sqrt N)$ defective sites can cross the whole sample even though the probability of sampling that row tends to zero. We first show that a bulk excess of order $\sqrt N$ allows at most this many defects after local changes. A comparison kernel assigns costs to bonds, and a local argument handles very close pairs. Estimate \eqref{eq:5} will control both the number of incomplete neighbourhoods and the strain in the others.
 
 \subsection{The first shell and missing neighbours}
 
@@ -355,9 +402,9 @@ Indeed $w$ has a positive lower bound outside $I$ and dominates a positive multi
 
 For $k=0$ this is immediate. For $k\ge1$ a distant competitor gives the upper bound. To reverse it, remove $k$ sites from an $(N+k)$-point minimizer. Subdivide each side of its bounding square into $\lfloor\sqrt{(N+k)/k}\rfloor$ equal parts. Some subsquare contains at least $k$ sites. A disc of radius at most $C\sqrt k$ therefore contains exactly $k$ after perturbing its centre and adjusting the radius. Absolute cross interactions sum to at most $C\sqrt k$. A site at depth $t$ contributes at most $C(1+t)^{-4}$, and each unit layer contains at most $C\sqrt k$ sites. The two excesses are at least $a_N$ and zero. This proves \eqref{eq:6}.
 
-\section{Reading orientation from nearest-neighbour bonds}
+\section{Recovering an orientation field from local bonds}
 
-A small error in one bond direction could accumulate over many triangles. We avoid adding these errors along paths. Instead we sum two functions of the directed edges around each triangle. The terms linear in the errors cancel, leaving the squared errors controlled by \eqref{eq:5}.
+Counting defective sites alone leaves the orientations on their two sides unrelated. Even in a region of good triangles, adding tiny angular errors along a long path could give an order-one rotation. Instead we sum two functions of the directed edges around each triangle. The linear errors cancel, leaving the squared errors controlled by \eqref{eq:5}. This lets us pass to one field that records where different orientations occur, including the possibility of gradual rotation.
 
 \paragraph{Scales and labels.} Throughout Sections~3 and 4, start with $s_0$-separated sets such that
 \[
@@ -462,9 +509,9 @@ For cardinality comparable to $\eps^{-2}$ and bounded $\eps\Delta$, Lemma 3 chan
 
 Record every old, new and deleted position. An original good face has circumradius less than one. If its vertices are farther than 3 from the records, the points near its closed circumdisc do not change and final separation makes it unambiguous. Conversely the largest angle of a final good face is between $60^\circ$ and $64^\circ$. The sine rule gives circumradius at most $1.02/\sqrt3<s_0/\sqrt2$. A fourth cocircular point would give a chord of length at most $\sqrt2$ times that radius. Thus final good faces away from the records also occur in the original triangulation. The labels differ only in $O(\eps^{-1})$ discs of fixed atomic radius, of total macroscopic area $O(\eps)$. This also removes dependence on the initial diagonal choices.
 
-\section{Localizing the energy in the solid, on its boundary and in vacuum}
+\section{The energy cost of changing orientation inside the solid}
 
-Although the total excess is nonnegative, individual site excesses may have either sign. We therefore localize before adding costs. We charge rotation to density-one points, control the sign at density-zero points and leave the reduced boundary to Section~5. These sets are disjoint. The remaining exceptional set has zero length and, by Lemma~6, carries no negative mass.
+Section~3 gives a limiting field $z$. The first task in Section~1.4 is to charge its interior variation while keeping the full exterior energy available. Individual site excesses may have either sign. We therefore charge rotation on density-one points, control the sign on density-zero points and leave the reduced boundary to Section~5. These three sets are disjoint. The remaining exceptional set has zero length and, by Lemma~6, carries no negative mass.
 
 \subsection{A weighted Euler identity}
 
@@ -618,7 +665,7 @@ The approximate limits belong to $\{0\}\cup S^1$ since this range is closed. At 
 \quad\text{on }\Omega^{(1)}.\quad}%
 }
 
-The constant $6$ comes entirely from \eqref{eq:13} and the two faces per edge. The passage from curl to variation loses no further factor. In particular this argument covers arbitrarily small rotations without prescribing a grain network.
+The constant $6$ comes entirely from \eqref{eq:13} and the two faces per edge. The passage from curl to variation loses no further factor. In particular this argument covers arbitrarily small rotations without prescribing a grain network. For example, along a common edge of the two grains on the first page the label jumps from $+1$ to $-1$. Each unit of rescaled edge length therefore costs at least $2/6=1/3$ in the interior. The comparison is incomplete until we know how much the exterior can save.
 
 \paragraph{Global version.} For tests bounded by one in modulus, use the hull estimate $|f_-|\le1.070+3w$ of Appendix C, supplying the missing second count of hull weights. Since $1.070<6D$, \eqref{eq:4} gives
 
@@ -628,9 +675,11 @@ The constant $6$ comes entirely from \eqref{eq:13} and the two faces per edge. T
 
 Take a subsequence realizing the lower limit for the prescribed label limit. Equation \eqref{eq:15} establishes positivity of the exterior cost. It cannot by itself be added to an exterior lower bound. This is why we localized \eqref{eq:14}.
 
-\section{Relaxed surfaces and a single-crystal competitor}
+\section{A free surface and a single-crystal competitor}
 
-The cell problem allows surface atoms to move. We need to use it in two directions. For the lower bound we place the observed atoms inside a larger admissible cell. For the upper bound we place near-minimizing cells along a polygon. In both directions the lattices can have the same orientation and different translations.
+There is a potential mismatch in comparing the surface of a polycrystal with that of a single crystal. The observed atoms may have rearranged near the boundary, and even neighbouring windows with the same orientation may have different lattice translations. Freezing these atoms could overestimate the cost of the observed boundary.
+
+We use the same relaxed cell in both directions. For the lower bound we place the observed atoms inside a larger admissible cell. For the upper bound we place near-minimizing cells along a polygon. Lemma~6a controls the cost of joining translated lattices in these constructions.
 
 Theorem~1 uses the lower limit in \eqref{eq:16}, the comparison \eqref{eq:17} and the polygonal construction \eqref{eq:18}. Appendix~E.1 separately proves a full cell limit, uniform in the normal, and treats changes of separation threshold.
 
@@ -858,11 +907,11 @@ M\le\frac{1453487}{10^6}+\frac{2.122\cdot8}{18\cdot0.866\,(9/2)^3}
 \limsup_N a_N/\sqrt N\le 2\sqrt{Ab},\qquad A=|W|.%
 }
 
-The two bounds now involve the same $W$. The main theorem uses only the lower limit in \eqref{eq:16}. Appendix E proves existence of the ordinary limit and strict reduction from the frozen tension in every direction.
+Thus a single orientation attains the benchmark as an upper bound, and the lower bound at each exposed point uses the same $W$ rotated to the local orientation. Can a partition exploit these different rotations to beat \eqref{eq:21}? The next two sections quantify the largest possible saving.
 
 \section{How much exterior energy can a change of orientation save?}
 
-Fix the surface tension. If each grain selects its own favourable facets, the single-phase isoperimetric inequality cannot be applied directly to the entire sample. We seek an internal charge proportional to the jump of orientation that restores the single-crystal bound.
+For one orientation the Wulff inequality bounds the exterior energy from below by $2\sqrt{A|\Omega|}$. Applying it to each grain separately creates two new exposed sides at every interface. That estimate charges even an arbitrarily small change of angle the cost of two free surfaces. We need a charge that tends to zero with the angle at least as fast as the chord distance of the labels.
 
 This section and Section 7 require only convexity and sixfold rotational symmetry. Let $W$ be a planar convex body with nonempty interior, invariant under rotation by $\pi/3$ about zero. Denote its area by $A$, its radii by $m,M$ and its rotations by $W_i$. For the smallest angular difference $\beta\in[0,\pi/6]$ modulo $\pi/3$, set
 
@@ -878,7 +927,9 @@ P_G=\int_{\partial^*\Omega}h_i(\nu)\,d\mathcal H^1+
 \ge2\sqrt{A|\Omega|}.%
 }
 
-A grain boundary changes the Wulff body by a rotation. We need to compare both points and parameters on its two sides. Section~6.1 matches points by swept area. Section~6.2 picks out the extreme values relevant to a moving interface. Section~7 then uses shortest paths to decide which of these values may occur together.
+For the two grains with a $30^\circ$ mismatch, $J_{ij}=2$. Hence \eqref{eq:22} allows an exterior saving of at most $M/5$ per unit length of their interface. More generally the same inequality bounds the total saving without allocating portions of the exterior to individual interfaces.
+
+To prove it, we match points on two rotated Wulff bodies by swept area (Section~6.1). We then find the extreme values relevant to a moving interface (Section~6.2). Section~7 uses shortest paths to decide which of these values may occur together.
 
 \subsection{Matching orientations by sector area}
 
@@ -1021,7 +1072,7 @@ Only $\lambda\le1/m$ and the difference between bottom parameters enter. Working
 
 \section{Proof of the polycrystalline isoperimetric inequality}
 
-Move the boundary inward at the speed prescribed by each grain. Write $V_t$ for the area left and $P_t$ for the remaining energy. The argument rests on two differential inequalities at regular times,
+We now prove Theorem~7. Move the exterior boundary inward at the speed prescribed by each grain. At an interface the front can change speed and exterior tension. At the same time a portion of the internal interface disappears. The point of the charge $G_{ij}$ is to pay for the change of orientation at that crossing. Write $V_t$ for the area left and $P_t$ for the remaining energy, including the remaining internal charges. At regular times we seek
 \[
  -V_t'\le P_t,\qquad P_t'\le-2A\quad(V_t>0).
 \]
@@ -1198,9 +1249,9 @@ To include jumps we integrate a bound for $P_t$ itself. Let $P_0$ be the origina
 
 Send $r\to0$ to obtain \eqref{eq:22}. Filling holes and cutting corners have the required sign or give vanishing errors. Approximate a general $W$ by inscribed sixfold-symmetric polygons containing a full orbit of farthest points. Then $M,G$ stay fixed, the support functions converge uniformly and the areas converge. Passing to the limit on the fixed partition proves Theorem 7. \qedm
 
-\section{Combining the bounds and proving the main theorem}
+\section{Why one orientation and its Wulff shape are selected}
 
-The limiting orientation may vary continuously. We first extend Theorem 7 from polygonal partitions to the class of fields given by atomic compactness. This step permits comparison without imposing a network of jump curves.
+The atomic lower bound \eqref{eq:14} and the geometric comparison \eqref{eq:22} are now available, but for different classes of objects. The first applies to a limiting field that may rotate continuously. The second concerns a finite polygonal partition. To compare their constants we must pass from partitions to fields without increasing the coefficient $M/10$.
 
 \subsection{Continuously varying orientations}
 
@@ -1272,9 +1323,16 @@ The strict comparison follows from $M<22/15$. In particular,
 
 \subsection{Equality excludes coexistence of distinct orientations}
 
-\paragraph{Exact minimizers.} Lemma 3 uses boundedly many edits. Initial separation exceeds $0.82$ and all operations preserve separation of at least $1/2$, so the energy change is $O(1)$. Section 2.3 gives bounded macroscopic support, and \eqref{eq:7} gives $|\Omega|=b$. By \eqref{eq:21} the left side of \eqref{eq:34} is at most $2\sqrt{Ab}$. Thus $T(z)=0$ and the energy expansion holds. The argument applies on every subsequence with convergent scaled energy. Equality identifies $\mu$ with the exterior energy measure and forces $\omega$ in the interior and $\lambda$ in vacuum to vanish.
+\paragraph{Exact minimizers.} Lemma 3 uses boundedly many edits. Initial separation exceeds $0.82$ and all operations preserve separation of at least $1/2$, so the energy change is $O(1)$. Section 2.3 gives bounded macroscopic support, and \eqref{eq:7} gives $|\Omega|=b$. For any subsequence on which the field converges, \eqref{eq:34} and the single-crystal construction \eqref{eq:21} give
+\[
+ \sigma+\tfrac1{50}T(z)\ \le\
+ \liminf_N\frac{a_N}{\sqrt N}\ \le\
+ \limsup_N\frac{a_N}{\sqrt N}\ \le\ \sigma,
+ \qquad \sigma=2\sqrt{Ab}.
+\]
+Thus $T(z)=0$ and the energy expansion holds. The argument applies on every subsequence with convergent scaled energy. Equality identifies $\mu$ with the exterior energy measure and forces $\omega$ in the interior and $\lambda$ in vacuum to vanish.
 
-\paragraph{Why zero interior variation is insufficient by itself.} Two pieces separated by vacuum can have different orientations and still have $T(z)=0$. To exclude this, we also use equality in the area bound. If $z$ is nonconstant on $\Omega$, some real or imaginary component $u$ is nonconstant there. For a level $t$ between its essential bounds split $\Omega$ into $E=\Omega\cap\{u>t\}$ and $B=\Omega\setminus E$. Both have positive area. By BV coarea and $T(z)=0$, almost every such level gives $E$ zero perimeter in $\omint$. Also avoid levels on which the interior trace equals $t$ over positive length.
+\paragraph{Could vacuum separate the grains?} Two pieces separated by vacuum can have different orientations and still have $T(z)=0$. To exclude this, we also use equality in the area bound. If $z$ is nonconstant on $\Omega$, some real or imaginary component $u$ is nonconstant there. For a level $t$ between its essential bounds split $\Omega$ into $E=\Omega\cap\{u>t\}$ and $B=\Omega\setminus E$. Both have positive area. By BV coarea and $T(z)=0$, almost every such level gives $E$ zero perimeter in $\omint$. Also avoid levels on which the interior trace equals $t$ over positive length.
 
 The cut adds no interface length and distributes the old exterior between the two traces. Each restricted field still has zero interior variation. Applying \eqref{eq:32} to the two pieces gives the contradiction
 
@@ -1282,7 +1340,7 @@ The cut adds no interface length and distributes the old exterior between the tw
 2\sqrt{Ab}=P(z)\ \ge\ 2\sqrt A\big(\sqrt{|E|}+\sqrt{|B|}\big)>2\sqrt{Ab}.%
 }
 
-Thus $z$ is constant on $\Omega$. Equality in the single-phase Wulff inequality \cite{FMP} identifies $\Omega$ up to null sets with the Wulff body of this orientation and area $b$. Use that closed convex representative $K$. Appendix F keeps the cutting error to treat near-minimizers.
+Thus $z$ is constant on $\Omega$. The exterior energy now has one fixed anisotropy. Equality in the single-phase Wulff inequality \cite{FMP} identifies $\Omega$ up to null sets with the Wulff body of this orientation and area $b$. Use that closed convex representative $K$. The argument fixes the rotation of the shape together with the orientation of the field. It remains to show that even the atoms invisible to the limiting occupation measure approach $K$.
 
 \subsection{From the occupation measure to every atom}
 
@@ -1307,11 +1365,23 @@ A straight internal interface of macroscopic length $l$ and misorientation $\bet
 \frac{2l\sin(3\beta)}{50} .%
 }
 
-For $\beta=\pi/6$ and $l=1$ this is $0.04$. The bound concerns the normalized energy gap of the entire sample with exterior relaxation allowed. It does not identify a microscopic grain-boundary tension.
+\paragraph{Return to the two grains.}
+For the $30^\circ$ mismatch on the first page, a unit length of interface contributes $2$ to $T$. If this is the entire interior variation, the comparison reads
+\[
+ \underbrace{\tfrac13}_{\text{interior lower bound}}
+ -\underbrace{\tfrac M5}_{\text{exterior saving bound}}
+ >\tfrac13-\tfrac{22}{75}=\tfrac1{25}=0.04 .
+\]
+Any additional variation is controlled by the same positive margin in \eqref{eq:35}. The bound concerns the normalized gap of the entire sample after allowing exterior relaxation. It does not determine a microscopic grain-boundary tension.
 
-\section{Atomic displacements compatible with a single crystal}
+Now separate two grains of equal area by a macroscopic vacuum gap. Their combined exterior cost is at least $2\cdot2\sqrt{A b/2}=\sqrt2\,\sigma$, even if each adopts its own optimal shape. The excess over the single crystal is at least $(\sqrt2-1)\sigma$. The two local observations are unchanged.
 
-Once the cost of a grain boundary exceeds the exterior saving, the crystal selects one orientation. This leaves individual positions free. Constraining all sites to a single ideal grid forfeits an energetic gain at the surface.
+What if the observer knows the two proportions but cannot see the interface or the gap? Section~G.3 gives a positive lower bound even after optimizing the arrangement.
+
+\clearpage
+\section{What a common orientation leaves free}
+
+Return to the two local hexagons of Section~1.3. In a ground state, two uniformly sampled atoms now see directions that agree asymptotically modulo $60^\circ$ (Proposition~G.2). Recentring at each atom removes translation, so this test cannot decide whether the two fits share a common origin. We first quantify the benefit of letting surface atoms move. We then ask which conclusions persist when the sample has a small energy gap above the minimum.
 
 \subsection{Surface relaxation and uniform dilation}
 
@@ -1335,15 +1405,18 @@ Set $g_N=E(X_N)-F_N$ and $d_N=g_N/\sqrt N$. For unit label $q$ let $K(p,q)$ deno
 \le C_H d_N+o_H(1).%
 }
 
-The same $q$ occurs in both terms. These are the root mean square orientation error on good faces and the squared relative area of the symmetric difference. The remainder tends uniformly to zero on the given energy range. No explicit finite-size rate is asserted.
+The key point is the single choice of $q$. It must fit both the directions measured on good faces and the rotation of the predicted shape. The two errors are the root mean square chord distance and the squared relative area of the symmetric difference. The remainder tends uniformly to zero on the given energy range. No explicit finite-size rate is asserted.
 
+In particular $g_N=o(\sqrt N)$ makes both errors vanish. The macroscopic conclusion survives a small excess above the minimum even without an a priori diameter bound. The two terms are averages over area, however. A single distant atom can escape both tests.
+
+\clearpage
 \subsection{Stability depends on the observation scale}
 
 Compare all three observations using the absolute gap $g_N$. Window radius is $LN^{1/4}$ for fixed $L>0$. Let $B_N$ denote the least energy cost of splitting into two clusters at infinite separation.
 
 \begin{center}\small\begin{tabular}{@{}p{.22\linewidth}p{.28\linewidth}p{.42\linewidth}@{}}\toprule\raggedright Observable & \raggedright Sufficient condition & \raggedright Limitation\tabularnewline\midrule\raggedright Entire point set & \raggedright $g_N\le B_N-\eta$ for fixed $\eta>0$ & \raggedright Separation at cost $B_N+o(1)$ allows unbounded diameter.\tabularnewline\raggedright Typical windows & \raggedright $g_N=o(\sqrt N/\log N)$ & \raggedright At order $\sqrt N/\log N$ a positive fraction may fail to match.\tabularnewline\raggedright Macroscopic orientation and shape & \raggedright $g_N=o(\sqrt N)$ & \raggedright A macroscopic grain boundary has the strict cost \eqref{eq:35}.\tabularnewline\bottomrule\end{tabular}\end{center}
 
-A single outlier can destroy Hausdorff convergence with negligible effect on the occupation measure. A positive fraction of failed windows can coexist with a macroscopic single crystal. Appendices D and F give the matching result and the examples in Figure~\ref{fig:gaps}.
+For a fixed orientation, a gradual displacement may build up across a large sample while remaining small on each fixed window. Conversely, moving a few atoms far away can destroy Hausdorff convergence with negligible effect on the occupation measure. Figure~\ref{fig:gaps} illustrates why the scale of the observation matters. Appendices~D and F give the matching results and the examples.
 
 \begin{figure}[htbp]
 \centering
@@ -1378,7 +1451,11 @@ A single outlier can destroy Hausdorff convergence with negligible effect on the
 \label{fig:gaps}
 \end{figure}
 
-\paragraph{Conclusion.} A crystal can lower its energy by rearranging the free surface and still select one macroscopic orientation. Even convergence in all three senses above allows distinct local translations for near-minimizers (Proposition~F.5). Determining the relaxed contour explicitly, finding the microscopic grain-boundary tension and deciding whether exact minimizers share a global lattice translation remain open.
+\paragraph{What selects the crystal.} A rigid rotation of the entire sample costs nothing. Rotating one grain relative to another changes the problem. The two interiors can still have exactly the same bulk energy density, yet their common interface costs more than their choice of exterior facets can save. A vacuum gap removes that interface at the price of extra free surface.
+
+Thus the two different orientations on the first page cannot both occur with positive limiting frequency in a ground state. Once the direction is common, equality in the Wulff inequality fixes the corresponding shape. The coefficient in \eqref{eq:2} is the cost of that same shape.
+
+\paragraph{What remains open.} Even all three modes of convergence above allow different local translations for near-minimizers (Proposition~F.5). Whether exact minimizers share one global lattice translation remains open, as do the explicit relaxed contour and the microscopic grain-boundary tension.
 
 \clearpage
 \appendix
@@ -1773,7 +1850,7 @@ There are 29 terminal intervals in one variable and 11,723 terminal boxes in thr
 
 \section{From macroscopic orientation to local lattice matching}
 
-We first show that a typical window can be indexed by sites of one lattice. A bound on bond lengths gives control of gradients. To control the positions themselves on growing windows we also use force balance.
+Section~8 identifies the macroscopic orientation. How large a window around a typical atom still admits a lattice fit? We index a defect-free window by lattice sites. A bound on bond lengths controls gradients. To control the positions themselves on growing windows we also use force balance.
 \paragraph{Deep long edges.} Weight each edge longer than $1.14$ in the original triangulation by the smaller endpoint depth from the hull boundary. The sum divided by $N$ tends to zero. A complete vertex already has all incident edges in six good faces. Thus long edges join incomplete vertices and the planar edge bound gives $O(\sqrt N)$ of them. Only $o(\sqrt N)$ have depth at least $\delta\sqrt N$ by convergence of the hull to $K$ and Section 8.4. Use the diameter bound for these deeper edges. The upper limit is at most $C\delta$, and we let $\delta\downarrow0$.
 
 \subsection{Matching individual sites}
@@ -1921,7 +1998,7 @@ The scale comes from multiplying $R^2$ by the interior $o(\sqrt N)$ estimate. Th
 
 \section{Relaxed tension and the frozen lattice}
 
-We ask whether the planar cell gives the support function, whether a surface displacement strictly lowers energy and whether uniform dilation of the lattice can recover that gain.
+The surface comparison in Theorem~1 allows atoms to leave their ideal sites. We first complete the analysis of the cell problem. We then quantify what would be lost by insisting on a single ideal lattice, even if its spacing could be adjusted uniformly. The trial bound \eqref{eq:E8} can be checked independently of the orientation-selection argument.
 
 \subsection{Uniform limit of the planar cell}
 
@@ -2561,11 +2638,11 @@ The two fits were allowed independent rigid motions. Allowing the spacing to cha
 \clearpage
 \section{A surface-order criterion for single-crystal selection}
 
-The comparison behind \eqref{eq:34} applies to other continuum energies once the two surface estimates are available. We isolate that criterion in Section~G.1. We then give particle tests for a common orientation, bound the cost of mixtures and compare with lattice fitting and periodic order. These are consequences of the preceding estimates, including comparisons with Yue \cite{Yue}. None enters the proof of Theorem~1.
+We revisit the comparison in Section~1.4 in three ways. How much interior cost would suffice for another surface tension? What can an observer at a typical atom detect? How expensive is a given mixture if the geometry of the grains is left free? Sections~G.1--G.3 address these questions in order. The remaining sections compare the conclusions with lattice fitting and periodic order in Yue \cite{Yue}. Theorem~1 is independent of this appendix.
 
 \subsection{The critical cost of changing orientation}
 
-Let $W$ be any convex body as in Section~6. For an integrable $\BV$ field $z$ with values in $\{0\}\cup S^1$, use the solid $\Omega$, exterior cost $P_W(z)$ and interior variation $T(z)$ of (32)--\eqref{eq:34}. In particular, $P_W$ uses the support function of the rotation of $W$ prescribed by the interior trace. Define
+Let $W$ be any convex body as in Section~6. For an integrable $\BV$ field $z$ with values in $\{0\}\cup S^1$, use the solid $\Omega$, exterior cost $P_W(z)$ and interior variation $T(z)$ of \eqref{eq:32}--\eqref{eq:34}. In particular, $P_W$ uses the support function of the rotation of $W$ prescribed by the interior trace. Define
 \eqn{G1}{
  \kappa_c(W)=
  \sup_{\substack{0<|\Omega|<\infty\\ T(z)>0}}
@@ -2612,7 +2689,7 @@ If $\# X_N=N$ and $E(X_N)-F_N=o(\sqrt N)$, then
 \eqn{G5}{
  \inf_{q\in S^1}\frac1N\sum_{x\in X_N}d_{\rm v}(\nu_{X_N,x},\nu_q)\longrightarrow0 .
 }
-In \eqref{eq:G4} each root can be close to a different member of $\mathcal T$. In \eqref{eq:G5} one label works for the average over all roots. This label may still depend on $N$. Recentring removes translation, so neither statement imposes a common translational phase.
+These are the two tests of Section~1.3. In \eqref{eq:G4} each root may be close to a different member of $\mathcal T$. For $\Delta=o(N)$ the exceptional fraction vanishes, so the mean of the individual best errors tends to zero by boundedness. In \eqref{eq:G5} one label works for the average over all roots. It may depend on $N$. Recentring removes translation, so neither statement imposes a common translational phase.
 
 \pf First suppose $X$ is $s_0$-separated. For any $\xi>0$, outside at most $C_\xi\Delta(X)$ vertices, every vertex $x$ is complete and every incident face $T$ has label $q_T$ satisfying
 \eqn{G6}{
@@ -2661,7 +2738,7 @@ Thus an $o(N^{-1/2})$ shortfall from $K_N$ gives \eqref{eq:G5} and the joint sha
 
 \subsection{The cost of a prescribed distribution of orientations}
 
-A way to compare single crystals and mixtures without prescribing their geometry is to fix the distribution seen from a uniformly chosen atom. Write
+Equation \eqref{eq:35} prices an interface of specified length and angle. A particle observer may know the proportions of two orientations but have no information about where their grains meet, or even whether they touch. We therefore prescribe only the distribution of the rooted configurations. Write
 \[
  \mathsf P_X=\frac1{\#X}\sum_{x\in X}\delta_{\nu_{X,x}},
  \qquad \iota(q)=\nu_q .
@@ -2691,6 +2768,14 @@ The cost vanishes exactly at point masses. For $\lambda=\sum_{i=1}^k p_i\delta_{
  \ \le\ \sigma L,\qquad L=\sum_{i=1}^k\sqrt{p_i}-1 .
 }
 The estimates involve no lower bound on the individual fractions and no assumption on the arrangement of the grains. The upper construction allows separate clusters. In particular, for two fixed distinct labels with fractions $p$ and $1-p$, \eqref{eq:G9} bounds the cost above and below by fixed multiples of $\sigma\psi(p)$. Since $\psi(p)/\sqrt p\to1$, the cost is of order $\sqrt p$ as $p\downarrow0$ after the particle limit.
+
+\paragraph{Example.} In the equal mixture from Section~1.3, $p_1=p_2=1/2$ and $r=|1-(-1)|=2$. Substituting into \eqref{eq:G9} gives
+\[
+ \frac{\sigma(\sqrt2-1)}{66}\ \le\
+ \mathcal I\big(\tfrac12\delta_1+\tfrac12\delta_{-1}\big)
+ \ \le\ \sigma(\sqrt2-1).
+\]
+A positive cost remains even after optimizing the arrangement of the two populations.
 
 \paragraph{Step 1. Particle and area distributions.}
 Let $\Delta(X_N)=O(\sqrt N)$ and let $Y_N$ be the separated set of Lemma~3. Use $\eps=N^{-1/2}$ also for $Y_N$, with good region $U_\eps^Y$ and label $z_\eps^Y$. For every bounded continuous test $\varphi$ on point measures,
@@ -2864,12 +2949,12 @@ A review of an earlier version suggested the nine-shell estimate in Appendix~E.2
 
 \paragraph{Materials and license.} The \href{https://github.com/sunyrain/Planar-LJ-Crystallization}{project repository} contains the manuscript and finite checks. All original material in this revision is available under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}. Third-party dependencies retain their own licenses.
 
-\paragraph{Versions.} The generator and the two records are unchanged from \href{https://github.com/Knitua/LJ-Crystallization/tree/e01602b45c5613d33670c6629b4d46332fa258d4}{\texttt{e01602b45c56}}. The accompanying verification bundle 2.2 extends the checks in \href{https://github.com/Knitua/LJ-Crystallization/tree/029d9045a127b10d1a1a6df13efe64b328936603}{\texttt{029d9045a127}}. The SHA-256 digest of \texttt{anc/SHA256SUMS.txt}, covering every script and both records, is
+\paragraph{Versions.} The verification bundle (version 2.2) for manuscript revision 2.3 uses the generator and records from \href{https://github.com/Knitua/LJ-Crystallization/tree/e01602b45c5613d33670c6629b4d46332fa258d4}{\texttt{e01602b45c56}}. It extends the checks in \href{https://github.com/Knitua/LJ-Crystallization/tree/029d9045a127b10d1a1a6df13efe64b328936603}{\texttt{029d9045a127}}. The SHA-256 digest of \texttt{anc/SHA256SUMS.txt}, covering the verification scripts and both records, is
 \begin{center}\small\ttfamily
 de3dfc41128a25627279111b5fbaf3a99cb529ee3079cd62b63962bfa12bb18e
 \end{center}
 
-\paragraph{Reproduction.} Run \texttt{python reproduce.py} from \texttt{anc/} with assertions enabled. The full sequence took about 57 seconds in one sequential run on Windows 11 (Ryzen 9 9950X3D, Python 3.12.10, python-flint 0.9.0, FLINT 3.6.0, NumPy 1.26.4 and Node.js 24.18.0). The log and \texttt{anc/README.txt} specify the individual commands.
+\paragraph{Reproduction.} Run \texttt{python reproduce.py} from \texttt{anc/} with assertions enabled. The full sequence took about 43 seconds in one sequential run on Windows 11 (Ryzen 9 9950X3D, Python 3.12.10, python-flint 0.9.0, FLINT 3.6.0, NumPy 1.26.4 and Node.js 24.18.0). The log and \texttt{anc/README.txt} specify the individual commands.
 
 \paragraph{Scope.} The audit checks the finite block, operator caps, contact coverage, selected margins and release identity. Numerical and structural tests reject 32 corrupted copies at each precision before file identification. A separate positive leaf edit at each precision illustrates the limit of those checks. Digests establish identity only. Regeneration independently of the stored files evaluates the interval bounds again and gave byte-for-byte agreement at 224 and 320 bits. The JavaScript implementation checks the principal numerical estimates by fixed-point arithmetic. The check for Appendix~E.2 verifies the rational constants after the projection identities. For Section~G.3 the scripts check the rational coefficients only. The analytic and geometric arguments require independent review.
 \paragraph{Which arguments enter the conclusions?}
@@ -2879,7 +2964,7 @@ The following distinctions are useful when checking the proposed proof.
 \item The particle estimate \eqref{eq:G4} uses the defect bound and a local compactness argument. It permits the two-grain example of \cite[Section~10.1]{Yue}.
 \item The lower limit in \eqref{eq:E8} uses a trial displacement and the frozen energy expansion. The identification of the free coefficient in \eqref{eq:36} additionally uses Theorem~1.
 \item The common orientation and shape rely on both the surface comparison in Section~5 and the geometric inequality in Sections~6--7. The Hausdorff assertion also uses the exclusion of remote particles for exact minimizers.
-\item In \eqref{eq:G6a} the identity for a finite set follows by optimizing the scale. Its limiting coefficient uses \eqref{eq:2}. The distributional lower bounds (G8)--\eqref{eq:G10a} use \eqref{eq:2}, \eqref{eq:32} and \eqref{eq:34}, together with the transfer from particles to good faces. The upper bound in \eqref{eq:G9} uses rotated minimizers. No recovery construction for a prescribed network of grain boundaries is assumed.
+\item In \eqref{eq:G6a} the identity for a finite set follows by optimizing the scale. Its limiting coefficient uses \eqref{eq:2}. The distributional lower bounds \eqref{eq:G8}--\eqref{eq:G10a} use \eqref{eq:2}, \eqref{eq:32} and \eqref{eq:34}, together with the transfer from particles to good faces. The upper bound in \eqref{eq:G9} uses rotated minimizers. No recovery construction for a prescribed network of grain boundaries is assumed.
 \end{itemize}
 \clearpage
 \small\begin{thebibliography}{10}\raggedright\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}
