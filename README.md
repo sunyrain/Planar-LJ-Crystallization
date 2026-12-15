@@ -3,11 +3,46 @@
 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen  
 Department of Chemical Engineering, Tsinghua University, Beijing
 
-**Research preprint · Candidate computer-assisted proof · Revision 2.1 · 15 December 2026**
+**Research preprint · Candidate computer-assisted proof · Revision 2.2 · 15 December 2026**
 
-[Read the manuscript](Planar_LJ.pdf) · [LaTeX source](main.tex) · [Verification log](verification-log.txt) · [Reproduction instructions](anc/README.txt) · [CC BY 4.0](LICENSE)
+[Manuscript (71 pages)](Planar_LJ.pdf) · [LaTeX source](main.tex) · [Verification log](verification-log.txt) · [Reproduction instructions](anc/README.txt) · [CC BY 4.0](LICENSE)
 
-This preprint studies free ground states of the untruncated planar 12–6 Lennard–Jones interaction. It proposes a common orientation for the limiting crystal, a relaxed Wulff shape with that rotation, and a second-order expansion of the minimum energy. Local lattice fits can have different translations. The analytic and geometric arguments still require independent review.
+## Why should distant grains agree on one orientation?
+
+Two pieces of triangular lattice can have the same energy per atom in the bulk and different orientations. Joining them costs energy inside the crystal. It may also let the outer surface expose more favourable facets. The manuscript compares these effects for free clusters with the full planar 12–6 Lennard–Jones interaction.
+
+Write $T$ for the interior variation of the sixfold orientation label, $P$ for the exterior energy, $W$ for the relaxed Wulff body and $M$ for its circumradius. For a limiting solid $\Omega$, the proposed comparison is
+
+$$
+\liminf_{N\to\infty}\frac{E(X_N)-Ne_*}{\sqrt N}
+\ge P+\frac{T}{6}
+\ge 2\sqrt{|W|\,|\Omega|}+\frac{T}{50}.
+$$
+
+The interior costs at least $T/6$. The outer surface can save at most $MT/10$, with $M<22/15$. A matching upper bound forces $T=0$ for minimizers. A separate area comparison excludes differently oriented pieces separated by vacuum. The resulting claim is a common macroscopic orientation and the relaxed Wulff shape with that rotation. Local translations can differ.
+
+The analytic and geometric steps require independent mathematical review. The programs check finite estimates.
+
+## Reading guide
+
+| Question | Where to look in the manuscript |
+| --- | --- |
+| How is local order different from a common orientation? | Theorem 1 and §1.3, pp. 3–4, and (G4)–(G5), p. 62 |
+| Which steps give the strict comparison? | Surface joining in Lemma 6a, pp. 15–18, the upper bound (21), p. 20, Theorem 7 and its proof, pp. 21–28, and (34), p. 30 |
+| What do near-minimizers inherit? | §9, pp. 31–32, and Appendices D and F, including the translation example on pp. 59–60 |
+| How much can relaxation save by moving a single layer? | (E4a)–(E4b), pp. 48–49, and the independent lower bound (E8), p. 51 |
+| How does the argument apply to other surface energies? | The critical coefficient in (G1)–(G3), pp. 61–62 |
+| What does the surface coefficient imply for interparticle distances? | Completing the square in (G6a), p. 63 |
+| What can one infer from an orientation distribution? | Proposition G.3 and Corollary G.3a, pp. 64–67 |
+| Which checks are numerical, and which conclusions rely on analysis? | Acknowledgements and verification, p. 70 |
+
+**Revision 2.2.** The proof now tracks the two costs separately, gives the order of limits for joining translated lattices and tabulates which extremum a shortest path selects at a crossing. Appendix E retains the normal projection weight on the nearest-neighbour shell. This improves the explicit lower bound on the normalized gain over the frozen lattice from 0.0016 to 0.002,
+
+$$
+\liminf_{N\to\infty}\frac{F_N^{\mathrm{fr}}-F_N}{\sqrt N}>\frac1{500}.
+$$
+
+This trial bound does not require the selection theorem. The optimal gain remains unknown.
 
 ## What does it cost to mix orientations?
 
@@ -22,14 +57,6 @@ $$
 $$
 
 The lower bound permits arbitrary grain geometry. Separated clusters give the upper bound. For two fixed orientations the cost scales as the square root of the minority fraction after the particle limit. This comparison does not determine an exact grain-boundary tension.
-
-| Question | Where to look in the PDF |
-| --- | --- |
-| How can the same rotation describe local order and the limiting shape? | Theorem 1 and §1.3, pp. 3–4, with the comparison in (34) |
-| How much can a free surface save? | Appendix E, especially (E8), which gives a lower bound of 0.0016 on the normalized gain by a separate trial construction |
-| How does the surface coefficient enter the scale-invariant distance inequality? | Appendix G.2, (G6a), p. 60 |
-| What if the orientations have a general distribution? | Proposition G.3 and Corollary G.3a, pp. 61–64, including a test using the first neighbour shell |
-| Which conclusions depend on the unverified analytic steps? | Acknowledgements and verification, p. 66 |
 
 ## Reproduce the finite calculations
 

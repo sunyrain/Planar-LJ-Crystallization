@@ -27,7 +27,7 @@ def run(*cmd):
 
 
 if __name__=="__main__":
-    print("Planar Lennard-Jones verification | review revision 2.1")
+    print("Planar Lennard-Jones verification | revision 2.2")
     print(platform.system(),platform.release(),platform.machine(),"Python",platform.python_version(),
           "python-flint",flint.__version__,"FLINT",flint.__FLINT_VERSION__,
           "NumPy",numpy.__version__,"Node.js",

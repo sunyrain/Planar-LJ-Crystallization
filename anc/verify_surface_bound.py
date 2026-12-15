@@ -1,8 +1,8 @@
 """Rational implications of A.1 for the explicit trial in E.2 and E.4.
 
-Reconstructed from the six-page review of 15 December 2026. No certificate
+The nine-shell trial follows the review of 15 December 2026. No certificate
 or numerical library is read. A.1 supplies the input bounds on alpha and d0.
-All comparisons below use integers or Fractions. Floats are for display only.
+All comparisons below use integers or Fractions. The comparisons are exact.
 """
 from collections import Counter
 from fractions import Fraction as F
@@ -14,7 +14,7 @@ if not __debug__:
 
 def verify():
     lo, hi = F("1.06091"), F("1.061")
-    t = F(1, 400)
+    t = F(3, 1000)
     b_lo, b_hi = F(".866"), F(".867")
     assert 4*b_lo**2 < 3 < 4*b_hi**2
     assert F("6.765") / lo < F("6.4")  # Z6 = d0 / alpha
@@ -39,18 +39,24 @@ def verify():
     assert 0 < 156*hi**2 - 84*lo < 87
     assert 156*hi / 27 < 84 and 12*hi < 13
     assert 1-t > F(".855")
-    # Positive projections only. Factor 1/2 is Taylor's remainder.
-    curvature = F(87, 2)*(F(3, 2) + 4*t + 3*t*t) + F(13, 4)*(F("6.4")-6)
-    assert curvature == F("66.985815625") < 68
-    saving = F(".35")*t - 68*t*t
-    delta = F(1, 2000)
-    assert saving == F(".00045") and saving > b_hi * delta
-    # The classical lower bound pi > 3.14 suffices.
-    gap = F("0.0016")
+    # x is the positive projection of a first-shell unit vector.
+    # The six angles give S2 = 3/2 and S4 = 9/8 by the cosine identities.
+    # S3 <= sqrt(S2*S4) by Cauchy-Schwarz, while S1 <= 2.
+    s2, s4, s3_upper = F(3, 2), F(9, 8), F(13, 10)
+    assert s2*s4 < s3_upper**2 and 2*(s2-s4) == F(3, 4)
+    # Sum x*(x+s)^2/(1+2*s*x+s^2) over x>0 for 0 <= s <= t.
+    weighted = s3_upper + 2*t*(s2-s4) + 2*t*t
+    curvature = F(87, 2)*weighted + F(13, 4)*(F("6.4")-6)
+    assert curvature == F("57.948658") < 58
+    assert gain > F(".351")
+    saving = F(".351")*t - 58*t*t
+    delta = F(61, 100000)
+    assert saving == F(".000531") and saving > b_hi * delta
+    # Compare squares to avoid rounding either square root.
+    gap = F(1, 500)
     assert 4*F("3.14")*b_lo*delta**2 > gap**2
-    print(f"PASS E.2: nine shells B > {float(gain):.7f} (rounded for display), "
-          f"Taylor coefficient <= {float(curvature):.9f}")
-    print("PASS E.4: saving > 1/2000 per unit length, liminf gap > 0.0016")
+    print("PASS E.2: nine shells B > 0.35144, weighted Taylor coefficient < 58")
+    print("PASS E.4: saving > 61/100000 per unit length, liminf gap > 1/500")
     return gain, curvature, saving, delta
 
 

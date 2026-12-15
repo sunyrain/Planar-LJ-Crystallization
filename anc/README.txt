@@ -1,6 +1,6 @@
 Single-crystal selection and the Wulff shape for the planar Lennard-Jones potential
 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen
-Finite verification materials, review revision 2.1, 15 December 2026
+Finite verification materials, revision 2.2, 15 December 2026
 
 Reproduction
 ============
@@ -60,9 +60,11 @@ B. The packing upper bound is 2677927145145986528997/844072380199772500000.
 C. The three-variable verification terminates in 11723 terminal boxes.
 Sections 5 and 6. M < 22/15 leaves an orientation cost of at least 1/50.
 E. The rational trial-layer check uses the stated A.1 enclosures. Nine
-shells give B > 0.35144 and a Taylor cost below 68. A step of 1/400 saves
-more than 1/2000 per unit length. The normalized gap has liminf > 0.0016
-subject to the polygonal comparison. These are guaranteed lower bounds.
+shells give B > 0.35144. The second and fourth moments of the projected
+nearest neighbours give a Taylor cost below 58 when their weights are
+retained. Moving the outer layer by 3/1000 saves more than 61/100000
+per unit length. The polygonal comparison gives a normalized gap with
+liminf > 1/500. These are guaranteed lower bounds.
 
 G. The bound M < 22/15 gives the coefficient 3/440 in (G8) and
 3r/(440-22r) in (G9), where r is the minimum chord distance between
