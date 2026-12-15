@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="258" viewBox="0 0 1120 258" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">The net cost of changing orientation</title>
+<desc id="desc">For positive T, the cost is at least 25 blocks and the possible saving is less than 22. Each block represents T/150.</desc>
+<rect width="1120" height="258" fill="#f8fafb"/>
+<g font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="41" y="75" text-anchor="start" font-size="28" font-weight="600" fill="#14334b">Interior cost</text>
+<text x="337" y="75" text-anchor="end" font-size="31" font-weight="600" fill="#14334b">≥ 25</text>
+<rect x="377" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="405" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="433" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="461" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="489" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="517" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="545" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="573" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="601" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="629" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="657" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="685" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="713" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="741" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="769" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="797" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="825" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="853" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="881" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="909" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="937" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="965" y="43" width="24" height="44" rx="2" fill="#14334b"/>
+<rect x="993" y="43" width="24" height="44" rx="2" fill="#007973"/>
+<rect x="1021" y="43" width="24" height="44" rx="2" fill="#007973"/>
+<rect x="1049" y="43" width="24" height="44" rx="2" fill="#007973"/>
+<text x="41" y="154" text-anchor="start" font-size="28" font-weight="600" fill="#14334b">Surface saving</text>
+<text x="337" y="154" text-anchor="end" font-size="31" font-weight="600" fill="#bf561e">&lt; 22</text>
+<rect x="377" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="405" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="433" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="461" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="489" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="517" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="545" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="573" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="601" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="629" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="657" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="685" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="713" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="741" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="769" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="797" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="825" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="853" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="881" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="909" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="937" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<rect x="965" y="122" width="24" height="44" rx="2" fill="#bf561e"/>
+<path d="M991 95L991 209" stroke="#007973" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M1075 95L1075 209" stroke="#007973" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M991 209L1075 209" stroke="#007973" stroke-width="3"/>
+<path d="M991 199L991 211" stroke="#007973" stroke-width="3"/>
+<path d="M1075 199L1075 211" stroke="#007973" stroke-width="3"/>
+<text x="41" y="219" text-anchor="start" font-size="25" font-weight="400" fill="#496476">One block = T / 150</text>
+<text x="969" y="219" text-anchor="end" font-size="27" font-weight="600" fill="#007973">At least 3 blocks remain</text>
+</g>
+</svg>
