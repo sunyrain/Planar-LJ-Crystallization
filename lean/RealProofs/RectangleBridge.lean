@@ -71,7 +71,7 @@ theorem rectangle_limit {B : Bulk ℝ} (K : Comparison B Real.sqrt)
     linarith only [h4, (div_lt_iff₀ hp).mpr h₂,hd]
 
 /-- The entire real rectangle lower-bound hypothesis follows from the
-same finite comparison kernel as in the archived bulk argument. -/
+same finite comparison kernel as in the bulk argument. -/
 theorem rectangle_lower {B : Bulk ℝ} (K : Comparison B Real.sqrt) : RectangleLower15 B := by
   intro ν hu p hp Y hy d hd
   filter_upwards [rectangle_limit K hu hp hy (show 0 < d/6 by positivity)] with T h

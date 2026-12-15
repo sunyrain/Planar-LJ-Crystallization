@@ -1,7 +1,7 @@
 import RealSelection
 
 /- Connect the geometric statements in Sections 4 and 5 to the exact
-   real-number goals in the archived R2.3 code. The construction of
+   real-number goals in the abstract model. The construction of
    recovery samples and the BV lower bound are explicit hypotheses. -/
 open MeasureTheory Filter Topology Set PlanarLJ.Model PlanarLJ.Analysis
 noncomputable section

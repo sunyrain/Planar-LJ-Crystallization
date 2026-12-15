@@ -123,8 +123,8 @@ with tempfile.TemporaryDirectory(prefix='lj-check-',dir=root) as tmp:
     expected = ('Packing11 ','Nonempty (Comparison ','RectangleComparison ','PolygonTests18 ','ProfilesAvailable ')
     if trial.returncode!=1 or trial.stdout.count('error:')!=1 or 'unsolved goals' not in trial.stdout or len(goals)!=5 or not all(
             any(g.startswith(t) for g in goals) for t in expected):
-        raise SystemExit('Unexpected status of the archived entry point. Inspect it again.\n'+trial.stdout)
-    print('ARCHIVED AbstractPaperTarget: NOT PROVED. Original goals reproduced.')
+        raise SystemExit('Unexpected status of the abstract model. Inspect it again.\n'+trial.stdout)
+    print('ABSTRACT AbstractPaperTarget: NOT PROVED. Five input groups remain.')
     print('\n'.join('  '+g for g in goals))
     trial = invoke(['-DwarningAsError=true','--stdin'],stdin=Path('RealOpen.lean.txt').read_text('utf8'),ok=False)
     goals = re.findall(r'^⊢ (.*)$',trial.stdout,re.M)

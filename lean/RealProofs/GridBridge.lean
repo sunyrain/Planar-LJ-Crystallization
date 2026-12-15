@@ -11,7 +11,7 @@ import Mathlib.Tactic.NormNum
 open MeasureTheory Filter Topology Set PlanarLJ.Model
 noncomputable section
 
-/- Relating the archived R2.3 definitions to Mathlib, without modifying LJ. -/
+/- Relating the abstract lattice definitions to Mathlib, without modifying LJ. -/
 namespace PlanarLJ.RealCheck
 abbrev Pt := ℝ × ℝ
 
