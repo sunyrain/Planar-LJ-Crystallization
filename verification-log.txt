@@ -1,0 +1,189 @@
+Single-crystal selection and the Wulff shape for the planar Lennard-Jones potential
+Verification materials 2.0 | 15 December 2026
+Base snapshot 029d9045a127b10d1a1a6df13efe64b328936603
+Command: python anc/reproduce.py
+Timings include subprocess startup and byte comparisons, not environment setup.
+All computation took place before the final typesetting pass.
+SHA-256 main.tex: 053452c9db8915af55b52e12f2e7ce9bea896cd7a5efdff046e73252d28fbcff
+SHA-256 Planar_LJ.pdf: c3c06d253e710e3eac2da65becd7bcbcfade1e2119827546f88f93a34d78f909
+
+Planar Lennard-Jones verification | review revision 2.0
+Windows 11 AMD64 Python 3.12.10 python-flint 0.9.0 FLINT 3.6.0 NumPy 1.26.4 Node.js v24.18.0
+13 ancillary files verified. Manifest SHA-256 990d1867d4357a2f89f84b175e8f1ffa201cb38225d0f46fb7b59894e59a5378
+
+> python audit.py shifted224.json shifted320.json
+PASS shifted224.json release SHA-256, 40 equations, operator caps, covers, central margins > 0.15
+PASS shifted320.json release SHA-256, 40 equations, operator caps, covers, central margins > 0.15
+PASS E.2: nine shells B > 0.3514619 (rounded for display), Taylor coefficient <= 66.985815625
+PASS E.4: saving > 1/2000 per unit length, liminf gap > 0.0016
+Elapsed 0.300 s
+
+> python test_audit.py -v
+test_certificates (__main__.AuditTests.test_certificates) ... ok
+test_release_identity (__main__.AuditTests.test_release_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.163s
+
+OK
+Elapsed 1.314 s
+
+> python bounds.py
+shells x 1e6: [1154735, 154106, 75939, 37745, 10077, 4911, 8041, 2393, 3115, 2425] sum 1453487
+short upper 1.4988497917307475 full upper 1.4654380875553035
+PASS: sixfold bound M/10, net gap at least 1/50
+Elapsed 0.053 s
+
+> python verify_surface_bound.py
+PASS E.2: nine shells B > 0.3514619 (rounded for display), Taylor coefficient <= 66.985815625
+PASS E.4: saving > 1/2000 per unit length, liminf gap > 0.0016
+Elapsed 0.052 s
+
+> python shifted.py --bits 224 --out <temp>\rerun224.json
+lattice [0.99019363628735518712396297934057679310550005099249045950 +/- 3.52e-57] [-3.3821234786110663019763765601646281253601015655075257391 +/- 7.23e-56]
+finite inverses [16.1529427237819064487425321991408379632977120343657036543095563608 +/- 2.32e-65] [3.88219096223164652370160896150617907068344605225460641097750640576 +/- 1.48e-66] norm [1.29358435966125998739973012576184885266433147953381668473729703188 +/- 3.74e-66]
+blocks 375.8858289066638 2.4293238799852465e-08 6.893406056783169e-15 1.26171129704549e-07 2.4447227709292245e-10 1.094917385380191e-28
+contraction, tail, finite 1.865447006060249e-06 4.975001871012572e-10 3.746635518374586e-06
+weighted profile 1 intervals 142
+weighted profile 0 intervals 130
+quotient 3.130543346566966 0.05478657973625273
+tail 29/2 0 0.0009203425769877553 0.0043095
+tail 29/2 1 0.001147774072076593 0.0043095
+tail 23 0 4.654368160398493e-06 7.7571e-05
+tail 23 1 5.74433249647743e-06 7.7571e-05
+profile left 1163
+profile jet 3
+profile right 577
+profile outer 114
+PASS
+Elapsed 14.600 s
+Byte-identical 224 bits. SHA-256 76b37bda5d311261073f03935bf41eed922a667f53ead084eea16fd827385a0f
+
+> python shifted.py --bits 320 --out <temp>\rerun320.json
+lattice [0.99019363628735518712396297934057679310550005099249045950 +/- 3.52e-57] [-3.3821234786110663019763765601646281253601015655075257391 +/- 7.23e-56]
+finite inverses [16.152942723781906448742532199140837963297712034365703654309554246299783917297860467212726727059 +/- 4.09e-94] [3.8821909622316465237016089615061790706834460522546064109775063394475473777763406214527231075437 +/- 2.05e-95] norm [1.2935843596612599873997301257618488526643314795338166847372968478470315581864438213038024269816 +/- 2.82e-95]
+blocks 375.8858289066638 2.4293238799852465e-08 6.893406056783169e-15 1.26171129704549e-07 2.4447227709292245e-10 1.094917385380191e-28
+contraction, tail, finite 1.865447006060249e-06 4.975001871012572e-10 3.746635518374586e-06
+weighted profile 1 intervals 142
+weighted profile 0 intervals 130
+quotient 3.130543346566966 0.05478657973625273
+tail 29/2 0 0.0009203425769877553 0.0043095
+tail 29/2 1 0.001147774072076593 0.0043095
+tail 23 0 4.654368160398493e-06 7.7571e-05
+tail 23 1 5.74433249647743e-06 7.7571e-05
+profile left 1163
+profile jet 3
+profile right 577
+profile outer 114
+PASS
+Elapsed 17.149 s
+Byte-identical 320 bits. SHA-256 e0ed553aa8394de4eed8ac051598146ef35898c01187b1c10d9a0082904a071b
+
+> python audit.py <temp>\rerun224.json <temp>\rerun320.json
+PASS <temp>\rerun224.json release SHA-256, 40 equations, operator caps, covers, central margins > 0.15
+PASS <temp>\rerun320.json release SHA-256, 40 equations, operator caps, covers, central margins > 0.15
+PASS E.2: nine shells B > 0.3514619 (rounded for display), Taylor coefficient <= 66.985815625
+PASS E.4: saving > 1/2000 per unit length, liminf gap > 0.0016
+Elapsed 0.316 s
+
+> python packing_check.py
+angle grid, radial count, score, initial credit 720 166 21013107 260975
+combined upper, required at .855 3.172627381211292 3.1963555985487715
+test thresholds including escape and single-site deletion
+80 4.240926818847656 5.076597147150717
+81 3.7409573868799595 4.64129454307487
+82 3.282385380072757 4.251506759601622
+83 2.8613394387376125 3.9035695456589896
+84 2.4743507670849425 3.5942289310435367
+85 2.118307155124031 3.320595437677452
+PASS 2677927145145986528997/844072380199772500000
+Elapsed 2.200 s
+
+> python flux.py
+central terms, degree 13792 52
+octant -1 -1 -1 1
+octant -1 -1 1 1
+octant -1 1 1 1
+octant 1 -1 -1 1
+octant 1 -1 1 1
+octant 1 1 1 1
+PASS 6
+1d intervals 29
+range 1.12 1.3 375
+range 1.3 1.31 23
+range 1.31 1.5 219
+range 1.5 1.83 1919
+range 1.83 1.85 98
+range 1.85 1.87 93
+range 1.87 1.9 313
+range 1.9 1.92 838
+range 1.92 1.94 2254
+range 1.94 1.96 2607
+range 1.96 2.0 2225
+range 2.0 2.02 324
+range 2.02 2.04 194
+range 2.04 2.07 142
+range 2.07 2.1 56
+range 2.1 2.24 43
+3d outside PASS 11723
+ALL CHECKS PASS
+Elapsed 2.687 s
+
+> node lj_check.js
+A {
+  lattice: [
+    6.3758815528298465,
+    6.009813927966108,
+    1.0609116404020893,
+    0.9901936362873552,
+    -3.3821234786110663
+  ],
+  finite: [ 16.152942723781905, 3.8821909622316464, 1.29358435966126 ],
+  operators: [
+    375.8858289066638,
+    2.4293238799852465e-8,
+    6.893406056783169e-15,
+    1.26171129704549e-7,
+    2.4447227709292245e-10,
+    1.094917385380191e-28,
+    0.000001865447006060249,
+    4.975001871012572e-10,
+    0.000003746635518374586
+  ],
+  derivative: 0.5825311933373345,
+  sine: [ 3.130543346566966, 0.05478657973625273 ],
+  far: [
+    [ 0.0009203425769877553, 0.001147774072076593 ],
+    [ 0.000004654368160398493, 0.00000574433249647743 ]
+  ],
+  compact: [ 130, 142 ],
+  near: [ 1163, 3, 577, 114 ]
+}
+B [
+  21013107,
+  260975,
+  '2677927145145986528997/844072380199772500000',
+  3.1726273812112926
+]
+C1 [ 13792, [ 35721, 35721, 35721, 35721, 35721, 35721 ] ]
+C2 [ 29, 11723, 20 ]
+G {
+  rows: [
+    1154735, 154106,
+      75939,  37745,
+      10077,   4911,
+       8041,   2393,
+       3115,   2425
+  ],
+  tail: '33952/2840913',
+  shortUpper: 1.4988497917307475,
+  fullUpper: 1.4654380875553035,
+  speed2: 0.2580842021988722,
+  span2: 0.025577567145376668,
+  shortGap: '1/60',
+  gap: '1/50'
+}
+Elapsed 38.031 s
+
+PASS | All finite checks and both byte comparisons | 76.707 s
+Analytic and geometric arguments require separate review.
