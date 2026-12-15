@@ -1,6 +1,6 @@
 Single-crystal selection and the Wulff shape for the planar Lennard-Jones potential
 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen
-Finite verification materials, review revision 2.0, 15 December 2026
+Finite verification materials, review revision 2.1, 15 December 2026
 
 Reproduction
 ============
@@ -63,6 +63,15 @@ E. The rational trial-layer check uses the stated A.1 enclosures. Nine
 shells give B > 0.35144 and a Taylor cost below 68. A step of 1/400 saves
 more than 1/2000 per unit length. The normalized gap has liminf > 0.0016
 subject to the polygonal comparison. These are guaranteed lower bounds.
+
+G. The bound M < 22/15 gives the coefficient 3/440 in (G8) and
+3r/(440-22r) in (G9), where r is the minimum chord distance between
+distinct labels. The arithmetic check does not prove the partition argument.
+
+All original material in this revision is available under CC BY 4.0.
+Copyright 2026 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen.
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/sunyrain/Planar-LJ-Crystallization
 
 The numerical checks do not establish the passage to the infinite system,
 the geometric and variational arguments, or the conclusions of Appendix G.

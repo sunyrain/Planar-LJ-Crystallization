@@ -1,4 +1,4 @@
-"""Rational checks for Sections 5.4 and 6.1. Standard Python only."""
+"""Rational checks for Sections 5.4, 6.1 and G.3. Standard Python only."""
 from fractions import Fraction as F
 from collections import Counter
 from math import isqrt
@@ -37,3 +37,16 @@ assert F(1,6)-M/10==F(1,50) and F(1,6)-F(3,20)==F(1,60)
 print("shells x 1e6:", rows, "sum",sum(rows))
 print("short upper",float(few),"full upper",float(F(sum(rows),10**6)+tail))
 print("PASS: sixfold bound M/10, net gap at least 1/50")
+
+# Proposition G.3. Here M is the rational upper bound, not the true radius.
+tau=M/10
+margin=F(1,6)-tau
+assert M >= margin > 0
+assert margin/(2*M)==F(3,440)
+# For 0 < r <= 2, 2*M/r - tau >= M - tau >= margin.
+# Compare both coefficients after clearing the denominator in
+# margin*r/(2*M-tau*r) = 3*r/(440-22*r).
+assert M - tau >= margin
+assert 440*margin == 3*2*M and 22*margin == 3*tau
+assert margin/(M-tau)==F(1,66)
+print("PASS G.3: 3/440 for cuts, 3r/(440-22r) for finite support, 1/66 at r=2")

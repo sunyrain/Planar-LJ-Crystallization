@@ -1,43 +1,44 @@
 Single-crystal selection and the Wulff shape for the planar Lennard-Jones potential
-Verification materials 2.0 | 15 December 2026
-Base snapshot 029d9045a127b10d1a1a6df13efe64b328936603
+Verification materials 2.1 | 15 December 2026
+Source baseline 39a4a5172b75d1cf46c227308b33399f9cf4ca4e
 Command: python anc/reproduce.py
 Timings include subprocess startup and byte comparisons, not environment setup.
-All computation took place before the final typesetting pass.
-SHA-256 main.tex: 053452c9db8915af55b52e12f2e7ce9bea896cd7a5efdff046e73252d28fbcff
-SHA-256 Planar_LJ.pdf: c3c06d253e710e3eac2da65becd7bcbcfade1e2119827546f88f93a34d78f909
+The programs check finite calculations. For G.3 the checks cover only arithmetic.
+SHA-256 main.tex: 0d2b541c4b0b412ea03170e76ed19b40e4f0e6871119e9355e5d39bb6ae6b73f
+SHA-256 Planar_LJ.pdf: 0de3f65c73f39acea3e137eb1bc4a915f499a328ec3953277fbdb30e6a7f7fbb
 
-Planar Lennard-Jones verification | review revision 2.0
+Planar Lennard-Jones verification | review revision 2.1
 Windows 11 AMD64 Python 3.12.10 python-flint 0.9.0 FLINT 3.6.0 NumPy 1.26.4 Node.js v24.18.0
-13 ancillary files verified. Manifest SHA-256 990d1867d4357a2f89f84b175e8f1ffa201cb38225d0f46fb7b59894e59a5378
+13 ancillary files verified. Manifest SHA-256 e76190c229c02263dc11f5a432c88b72be55947f5f19af88959a11276510681c
 
 > python audit.py shifted224.json shifted320.json
 PASS shifted224.json release SHA-256, 40 equations, operator caps, covers, central margins > 0.15
 PASS shifted320.json release SHA-256, 40 equations, operator caps, covers, central margins > 0.15
 PASS E.2: nine shells B > 0.3514619 (rounded for display), Taylor coefficient <= 66.985815625
 PASS E.4: saving > 1/2000 per unit length, liminf gap > 0.0016
-Elapsed 0.300 s
+Elapsed 0.228 s
 
 > python test_audit.py -v
 test_certificates (__main__.AuditTests.test_certificates) ... ok
 test_release_identity (__main__.AuditTests.test_release_identity) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.163s
+Ran 2 tests in 0.867s
 
 OK
-Elapsed 1.314 s
+Elapsed 0.987 s
 
 > python bounds.py
 shells x 1e6: [1154735, 154106, 75939, 37745, 10077, 4911, 8041, 2393, 3115, 2425] sum 1453487
 short upper 1.4988497917307475 full upper 1.4654380875553035
 PASS: sixfold bound M/10, net gap at least 1/50
-Elapsed 0.053 s
+PASS G.3: 3/440 for cuts, 3r/(440-22r) for finite support, 1/66 at r=2
+Elapsed 0.046 s
 
 > python verify_surface_bound.py
 PASS E.2: nine shells B > 0.3514619 (rounded for display), Taylor coefficient <= 66.985815625
 PASS E.4: saving > 1/2000 per unit length, liminf gap > 0.0016
-Elapsed 0.052 s
+Elapsed 0.043 s
 
 > python shifted.py --bits 224 --out <temp>\rerun224.json
 lattice [0.99019363628735518712396297934057679310550005099249045950 +/- 3.52e-57] [-3.3821234786110663019763765601646281253601015655075257391 +/- 7.23e-56]
@@ -56,7 +57,7 @@ profile jet 3
 profile right 577
 profile outer 114
 PASS
-Elapsed 14.600 s
+Elapsed 13.104 s
 Byte-identical 224 bits. SHA-256 76b37bda5d311261073f03935bf41eed922a667f53ead084eea16fd827385a0f
 
 > python shifted.py --bits 320 --out <temp>\rerun320.json
@@ -76,7 +77,7 @@ profile jet 3
 profile right 577
 profile outer 114
 PASS
-Elapsed 17.149 s
+Elapsed 15.860 s
 Byte-identical 320 bits. SHA-256 e0ed553aa8394de4eed8ac051598146ef35898c01187b1c10d9a0082904a071b
 
 > python audit.py <temp>\rerun224.json <temp>\rerun320.json
@@ -84,7 +85,7 @@ PASS <temp>\rerun224.json release SHA-256, 40 equations, operator caps, covers, 
 PASS <temp>\rerun320.json release SHA-256, 40 equations, operator caps, covers, central margins > 0.15
 PASS E.2: nine shells B > 0.3514619 (rounded for display), Taylor coefficient <= 66.985815625
 PASS E.4: saving > 1/2000 per unit length, liminf gap > 0.0016
-Elapsed 0.316 s
+Elapsed 0.262 s
 
 > python packing_check.py
 angle grid, radial count, score, initial credit 720 166 21013107 260975
@@ -97,7 +98,7 @@ test thresholds including escape and single-site deletion
 84 2.4743507670849425 3.5942289310435367
 85 2.118307155124031 3.320595437677452
 PASS 2677927145145986528997/844072380199772500000
-Elapsed 2.200 s
+Elapsed 1.640 s
 
 > python flux.py
 central terms, degree 13792 52
@@ -127,7 +128,7 @@ range 2.07 2.1 56
 range 2.1 2.24 43
 3d outside PASS 11723
 ALL CHECKS PASS
-Elapsed 2.687 s
+Elapsed 2.219 s
 
 > node lj_check.js
 A {
@@ -183,7 +184,7 @@ G {
   shortGap: '1/60',
   gap: '1/50'
 }
-Elapsed 38.031 s
+Elapsed 33.440 s
 
-PASS | All finite checks and both byte comparisons | 76.707 s
+PASS | All finite checks and both byte comparisons | 67.833 s
 Analytic and geometric arguments require separate review.
