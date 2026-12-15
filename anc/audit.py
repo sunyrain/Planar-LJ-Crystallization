@@ -1,7 +1,7 @@
 """Audit of the two released certificates including a second finite-block solve.
 Usage: python audit.py shifted224.json shifted320.json
-The release digests check identity, not correctness. Regenerate both files
-with shifted.py to reproduce the leaf inequalities and their subdivisions.
+Recheck signs on the supplied partition using a separate 384-bit solve.
+Regeneration with shifted.py also checks the choice of subdivisions.
 """
 from fractions import Fraction as Q
 from hashlib import sha256
@@ -9,6 +9,7 @@ from pathlib import Path
 from flint import arb, fmpq, ctx
 import json, sys
 from finite_check import check_finite
+from leaf_check import replay
 from verify_surface_bound import verify as surface
 if not __debug__: raise SystemExit("Assertions must be enabled")
 ctx.prec=200
@@ -24,7 +25,7 @@ def check(name):
     data = json.loads(raw)
     check_record(data)
     assert sha256(raw).hexdigest()==RELEASE[data["bits"]], "unexpected file bytes"
-    print("PASS",name, "release SHA-256, 40 equations, operator caps, covers, central margins > 0.15")
+    print("PASS",name, "release SHA-256, 384-bit solve, 2129 terminal intervals, origin and both tails")
 
 def check_record(data):
     check_estimates(data)
@@ -39,6 +40,7 @@ def check_estimates(data):
     assert arb(data["fourier_origin"])>ball(".58")
     for row in data["profiles"]:
         assert type(row["side"]) is int and row["side"] in (0,1), "unexpected profile side"
+        assert type(row["order"]) is int and row["order"] in (0,2)
         assert arb(row["lowest"])>0
         assert row["leaves"] == len(row["cover"]) > 0, "invalid profile leaf count"
     assert [sum(len(x["cover"]) for x in data["profiles"] if x["side"]==side) for side in [0,1]]==[130,142]
@@ -87,6 +89,8 @@ def check_estimates(data):
         assert barrier>ball(lo)
         factor=Q(3) if start==Q(29,2) else Q(".054")
         assert barrier.overlaps(ball(Q(".0014365")*factor))
+    replay(data)
+
 if __name__=="__main__":
     for name in sys.argv[1:] or ["shifted224.json","shifted320.json"]:check(name)
     surface()

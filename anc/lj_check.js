@@ -471,21 +471,14 @@ for(let k of Object.keys(counts)){
 }
 const subtotal=rows.reduce((x,y)=>x+y,0),tail=f(2122,1000).mul(8).div(b.mul(18).mul(f(9,2).pow(3)));
 chk(subtotal===1453487&&tail.lt(f(12,1000))&&tail.add(f(subtotal,1000000)).lt(M));
-const S3=f(1732,1000),U3=f(1733,1000),L7=f(2645,1000),L5=f(2236,1000);
-chk(S3.pow(2).lt(3)&&f(3).lt(U3.pow(2))&&L7.pow(2).lt(7)&&L5.pow(2).lt(5));
-const q=f(2122,1000);
-const first=q.mul(f(1,9).div(S3).add(f(1,32))).add(1).div(b);
-const rem=q.mul(8).div(b.mul(18).mul(L7.sub(f(1,2)).pow(3)));
-chk(first.add(rem).lt(f(3,2)));
-const ratio=U3.mul(2).div(f(314,100)),Pm=f(22,7);
-const speed2=f(1,4).add(ratio.sub(1).pow(2).mul(f(3,4)));
-const span2=f(1).sub(b).pow(2).add(Pm.div(36).pow(2));
-const speed=f(51,100),span=f(16,100),switchValue=L5.add(1).div(20);
-chk(speed2.lt(speed.pow(2)) && span2.lt(span.pow(2)));
-chk(speed.mul(Pm).div(10).lt(switchValue) && span.lt(switchValue));
-const gap=f(1,6).sub(M.div(10)),short=f(1,6).sub(f(3,20));
-chk(gap.toString()==='1/50'&&short.toString()==='1/60');
-return {rows,tail:tail.toString(),shortUpper:first.add(rem).flt(),
-fullUpper:f(subtotal,1000000).add(tail).flt(),speed2:speed2.flt(),span2:span2.flt(),
-shortGap:short.toString(),gap:gap.toString()};
+const S3=f(1732,1000),p=f(314,100),P=f(22,7);
+chk(S3.pow(2).lt(3));
+const err=P.div(3).sub(b),a=f(1,4).add(err.pow(2)),coef=f(17,200);
+chk(a.lt(f(2,7))&&a.lt(p.mul(2).mul(coef).pow(2)));
+chk(P.div(S3.mul(6)).lt(f(1).div(P)));
+const tau=f(1,8),gap=f(1,6).sub(tau);
+chk(M.mul(coef).lt(tau)&&gap.toString()==='1/24');
+chk(gap.div(M.mul(2)).toString()==='5/352'&&gap.div(M.sub(tau)).toString()==='5/161');
+return {rows,tail:tail.toString(),fullUpper:f(subtotal,1000000).add(tail).flt(),
+correspondenceUpper:coef.toString(),externalSaving:tau.toString(),gap:gap.toString()};
 })());

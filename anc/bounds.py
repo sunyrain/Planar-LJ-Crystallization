@@ -23,30 +23,30 @@ assert sum(rows)==1453487
 tail=F(2122,1000)*8/(18*b*F(9,2)**3)
 M=F(22,15)
 assert tail==F(33952,2840913) and F(sum(rows),10**6)+tail<M
-l3,u3,l7,l5=[F(i,1000) for i in (1732,1733,2645,2236)]
-assert l3**2<3<u3**2 and l7**2<7 and l5**2<5
-q=F(2122,1000)
-few=(1+q*(F(1,9)/l3+F(1,32)))/b+q*8/(18*b*(l7-F(1,2))**3)
-assert few < F(3,2)
-p=F(22,7)
-ratio=2*u3/F(314,100)
-assert F(1,4)+F(3,4)*(ratio-1)**2<F(51,100)**2
-assert (1-b)**2+(p/36)**2<F(16,100)**2
-assert max(F(16,100),F(51,100)*p/10) < (1+l5)/20
-assert F(1,6)-M/10==F(1,50) and F(1,6)-F(3,20)==F(1,60)
-print("shells x 1e6:", rows, "sum",sum(rows))
-print("short upper",float(few),"full upper",float(F(sum(rows),10**6)+tail))
-print("PASS: sixfold bound M/10, net gap at least 1/50")
-
-# Proposition G.3. Here M is the rational upper bound, not the true radius.
-tau=M/10
+l3,u3=F(1732,1000),F(1733,1000)
+assert l3**2<3<u3**2
+lo,hi=F(314,100),F(22,7) # use 3.14 < pi < 22/7
+e=hi/3-b
+assert 0<lo/3-u3/2<e and 2*u3/3-lo/3<lo/3-u3/2
+a=F(1,4)+e*e
+assert a<F(2,7) and a<(2*lo*F(17,200))**2
+assert hi/(6*l3)<1/hi # < 4*c6
+# Endpoints and monotone polynomial estimates for 0 <= x <= 1/2.
+assert F(1,24)-F(1,8)*F(1,4)-F(1,36)*F(1,8)>0
+x=F(1,2)
+assert -759+144*x+528*x*x<0
+assert 360-759*x+72*x*x+176*x**3==F(41,2)
+y=F(1,4)
+assert (hi**2-2)*y<2 and 1-5*hi/16>0
+assert F(1,8)+(F(5,4)-hi/2)*y-y*y/2>0
+print("shells x 1e6:",rows,"sum",sum(rows))
+print("full upper",float(F(sum(rows),10**6)+tail))
+tau=F(1,8)
 margin=F(1,6)-tau
-assert M >= margin > 0
-assert margin/(2*M)==F(3,440)
-# For 0 < r <= 2, 2*M/r - tau >= M - tau >= margin.
-# Compare both coefficients after clearing the denominator in
-# margin*r/(2*M-tau*r) = 3*r/(440-22*r).
-assert M - tau >= margin
-assert 440*margin == 3*2*M and 22*margin == 3*tau
-assert margin/(M-tau)==F(1,66)
-print("PASS G.3: 3/440 for cuts, 3r/(440-22r) for finite support, 1/66 at r=2")
+assert F(17,200)*M==F(187,1500)<tau and margin==F(1,24)
+print("PASS: c6 < 17/200, c6 M < 1/8, net gap at least 1/24")
+# G.3 uses the rounded saving tau, with the radius bound M.
+assert M-tau>=margin>0 and margin/(2*M)==F(5,352)
+assert 352*margin==5*2*M and 15*margin==5*tau
+assert margin/(M-tau)==F(5,161)
+print("PASS G.3: 5/352 for cuts, 5r/(352-15r) for finite support, 5/161 at r=2")

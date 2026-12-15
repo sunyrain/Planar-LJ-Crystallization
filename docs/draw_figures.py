@@ -113,30 +113,32 @@ def orientations(lang):
 def margin(lang):
     zh = lang != "en"
     items = []
-    # One block is T/150. 1/6 = 25/150 and (22/15)/10 = 22/150.
-    x, pitch = 377, 28
+    # For T > 0, one block is T/24. Show the two guaranteed bounds.
+    x, pitch, width = 366, 173, 164
     for y, n, label, sign, color in (
-        (43, 25, "内部代价" if zh else "Interior cost", "≥", INK),
-        (122, 22, "表面节能" if zh else "Surface saving", "<", RUST),
+        (37, 4, "内部代价" if zh else "Interior cost", "≥ T/6", INK),
+        (115, 3, "外表面节能" if zh else "Surface saving", "< T/8", RUST),
     ):
-        items += [text(41, y+32, label, 28, INK, "start"),
-                  text(337, y+32, f"{sign} {n}", 31, color, "end")]
+        items += [text(43, y+35, label, 27, INK, "start"),
+                  text(x-32, y+35, sign, 29, color, "end")]
         for i in range(n):
-            items.append(f'<rect x="{x+i*pitch}" y="{y}" width="24" height="44" '
-                         f'rx="2" fill="{TEAL if i >= 22 else color}"/>')
-    a, b = x+22*pitch-2, x+25*pitch-2
+            tone = TEAL if i == 3 else color
+            items.append(f'<rect x="{x+i*pitch}" y="{y}" width="{width}" '
+                         f'height="52" rx="5" fill="{tone}"/>')
+    a, b = x+3*pitch, x+3*pitch+width
     items += [
-        line(a, 95, a, 209, TEAL, 2, "5 5"), line(b, 95, b, 209, TEAL, 2, "5 5"),
-        line(a, 209, b, 209, TEAL, 3), line(a, 199, a, 211, TEAL, 3),
-        line(b, 199, b, 211, TEAL, 3),
-        text(41, 219, "每格 = T / 150" if zh else "One block = T / 150", 25, "#496476", "start", 400),
-        text(a-22, 219, "净代价至少为三格" if zh else "At least 3 blocks remain", 27, TEAL, "end"),
+        line(a, 97, a, 180, TEAL, 2, "5 5"), line(b, 97, b, 180, TEAL, 2, "5 5"),
+        line(a, 180, b, 180, TEAL, 3), line(a, 170, a, 182, TEAL, 3),
+        line(b, 170, b, 182, TEAL, 3),
+        text(43, 229, "每格 = T / 24" if zh else "One block = T / 24", 24, "#496476", "start", 400),
+        text((a+b)/2, 144, "T / 24", 27, TEAL),
+        text(b, 229, "净代价至少为一格" if zh else "Net cost of at least one block", 26, TEAL, "end"),
     ]
-    save("margin", lang, 258,
+    save("margin", lang, 265,
          "取向变化的净代价" if zh else "The net cost of changing orientation",
-         "当 T 大于零时，内部代价至少 25 格，表面节能小于 22 格。每格代表 T/150。" if zh else
-         "For positive T, the cost is at least 25 blocks and the possible saving is less "
-         "than 22. Each block represents T/150.", items)
+         "当 T 大于零时，内部代价至少四格，外表面节能小于三格。每格代表 T/24。" if zh else
+         "For positive T, the cost is at least four blocks and the saving is below "
+         "three. Each block represents T/24.", items)
 
 
 def surface(lang):

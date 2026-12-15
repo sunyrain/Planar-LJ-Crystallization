@@ -1,6 +1,6 @@
 Single-crystal selection and the Wulff shape for the planar Lennard-Jones potential
 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen
-Finite verification materials, revision 2.2, 15 December 2026
+Finite verification materials, 15 December 2026
 
 Reproduction
 ============
@@ -45,32 +45,37 @@ specified records, including file digests. finite_check.py uses python-flint
 at 384 bits, a longer theta sum, Laurent products in place of sampling, and
 a coupled 40 by 40 solve. It checks all recorded coefficient intervals for
 overlap with the second solution, the 40 residuals for inclusion of zero,
-and the stated caps on both computations of the operator bounds. The audit
-also checks the three correction identities in interval arithmetic, tail
-records, coverage and central margins above 0.15. Digests protect record
-identity. They do not certify interval inequalities. The fast audit does
-not reevaluate every Taylor leaf. Rerun shifted.py for that calculation.
+and the stated caps on both computations of the operator bounds. The second solution is used by leaf_check.py to recompute
+the sign tests on all 2,129 terminal intervals, the two tail bounds, the
+derivative at the origin and the sine-quotient estimates. Both calculations
+use Arb. Coverage, radius bounds, correction identities and central margins
+above 0.15 are checked separately. Each sign test uses rigorous intervals.
+The relative tolerance of 1e-30 is only a consistency check for the two
+sets of estimates. Digests protect the identity of the files.
 
-The tests exercise 32 numerical or structural mutations per precision before
-the digest check. A further positive leaf edit per precision illustrates the
-role of the digest. No mutation changes a file. The JavaScript check uses a
-separate fixed-point implementation of the principal numerical bounds.
+Each precision is tested with 40 numerical or structural mutations before
+the digest check. An equivalent rational written with a different denominator
+illustrates the role of the digest. No mutation changes a file. The JavaScript
+check uses a separate fixed-point implementation of the principal bounds.
 
 B. The packing upper bound is 2677927145145986528997/844072380199772500000.
 C. The three-variable verification terminates in 11723 terminal boxes.
-Sections 5 and 6. M < 22/15 leaves an orientation cost of at least 1/50.
-E. The rational trial-layer check uses the stated A.1 enclosures. Nine
-shells give B > 0.35144. The second and fourth moments of the projected
-nearest neighbours give a Taylor cost below 58 when their weights are
-retained. Moving the outer layer by 3/1000 saves more than 61/100000
-per unit length. The polygonal comparison gives a normalized gap with
-liminf > 1/500. These are guaranteed lower bounds.
+Sections 5 and 6. M < 22/15 and c6 < 17/200 imply c6 M < 1/8.
+After the exterior saving the net orientation cost is at least 1/24.
+E. The layer depth is the largest nearest-neighbour normal projection.
+Direct lattice sums for r < 6 plus a disc bound give the enclosures of
+alpha and Z6 for D.1 and E.2. Thirteen nonunit shells give B > 0.42525. Retaining the
+directional weights bounds the Taylor coefficient by 57. Moving the layer
+by 3/800 saves more than 91/100000 per unit length. The normalized energy
+gap has liminf greater than 3/1000. The arithmetic check starts after
+the projection identities. The frozen shape and remainder use an analytic
+argument with lattice reflections and projected row counts.
 
-G. The bound M < 22/15 gives the coefficient 3/440 in (G8) and
-3r/(440-22r) in (G9), where r is the minimum chord distance between
+G. With tau = 1/8 and M0 = 22/15 the coefficients are 5/352 in (G8) and
+5r/(352-15r) in (G9), where r is the minimum chord distance between
 distinct labels. The arithmetic check does not prove the partition argument.
 
-All original material in this revision is available under CC BY 4.0.
+All original material in this archive is available under CC BY 4.0.
 Copyright 2026 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen.
 https://creativecommons.org/licenses/by/4.0/
 https://github.com/sunyrain/Planar-LJ-Crystallization

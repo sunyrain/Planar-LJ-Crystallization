@@ -9,3 +9,6 @@ __pycache__/
 *.synctex.gz
 *.xdv
 anc/rerun*.json
+/Zenodo/
+/build/
+!lean/verification.log

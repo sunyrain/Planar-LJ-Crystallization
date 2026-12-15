@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the argument and the Git commit for the supporting materials."
+type: software
+title: "Single-crystal selection and the Wulff shape for the planar Lennard–Jones potential"
+authors:
+  - family-names: Qiu
+    given-names: Jiangjie
+    affiliation: "Department of Chemical Engineering, Tsinghua University"
+  - family-names: Li
+    given-names: Yijun
+    affiliation: "Department of Chemical Engineering, Tsinghua University"
+  - family-names: Li
+    given-names: Wentao
+    affiliation: "Department of Chemical Engineering, Tsinghua University"
+  - family-names: Chen
+    given-names: Honghao
+    affiliation: "Department of Chemical Engineering, Tsinghua University"
+date-released: "2026-12-15"
+repository-code: "https://github.com/sunyrain/Planar-LJ-Crystallization"
+license: CC-BY-4.0
+keywords:
+  - crystallization
+  - Lennard-Jones potential
+  - Wulff shape
+  - interval arithmetic
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Single-crystal selection and the Wulff shape for the planar Lennard–Jones potential"
+  authors:
+    - family-names: Qiu
+      given-names: Jiangjie
+      affiliation: "Department of Chemical Engineering, Tsinghua University"
+    - family-names: Li
+      given-names: Yijun
+      affiliation: "Department of Chemical Engineering, Tsinghua University"
+    - family-names: Li
+      given-names: Wentao
+      affiliation: "Department of Chemical Engineering, Tsinghua University"
+    - family-names: Chen
+      given-names: Honghao
+      affiliation: "Department of Chemical Engineering, Tsinghua University"
+  year: 2026
+  url: "https://github.com/sunyrain/Planar-LJ-Crystallization/blob/main/Planar_LJ.pdf"
+  notes: "Preprint. Candidate computer-assisted proof."

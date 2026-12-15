@@ -27,7 +27,7 @@ def run(*cmd):
 
 
 if __name__=="__main__":
-    print("Planar Lennard-Jones verification | revision 2.2")
+    print("Planar Lennard-Jones verification")
     print(platform.system(),platform.release(),platform.machine(),"Python",platform.python_version(),
           "python-flint",flint.__version__,"FLINT",flint.__FLINT_VERSION__,
           "NumPy",numpy.__version__,"Node.js",
@@ -40,7 +40,7 @@ if __name__=="__main__":
         actual=sha256((base/name).read_bytes()).hexdigest()
         assert digest==actual,name
         files[name]=actual
-    assert set(files)>={"audit.py","bounds.py","finite_check.py","flux.py","lj_check.js",
+    assert set(files)>={"audit.py","bounds.py","leaf_check.py","finite_check.py","flux.py","lj_check.js",
                         "packing_check.py","shifted.py","test_audit.py","verify_surface_bound.py",
                         "shifted224.json","shifted320.json","README.txt","reproduce.py"}
     print(len(files),"ancillary files verified. Manifest SHA-256",sha256(manifest.read_bytes()).hexdigest())

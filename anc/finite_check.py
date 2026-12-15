@@ -57,7 +57,7 @@ def rebuild():
 
     @lru_cache(None)
     def moment(n, k):
-        u = n*scale
+        u = arb(fmpq(n.numerator, n.denominator))*scale
         if k == -1:
             return -(-u).ei()
         if k == 0:
@@ -190,7 +190,8 @@ def rebuild():
     for block,caps in ((ops,LIMITS),(sizes,SIZES)):
         for name,cap in caps.items():
             assert 0 < block[name] < arb(cap), (name,block[name])
-    return lattice_values, mat, rhs, solution
+    # Expose the independently reconstructed Laurent basis to the leaf replay.
+    return lattice_values, mat, rhs, solution, (cols,P,moment), (sizes,ops)
 
 
 def check_finite(data):
@@ -209,7 +210,10 @@ def check_finite(data):
         recorded = [[arb(x) for x in row] for row in rows]
         assert all(x.is_finite() for row in recorded for x in row)
         assert all(sum(abs(x) for x in row[:-1]) < arb("1.50") for row in recorded)
-        lattice_values, mat, rhs, solution = rebuild()
+        lattice_values, mat, rhs, solution, _, (sizes,reference_ops) = rebuild()
+        for claims, reference in ((finite,sizes),(ops,reference_ops)):
+            for key, value in reference.items():
+                assert abs(arb(claims[key])-value) < arb("1e-30")*value, ("estimate",key)
         assert set(lattice_values)==set(data['lattice'])
         for name, exact in lattice_values.items():
             assert exact.overlaps(arb(data['lattice'][name])), name
