@@ -27,3 +27,32 @@ jobs:
           python verify.py --full
           python docs/figures.py
           git diff --exit-code
+
+  proofs:
+    name: Lean 4.24.0 and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          version=$(cut -d: -f2 lean/lean-toolchain)
+          test "$version" = v4.24.0
+          archive="lean-${version#v}-linux.tar.zst"
+          cd "$RUNNER_TEMP"
+          curl -fLSs --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/$version/$archive"
+          echo "b14f5e5159219dd1a1956c3b806813319f5e94ccd5bdfd56f54520609a5bb5ec  $archive" | sha256sum --check
+          mkdir -p toolchain
+          tar --zstd -xf "$archive" -C toolchain --strip-components=1
+          echo "$RUNNER_TEMP/toolchain/bin" >> "$GITHUB_PATH"
+      - name: Fetch the imported Mathlib modules
+        working-directory: lean
+        run: |
+          mapfile -t imports < <(sed -n 's/^import \(Mathlib\.[A-Za-z0-9_.]*\)$/\1/p' WindowAudit/*.lean RealProofs/*.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+      - name: Replay both developments and print remaining assumptions
+        run: python3 verify.py --lean

@@ -1,6 +1,6 @@
 # Lean verification of planar Lennard–Jones crystallization
 
-The window project checks 206 public theorems in 27 modules.
+The window project checks 215 public theorems in 28 modules.
 
 The separate [RealProofs project](RealProofs/README.md) covers Appendix H and a conditional reduction of the main theorem. Its [audit](RealProofs/logs/all-axioms.txt) lists 1,145 named results. It proves `Packing11` over the reals and derives the rectangle comparison from a comparison kernel, bulk data and a cell law. The atomic and geometric estimates imply a net gap of at least $13T/288$. The [entry point](RealProofs/SelectionThree.lean) still requires `Comparison`, `PolygonTests18` and `ProfilesAvailable`. The rest of this report concerns the window project.
 

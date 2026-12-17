@@ -3,7 +3,9 @@
 **Jiangjie Qiu · Yijun Li · Wentao Li · Honghao Chen**<br>
 Department of Chemical Engineering, Tsinghua University · 15 December 2026 · Candidate computer-assisted proof
 
-[Paper · 87 pages](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Verification guide](supplement/README.md)
+[Paper · 87 pages](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Verification guide](supplement/README.md) · [Zenodo series](https://doi.org/10.5281/zenodo.25234850)
+
+[Research note](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md)
 
 [Appendix H](source/main.tex#L3360-L3406) gives $M<1.4358$. Under the hypotheses of (35), the saving at the surface is at most $35T/288$, leaving an energy gap of at least $13T/288$ in units of $\sqrt N$. The diagram uses blocks of $T/24$ for scale.
 
@@ -147,6 +149,12 @@ For a tolerance $0<\eta\le1$, dividing the right side by $\eta^2$ bounds the num
 
 [Colbrook](https://doi.org/10.5281/zenodo.23835694) gives the bulk energy. [He](https://doi.org/10.5281/zenodo.24958981) identifies complete triangular lattices in the microscopic limit, allowing mixtures. [Yue](https://github.com/steinlong/Mathematics/blob/edf4029102f28330210392f4474f38d8cedbcf5f/Planar-Lennard-Jones/Crystallization_for_the_Planar_Lennard_Jones_Potential.tex#L1898-L1931) obtains quantitative local order, the frozen coefficient and strict surface relaxation and asks about common orientation, the free surface coefficient and the limiting shape.
 
+## A second bound for orientation selection
+
+The [alternative triangle argument](research/Flux-Budget.pdf) checks a smaller positive orientation gap by two exact reconstructions of 14,610 Bernstein coefficients. It retains the geometric hypotheses of the main paper. Formula (34) still uses the stronger margin $13/288$. The [free-cluster experiments](experiments/README.md) describe local minimization and its limits.
+
+The [research note](research/README.md) is a separate draft for review. The full verification command below includes its finite checks.
+
 ## Reproduce the finite calculations
 
 Use Python 3.12 with assertions enabled, Node.js 24 and the versions in [requirements.txt](requirements.txt). On Windows use the Python launcher or a Python 3.12 environment. Check the release manifest before running the programs. Verify LF line endings when transferring the files.
@@ -173,7 +181,7 @@ The generator and both JSON records are unchanged from [e01602b45c56](https://gi
 
 Both sign computations use Arb. A tolerance of $10^{-30}$ checks consistency of reported numerical estimates. The sign tests use rigorous intervals. The finite checks leave the passage to an infinite system, localization, gluing, the geometric inequality and limiting arguments to mathematical review.
 
-The [Lean guide](lean/README.md) covers two projects using Lean 4.24.0. The window project checks 206 named results. The [real-variable project](lean/RealProofs/README.md) checks 1,145, including conditional implications. Its reduction of the main theorem still requires a comparison kernel, recovery on polygons and limiting profiles.
+The [Lean guide](lean/README.md) covers two projects using Lean 4.24.0. The window project checks 215 named results. The [real-variable project](lean/RealProofs/README.md) checks 1,145, including conditional implications. Its reduction of the main theorem still requires a comparison kernel, recovery on polygons and limiting profiles.
 
 ## Typesetting and diagrams
 
@@ -183,9 +191,13 @@ The README figures are explanatory schematics. Run `python docs/figures.py` to r
 
 ## Use of large language models (LLMs)
 
+OpenAI Codex also assisted with the 17 December research note, computational checks, Lean extensions and release documentation.
+
 OpenAI Codex assisted with drafting, typesetting, mathematical derivations and verification code, including the sector and depth bounds, frozen-lattice argument, window estimates, stability examples and Lean checks. The full proof requires independent review.
 
 ## Citation and license
+
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25234850) · [BibTeX](docs/citation.bib). The concept DOI follows the preprint across versions. Use the version DOI for a particular deposit and the commit for the exact code and supplement.
 
 Copyright 2026 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen.
 

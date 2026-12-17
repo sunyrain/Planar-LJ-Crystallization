@@ -2,7 +2,7 @@
 
 **Lean 4.24.0 · Mathlib v4.24.0 · CC BY 4.0**
 
-The window project in this directory checks 206 public theorems in 27 modules. They include the fixed-window counterexample, its repair under explicit energy hypotheses and selected estimates from §§2, 4, 6, 7 and Appendices D–G. The central geometric and variational theorems of the preprint remain candidate proofs. The theorem count measures library size and includes auxiliary statements. See the [scope report](REPORT.md) and the [full list of theorem names](Audit.lean).
+The window project in this directory checks 215 public theorems in 28 modules. They include the fixed-window counterexample, its repair under explicit energy hypotheses and selected estimates from §§2, 4, 6, 7 and Appendices D–G. The central geometric and variational theorems of the preprint remain candidate proofs. The theorem count measures library size and includes auxiliary statements. See the [scope report](REPORT.md) and the [full list of theorem names](Audit.lean).
 
 The [real-variable project](RealProofs/README.md) contains the discrete estimates in Appendix H. Its [audit](RealProofs/logs/all-axioms.txt) covers 1,145 public declarations. The [conditional selection theorem](RealProofs/SelectionThree.lean) requires a comparison kernel, polygonal recovery and limiting profiles.
 
@@ -52,6 +52,7 @@ All names below are in the WindowAudit namespace.
 | Elastic | heron_weights, symbol_unit, symbol_margin, second_shell, half_layer_projection, trial_saving and trial_gap check scalar and matrix estimates |
 | Frozen | reflection_alignment, reflection_step, cone_fill and frozen_support_gap isolate the finite algebra and an induction on a lattice cone |
 | Consequences | mixture_finite, cap_saving, sector_relative_accuracy, split_gaps and strain_columns check steps in F and G |
+| [AlternativeFlux](WindowAudit/AlternativeFlux.lean) | Nine supplementary scalar lemmas, including `flux_four_shells`, `flux_ten_shells` and `flux_qualitative`. The [Bernstein checks](../research/README.md) run separately. |
 
 Atomic coordinates are pairs of reals. All distance computations use the Euclidean formula d2, including the ball area calculation. Product topology and volume use Mathlib. Configurations are finite point sets. In the algebraic reciprocal formulas the diagonal contributes zero. The compact minimization argument explicitly excludes collisions before passing to a finite set.
 

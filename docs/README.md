@@ -43,6 +43,14 @@ Run `python source/build.py` with XeLaTeX and PyMuPDF available. It builds [the 
 
 [SHA256SUMS.txt](../SHA256SUMS.txt) covers the public files except the manifest itself. Maintainers can refresh it with `python checks/package.py --manifest-only` after reviewing and staging the intended files. Run `python checks/package.py` to create a local repository ZIP from that inventory.
 
+## Additional checks in the 17 December snapshot
+
+The two [flux checks](../research/README.md) compare complete coefficient digests using a monomial expansion and independent rational interpolation. The latter runs with only the standard library. Neither program certifies geometric compactness or the transfer to the continuum.
+
+The [review draft](../research/Flux-Budget.pdf) and [standalone source](../research/Flux-Budget.tex) are separate from the main PDF. To typeset the note in a working copy, run `pdflatex -no-shell-escape -halt-on-error Flux-Budget.tex` twice from `research/`.
+
+The [experiment directory](../experiments/README.md) has a separate [environment](../experiments/requirements.txt). The standard verification command checks the stored files by hash. Run `python verify.py --experiments` from the repository root to recompute the exploratory tables in temporary storage. Direct simulation commands can write new tables in place.
+
 ## Other papers in this project
 
 [AB-Annihilation](https://github.com/sunyrain/AB-Annihilation) · [Forward-Dissipation](https://github.com/sunyrain/Forward-Dissipation) · [Large-Z-Exchange](https://github.com/sunyrain/Large-Z-Exchange)

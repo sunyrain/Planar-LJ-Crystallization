@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,microtype}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A second bound for orientation selection},pdfsubject={Research note for review, 17 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Orientation selection in the plane}
+\fancyhead[R]{\small\color{muted}Research note for review}
+\fancyfoot[L]{\footnotesize\color{muted}17 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.16em}
+\setlength\parskip{1.7pt plus .6pt}
+\setlength\emergencystretch{2.3em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{5pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the arguments, checks and presentation. This research note is for review. Independent mathematical assessment is pending.\par}}
+\linespread{1.13}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A second bound for orientation selection}{title}
+\noindent{\color{navy}\LARGE\bfseries A second bound for orientation selection\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries A finite alternative to the triangle estimate in Appendix C\par}
+\medskip
+\noindent Can one verify a positive orientation gap without the adaptive subdivision in Appendix~C of the \href{https://doi.org/10.5281/zenodo.25234850}{planar Lennard--Jones preprint}? The following alternative uses nine multivariate polynomial pieces and two one-dimensional checks. It retains the main paper's atomic comparison, compactness, recovery, exterior bound and geometric inequality. Its quantitative constant is smaller than the one in (34). All terminating decimals below are exact rationals.
+
+\head{Claim for a single face.} Let $v_1+v_2+v_3=0$ be the oriented edges in complex notation, with lengths $r_i\ge0.855$. Set
+\[
+ q(r)=\frac{(r-1)^2}{r^8},\quad
+ w(r)=\begin{cases}
+ 32q(r)&r<0.93,\\
+ 36q(r)&0.93\le r<1.31,\\
+ 0.445&r\ge1.31.
+ \end{cases}
+\]
+For $r=|v|$ take $f(v)=F(r)(v/r)^5$ with $f(0)=0$. Write $C=3.9$ and $r_0=\sqrt{1.2}$. The alternative continuation is
+\[
+ F(r)=\begin{cases}
+ r^5(6-5r^2)&0\le r\le r_0,\\
+ -6200(r^2-1.2)/5161&r_0\le r\le1.31,\\
+ -0.62&1.31\le r\le1.84,\\
+ (31/3)(r-1.9)&1.84\le r\le1.96,\\
+ 0.62&1.96\le r\le2.2,\\
+ 6.2(2.3-r)&2.2\le r\le2.3,\\
+ 0&r\ge2.3 .
+ \end{cases}
+\]
+It is continuous, odd after angular extension, and has $F(1)=1$, $F'(1)=-5$. We will verify
+\begin{equation}
+ \left|\sum_{i=1}^3 f(v_i)\right|\le C\sum_{i=1}^3 w(r_i),\qquad
+ |F(r)|\le1.11+Cw(r)\quad(r\ge0.855). \tag{A}
+\end{equation}
+
+\head{Short-side budget.} For $r\le r_0$ set $X=r^2$, $t=X-1$, $B(t)=t^2(34-140t+235t^2)$. Then
+\[
+ Cw(r)\ge B(t)\ge15.4t^2.
+\]
+For the first inequality cancel the common square $(r-1)^2$ by factoring, allowing equality at one. Check the degree-14 polynomial $Ck-r^8(r+1)^2(34-140t+235t^2)$ for $k=32$ on $[0.855,0.93]$ and $k=36$ on $[0.93,1.09545]$ in Bernstein form as on page~3. The second follows from $(1/5-t)(93-235t)\ge0$.
+
+As a function of $X$, $F=X^{5/2}(6-5X)$ is nonnegative and concave on the short interval. Its tangent gives $F\le1-2.5t$. The residual $|F|-Cw$ is at most $1+6.25/(4\cdot15.4)<1.11$. For $X\le0.8$ it is at most $1-2.5(0.855^2-1)-B(-0.2)<-1$.
+
+\parttitle{short}{Three short sides and the easy long cases}
+
+\head{Long residuals.} For $r_0\le z<1.31$ set $g(z)=0.61+4.35(z-1.095)$. The polynomial $21z^2-56z+36$ is negative on $[1.095,1.31]$ by convexity and endpoint checks, so $q$ is concave there. The chord test at the two endpoints gives $36Cq(z)\ge g(z)$. Using the ramp formula for $F$, the concave polynomial $g+F$ exceeds $0.60$ at both endpoints. For $z\ge1.31$ put $g(z)=1.735$. Here $Cw\ge g$ and $|F|\le0.62$. Thus on every long side $|F|-Cw\le-0.60$. The triangle inequality proves (A) when at least two sides are long, or when one is long and a short squared length is at most $0.8$.
+
+\head{Fourier coordinates.} Suppose all sides are short. Reindex by $j=0,1,2$ and write $v_j=a\omega^j+b\omega^{-j}$ with $\omega=e^{2\pi i/3}$. The missing constant mode is zero by closure. Put $u=|a|$, $v=|b|$, $m=u^2+v^2$, $p=uv$ and $t=m-1$. The squared lengths are $m+2p\cos(\theta+2\pi j/3)$ up to order. Reduce the angle to $[0,\pi/3]$ by permutation and reflection. The largest cosine is at least $1/2$, and the range is $\sqrt3\sin(\theta+\pi/3)\ge3/2$. Consequently
+\[
+ p\le0.2-t,\qquad 3p\le1.2-0.855^2,\qquad p<0.157,\qquad
+ \tfrac13\sum_j(r_j^2-1)^2=t^2+2p^2.
+\]
+Keep the multiples of three in the expansion of $6v_j^5-5v_j^6\overline{v_j}$. This gives
+\[
+ \tfrac13\sum_j f(v_j)=5a^4 b(-6t-9v^2)+5ab^4(-6t-9u^2).
+\]
+The modulus is at most $30p|t|(u^3+v^3)+45p^3(u+v)$. If $t=p=0$ it vanishes. Otherwise divide by $t^2+2p^2$ and use $u+v=\sqrt{m+2p}<1.166$. The quotient is at most
+\[
+ 10.607(u^3+v^3)+22.5\cdot1.166p.
+\]
+For $t\le0$ use $u^3+v^3\le1$. For $t\ge0$ substitute $(1.2-p)^{3/2}$ for $u^3+v^3$. The resulting function is increasing on $[0,0.157]$, by differentiation. Up to $p=0.1$ evaluate at $0.1$. Above $0.1$ subtract $0.01$ from that power, since $1\le m\le1.1$ and
+\[
+ m^{3/2}-(u^3+v^3)
+ =\frac{p^2(3m-2p)}{m^{3/2}+u^3+v^3}>0.01 .
+\]
+Indeed the numerator exceeds $0.01(3-0.314)$ and the denominator is below $2(1.154)$. Evaluate this last bound at $p=0.157$. The three upper estimates are all below $15.4$, as can also be checked by $1.1^{3/2}<1.154$ and $1.044^{3/2}<1.067$. The short-side budget now proves (A).
+
+\parttitle{mixed}{One long side and two exact reconstructions}
+
+\noindent Let the long side have length $z$ and the short squared lengths be $X=1+t+d$ and $Y=1+t-d$. The remaining case has $|t|+|d|\le0.2$ and $z\le\sqrt X+\sqrt Y\le2\sqrt{1+t}\le2+t$. Put $P=6-5X$, $Q=6-5Y$, $f_0=F(z)$, $R=g(z)+B(t+d)+B(t-d)$ and
+\[
+ T(h,q)=h^5-5qh^3+5q^2h.
+\]
+Since $T(2r\cos\alpha,r^2)=2r^5\cos(5\alpha)$, the cosine rule gives the identity for $H=z^5(R^2-|\sum_i f(v_i)|^2)$.
+\begin{align*}
+ H={}&z^5\big[R^2-f_0^2-P^2X^5-Q^2Y^5-PQ\,T(z^2-2-2t,XY)\big]\\
+ &+f_0\big[P\,T(z^2+2d,z^2X)+Q\,T(z^2-2d,z^2Y)\big].
+\end{align*}
+The signs in the second line arise from directing the long side against the sum of the two short ones. Interchanging the short sides shows $H$ is even in $d$. Its total degree is at most 17 and its degree in $d$ is at most eight.
+
+\head{A finite cover.} Use $u,v,w\in[0,1]$ and put $d^2=(0.2-|t|)^2 w$. Subdivide $z$ by the knots $1.095,1.31,1.84,1.96,2$. On each of the four intervals use affine interpolation in $v$ for $z$. Take $t=0.2u$ for the positive pieces. For negative pieces use $t=-0.2u$ on the first interval and $t=(z-2)u$ on the other three. These cover the feasible negative values since $t\ge z-2$. Extend the first pair of polynomial formulas down to $1.095<r_0$. Finally use $t=0.2u$, $z=2+tv$ when $z\ge2$. On this piece $z\le2.2$. The nine polynomial pullbacks have multidegree at most $(17,17,4)$ since each of $z,t,0.2-|t|$ is separately affine in $u,v$ on each cube.
+
+\head{First evaluation.} The program \texttt{check\_flux.py} expands over the rationals. It applies the identity
+\[
+ x^i=\sum_{j=i}^n\frac{\binom ji}{\binom ni}\binom nj x^j(1-x)^{n-j}
+\]
+on each axis. The basis functions are nonnegative and sum to one. Every one of the $9\cdot18^2\cdot5=14580$ mixed coefficients is strictly positive. The two short polynomials contribute 30 more positive coefficients. Since $R\ge0$, positivity of $H$ proves (A) on the remaining faces.
+
+\head{Independent evaluation.} The program \texttt{replay\_flux.py} points the long edge to the left. Set $x=(z^2+X-Y)/(2z)$, $h^2=X-x^2$. The two short vectors are $x+ih$ and $z-x-ih$. Multiply out their fifth powers by recurrence with real pairs, retaining $h^2$ formally even at infeasible sample points. Evaluate the squared budget difference times $z^5$ at $u=i/17$, $v=j/17$, $w=(k/4)^2$. Invert each Bernstein evaluation matrix by exact row reduction. The two programs agree on the coefficient digests, minima and minimizing indices in \texttt{flux\_minima.json}.
+
+\parttitle{transfer}{Transferring the coefficient to the selection argument}
+
+\noindent The following accounting uses the notation of the main paper. It is conditional on the geometric and limiting arguments there. The point is to retain an interior loss larger than the possible saving at the exterior while using the alternative continuation.
+
+\head{From faces to the interior.} Use $C=39/10$ in place of 3 in (13). The first jet of the radial profile at one agrees with the original, so the good-face small-strain estimate has the same order. For bad faces relocate the tests using the support radius $2.30$ in place of $2.10$. Two contributing edges share a vertex, and each has length at most $2.30$. Thus the relocation error is still $O(\varepsilon^2\Delta\operatorname{Lip}(\phi))$. Each interior edge has two incident faces. In the argument following (13) the two estimates on the good and bad contributions now use $C$, while the conversion of curl to variation still preserves the norm. This gives the replacement for (14),
+\[
+ \mu\ge\omega\ge\frac1{2C}|Dz|=\frac5{39}|Dz|
+ \qquad\text{on }\Omega^{(1)}.
+\]
+Here $z$ again denotes the orientation label used in the main paper. The contribution left on a hull edge is at most $1.11+Cw$. With $h$ hull edges and $D=0.445$, the global estimate in (15) uses
+\[
+ 7.8\sum_e w_e+1.11h\le7.8\Delta,\qquad 1.11<7.8D.
+\]
+For the long rectangle in Section~5.4 this gives $(2L+2)/7.8\le 2L c_i(\nu)+2c_i(\nu^\perp)$, so $c_i(\nu)\ge5/39$ by taking $L\to\infty$. The interior estimate is added to the separate exterior lower bound, as in the original argument.
+
+\head{An elementary estimate for the exterior.} In (20) take the first four squared radii $1,3,4,7$ with multiplicities $6,6,6,12$. The next radius is three. For the remainder, bound $|x|^{-5}$ by its average over the disc of radius $1/2$ centered at $x$, using subharmonicity away from zero. The discs have disjoint interiors outside radius $5/2$. With $b=\sqrt3/2$ the bounds $|V(1)|\le1$ and $|V(r)|\le2.122r^{-6}$ on the remaining shells give
+\[
+ M\le\frac{1+2.122(3^{-5/2}+4^{-5/2}+2\cdot7^{-5/2})}b+
+ \frac{2.122\cdot8}{18b(5/2)^3}<1.497 .
+\]
+Thus for $0\le c_6<17/200$ the margin $5/39-c_6M$ exceeds $7489/7800000$. Reusing the ten-shell estimate $M<22/15$ in Section~5.4 improves this to $23/6500$. Either gives strict selection if the other steps in (34) hold. The main paper retains its stronger $13/288$. This calculation does not settle the sharp hexagon constant or general branching partitions.
+\review
+\end{document}

@@ -1,7 +1,8 @@
 Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
-27 proof modules and one import file
+28 proof modules and one import file
 PASS 37b7b3aad97362c088413e6dd6764c340982bfed87504ece485c572b97df41a3 WindowAudit/Basic.lean
+PASS e064bb2958914f684564afe6f76d217187742e971655b291ce22a11f2e410391 WindowAudit/AlternativeFlux.lean
 PASS 88c2a03f5dcf7ec2a9efbd22e8680b655d3903e2763ccc53c5747d77cc17779d WindowAudit/Annuli.lean
 PASS 4bc2002e75597b739086354ad3cf7c5e579e6cddf511d4c946a4645bb46d48fe WindowAudit/Compression.lean
 PASS 889a021ff3dd4bbbac92fdc320ed3378691cc1168aa5ab4f63e6742cb5555e06 WindowAudit/Front.lean
@@ -28,7 +29,7 @@ PASS 34baa02ceabc1eb4d4fb4dd96fcb573707711fc2bb4ed65c5eaf36c2f5522537 WindowAudi
 PASS 10d5b1b9ed732f8845ab0df46d423feb3c4bfe09019cec562368407cb14b4ab3 WindowAudit/Slide.lean
 PASS 24079ee1f212ce3ed45cd51ad1ff6e70824e40a5ee93da5bd1f856910e4e628b WindowAudit/Trial.lean
 PASS e3669b649f2f7f923a62dbdd1fb07f6f56c3d1e1a576d6e0b26cae63bb0a511c WindowAudit/Interpretation.lean
-PASS a413ffbe8f67730584250c01da9bbeacc3fae491a0fbd56097a66c012144f894 WindowAudit.lean
+PASS a4688460164c3642e47c15f4370ce7bfdfb632e96f05ff43e5a753194d00a8f3 WindowAudit.lean
 'WindowAudit.LJ_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindowAudit.Q_control' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindowAudit.Q_min' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -235,5 +236,14 @@ PASS a413ffbe8f67730584250c01da9bbeacc3fae491a0fbd56097a66c012144f894 WindowAudi
 'WindowAudit.wrong_row_height' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindowAudit.wt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'WindowAudit.zero_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS: 206 public theorems. Only propext, Classical.choice and Quot.sound.
+'WindowAudit.flux_budget_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_hull_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_short_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_cartesian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_two_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_four_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_ten_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WindowAudit.flux_qualitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 215 public theorems. Only propext, Classical.choice and Quot.sound.
 SCOPE: Local results. No Lean proof of the full selection theorem is claimed.

@@ -1,0 +1,89 @@
+# A separate route to a positive orientation gap
+
+[Four-page review draft](Flux-Budget.pdf) · [TeX](Flux-Budget.tex) · [Exact coefficient record](flux_minima.json) · [Lean](../lean/WindowAudit/AlternativeFlux.lean)
+
+This note combines a four-shell exterior bound with a polynomial triangle estimate. It uses the weight in [§2 of the manuscript](../source/main.tex) and assumes the other compactness, boundary and geometric estimates. It preserves a strict qualitative selection argument with a smaller quantitative margin.
+
+## Consequence and integration points
+
+| Quantity | Current manuscript | Alternative |
+|---|---|---|
+| Triangle coefficient in (13) | $3$ | $39/10$ |
+| Interior cost in (14) | $1/6$ | $5/39$ |
+| Global coefficient in (15) | $6$ | $39/5$ |
+| Upper bound for circumradius $M$ | $1.4358$ | $1.497$ |
+| Guaranteed coefficient of $T$ | $13/288$ | $7489/7800000$ |
+
+For (20), count the triangular lattice vectors with squared norms $1,3,4,7$ and multiplicities $6,6,6,12$. The remaining vectors have length at least three. Use $|V(1)|\le1$ and $|V(r)|\le2.122r^{-6}$ on the other shells. By subharmonicity, the value of $r^{-5}$ at each remaining site is bounded by its average over the radius-$1/2$ disk. These disks have disjoint interiors outside radius $5/2$. For $b=\sqrt3/2$ this gives
+$$
+M\le\frac{1+2.122(3^{-5/2}+4^{-5/2}+2\cdot7^{-5/2})}{b}
++\frac{2.122\cdot8}{18b(5/2)^3}<1.497.
+$$
+Using $c_6<0.085$ yields $5/39-c_6M>7489/7800000>0.00096$. The ten-shell estimate $M<22/15$ already in §5.4 raises the margin to $5/39-(17/200)(22/15)=23/6500$. Both options retain qualitative selection. Keep the existing Appendix C and H estimates for (34) and its quantitative consequences.
+
+## An alternative continuation
+
+Take $C=3.9$, $r_0=\sqrt{1.2}$ and $f(v)=F(r)(v/r)^5$ for $r=|v|$, with $f(0)=0$. Use the following continuous pieces, with all decimals exact.
+
+| Radius | $F(r)$ |
+|---|---|
+| $0\le r\le r_0$ | $r^5(6-5r^2)$ |
+| $r_0\le r\le1.31$ | $-6200(r^2-1.2)/5161$ |
+| $1.31\le r\le1.84$ | $-0.62$ |
+| $1.84\le r\le1.96$ | $(31/3)(r-1.9)$ |
+| $1.96\le r\le2.2$ | $0.62$ |
+| $2.2\le r\le2.3$ | $6.2(2.3-r)$ |
+| $r\ge2.3$ | $0$ |
+
+The jet at one remains $(1,-5)$. Use the support radius **2.30** in the bad-face relocation following (13), replacing 2.10 there. The order of its error is unchanged. Each interior edge has two incident faces. With the hull estimate below, the global bound is $7.8\sum_e w_e+1.11h\le7.8\Delta$ since $1.11<7.8D$. The replacement also changes the rectangle test using (15).
+
+### Scalar bounds
+
+Use $w(r)=k(r-1)^2/r^8$ with $k=32$ below $0.93$ and $36$ from $0.93$ up to $1.31$, and $w=D=0.445$ thereafter. Sides have length at least $0.855$. For short sides $r\le r_0$ put $t=r^2-1$ and $B(t)=t^2(34-140t+235t^2)$. Then
+$$
+Cw(r)\ge B(t)\ge15.4t^2.
+$$
+The first inequality reduces after cancellation to the two degree-14 checks in [check_flux.py](check_flux.py). The second follows from monotonicity on $t\le0.2$. As a function of $X=r^2$ the short formula is concave on the required interval, bounded above by $1-2.5t$. Thus $|F|-Cw\le1+6.25/(4\cdot15.4)<1.11$, and this residual is below $-1$ for $X\le0.8$.
+
+For long sides below $1.31$ use $g(z)=0.61+4.35(z-1.095)$ as a lower bound on $Cw(z)$. The sign of $21z^2-56z+36$ gives concavity of the weight there. Check the endpoints using the left limit at $1.31$. The function $g+F$ for the ramp is also concave and exceeds $0.60$ at both ends. For $z\ge1.31$ use $g=1.735$. Each long residual is at most $-0.60$. This settles triangles with two long sides or with one long side and a short squared length at most $0.8$.
+
+### Three short sides
+
+Write the oriented edges of a closed triple as $v_j=a\omega^j+b'\omega^{-j}$ for a primitive cube root $\omega$. Set $u=|a|$, $v=|b'|$, $m=u^2+v^2$, $p=uv$ and $t=m-1$. Their squared lengths are $m+2p\cos(\theta+2\pi j/3)$ up to permutation. The largest cosine is at least $1/2$ and their range at least $3/2$, so $p\le0.2-t$ and $p<0.157$. The squared deviations sum to $3(t^2+2p^2)$.
+
+Retaining the multiples of three in the expansion of $6v_j^5-5v_j^6\overline{v_j}$ gives
+$$
+\frac13\sum_j f(v_j)=5a^4 b'(-6t-9v^2)+5a(b')^4(-6t-9u^2).
+$$
+Its modulus is at most $30p|t|(u^3+v^3)+45p^3(u+v)$. The zero denominator case is equilateral. Otherwise divide by $t^2+2p^2$ and bound by
+$10.607(u^3+v^3)+22.5p\sqrt{m+2p}$. Here $\sqrt{m+2p}<1.166$. For $t\le0$ use $u^3+v^3\le1$. For $t\ge0$ the bound with $(1.2-p)^{3/2}$ in place of $u^3+v^3$ increases with $p$. Up to $p=0.1$ this suffices. Above $0.1$ subtract $0.01$ since
+$$
+m^{3/2}-(u^3+v^3)=\frac{p^2(3m-2p)}{m^{3/2}+u^3+v^3}>0.01
+$$
+for $1\le m\le1.1$, $0.1\le p\le0.157$. Each resulting bound is below $15.4$.
+
+### One long side
+
+Let $z$ be long and $X=1+t+d,Y=1+t-d$ the short squared lengths. Then $|t|+|d|\le0.2$ and $z\le2\sqrt{1+t}\le2+t$. Put $P=6-5X,Q=6-5Y$ and $T(h,q)=h^5-5qh^3+5q^2h$. With $f=F(z)$ and $g$ as above, the polynomial
+$$
+\begin{aligned}
+H={}&z^5[(g+B(t+d)+B(t-d))^2-f^2-P^2X^5-Q^2Y^5
+-PQ\,T(z^2-2-2t,XY)]\\
+&+f[P\,T(z^2+2d,z^2X)+Q\,T(z^2-2d,z^2Y)]
+\end{aligned}
+$$
+equals $z^5$ times the difference of squared budget and squared circulation. This follows from $T(2r\cos\theta,r^2)=2r^5\cos5\theta$ and the cosine rule. Its evenness in $d$ permits the substitution $d^2=(0.2-|t|)^2w$.
+
+Map $u,v,w\in[0,1]$ to the domain. On each interval cut out by $1.095,1.31,1.84,1.96,2$, interpolate $z$ affinely in $v$, extending the first polynomial slightly below $r_0$. Use $t=0.2u$ on positive pieces. On negative pieces use $t=-0.2u$ for the first, then $t=(z-2)u$ for the others. The final piece uses $t=0.2u,z=2+tv$. These nine domains cover all remaining triangles. The degree bounds are $(17,17,4)$. Transform each monomial in each variable by
+$$
+x^i=\sum_{j=i}^n\frac{\binom ji}{\binom ni}\binom nj x^j(1-x)^{n-j}.
+$$
+All $9\cdot18^2\cdot5=14580$ Bernstein coefficients are strictly positive. This gives the stated triangle bound on the mixed pieces.
+
+## Checks and scope
+
+Run `python research/replay_flux.py` using only the Python standard library. It works with Cartesian edge coordinates and inverts Bernstein evaluation matrices over the rationals. The [record](flux_minima.json) gives the minimum, a minimizing multi-index and the SHA-256 digest of each complete coefficient array in lexicographic order, one reduced rational per line with LF terminators.
+
+Run `python research/check_flux.py` with Python 3.10+ and SymPy. It independently checks all 11 arrays against the same digests. The implementation composes rational polynomials and changes basis one axis at a time with integer arithmetic. Its checks cover coefficient signs, scalar comparisons and the final margin. The geometric reduction and the Fourier argument above require separate review. This route avoids 11,723 adaptive boxes for the qualitative result while retaining finite exact checks.
+
+The proposed sharp $1/12$ for the unit hexagon in Appendix G.1 concerns a different question. Review signed-area arc replacement and two-label BV approximation separately. The leaf-removal argument uses nonbranching cuts on a disc and does not cover general branching partitions.

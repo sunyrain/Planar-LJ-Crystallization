@@ -20,7 +20,19 @@ def check_files():
         seen.add(path)
     for name in ("Planar-LJ-Crystallization.pdf", "source/main.tex", "README.md", "CITATION.cff",
                  "lean/RealProofs/SelectionThree.lean", "lean/RealProofs/replay.py",
-                 "lean/lean-toolchain", "lean/checks.txt", "verify.py"):
+                 "lean/lean-toolchain", "lean/checks.txt", "verify.py",
+                 "research/check_flux.py",
+                 "research/Flux-Budget.pdf",
+                 "research/Flux-Budget.tex",
+                 "research/flux_minima.json",
+                 "research/README.md",
+                 "research/replay_flux.py",
+                 "experiments/requirements.txt",
+                 "experiments/README.md",
+                 "experiments/replay.py",
+                 "lean/WindowAudit/AlternativeFlux.lean",
+                 "lean/SHA256SUMS.txt",
+                 ):
         if ROOT / name not in seen:
             raise SystemExit(f"Missing manifest entry: {name}")
     print(f"Verified {len(seen)} files.", flush=True)
@@ -30,6 +42,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="rerun the numerical or symbolic checks")
     parser.add_argument("--lean", action="store_true", help="check formal proofs using the pinned toolchain")
+    parser.add_argument("--experiments", action="store_true", help="regenerate the exploratory tables in temporary storage")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Please enable Python assertions.")
@@ -37,6 +50,10 @@ def main():
     python = [sys.executable, "-B"]
     if args.full:
         subprocess.run([*python, "calculations/reproduce.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/check_flux.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/replay_flux.py"], cwd=ROOT, check=True)
+    if args.experiments:
+        subprocess.run([*python, "experiments/replay.py"], cwd=ROOT, check=True)
     if args.lean:
         subprocess.run(["lake", "env", *python, "verify.py"], cwd=ROOT / "lean", check=True)
         subprocess.run([*python, "replay.py"], cwd=ROOT / "lean/RealProofs", check=True)

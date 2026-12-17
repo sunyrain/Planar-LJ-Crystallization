@@ -206,3 +206,12 @@ import WindowAudit
 #print axioms WindowAudit.wrong_row_height
 #print axioms WindowAudit.wt_nonneg
 #print axioms WindowAudit.zero_variation
+#print axioms WindowAudit.flux_budget_short
+#print axioms WindowAudit.flux_hull_slack
+#print axioms WindowAudit.flux_short_ratio
+#print axioms WindowAudit.flux_cubic_gap
+#print axioms WindowAudit.flux_cartesian
+#print axioms WindowAudit.flux_two_faces
+#print axioms WindowAudit.flux_four_shells
+#print axioms WindowAudit.flux_ten_shells
+#print axioms WindowAudit.flux_qualitative
