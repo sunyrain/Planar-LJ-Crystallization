@@ -1,0 +1,426 @@
+rings 69 bands 560 bill 313821501247079829 / 100000000000000000 3.1382150124707984
+All exact integer checks passed. Witness source identical.
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+PASS LJ/Extraction.lean 77d22b773953842299186f48ceb9e11fa38dc2bf43ddc0a16b47de382f4309f1
+PASS LJ/Selection.lean fd5757d50e098a7f9a5a0c6d714cb9685f54caf3b3acf5909a95ee17294ad6e6
+PASS LJ/Geometry.lean 4fecf52b45d3ea7aa2bfcbf81fd12d6332168da9d3283d94daafb2142b1ebc42
+PASS LJ/WindowCore.lean 1bb216dd763e631f727fa3f7dfbcaabd7e9d7b867372997a33ef5356627a66bb
+PASS LJ/Exact.lean b2a2e9f07de4baf8a72a9cc8635ac446ec1a42243103f9cb69a7dd2d12537e66
+PASS LJ/Rectangle.lean 39c04519e9a68308a1f5e9f2af94691c8f9de3acf481c2db527cfe62ad056f05
+PASS LJ/Model.lean 42e1b636241a5803551c043f0bf6e0b5e3428337b34d19e0484b03fa72efae45
+PASS LJ/Localization.lean 64c6fbe62c5f43f48d95b09007d84cca1290dc1344355b279ba3e8c68de0a18e
+PASS LJ/Atoms.lean 98abce6f3ebf00247dbd2c8f9442c703c401fd5cc30b0c04c999bb5385168194
+PASS LJ/Bulk.lean 3e05071c7fbabe5089bbfe935704f39032e052e19e598eb75348cc263d25bb3b
+PASS LJ/Block.lean 3cc5b2688635c1c5f87b74cecf10835a5d5f5843f35c6a3085309274c5ab52a5
+PASS LJ/Compact.lean b4eabba881358db6a6bc0f172165ee35ae6efcb149f597b7f00f335458c6d0a7
+PASS LJ/Compression.lean 3fe0a2cab660097b5154c58af760bab5d44e13b613ae28d5f5071c80eb2852fb
+PASS LJ/Attainment.lean 6e22abd89ddf74770d63ae91bc32f91f7bd7dbbb4cb0e308b6f99be5209ec27b
+PASS LJ/Tail.lean 0983e307156ff38aed852c19514b6d3dd7bba0d46e3bee2b4dee5e18f253babf
+PASS LJ/Grid.lean 79a4e9240cd6d76edb90bb1770af9b546ddb60ca022a4ea23dbcf14e7b37cd86
+PASS LJ/TwoBlocks.lean cf721bf6d90a65cb9fd0f5740d34b9b44380f863f0469d651cbf59fda5e45896
+PASS LJ/Physical.lean 5a53121e48e63976da53ecfba9041763815725e4dcef6c123dda00715b19e75e
+PASS LJ/Upper.lean bce9d42c620b0a930a7d58e1625f7f5bb6dc3455de020f7e30e0a3f5ca233b62
+PASS LJ/Packing.lean 81ba431619297d05700348f709f98de794373aa6e3f9fe0eb08c637262c2963f
+PASS LJ/SiteTail.lean 1571f8fb9b8bfcb22cf1fb07228e128e9527685812a2b723d4f7f81e6f6ff12d
+PASS LJ/LatticeMetric.lean 47633052da9cddcd46b34b0f420908aba9b8b388893fad2b436ccaa34b570b6e
+PASS LJ/Separation.lean 0ddfb003f10d081fdc94cc296cec24bd18c800c78a284646acac8ee1c19c3981
+PASS LJ/Binding.lean 90a19bba24966cf66f35895ad6b7c413542f9ab80dcffa4fbd271805f4a3a0ef
+PASS LJ/Thermodynamic.lean 3ab89ea89eb4798857ac2fe3cfdf76da3b81d59ae617de542f364bf1499add44
+PASS LJ/LatticeBox.lean 4de7d407869abb39cbefe9241a791dee6ddbc0ad4f2685a89425a8d6fe5f7b39
+PASS LJ/Cell.lean abd75b2c6a44a112bef0af45c114735b7c421c5a5d77f1cfc3765f22b374b2b7
+PASS LJ/Attraction.lean 91a65096c7904efeb0b7f5feba57abfdb9ab0732cf09d444c1392ec03acde14f
+PASS LJ/Strips.lean 088c3a0a5f76f80072012ea2f45c5338b08d0ee448093cfc81a8dfb801d55f82
+PASS LJ/Exterior.lean b2b9ef979ef78ddbc2adc05b0883d77d2c1178afeb89531d81563ad5635ae87a
+PASS LJ/Frozen.lean 94109ec640216fc9c90dd219717551e646bd64b76d9a1ed1264d7369b70d9090
+PASS LJ/Tension.lean 54e198002b52141730137afd5101224b21646133d67368439a6df2f22ae3f836
+PASS LJ/Interval.lean 6e140e37f54eb23209d45fc3e540df7774fe6046bb429210a93104b21064cd0c
+PASS LJ/Area.lean a44e5441efe7f1627dd53bb60aea017aac58e77666a765a1adfebcd150f287b0
+PASS LJ/Sequences.lean 4846df7cf8cdf20f3df9ae5c617db4b417fd352b1a58aa82233315b64dd44145
+PASS LJ/Quotient.lean 500c8bca25dead2e0738599e1b80e22682dc84213955fcebb1de70a438823329
+PASS LJ/Forces.lean fde0e211799f7b387888d454b4d81ba7ba47c788739d0b0c2eabd60e1543f02e
+PASS LJ/Contact.lean 5510024be3f971f5c0de85147914cfba7238f47c47974823d28c8d8d1628ea8b
+PASS LJ/Certificates.lean 479cd50d6c3e1b5b5101f927c0abc2e4d9c60f0105c125aad3721f1467a1864d
+PASS LJ/FiniteBulk.lean 767aa4875770f3e483ac4143bd3ffb9dcbff0280a09ca52f0d31fa0b7d4fd2f6
+PASS LJ/SharpRatio.lean f6c372821c5570c2c84a822657e9fc451f1d10ff7010572f7b8916977e898a6f
+PASS LJ/Perturb.lean b3ac558669d44101b393afd42d0e92896f3ae5de5db0dddb4a918cea4c0a4004
+PASS LJ/Edits.lean ca54fa019b2c1824fe7aa51c49c94aa61f39aa37d0a7920f9a68bf5728d7718f
+PASS LJ/Normalize.lean 995b010f2da2141d877f4ca284a765f57ee4e8b96b91f31be117a05bc5a272f2
+PASS LJ/NearPacking.lean 633b0fc10eaef9a878176ad72b389bb409014ed3088bfc4114cccbac7a1fea52
+PASS LJ/Triangles.lean 4e40dc877f9962b9cde2aa4a6994a3592d17e7f432983321f7e8fcda5a1d8ff7
+PASS LJ/Label.lean 67d7b7c5485de0c0d18b76ba82bc197cbca25d600d1d4217331d6b910975409a
+PASS LJ/InnerBody.lean 211143e40100da6daf9ea671c4442a2fd9d7fb4335415b5f2065f089a258a48d
+PASS LJ/Coverage.lean e8440c023554edd2abda33ab4f4dc2b5da20a549930635b07a1d30f40aa2449d
+PASS LJ/Projection.lean 66a4e2713d78384f2c46c46b91c28895981b8ad2b6e1da21be87a28dd784dd0c
+PASS LJ/Support.lean 581c6d7d2ad77e89919e849971ef4f386c55c6e6b515477aef1b1fe466ebf40c
+PASS LJ/Outliers.lean 12e86677726d107091eaf31af754261461341a41a19ac7ba6c8ec215a83b36b9
+PASS LJ/Charges.lean 855ce334b711e26849f4854fab2382a55b7ceac75a3c266b754d86fad6617bd2
+PASS LJ/Comparison.lean 87fde009d1cdcbe29d38f636c4d0e786e4046ac38afa948e6442361889d2ed6f
+PASS LJ/Sweep.lean 20d147948db29d3ee18b3c7ccce1aecec865a0c50a736cfc6249427409231dbc
+PASS LJ/Noncrossing.lean c175abe725feb428b49e170769146421c892544aa1e4240aa2b85b245126ad1e
+PASS LJ/Wedges.lean 9dcb06c94a4582a73cc0eb08911ecd484e2471454749b75cc3aec09ec21f2f58
+PASS LJ/Gabriel.lean 067b80293ea63ba320ae90dcbea30c12edd9f256473696ffb2e0e74d4c36f5ff
+PASS LJ/Reduction.lean 6ed4f525068cb8b4d0b183966e881750733d19169e0982dd1dd9d727c6c87d45
+PASS LJ/Paper.lean 10aa9818a5d1e85b7bba1c3daa3503e1d1b2c613a7d24559fee3893acdec9f12
+PASS LJ/Spin.lean 99f5264d2567f400ca3dbad6ba94e983276fbcafca13461c126eb083ceea3ce6
+PASS LJ/ScaleRoot.lean 14e5bee5cf293047096cc81ae94e1ee1015f2b2e1dc3d96e8f50c0b3c8787238
+PASS LJ/SpinSum.lean ead47bfd3313fd029b368ae524633af4868b5edca972f132b6fe758bb650ca1e
+PASS LJ/ScaleEnergy.lean 890a9fe0d6ddb1b4e31cb5fa90c079701a0d18ac0edbc28380656780911eae93
+PASS LJ/UnitBinding.lean e2c4dcb0638243f6ce96467f5e6045e8cd100798f0ff2450555c66ff60c519aa
+PASS LJ/Sixfold.lean 13bde786b224ea5a46cf0a4d3628f9578c3f9cc9e49e506c9e986f4707110f46
+PASS LJ/DistanceOptimum.lean 96c6eb430ba19266d91c0116878cbaa9c9e39629478ad229cdd0cf42f567f157
+PASS LJ/Virial.lean 974de552ad2091ecbb916300b3698290313586c182f104b177ec880279e7687c
+PASS LJ/Front.lean 8106cb59b5367b55f26c307fb249bb27404d7ef903f6260443b0d768fcc4e033
+PASS LJ/DilationDigits.lean 19f6d29d0e8318a5e553df9e6404970fd1ab1e3fd17a8bfc572d8cdd392fb875
+PASS LJ/Recovery.lean c4a3af2236441698009624f1bcd2145c2064ae5a635e48c8f15c2bf84ac8e4c6
+PASS LJ/DilationLimit.lean a4144e3dd0b3291f8237db95900ac4f3b38a42d83a6d281a608017e7252e6789
+PASS LJ/Orbit.lean 21b911b1a06c99ffc766aa03ca1218fb2f8f33515f91dd4227a758513ef1959b
+PASS LJ/Layer.lean 661ae2ef80f85bf3d5318b692cee8fea31964546a8838ab3505f7d391538f576
+PASS LJ/NineShells.lean 3a623b3cc7cea11f57bfdd230cdbf5531c53fe7313f1414adc75f67381d390a1
+PASS LJ/SurfaceGain.lean a503a919c926f6aca305fd9c7e446d3d2b63e7d579e630ed08404bfa4677ad49
+PASS LJ/SecondVariation.lean 715b671caa4dbbc1b527617975828bfbfa5f0e02e71d358bd394d4011d31b137
+PASS LJ/Series.lean b60ffd923aa438c782779146eb81490ffd54ee55a7372b01d751e039f7a713f9
+PASS LJ/Cycles.lean 7c03051d802f8651d99e48d6ff0f57d724cde72c7cafe6bcf0b75471b8af3535
+PASS LJ/Stress.lean 5e3e5c173c66f01441de895a15cb31ed6779071c6069dc9400954d455224cca9
+PASS LJ/Changes.lean 55c09c97ff3bc8bd1b1b3e593ad7e69a09759aaa9ad944dc33340ff33a270a70
+PASS LJ/TrialPair.lean 31a2c8eaa01a7942f80578ee9718b7b22ed93a3ae7813aae6fc9e4fb86d393ef
+PASS LJ/Budget.lean 6d0f36c8f02e0d92b457b71b17693e2a8ef97ef6caaef7569fd4440eb00ada95
+PASS LJ/DirectTrial.lean cd3134521893c66d562504e48aad656f18b91ecf31c247d58fd0fcd1d55e8da0
+PASS LJ/NormalizedTrial.lean 135833879d4af2497e2075ca992b68328efbf1a216a03e74070c1299a64a4f5d
+PASS LJ/Moment.lean 9f1255e38ad94accbccfaf808f8d5e262fbbbbd330699058a999d8ba4427c5d1
+PASS LJ/MomentTail.lean 6581a206c961cc60856c512a98e084ee338bf6aaf5abbaa7e50a220a9d98d1a8
+PASS LJ/Radius.lean 73cb9c2b8e4cf7975e924b01e3399f580bcc41b22c7577571f045197df946130
+PASS LJ/Fibres.lean 93f1e34db1ba007505444525a3b47636d46f05df9237823b3ee35a4e4b9f5d0f
+PASS LJ/Rows.lean 1491ba09fca508a1492ce5d977972cc0f90d4fb537efecfb2aa33af31afe758b
+PASS LJ/SecondTail.lean 6a5c93ad1568adc718232938827ad3d2e5f117ce088c8fef8e65a1e4d366a42f
+PASS LJ/MissingBonds.lean 1f9a1d2b5739e543ecfbf33c245fd73b860da1dbfa1d7dad987cf39a7b50ba02
+PASS LJ/Cell20.lean 57ae5dc472a647a6f0acac56ed0b44ce610ae355b792fa1bf914fe333d857f4f
+PASS LJ/Equation20.lean 1ef0f9aa48e439b3be7c144d34d468180bef7066666eec3ee01acbcf622b93ef
+PASS LJ/Disk.lean a68e34eef23627d93872e2f80590121846f43c83ad8d757ecc2512533fe280de
+PASS LJ/Outer.lean ba95e37f17e4e79f809659012b0a178b89ae33f1d8889a958addb1a24e6a62be
+PASS LJ/Allocation.lean 06afce57762f553c71808714d7304d07017e60c44b3c3b23169d5a4068530caa
+PASS LJ/ProfileBridge.lean 97e504091e997f4b046686352ed407388252e380df4e8e865011f53e4b8473df
+PASS LJ.lean c3bd06ea47d38f7bbdb45955444332644ab754722115d3575d38d2c519576408
+PASS ArcKernel.lean 2fdf9341c84a435bbef4ac03070d434bff4ee458e222eb20823826e0fb815a6d
+PASS GridBridge.lean e3985ff5476cbd6612a65fc51f591b054d100a8808fbebd9d1a106e6332a95be
+PASS SlopeTable.lean ce4a6fb2d49c44c5c7ecb81a5cb501bedc146a7fc2137dac22504c13c2fc0381
+PASS RayBarrier.lean 93bc640d0ec8305a9e76f695a7b89634ba260f098bf94a68e50f668038ad8944
+PASS GridConvergence.lean b8316970b40e8d47e18b117fc58a98f7dcbcf66783730098c57b8704ae8e6338
+PASS SlopeTail.lean 04f94d8faeeb815094341aa3bc8ceeb1c2fbc033de32685073170b3ce9014c31
+PASS SlopeMoment.lean c16944f23272a77f6f5cd706bdb3a9f1db976777f1474fea3e0ba300f07946be
+PASS ArcPolynomial.lean 1f775e5b0b4b59378d0b019efc35e7e0d0e2b65462cc9ec54537a9c405ae07af
+PASS ArcWitness.lean e58840d54992d6c15f071017d2975008df5e963bc369e9e331807deda2909e76
+PASS VacantCount.lean 556607c3bc2eb0bcb6a408efa18b82a250122d461f7a2abd5095b9070f267e02
+PASS ArcMass.lean 6e0eae70c2dccd479dfcd6cd7431f0a6266e060da69e61fb291679f52e713e02
+PASS BodyMeasure.lean 84a958e8eb60265602db725edb7355f639586daf9fa2937266e4f7859420677e
+PASS SlopeSector.lean 5ef93e0ceea41c18d8013da5a07f7ca92bc12009b9ae2efc4e37ea24a4f997c5
+PASS LabelMeasure.lean cd55b43dee63e80e33e2f08bbd711c5a58f40c4b0a184c128fd82a3713fae177
+PASS DirectionalCap.lean 1ccf61c302be1676821c6ebc67b301aa90bf1067ddc9ed22c8d53398c74c35d9
+PASS ArcRounding.lean 0ef8d55f6ee9937c86eb0d2312d6f758716eca128f754fe25718a433ad5d10c6
+PASS JointLebesgue.lean d11b65d8ff93df4127c6fdf31ce7b7c05f59def1c2845847b4f00b67e2bd8c6b
+PASS ArcWidth.lean a3f79092e4fc2a1a6978eaf4cbde4c2da609f8f4540ce4130ac7ee0eb7adac1c
+PASS SharpMargin.lean 5b14e9acc7f1ad3bd06e225da917dc3f0474c4764f0e33f5a644962c6c714753
+PASS RealSelection.lean c85d18d7317a6ea8f2a148fa1396eec5baed6381fa02d32d33a476922a6a572f
+PASS ArcDisjoint.lean 69b86389aab164189528c55ae2e6c2fbfd4426b5c0245f1b566671f1a2452efa
+PASS ArcRadial.lean c7e6853d72154c59d11e6a3c5ed053d96d8691850fd4c14df742c60613e4cf7b
+PASS ArcBudget.lean d26802225ba3eaa56454fbbad78ae8805b3624fc2ce422e779fa7f2921aeced2
+PASS Recovery.lean 655c6a7c1e93bca6196ef97f7c4b3de06f48c72fb613a474358ef840bc0a8c2a
+PASS Spectrum.lean e1eae51b1724d882df837fbb8f54cbde46095a1b8fbb42ae021d689a8abe4303
+PASS ArcPacking.lean 47a4db5978b56dbb1dd1590720f4cc2f329d01a09cfcae67cb2f883e5c53850c
+PASS RectFrame.lean f4bb5c74a9f614f4965dc2b5a7ed993343b4f820afba1c464bfd2c556403614f
+PASS LabelCover.lean 750e6e1e3ce9a2eb5e0d251e677e0d5576cfda0a04653228e045866c0b8ba6b4
+PASS PackingTable.lean 5b3e5af9bf034d4712b59a7009ad10eb213d257367f53214eeb308a1bd7c43ee
+PASS ContactStrength.lean d146e37ca0490e5da29469e7a7ffd9e4e33b2dbbcb53032f1c4b36bd5fce3d8a
+PASS RectMeasure.lean 2882ce848701695d5b1f3099d27c51d85da34cf82f618747394f151646cd3fa3
+PASS Application.lean b419aeb645c0e81283d06c40f35a9286961b538ca4a1628700f5347949c91a45
+PASS RectangleLower.lean 7d37fadcb23ed2ab30f47e4769d5a586c79a6f1f41045910e0d0718adadf59af
+PASS RectangleBridge.lean d108d0c685990dd18173500797a8c3e6f8b37bf771b5cd17d5c9ec607328202b
+PASS GlueLattice.lean 59c30e7843eab1cccef6fc0725e0c142cc8b8f4a1f5a1f8fb63c38f448c8ab80
+PASS GlueCopies.lean ef34f75ce3695bc5233498d5ae7b7b4a047a605d608cff49d2f3fca46bc23f22
+PASS GlueRim.lean d3317b1dc3d5175d7927c4ca5cdf2ec490d36e8e1eedd8c49207203ecd983936
+PASS GlueCover.lean 05276f9e978dff3f8d84c6a1bbb44d03b2f8018ddbb99065fd870ffe6560da2e
+PASS GlueRows.lean 0ce33cd668abe22cfb835632446418a1ebe554da7c426d6645bd5882afe3cb5b
+PASS GlueLocal.lean 3d5215021753508940595aca2004cb108c831b0b8d6095a75de9c2d9b4b626dd
+PASS GlueUnion.lean 68cf37a2b96330efda3065280532cbdfa72e411d0847a733c8fd6ed43b7478b0
+PASS GlueCounts.lean 1efbca78d5ced75cbbb7fc9ab26c9b550e29379fd08b3fcc3a1936947eb41fea
+PASS GlueUpper.lean 6b8f82d86c4b3b58232fd4f016d05d56a03a119916c8b75291d47e60e8f85661
+PASS GlueSweep.lean 242476851a92bb3ed9028c7486b32377e8a50e4deefcefa62576ee1da7156da5
+PASS GluePath.lean ca5917ffd85c9e00de9ddee1b14a7722e2ef713e95188ae10c63d9588c0505fa
+PASS GlueLower.lean 701be915b790dfda1bb8c5e3dc418f675713bfd28625e10fc4bfe372f2de5d12
+PASS GlueScale.lean 9edfe94271d58a8b286d62769f735b459e5166b1124c0e4f1cb35130a146fb23
+PASS GlueBridge.lean 91b71495adef5f2ee3cfbcf0f0b9e5adcdd3c94f1f2c8b4ec56069664ce2d475
+PASS SelectionThree.lean 21e071fbc0c953bfcbb2b1d1fe40cfb05122f9e5021922d38e1352a74df76be7
+PASS PolyFrame.lean 2b713a08f2d60939456964f58f95d550f5e85ef6c9a465cfc6baac6c313f02d9
+PASS PolyChoice.lean c92aee83fd59dea97c779dc77ff099bcccfc45ebfa88aa7e17ddff9f18434b6a
+'PlanarLJ.RealCheck.natR_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.realField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.abs_modR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.limit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.step_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.integral_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.step_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.regular_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.quad_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.quad_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.distance_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.convex_wulff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.compact_wulff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.crystal_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.stable_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.compact_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.weighted_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.area_is_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.label_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.label_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.label_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.complex_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.phase_complex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.error_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.error_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.hd_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.hd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.interpret' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.of_paper_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.real_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangle_of_15_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.edge_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.grid_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.polygon_of_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.wave_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cosine_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.comparison_of_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.prefix_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.path_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.dp_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.certificate_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.packing_of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.marginWithVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.equalityWithVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.path_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.window_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.reverse_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.from_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.slope_totals' does not depend on any axioms
+'PlanarLJ.RealCheck.intR_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.weight_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.slope_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.chart_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.chart_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.shell_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.unit_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.wedge_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.directional_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.direction_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.frozen_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.tension_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.wulff_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.circumradius_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cSix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.exterior_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.exterior_price_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.sharp_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.sharp_margin_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.deficit_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rigidity_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.law_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.finite_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.ray_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.ray_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.no_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.free_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.freeList_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.sweep_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.graph_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.loose_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.vacant_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.vacancy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.coord_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.coord_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.coord_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.coord_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.coord_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.near_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.sx_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.bond_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.proj_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.proj_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.label_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.label_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.mem_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.strip_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.strip_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rect_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rect_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rect_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.area_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangle_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.finite_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.unit_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.swap_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangle_two_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangle_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangle_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.tension_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.inner_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.join_bands' depends on axioms: [propext]
+'PlanarLJ.RealCheck.verified_arcs' depends on axioms: [propext]
+'PlanarLJ.RealCheck.cubic_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cubic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cub_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.density_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.prim_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.prim_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.prim_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.arc_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.arc_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.arc_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.atan_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.tan_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.chart_fractions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.tiny_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rad_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.ring_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.opening_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.small_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.massAt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.minor_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.credits_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.power_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.radial_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.residual_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.band_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.bands_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.interval_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.radial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.radial_xy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.circular_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.in_open_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.no_arc_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.arc_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.arc_one_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.circle_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.fixed_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.charged_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.score_at_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.circular_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.packing_radius_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.packing_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.packing_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.remote_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.full_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.contact_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.interaction_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.parameter_at_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.minimizer_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.stable_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.deletion_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.lattice_zsmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.near_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.coord_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.lattice_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.choose_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.mem_stripIds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.stripIds_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.place_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.place_d2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.place_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.place_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.place_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.place_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.relative_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.adjacent_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.mem_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.copy_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.neighbor_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.GlueSize.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rim_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rim_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.near_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.between_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.copies_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.collar_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.choose_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.reference_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.exterior_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.vsum_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.vsum_toList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.trim_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.attract_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.lattice_subrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.remote_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.mem_extSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.ext_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.ext_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rowDelta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.ext_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.overlap_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.image_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.row_crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.row_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.image_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.fixedCut_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.charge_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.corner_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.corner_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.ends_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.charge_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.glued_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.span_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.span_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.small_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.span_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.tangent_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.central_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.bottom_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.step_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.step_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.step_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.glued_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.glued_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cell_finite_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cell_inf_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cube_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cube_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cube_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cubic_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.cell_tension_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.tension_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.unit_opp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangular_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.rectangle_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.interior_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.disk_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.radius_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.selection_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.make_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.poly_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.poly_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.dilate_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.dilate_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.dilate_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.dilate_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.frame_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.same_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.absolute_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.near_tension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.patch_loss_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarLJ.RealCheck.choose_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BRIDGE PASS: 51 modules, 258 public theorems. Includes conditional results.
+FULL AUDIT PASS: 1145 public theorems, including conditional implications.
+ABSTRACT AbstractPaperTarget: NOT PROVED. Five input groups remain.
+  PolygonTests18 B c
+  ProfilesAvailable B root { c := c, A := A } F
+  Packing11 K
+  Nonempty (Comparison B root)
+  RectangleComparison c
+REAL RealTarget: CONDITIONAL. Three input groups on this reduction.
+  ProfilesAvailable B Real.sqrt S F
+  Nonempty (Comparison B Real.sqrt)
+  PolygonTests18 B S.c
+AUDIT PASS. A successful audit does not establish RealTarget or AbstractPaperTarget.

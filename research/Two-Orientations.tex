@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Two and three orientations in a sixfold crystal},pdfsubject={Research note for review, 18 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Surface energy of two and three orientations\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}18 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.10}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Two and three orientations in a sixfold crystal}{title}
+\noindent{\color{navy}\LARGE\bfseries Two and three orientations in a sixfold crystal\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries Sharp interface charges from arc replacement and sector areas\par}
+\medskip
+
+\noindent Let $W$ be a planar convex body invariant under rotation by $\pi/3$ around zero, with area $A$ and circumradius $M$. Write $h_i$ for the support function after rotation by $\alpha_i$, and $z_i=\exp(6\mathrm i\alpha_i)$. Let $\beta\in[0,\pi/6]$ be the smallest angle between the orientations modulo $\pi/3$. Set
+\[
+ b=\sqrt3/2,\qquad
+ D(\beta)=\cos(\pi/6-\beta)-b,\qquad J=|z_1-z_2|=2\sin(3\beta).
+\]
+For an integrable BV field with values $0,z_1,z_2$ put $\Omega=\{|z|=1\}$. Denote the exterior cost using the inside trace by $P_W$, and the length of the interface between the two solid phases by $L$. For coincident labels take $L=0$.
+
+\head{Claim.} With $T=|Dz|(\Omega^{(1)})=JL$,
+\begin{equation}
+ 2\sqrt{A|\Omega|}\ \le\ P_W+M D(\beta)L
+                    \ \le\ P_W+\tfrac M{12}T.
+\end{equation}
+For each positive $\beta$ the coefficient $D(\beta)$ is optimal uniformly over these bodies, already for the regular hexagon. Thus the supremum in Appendix G.1 restricted to at most two solid labels equals $1/12$ for the unit regular hexagon. The proof below uses a single-phase Wulff inequality and finite-partition density. It is independent of the atomistic estimates.
+
+\head{A matching test.} On a unit regular hexagon cut a corner by a short segment of length $d$, whose outer normal makes angle $\pi/6-\beta$ with the vertex radius. The two removed sides both have this vertex as a common support point in their respective normal directions. Their total energy is $d\cos(\pi/6-\beta)$, by linearity of the corresponding flux. The area loss is $O_\beta(d^2)$. Assign a thin strip along the cut to the second orientation, chosen so that its facet normal is the cut normal. Intersect the solid with the strip of inward width $d^2$. The new facet costs $bd$, the two adjoining sides change energy by $O_\beta(d^2)$, and the new interface has length $d+O_\beta(d^2)$. All estimates hold for each fixed $\beta>0$ by transversality. Since the untouched hexagon was optimal, the saving per unit interface tends to $D(\beta)$.
+
+\head{Chord comparison.} Set $t=\pi/6-\beta$, $y=\cos t$. The triple-angle formula $\sin(3\beta)=\cos(3t)$ and $b^2=3/4$ give
+\[
+ \frac{J}{12}-D(\beta)=\frac23(y-b)^2(y+2b)\ge0 .
+\]
+For small positive angles $D(\beta)/J\to1/12$ by differentiation at zero. This proves the second inequality and the small-angle sharpness once the first is established.
+
+\head{Scope.} Pages 2--4 give the sharp two-label bound at each angle. Pages 5--6 prove the $M/12$ bound for three labels, including junctions, and improve the mixture estimate in Appendix G.3.
+
+\parttitle{arc}{An open curve with prescribed signed area}
+
+\noindent Normalize $M=1$ and first take $W$ smooth with strictly positive curvature. Put $n=(\cos\theta,\sin\theta)$, $e=\mathsf J n$ with $\mathsf J$ counterclockwise rotation by $\pi/2$. An oriented curve costs $\int h_W(-\mathsf J\dd x)$. Close it by its reverse chord to define its signed area. Write $F_\theta(a)$ for the minimum cost with displacement $e$ and signed area $a\ge0$. Reversing and centrally reflecting preserves displacement and cost and changes the sign of the area.
+
+\head{Closed curves.} The Wulff inequality gives cost at least $2\sqrt{A|V|}$ for closed rectifiable curves of signed area $V$, including self-intersections. For a polygonal walk in general position, split at crossings into simple loops. Length and signed area add, and $\sum\sqrt{|V_i|}\ge\sqrt{|\sum V_i|}$. Small perturbations remove degeneracies. Polygonal approximation of an arclength parametrization gives uniform convergence, convergence of derivatives in $L^1$ by interval averaging, and hence convergence of length and signed area.
+
+\head{Cap formula.} Let $\ell(y)$ be the length of the section $x\cdot n=y$, $C(y)$ the area above it and $d_0=\ell(0)$. The sections have even, concave length. For $a>0$ choose $y$ with $a=C(y)/\ell(y)^2$, and write $u=\ell(y)$. The ratio increases continuously from zero to infinity as the cut descends. For $y\ge0$ this follows by writing $C/\ell^2=\int_0^1 t[-y'(ut)]\dd t$ on the upper inverse branch, where $-y'$ is increasing. Near the top $C/\ell^2=O(\ell)$ by positive curvature. For $y<0$ the numerator increases and the denominator decreases. The scaled upper arc traversed counterclockwise has the required data and
+\[
+ F_\theta(a)=2au+y .
+\]
+Indeed $\det(x,\dd x)$ on the arc gives its cost and the closing chord contributes $-yu$ before scaling. Close any rival by the complementary scaled Wulff arc. The resulting signed area is $A/u^2$ and the closed-curve bound gives optimality. At $a=0$ the straight chord gives $F_\theta(0)=h_W(n)$.
+
+\head{One common range of lengths.} For $0<u<d_0$ use the upper height $y(u)>0$ and define $B_\theta(u)=C(y(u))+uy(u)$. Extend it by $A/2$ for $u\ge d_0$. With $s=\sqrt{A/(2a)}$ we have
+\begin{equation}
+ F_\theta(a)=\max\left\{
+ \sup_{0<u\le s}\Big(au+\frac{B_\theta(u)}u\Big),\
+ \inf_{u\ge s}\Big(au+\frac{A-B_\theta(u)}u\Big)\right\}.
+\end{equation}
+Before $d_0$ the two derivatives are $a-C/u^2$ and $a-(A-C)/u^2$, since $B_\theta'=y$. If $s\ge d_0$ the first expression peaks at the upper cap, and the second has minimum $\sqrt{2Aa}$ at $s$. The first also takes this value at $s$. If $s<d_0$ the first increases to at most $\sqrt{2Aa}$. The second is at least that value and has its minimum at the lower cap, whose width satisfies $u^2=(A-C)/a\ge s^2$. Beyond $d_0$ the common expression $au+A/(2u)$ increases for $u>s$.
+
+\parttitle{rotate}{Rotation at fixed section length}
+
+\noindent We show that $H(\theta)=B_\theta(u)/u$ changes by at most $D(\beta)$ under a rotation by $\beta$, uniformly in $u>0$. This passes through the supremum, infimum and maximum in (2) since their ranges depend only on $A,a$. The limit $u\downarrow0$ also covers $a=0$.
+
+\head{First variation.} Where $u<d_0$, the endpoints are $y n+(x\pm u/2)e$. Rotating the cutting normal at fixed height gives the area derivative $\int_{x-u/2}^{x+u/2} t\dd t=ux$, by the normal speed of the line. The height terms in $C+uy$ cancel since $C_y=-u$. Thus
+\[
+ H'(\theta)=x .
+\]
+At a transition to the constant branch $u\ge d_0$, $y\to0$ and $x\to0$ by central symmetry. The function is continuous with derivative zero on the constant set. For example, compare with the nearest endpoint of each complementary interval and use the mean value theorem there.
+
+\head{Long sections, $u\ge1/2$.} Write $l=u/2$. The body contains the regular hexagon on a unit orbit, hence the disc of radius $b$. For $y\ge b$, $|x|+l\le\sqrt{1-y^2}\le1/2$. For $0\le y<b$, containment of the inner section and inclusion in the unit disc give
+\[
+ |x|\le l-\sqrt{b^2-y^2},\qquad |x|\le\sqrt{1-y^2}-l .
+\]
+Adding yields $2|x|\le\sqrt{1-y^2}-\sqrt{b^2-y^2}\le1/2$. In both cases $|H'|\le1/4$. Concavity of $D$, $D(0)=0$ and $1-b>\pi/24$ give $\beta/4\le D(\beta)$.
+
+\head{Short sections, $u<1/2$.} Here $y\ge\sqrt{b^2-u^2/4}>\sqrt{11}/4$. Both endpoints lie on the upper graph in coordinates $(e,n)$. Indeed a supporting unit normal with nonpositive $n$-component would give support at most $\sqrt{1-y^2}<b$. The same holds throughout the cap. The average height of the upper graph between the endpoints is $H$. By convexity its average point $Hn+xe$ belongs to $W$, so $H^2+x^2\le1$.
+
+Write $p>0>q$ for the graph slopes at the left and right endpoint. Differentiating the endpoints at fixed $u$ gives their common horizontal velocity $x'+y$ in the fixed frame and vertical velocities $y'-x\pm u/2$. Tangency gives $(p-q)(x'+y)=u$. Hence $H''+H=H-y+u/(p-q)\ge0$. Integration against the sine kernel gives for $|t|\le\pi$
+\[
+ H(\theta+t)\ge H(\theta)\cos t+x\sin t .
+\]
+Set $K=H(\theta+\beta)$ and take coordinates $(v,w)$ of $Hn+xe$ along the new normal and the perpendicular pointing back towards the old normal. The old value is $H=v\cos\beta+w\sin\beta$. Using both $t=\beta$ and $t=\beta-\pi/3$ gives
+\[
+ v\le K,\quad v/2+bw\le K,\quad bv+w/2\le1 .
+\]
+The second uses periodicity, the third the unit disc. Put $s=\sin\beta$, $D=D(\beta)$. Then
+\[
+ b(H-K)=bD(bv+w/2)+(b-s+D/2)(v-K)+(s-D/2)(v/2+bw-K).
+\]
+All multipliers are nonnegative since $0\le D=b(\cos\beta-1)+s/2\le s/2$ and $s\le1/2$. Thus $H-K\le D$. Reflect the frame and use the two increments $-\beta,\pi/3-\beta$ for the reverse bound.
+
+\parttitle{cuts}{Removing cuts and passing to BV}
+
+\noindent Restoring the scale $M$, the rotation bound proves the following replacement rule. For any rectifiable arc between distinct points $p,q$ of cost $E_i$ in phase $i$, there is an arc with the same endpoints and signed area of cost in phase $j$ at most
+\[
+ E_i+M D(\beta_{ij})|q-p|.
+\]
+Scale the displacement to one, use (2) with the absolute signed area divided by $|q-p|^2$ and reverse and centrally reflect if necessary. A replacement keeps the line integral $\tfrac12\int\det(x,\dd x)$, since the closing chord is fixed.
+
+\head{A polygonal disc with disjoint cuts.} Suppose the interior interfaces are disjoint simple polygonal paths between distinct boundary points, with no other contacts. The complementary pieces form a tree under adjacency across cuts, since each cut separates a disc into two discs. Remove a leaf. The portion of the outer walk between its two cut endpoints on the leaf side has one label. Replace this arc with the neighbouring label using the rule above. The cost increase is at most the charge on the cut since its length dominates the endpoint distance.
+
+Continue in the original combinatorial order, keeping all surviving cut endpoints fixed. The walk may now cross itself. Subsequent choices use the cyclic order of marked points on the parametrized walk, so no topological claim about its new image is needed. Each step preserves total signed area. At the end the single-phase closed-curve bound gives (1). This step permits any number of labels with the respective $D(\beta_{ij})$ charges.
+
+\head{Two labels in a polygonal solid.} First remove small disjoint squares about boundary vertices, transverse to the edges and avoiding corner contacts. This separates point contacts at cost $O(\varepsilon)$ and area change $O(\varepsilon^2)$ for a fixed mesh and side $\varepsilon$. Fill each hole by one label. One may overwrite islands inside the hole as well. The removed exterior costs at least $bM$ per unit length and the new interface at most $(1-b)M$. This leaves a finite union of polygonal discs. Sum their inequalities using $\sum\sqrt{V_k}\ge\sqrt{\sum V_k}$.
+
+Inside a disc, an interior vertex has evenly many colour changes on a small circle. Reconnect consecutive ends in pairs inside disjoint small neighbourhoods by noncrossing polygonal paths. The intervening sectors alternate, so the uncut central region has a consistent label. At boundary vertices the square cuts already give separated ends. The cost changes by $O(\varepsilon)$ for the fixed partition. Erase closed interface loops by filling their interiors from outside. Only disjoint cuts remain. Apply the preceding argument and send the modifications to zero.
+
+\head{Limits.} Smooth the support function by circular convolution and add a vanishing positive constant. This preserves sixfold symmetry, gives positive curvature radius and converges uniformly, with $M$ and $A$ converging. Apply (1) first to each fixed polygonal field. For a finite-valued BV field use \href{https://arxiv.org/abs/2105.14530}{Braides, Conti and Garroni, Theorem 2.1 and Corollary 2.4} on a square with a vacuum collar. Our three-phase density is continuous in the normal and symmetric under reversal with exchange of traces. A regular square cut in the collar has vanishing added length by averaging. For unbounded support first truncate on circles of vanishing occupied trace length by finite area. These limits yield (1). Three solid labels can meet in a trivalent junction. The next two pages handle this obstruction.
+\parttitle{three}{Three solid orientations and a close pair}
+
+\noindent\textbf{Claim.} For every integrable BV field taking values in the vacuum and at most three solid labels, including partitions with arbitrarily many junctions,
+\begin{equation}
+       2\sqrt{A|\Omega|}\le P_W+\tfrac{M}{12}T .
+\end{equation}
+The universal constant is sharp by page 1. The two parts of the proof use different comparisons. A nearby pair permits us to replace one kind of interface by two disjoint ones. For well separated labels we use the equal-area front argument of the main manuscript, with a stronger scalar estimate.
+
+\head{A sufficient tree condition.} Write $r_{ij}\in[0,\pi]$ for the angle between \emph{labels}, six times the physical misorientation. In units of $M/12$ set
+\[
+ j(t)=2\sin(t/2),\qquad f(t)=12\big[\cos((\pi-t)/6)-b\big].
+\]
+Consider any finite set of labels forming the vertices of a tree. Give each tree edge $ij$ length $f(r_{ij})$. If every tree path from $i$ to $j$ has total length at most $j(r_{ij})$, then (3) holds for this label set. Extra solid labels may be used in the tree, with the path bound imposed on every pair used before subdivision.
+
+Indeed, take a polygonal partition. Separate boundary contacts and fill holes as on page 4, using an original label and the charge $Mj(r_{ij})/12\le M/6$ on added interfaces. Work on one polygonal disc. Outside small vertex neighbourhoods, replace each interface by parallel layers following its tree path. The new total charge using $Mf/12$ on successive cuts is bounded by the old one up to a vanishing error. Around each interior vertex the sectors now trace a closed walk in the tree. Each nonempty closed walk has a backtrack. Join the two corresponding consecutive ends by a short polygonal arc, leaving the same label on either side of the deleted excursion in the cyclic list. Iterate in the remaining disc. This resolves every junction without crossings. At the exterior, terminate the layers at distinct nearby boundary points in their given order. These changes have vanishing cost at fixed mesh, taking layer widths smaller than the vertex neighbourhoods. Remove loops, then use the disjoint-cut argument of page 4. Finite-partition approximation gives the BV case.
+
+\head{The close pair.} Order the three circular gaps as $a\le t\le c$, so $a+t+c=2\pi$. If $a\le\pi/12$, use the tree with edges across gaps $a,t$. Both are at most $\pi$. Direct edges satisfy $f\le j$ by page 1. For the missing edge we need
+\[
+ f(a)+f(t)\le 2\sin(s/2),\qquad s=a+t\le\pi+a/2 .
+\]
+Since $f(0)=0$, $f'(0)=1$ and $f''\le-b/3<-2/7$, we have $f(u)\le u-u^2/7$. For $s\le12/7$ use $a^2+t^2\ge s^2/2\ge7s^3/24$. For $12/7\le s\le5/2$ use $a<4/15$ and
+\[
+ (a^2+t^2)/s^2\ge 1-8/(15s)\ge 7s/24 ,
+\]
+where the last gap is concave in $s$ and positive at both ends. Thus $s-s^3/24\le2\sin(s/2)$ suffices. For $5/2\le s\le\pi+\pi/24$ use $|\pi/2-s/2|<1/3$, so $2\sin(s/2)\ge 2-1/9>4/15+12(1-b)\ge f(a)+f(t)$.
+
+\parttitle{separate}{Separated labels and the cost of mixing}
+
+\noindent\textbf{Separated labels.} This part works for any number of labels with $r_{ij}\ge\pi/12$ for distinct pairs. In the notation of Sections 6--7 of the main manuscript put $x=r_{ij}/(2\pi)$ and $e=\pi/3-b$. We have $1/24\le x\le1/2$. Both estimates in (23) hold with $G_{ij}=Mj(r_{ij})/12$. For the second use $\pi/(6\sqrt3)<1/3$ and $\sin(\pi x)\ge2x$. For the first the radial and angular estimates through (24) give, at equal area parameter,
+\[
+ \frac{|T_i-T_j|^2}{M^2}\le x^2(d(x)^2+e^2),\qquad
+ d(x)=1/2-3x/8-x^2/6 .
+\]
+Use $\sin(\pi x)\ge\pi x g(x)$ with $g=1-5x^2/3$ up to $1/5$ by the cubic sine bound, then $g=1-(x+x^2)/2$ by Section 6.1. Since $e<0.182$, it suffices to check positivity of $(157g/300)^2-d^2-(91/500)^2$. Here are lower bounds on its five degree-four Bernstein coefficients, in units of $10^{-6}$.
+\[
+\begin{array}{c|rrrrr}
+[1/24,1/5]&4832&16733&24894&29315&30451\\
+{[1/5,1/2]}&3964&6372&6344&4179&508
+\end{array}
+\]
+For an interval $[l,h]$, substitute $x=l+(h-l)v$ and sum the resulting power coefficients $a_j$ with weights $\binom{i}{j}/\binom{4}{j}$ for $j\le i$. This gives the first estimate of (23).
+
+Use the proof of Lemma 8 with these bounds. The crossing charges in (29)--(30) and the exceptional-edge inequalities in Lemma 9b require only (23), $G_{ii}=0$ and $G_{ij}<m$, with $m$ the inradius. Hole filling can use an existing label. The winding and integration argument therefore proves (3) for polygons. Pass to the limit as on page 4, keeping the label set fixed. This completes the three-label proof. For four or more labels with a close pair, the tree test need not apply. This argument does not settle the unrestricted threshold in Appendix G.1.
+
+\head{An application to the particle problem.} Assume the atomic and limiting results of the main manuscript. For at most three limiting solid labels, the net coefficient of $T$ in (34) is at least $1/6-M/12>2821/60000$. For two labels, let $p,1-p$ be their fractions and $L$ their interface length. Put $J=2\sin(3\beta)$, $D=D(\beta)$ and $\sigma=2\sqrt{bA}$. The compression in Appendix G.3 gives a limiting field of area $b$ and a normalized gap $d_*\ge P_W+JL/6-\sigma$. By (1) and the separate Wulff bounds on the two sets,
+\[
+ d_*\ge (J/6-MD)L,\qquad
+ d_*\ge \sigma(\sqrt p+\sqrt{1-p}-1)-(2M-J/6)L .
+\]
+For the second inequality, the two new walls cost at most $2M$ per unit length. Combining with weights $(2M-J/6)$ and $(J/6-MD)$ gives, for distinct labels,
+\[
+ \mathcal I\ge\frac{J/6-MD}{2M-MD}\,\sigma(\sqrt p+\sqrt{1-p}-1).
+\]
+Here $2M>J/6$ by Appendix H and the cell limit. At $\beta=\pi/6$, using $M<7179/5000$ and $b>0.866$ gives a factor greater than $21/400$, compared with $5/161$ in (G9). This bounds a macroscopic energy gap. It does not identify the microscopic grain-boundary tension.
+\review
+\end{document}

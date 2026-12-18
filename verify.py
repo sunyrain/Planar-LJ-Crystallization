@@ -25,6 +25,10 @@ def check_files():
                  "research/Flux-Budget.pdf",
                  "research/Flux-Budget.tex",
                  "research/flux_minima.json",
+                 "research/Two-Orientations.pdf",
+                 "research/Two-Orientations.tex",
+                 "research/check_arcs.py",
+                 "research/TwoOrientations.lean",
                  "research/README.md",
                  "research/replay_flux.py",
                  "experiments/requirements.txt",
@@ -52,11 +56,14 @@ def main():
         subprocess.run([*python, "calculations/reproduce.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_flux.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/replay_flux.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/check_arcs.py"], cwd=ROOT, check=True)
     if args.experiments:
         subprocess.run([*python, "experiments/replay.py"], cwd=ROOT, check=True)
     if args.lean:
         subprocess.run(["lake", "env", *python, "verify.py"], cwd=ROOT / "lean", check=True)
         subprocess.run([*python, "replay.py"], cwd=ROOT / "lean/RealProofs", check=True)
+        subprocess.run(["lake", "env", "lean", "-DwarningAsError=true",
+                        "../research/TwoOrientations.lean"], cwd=ROOT / "lean", check=True)
 
 
 if __name__ == "__main__":

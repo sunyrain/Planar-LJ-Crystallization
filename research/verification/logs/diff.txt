@@ -1,0 +1,46 @@
+clusters 210 rows
+  initial                        outside tolerance     0  max abs diff 2.273736754e-12
+  energy                         outside tolerance     9  max abs diff 36.86193222
+  excess                         outside tolerance     9  max abs diff 1.850047345
+  global6                        outside tolerance    87  max abs diff 0.3193937103
+  local6                         outside tolerance    70  max abs diff 0.03227670144
+  global6_short                  outside tolerance    87  max abs diff 0.3193937103
+  global6_long                   outside tolerance    87  max abs diff 0.3193937103
+  min_distance                   outside tolerance   159  max abs diff 0.03528419031
+  max_force                      outside tolerance   196  max abs diff 5.497013654e-05
+  iterations                     outside tolerance   153  max abs diff 213
+  success                        outside tolerance     0  max abs diff 0
+  gap                            outside tolerance     9  max abs diff 1.850047345
+positions 31575 rows
+  x                              outside tolerance 25977  max abs diff 3.645899315
+  y                              outside tolerance 25828  max abs diff 2.148358682
+  psi_real                       outside tolerance 19017  max abs diff 1.973902728
+  psi_imag                       outside tolerance 29222  max abs diff 1.88847307
+summary 14 rows
+  changed start labels [('37', 'rough_a', 'hex'), ('50', 'jitter_b', 'rough_a'), ('91', 'jitter_b', 'hex'), ('150', 'rough_b', 'rough_a'), ('331', 'jitter_a', 'hex')]
+  best_energy                    outside tolerance     0  max abs diff 7.548806025e-11
+  best_excess                    outside tolerance     0  max abs diff 3.78808096e-12
+  best_global                    outside tolerance     0  max abs diff 3.343634258e-10
+  best_local                     outside tolerance     0  max abs diff 1.514570691e-10
+  best_min_global_across_cutoffs outside tolerance     0  max abs diff 3.343634258e-10
+  tilt_energy                    outside tolerance     0  max abs diff 8.98126018e-11
+  tilt_global                    outside tolerance    12  max abs diff 5.631809172e-07
+  tilt_local                     outside tolerance     8  max abs diff 1.115566175e-07
+  gap                            outside tolerance     0  max abs diff 4.599876036e-12
+  gap_to_aligned                 outside tolerance     0  max abs diff 5.037303907e-12
+  centered_gap                   outside tolerance     0  max abs diff 1.073030553e-11
+  max_force                      outside tolerance    14  max abs diff 4.739950075e-05
+different energy 110 random_a -298.16000540722615 -305.86515692687556
+different energy 169 random_b -467.55941282216907 -471.6202452224818
+different energy 217 random_b -596.7336652030931 -597.5115038026897
+different energy 271 random_a -753.1182212093888 -757.8096608574831
+different energy 271 random_b -736.8325848896785 -736.4276302124255
+different energy 331 random_a -959.2998069014429 -950.8533966986655
+different energy 331 random_b -921.8190156380186 -922.2419650713875
+different energy 397 random_a -1120.5969833774418 -1136.1395538294835
+different energy 397 random_b -1149.6216204516622 -1112.7596882360326
+experiments maximum absolute discrepancies from its own positions {'energy': 1.0754774848464876e-10, 'max_force': 3.713708214645589e-14, 'global6': 2.1094237467877974e-15, 'local6': 3.3306690738754696e-16}
+experiments max energy difference between the two winning labels 1.887201506178826e-11
+planar maximum absolute discrepancies from its own positions {'energy': 6.480149750132114e-11, 'max_force': 4.105758430721779e-14, 'global6': 2.220446049250313e-15, 'local6': 4.440892098500626e-16}
+planar max energy difference between the two winning labels 6.957634468562901e-11
+Both coordinate tables are internally consistent. Strict cross-run replay differs.

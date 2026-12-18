@@ -1,4 +1,26 @@
-# A separate route to a positive orientation gap
+# Research notes
+
+[中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
+
+## Two and three orientations in a sixfold crystal
+
+[18 December 2026 draft](Two-Orientations.pdf) · [TeX](Two-Orientations.tex) · [Exact checks](check_arcs.py) · [Lean](TwoOrientations.lean)
+
+For a sixfold body of circumradius $M$ and two solid orientations separated by $\beta\in[0,\pi/6]$ modulo $\pi/3$, the proposed sharp universal charge per interface length is
+
+$$
+M\left(\cos(\pi/6-\beta)-\sqrt3/2\right)\le M|z_1-z_2|/12 .
+$$
+
+The proof compares open curves at fixed signed area. For short sections, both neighbouring projections at angle difference $\pi/3$ enter the estimate. On a disc one can remove disjoint cuts in the order of leaves of the adjacency tree. For two labels, resolving even-valent vertices and passing to BV yields the result with vacuum allowed. The regular hexagon test removes a corner and assigns a thin strip to the second orientation.
+
+For three labels the new draft also proves a proposed bound of $MT/12$ on the total saving. If any pair of physical orientations is within $2.5^\circ$, insert layers of a third label along one type of interface to resolve all junctions. For labels spaced by at least $2.5^\circ$, the moving-front argument of the manuscript applies with sharpened sector estimates. This last case and a separate tree criterion allow more than three labels. In the two-label application, assuming the original atomic estimates, the mixture factor at $30^\circ$ improves from $5/161$ to more than $21/400$.
+
+The check uses exact section clipping in coordinates $(x,\sqrt3 y)$ for rational $x,y$. It tests 9,248 cap comparisons, 2,176 rotations and four sharp support examples. It checks all ten Bernstein coefficients for the separated angles, the scalar layer bounds and the mixture factor. The Lean lemmas cover the charge inequalities, section algebra and scalar bounds. The arc replacement, junction resolution and BV step are not formalized. The unrestricted sharp constant remains open.
+
+From the repository root run `python -B research/check_arcs.py`. From `lean/` with the pinned Mathlib cache run `lake env lean -DwarningAsError=true ../research/TwoOrientations.lean`. These lemmas have their own axiom reports and are counted separately from the archived Lean modules. OpenAI Codex assisted with this draft and its checks. Independent review is pending.
+
+## A separate route to a positive orientation gap
 
 [Four-page review draft](Flux-Budget.pdf) · [TeX](Flux-Budget.tex) · [Exact coefficient record](flux_minima.json) · [Lean](../lean/WindowAudit/AlternativeFlux.lean)
 
@@ -86,4 +108,4 @@ Run `python research/replay_flux.py` using only the Python standard library. It 
 
 Run `python research/check_flux.py` with Python 3.10+ and SymPy. It independently checks all 11 arrays against the same digests. The implementation composes rational polynomials and changes basis one axis at a time with integer arithmetic. Its checks cover coefficient signs, scalar comparisons and the final margin. The geometric reduction and the Fourier argument above require separate review. This route avoids 11,723 adaptive boxes for the qualitative result while retaining finite exact checks.
 
-The proposed sharp $1/12$ for the unit hexagon in Appendix G.1 concerns a different question. Review signed-area arc replacement and two-label BV approximation separately. The leaf-removal argument uses nonbranching cuts on a disc and does not cover general branching partitions.
+The two-orientation result above addresses the separate sharp-constant question in Appendix G.1.

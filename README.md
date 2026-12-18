@@ -5,7 +5,7 @@ Department of Chemical Engineering, Tsinghua University · 15 December 2026 · C
 
 [Paper · 87 pages](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Verification guide](supplement/README.md) · [Zenodo series](https://doi.org/10.5281/zenodo.25234850)
 
-[Research note](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md)
+[Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
 [Appendix H](source/main.tex#L3360-L3406) gives $M<1.4358$. Under the hypotheses of (35), the saving at the surface is at most $35T/288$, leaving an energy gap of at least $13T/288$ in units of $\sqrt N$. The diagram uses blocks of $T/24$ for scale.
 
@@ -153,7 +153,11 @@ For a tolerance $0<\eta\le1$, dividing the right side by $\eta^2$ bounds the num
 
 The [alternative triangle argument](research/Flux-Budget.pdf) checks a smaller positive orientation gap by two exact reconstructions of 14,610 Bernstein coefficients. It retains the geometric hypotheses of the main paper. Formula (34) still uses the stronger margin $13/288$. The [free-cluster experiments](experiments/README.md) describe local minimization and its limits.
 
-The [research note](research/README.md) is a separate draft for review. The full verification command below includes its finite checks.
+The [new research draft](research/Two-Orientations.pdf) proposes the sharp universal factor $1/12$ for at most three solid orientations, including junctions. For two labels it also gives the optimal charge at each angle. At a mismatch of 30° the resulting mixture factor is greater than $21/400$ under the manuscript’s particle estimates. The unrestricted threshold remains open.
+
+The [experiment replay](research/verification/README.md#cluster-replay-discrepancy) found nine random starts with different final energies. The lowest candidate energies agreed at all 14 sizes. The finite proof certificates were reproduced separately.
+
+The [research notes](research/README.md) are separate drafts for review. Run `python verify.py --full` for the finite checks and `python verify.py --lean` for the Lean checks, including the supplementary lemmas.
 
 ## Reproduce the finite calculations
 
