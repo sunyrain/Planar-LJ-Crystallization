@@ -1,0 +1,109 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Reworked from research/Two-Orientations.tex, 18 December snapshot.
+% Source SHA-256 fb6644fbf00d4faf7ee15a811984f9ec52aaeb7a5ed65c3c3ce1f18df6c6b270.
+\section{The optimal charge for two orientations}\label{sec:two}
+\begingroup
+\def\dd{\,\mathrm{d}}
+Let $W_i=R_{\alpha_i}W$ for a convex body $W$ invariant under rotation about zero by $\pi/3$, with area $A$ and circumradius $M$. Write $h_i$ for their supports, $z_i=e^{6\mathrm i\alpha_i}$ for their labels, $\beta\in[0,\pi/6]$ for the reduced angle, $J=2\sin(3\beta)$ and $D(\beta)=\cos(\pi/6-\beta)-b$ with $b=\sqrt3/2$.
+
+For a unit normal $n$ and $0\le c\le A/2$, let $y_i(n,c)$ be the height of the line cutting area $c$ from the top of $W_i$. Use the support value at zero and height zero at half area. The heights are jointly continuous by strict decrease of cap area between the supporting lines, including the endpoint convention by compactness. Write $g_i(v)=|W_i\cap(W_i+v)|$.
+
+\claim{Theorem J.1.} For an integrable BV field with labels $0,z_1,z_2$, use the solid $\Omega$ and exterior cost $P_W$ of Section~G.1. Let $L$ be the common interface length, zero for coincident labels. The \emph{least} nonnegative charge $d_{12}$ per unit length for these two fixed rotations satisfies
+\eqn{J1}{
+ 2\sqrt{A|\Omega|}\le P_W+d_{12}L
+ \le P_W+M D(\beta)L\le P_W+\tfrac M{12}T,\qquad T=JL .
+}
+It has two equivalent formulas,
+\eqn{J2}{
+ \boxed{\displaystyle
+ d_{12}=\max_{n,c}|y_1(n,c)-y_2(n,c)|
+        =\sup_{v\ne0}\frac{|g_1(v)-g_2(v)|}{2|v|}.}
+}
+Thus the coefficient vanishes precisely when the rotated bodies coincide. For $\beta>0$ $d_{12}=MD(\beta)$ precisely for regular hexagons.
+
+\subsection{Equal areas and translated copies}
+
+\pf Denote the height maximum in \eqref{eq:J2} by $d$. Fix $n$, put $e=\mathsf Jn$, and for either body write $C(y)$ for cap area and $\ell(y)$ for section length at height $y\ge0$. By symmetry and convexity $\ell$ is nonincreasing, since it is even and concave on the height interval. For $u>0$,
+\[
+ B(u)=\tfrac12(A-g(ue))=\int_0^\infty\min(u,\ell(t))\,dt
+      =\min_{0\le c\le A/2}\{c+u y(n,c)\}.
+\]
+The first equality of expressions follows by overlapping two intervals on every line. The minimum splits the integral where $\ell$ crosses $u$, allowing either endpoint and setting $\ell=0$ above the support. Conversely
+\[
+ y(n,c)=\sup_{u>0}(B(u)-c)/u .
+\]
+For an interior cap take $u=\ell(y)$, and at the endpoints use $u\downarrow0$ or $u\to\infty$. Taking differences in the two variational identities gives both directions of the second equality in \eqref{eq:J2}.
+
+\paragraph{Necessity of the charge.}
+Suppose $d>0$ and interchange the labels if needed to choose a maximizing normal and cap area with $y_1-y_2=d$. If $0<c<A/2$, then $\partial_c y_i=-1/\ell_i(y_i)$ by continuity of interior section lengths. At a maximum the two chords therefore have the same length $u$. In $W_1$ replace its cap by the translated cap of $W_2$, identifying the chords. The interiors are on opposite sides of the common base for the retained piece and the inserted cap. Total area stays $A$. Each original cap arc costs $2c+uy_i$ in its own anisotropy, by integrating $x\cdot\nu$ and including the closing chord. Translation does not change this cost. Thus the saving is exactly $du$ on an interface of length $u$.
+
+If $c=0$, truncate $W_1$ at $y=h_1(n)-\epsilon>0$. The removed cap has width $u=\ell_1(y)>0$ at its base and area at most $\epsilon u$. Give a strip immediately inside the new facet label 2. As strip thickness tends to zero at fixed $\epsilon$, its inner interface tends in length to $u$ and the remaining old boundary within the strip has length tending to zero, by finiteness of arclength and the two endpoints of the chord. The old arc cost at least $yu$ and the new facet costs $h_2(n)u$. The area benchmark decreases by at most $2\epsilon u$. Divide by $u$ and send $\epsilon$ to zero. This proves necessity also for a supporting line. The case $c=A/2$ has zero difference.
+
+\subsection{Rotation and the cost of an open curve}
+
+First assume smooth positive curvature. Write $n=(\cos\theta,\sin\theta)$, $e=\mathsf Jn$. Fix $0<c<A/2$ and put $Y(\theta)=y(n,c)$. In coordinates along $n,e$, the endpoints are $(Y,x_\pm)$, with $x_\pm=x\pm u/2$ and $u>0$.
+
+\paragraph{A support function at every area.}
+Differentiating the area at fixed height gives $\int_{x_-}^{x_+}t\,dt=ux$ by the normal speed of the line. Since $C_y=-u$, we have $Y'=x$. In the fixed plane the normal velocities of the endpoints are $Y'-x_\pm=\mp u/2$. If $x_\pm(t)$ describe the endpoints at variable height $t$ in the frame held fixed at this angle, their tangential velocities are $(\mp u/2)\partial_t x_\pm$. Averaging the tangential velocities and differentiating the midpoint gives
+\[
+ Y+Y''=-\tfrac u4\ell'(Y)\ge0.
+\]
+Consequently $Y$ is the support function of the convex hull of the chord midpoints $Yn+Y'e$. Indeed the difference $Y(\theta+s)-Y(\theta)\cos s-Y'(\theta)\sin s$ equals the integral of $(Y+Y'')(\theta+r)\sin(s-r)$ from $0$ to $s$, nonnegative for $|s|\le\pi$. Each midpoint belongs to $W$, and this hull has the same sixfold symmetry.
+
+For general $W$, smooth its support by circular convolution and add a vanishing disc. This preserves the symmetry and gives positive curvature radius. At fixed area fraction, convergence of the heights is uniform in direction. To see this, pass to convergent subsequences of normals, fractions and heights. Areas of the corresponding half-plane intersections converge by dominated convergence off their null boundaries. The limiting height lies between zero and the limiting support, so uniqueness also holds for fractions zero and one half. The support inequalities persist in the limit. For positive cap area the supporting points so obtained are still chord midpoints by convergence of the two endpoints at interior heights. Hence their norms are strictly below $M$.
+
+\paragraph{The sharp rotation bound.}
+A sixfold orbit of a point of length $R$ has support $R\cos\alpha$, where $\alpha\in[0,\pi/6]$ is the distance in angle to the nearest copy. Two normals separated by $\beta$ change $\alpha$ by at most $\beta$. Since sine is increasing on this interval, the largest possible support change is
+\[
+ R\int_{\pi/6-\beta}^{\pi/6}\sin t\,dt=R D(\beta).
+\]
+Take the supremum over orbits of the midpoint hull, using $W$ itself for $c=0$. Equality at positive angle requires a maximizing orbit with $R=M$, hence $c=0$, and the smaller support equal to $bM$. The six supporting lines and the six orbit points force a regular hexagon. Conversely start at a facet normal of the regular hexagon and rotate towards a vertex. Finally
+\[
+ J/12-D=\tfrac23(a-b)^2(a+2b),\qquad a=\cos(\pi/6-\beta),
+\]
+and $D/J\to1/12$ as $\beta\downarrow0$.
+
+\paragraph{The open-curve comparison.}
+Return to smooth positive curvature. Prescribe displacement $e$ and signed area $a\ge0$ after closing by the reverse chord. Reversing the arc and reflecting through the chord midpoint allows either sign. Extend $y(n,c)$ to $[0,A]$ by $y(n,A-c)=-y(n,c)$. The least cost $\int h_W(-\mathsf J\dd x)$ is
+\[
+ F(a)=\max_{0\le c\le A}\{2\sqrt{ac}+y(n,c)\}.
+\]
+Indeed take a cap of area $0<c<A$ and base length $u$, scaled by $1/u$. Close any rival arc by the complementary arc of the scaled body. Its added cost is $2(A-c)/u-y(n,c)$. The single-phase Wulff inequality and Cauchy--Schwarz give
+\[
+ \text{rival cost}+\frac{2(A-c)}u-y(n,c)
+ \ge 2\sqrt{A\big(a+(A-c)/u^2\big)}
+ \ge 2\sqrt{ac}+\frac{2(A-c)}u .
+\]
+The first inequality holds for self-intersecting walks by splitting polygonal perturbations into simple loops and summing square roots of absolute areas. In arclength parameters, polygonal approximation preserves both integrals in the limit by uniform convergence and $L^1$ convergence of the piecewise averaged velocities.
+
+For $a>0$ choose $c$ with $c/u^2=a$. The continuous ratio tends to zero at the top by positive curvature (width comparable to the square root of depth) and to infinity at the bottom. The scaled cap arc gives equality in both inequalities. For $a=0$ use the straight segment. The formula immediately yields $|F_1(a)-F_2(a)|\le d$.
+
+\subsection{Eliminating interfaces}
+
+For smooth bodies the comparison just proved replaces an arc of label $i$ from $p$ to $q$ by one of label $j$ with the same endpoints and signed area at extra cost at most $d|p-q|$, by scaling. With the endpoints fixed the line integral $\tfrac12\int\det(x,\dd x)$ is preserved as well.
+
+\paragraph{A polygonal disc with disjoint cuts.} Suppose the interior interfaces are disjoint simple polygonal paths between distinct boundary points, with no other contacts. The complementary pieces form a tree under adjacency across cuts, since each cut separates a disc into two discs. Remove a leaf. The portion of the outer walk between its two cut endpoints on the leaf side has one label. Replace this arc with the neighbouring label using the rule above. The cost increase is at most the charge on the cut since its length dominates the endpoint distance.
+
+Continue in the original combinatorial order, keeping all surviving cut endpoints fixed. The walk may now cross itself. Subsequent choices use the cyclic order of marked points on the parametrized walk, so their order is unchanged. Each step preserves total signed area. At the end the single-phase closed-curve bound gives \eqref{eq:J1}. This step permits any number of labels with the respective charges $d_{ij}$.
+
+\paragraph{Two labels in a polygonal solid.} First remove small disjoint squares about boundary vertices, transverse to the edges and avoiding corner contacts. This separates point contacts at cost $O(\varepsilon)$ and area change $O(\varepsilon^2)$ for a fixed mesh and side $\varepsilon$. Fill each hole by one label. Leave all solid islands unchanged and fill just the bounded vacuum components. The removed exterior costs at least $bM$ per unit length and the new interface at most $(1-b)M$. This leaves a finite union of polygonal discs. Sum their inequalities using $\sum\sqrt{V_k}\ge\sqrt{\sum V_k}$.
+
+Inside a disc, an interior vertex has evenly many colour changes on a small circle. Reconnect consecutive ends in pairs inside disjoint small neighbourhoods by noncrossing polygonal paths. The intervening sectors alternate, so the uncut central region has a consistent label. On each simple outer boundary truncate any vertex at which multiple interface ends meet by a small transverse polygonal arc inside the disc, replacing the boundary near the vertex. Such an arc can be taken on a small rotated square centred there. Each incident ray then has its own distinct endpoint. For sufficiently small side the local sector contains no other vertices. These truncations still give simple polygonal discs and change finitely many lengths by $O(\varepsilon)$. The cost changes by $O(\varepsilon)$ for the fixed partition. Erase closed interface loops by filling their interiors from outside. Only disjoint cuts remain. Apply the preceding argument and send the modifications to zero.
+
+\paragraph{Limits.} This proves the first inequality of \eqref{eq:J1} for polygonal partitions and smooth bodies. Pass to general bodies by the uniform convergence of heights above, then to finite-valued BV fields by the finite-partition approximation and truncation in Section~8.1, with constant interior cost $d$. This proves sufficiency. \qedm
+
+\paragraph{Why equal areas matter.}
+The support values alone can underestimate the exact charge. Let $W$ be the convex hull of the disc of radius $0.99$ and the six arcs of the unit circle of angular half-width $\pi/12$ centred at multiples of $\pi/3$. Compare it with its $30^\circ$ rotation. The largest support difference is $0.01$, attained in direction $(1,0)$ since $\cos(\pi/12)<0.99$. Near this normal the two boundaries are circular with radii $1$ and $0.99$. At the same small positive depth $s$ a circular cap of radius $R$ has area $\int_0^s2\sqrt{2Rt-t^2}\,dt$, strictly increasing in $R$. At equal small area the larger circle therefore loses less height, giving $d_{12}>0.01$.
+
+\subsection{Consequence at the atomic energy scale}
+\claim{Corollary J.2.}
+Under the hypotheses of \eqref{eq:35}, if the limiting solid uses only two labels at angle $\beta$ and they have common interface length $L$, then
+\eqn{J3}{
+ \liminf_{N\to\infty}\frac{E(X_N)-F_N}{\sqrt N}
+ \ \ge\ \left(\frac{\sin(3\beta)}3-MD(\beta)\right)L
+ \ \ge\ \frac{2-M}{12}T .
+}
+For $\beta=\pi/6$ the coefficient of $L$ in the first bound is greater than $0.1409726$.
+
+\pf Combine the first line of \eqref{eq:34} after the separation procedure with \eqref{eq:J1} at area $b$, subtract $\sigma$ and use $T=2\sin(3\beta)L$. For the numerical bound substitute $M<7179/5000$ and $b>866025403/10^9$, the latter by squaring. One may replace $MD(\beta)$ in the first bound by $d_{12}$ for the actual relaxed body, also in \eqref{eq:C5}. The sharpness in Theorem~J.1 concerns the class of convex bodies in that theorem. No sharpness of the atomistic lower bound or restriction to sharp-cornered relaxed bodies is implied. \qedm
+\endgroup

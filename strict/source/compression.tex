@@ -1,0 +1,147 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\clearpage
+\section{Repulsive comparison and the fixed-density limit}\label{sec:compressed}
+This appendix closes the repulsive comparison in Section~G.5 by a second interpolation calculation. It uses the construction and estimates of Appendix~A with a different target. We then determine the energy in expanding windows and the full leading-order cost of a prescribed macroscopic density. Only the finite bulk inequality $\Delta\ge0$ is needed from the ground-state argument for the window results.
+
+\subsection{A minorant for the pure inverse twelfth power}
+Use the covolume-one lattice $\Gamma=\Lambda/\sqrt b$, $s=b|x|^2$ and the Fourier convention of Appendix~A.
+
+\claim{Lemma I.1.}
+There is a continuous real radial function $K$ with integrable nonnegative Fourier transform, satisfying
+\[
+ K(x)\le\frac{(b|x|^2)^{-6}}{12Z_{12}}\quad(x\ne0),\qquad
+ K(0)=\frac5{12},\qquad \widehat K(0)=\frac12 .
+\]
+It is $O((1+|x|)^{-12})$ and agrees with the majorant on $\Gamma\setminus\{0\}$.
+
+\pf In A.1 take $U(s)=s^{-6}/(12Z_{12})$, keep $a=\pi^6/(1440b^6Z_{12})$ and put $c=0$ in both Laplace densities. Thus $p_+=au^5$ and $p_-=au^{-6}$. Use the same finite and infinite node sets, $\sigma,\tau$, columns, signs and jet coordinates as in A.2--A.4. Set
+\[
+ D=0,\qquad c_*=0.234,\qquad \gamma=0.002.
+\]
+Impose $R(n)=R'(n)=T(n)=T'(n)=0$ at every positive node of $\mathcal N$. The two finite right-hand sides now have targets $G_+$ and $-G_-$ respectively, subtracting the transformed fixed columns of the opposite side. The two inverses, transformed-column bounds and repeated-column estimates are unchanged. Since the negative monomial was removed, the bound on the absolute tail target is still valid.
+
+The following strict bounds are checked by two programs. The first, \texttt{checks/riesz.py}, uses the frequency grid. The second, \texttt{checks/riesz\_audit.py}, uses Laurent polynomials. The last two estimates are for the true solution relative to the finite solution with tails set to zero.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Upper bound\\
+\midrule
+Larger fast coefficient sum, including $C_0$ & $1$\\
+Tail target in the coefficient norm & $1.1\cdot10^{-28}$\\
+Contraction coefficient & $1.9\cdot10^{-6}$\\
+Tail norm & $5.9\cdot10^{-10}$\\
+Change of fast coefficients & $4.5\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For clarity, the residual at zero tail is bounded by $(C+A_1)+0.002C_p+r$ in the notation of A.4. With the caps there, division by $1-1.9\cdot10^{-6}$ gives the asserted tail bound. Multiplication by $20.05\cdot376$ gives the fast bound. The fixed point therefore exists and the derivative-error formulas in A.5 apply verbatim.
+
+Now $K=G_0+U_1+\widehat U_2$ in spatial notation. The first term is continuous and decays as $O(|x|^{-12})$ by the integral at zero. All remaining terms are Schwartz. Its Fourier transform $T$ is integrable by the explicit formula. Differentiate Poisson summation for $K(tx)$ at $t=1$. This is legitimate under the Laplace integral as in A.2. The direct derivative is $-12\sum_{p\in\Gamma\setminus\{0\}}U(b|p|^2)=-1$. On the other side the derivative is $-2T(0)$. Undifferentiated summation gives $K(0)+1/12=T(0)$, as required.
+
+For the sign verification let $J=e^{\pi\sigma s}R$ or $e^{\pi\sigma s}T$. At the Fourier origin, on $0\le s\le10^{-3}$ the weighted Laplace part is decreasing by its positive density supported on $u\ge1$. Evaluate it at the right endpoint. For every remaining finite term $d e^{zs}$ use its real part at $m=1/2000$ less $m|dz|$, since $\operatorname{Re}z\le0$. Subtract $E_0(0)$. The sum exceeds $0.4$.
+
+On the Fourier side begin at $10^{-3}$ and on the direct side at $1/2$. From each start up to $14.5$ the nodes are $1,3,4,7,9,12,13$. On their closed $1/16$-neighbourhoods bound $J''$ strictly below by a positive number, and on all complementary intervals bound $J$ strictly below by a positive number. In the anchored estimate the node 1 is now allowed on both sides. The Taylor bounds of A.5 use $c=0$. There are 103 terminal intervals on the Fourier side and 98 on the direct side. Exact double zeros then suffice on all node neighbourhoods.
+
+Finally in $J=\gamma P+Y$ the two upper bounds on $|Y''|/2$ are each below $0.00115$ from $14.5$ and below $0.0000058$ from 23. These are strictly less than $0.002\cdot3$ and $0.002\cdot0.054$ respectively. The nearest-node sine bounds in A.5 finish the verification for larger arguments. The intervals and their order are checked with rational endpoints. The second implementation solves the full 40 equations together, reconstructs the spectral coefficients by Laurent multiplication and checks all signs at 384 bits for the partitions generated at 224 and 320 bits. No rounding tolerance is allowed for a sign test.
+
+This proves $T\ge0$ everywhere. Fourier inversion now gives $K(x)\le K(0)$. For $0<s\le1/2$ this suffices since $U(s)\ge64/(12Z_{12})>5/12$. It completes the proof of the direct sign on the one remaining interval. \qedm
+
+\subsection{Fixed density in a periodic cell}
+\claim{Theorem I.2.}
+In the notation of Section~G.5, with $\rho_*=(ba_*^2)^{-1}$, $K_*=-e_*$ and $t=(\rho/\rho_*)^3$, the physical periodic infimum per particle at density $\rho>0$ is
+\[
+ \Phi(\rho)=-K_*+K_* (t-1)_+^2,\qquad x_+=\max(x,0).
+\]
+For $\rho\ge\rho_*$ only the triangular lattice at the specified density, up to isometry and a change of cell, attains it. For $\rho<\rho_*$ it is unattained.
+
+\pf First take a periodic $Y$ of density $1/b$ in atomic units. Its rescaling $Y/\sqrt b$ has unit density, with a period lattice $L$ of covolume $n$ and representatives $z_1,\ldots,z_n$. Periodize $K$. The real-space series converges normally on compact sets by decay, and the Fourier coefficients are $\widehat K(\xi)/n$ on $L^*$. These coefficients are absolutely summable by the integral and Schwartz formulas. Consequently
+\[
+ \frac1n\sum_{i,j=1}^n\sum_{p\in L} K(z_i-z_j+p)
+ =\frac1{n^2}\sum_{\xi\in L^*}\widehat K(\xi)
+   \left|\sum_{j=1}^n e^{2\pi\mathrm i\xi\cdot z_j}\right|^2
+ \ge \frac12.
+\]
+Remove the diagonal $5/12$ and use the pointwise upper bound in Lemma~I.1. Multiplication by $6\alpha_0^2 Z_{12}$ yields $R_{12}(Y)\ge\alpha_0^2 Z_{12}/2=K_*$. The scaling identity, the equality case for $e(Y)$ and the dilute construction in Section~G.5 now prove all assertions. \qedm
+
+
+\subsection{Expanding windows with a boundary error}
+Use physical positions in this and the next subsection. Let $D\subset\R^2$ be a nonempty bounded Lipschitz open set and $D_L=L\overline D$. Write $E_{\rm ph}$ for the sum with potential $v$, $m_D(L,n)$ for its minimum in $D_L$ at fixed particle number, and $\rho=n/(L^2|D|)$. Constants can depend on $D$ and a fixed compact interval of densities inside $(0,\infty)$.
+
+\claim{Theorem I.3.}
+Uniformly for $\rho$ in that interval as $L\to\infty$,
+\[
+ m_D(L,n)= n\Phi(\rho)+O(L).
+\]
+The infimum for the open set $LD$ has the same value. No periodic boundary identification is made.
+
+\pf Existence on the closure follows by compactness and the divergence of $v$ at zero, using $v\ge-1$. The infimum on the interior is unchanged by approximation of any finite distinct list on the closure.
+
+\paragraph{Separation for the repulsive problem.}
+For the compressed case rescale by $x\mapsto z=t^{1/6}x/(a_*\sqrt b)$, making the area of the new window $Q$ exactly $n$. Its linear scale is comparable to $L$. We first minimize $\sum_{i<j}|z_i-z_j|^{-12}$ in $Q$. This minimum exists by the same argument. To reinsert one point, remove the other points' disks of radius $1/4$ from $Q$. The remaining area is at least $(1-\pi/16)n$. The integral of the cost of reinsertion there is bounded above by
+\[
+ (n-1)\int_{|x|\ge1/4}|x|^{-12}\,dx .
+\]
+Thus every incident sum at a minimizer is bounded by a universal constant, so a universal positive separation holds. A lower bound on this minimum applies to arbitrary lists, including lists with no separation available in advance.
+
+\paragraph{The missing background.}
+For such a separated minimizing list set $\mu=\sum_i\delta_{z_i}$. The signed measure $\mu-\mathbf1_Q\,dx$ has nonnegative quadratic form against $K$ by Fourier inversion. Write $c=\int_{\R^2} K=1/2$. We have
+\[
+ \sum_i\int_Q K(z_i-y)\,dy=nc+O(L),\qquad
+ \int_Q\!\int_Q K(x-y)\,dx\,dy=nc+O(L).
+\]
+Indeed $K$ is bounded by $C(1+|x|)^{-12}$ in absolute value. At distance $s$ from the complement, the omitted integral has magnitude at most $C'(1+s)^{-10}$. The area within distance $r\ge1$ of the boundary is at most $C_D(Lr+r^2)$, by finitely many rescaled Lipschitz charts for $r$ small compared to $L$, and by enclosure in a larger disk otherwise. The same bound applies to the number of separated sites there, by disjoint disks of fixed radius. Summing the unit-depth layer and dyadic layers gives both estimates. Expanding the nonnegative quadratic form now gives
+\[
+ \sum_{i,j}K(z_i-z_j)\ge n/2-O(L).
+\]
+Subtract the diagonal and apply the minorant. Returning to the atomic units $Y=\sqrt b\,\{z_i\}$ yields the total repulsive lower bound
+\[
+ {\cal R}(Y):=\sum_{\{y,y'\}\subset Y}\alpha_0^2 |y-y'|^{-12}
+       \ge n K_*-O(L)
+\]
+for all $n$-point configurations in the corresponding window. When $t\ge1$, the identity $E_{\rm ph}(X)=tE(Y)+t(t-1){\cal R}(Y)$ and $E(Y)\ge ne_*$ give the required lower bound. When $t<1$ simply use the bulk inequality in the original units.
+
+\paragraph{Recovery with exact count.}
+Put $\rho_0=\max(\rho,\rho_*)$. Choose a triangular lattice of density $\rho_0+C/L$. Fundamental cells have uniformly bounded diameter, and counting them by area over $D_L$ has error $O(L)$ uniformly over a compact interval containing these densities. Fix $C$ large enough that at least $n$ sites are available. Take the first $n$ sites in increasing projection onto a direction injective on the lattice. The selected sites form a lattice cut by the window and a single half-plane. The extra line contributes at most $O(Lr+r^2)$ to the boundary layer bound, since the window has diameter $O(L)$.
+
+The missing absolute interaction sum at a site of depth $s$ is $O((1+s)^{-4})$ by annular counting, uniformly under these changes of density. The same dyadic summation gives total missing interactions $O(L)$. The full lattice energy per site at density $\rho_0$ is $\Phi(\rho)$ and varying its density by $C/L$ changes this by $O(L^{-1})$ by the explicit quadratic in inverse sixth power. This proves the upper bound and Theorem~I.3. \qedm
+
+\subsection{Leading-order functional of the empirical density}
+Define a function on $[0,\infty)$ by
+\[
+ f(0)=0,\qquad f(r)=r\Phi(r)
+   =-K_*r+K_* r\big((r/\rho_*)^3-1\big)_+^2 .
+\]
+It is convex, affine for $r\le\rho_*$ and strictly convex for $r\ge\rho_*$. Indeed the right derivative joins the left derivative at $\rho_*$ and on $r>\rho_*$ the second derivative is $K_*(42r^5/\rho_*^6-24r^2/\rho_*^3)>0$.
+
+\claim{Theorem I.4.}
+Let $n_L/L^2\to m>0$. For $n_L$ distinct points in $D_L$ put $\mu_L=L^{-2}\sum_{x\in X_L}\delta_{x/L}$. Under weak convergence to a measure $\mu$ of mass $m$ on $\overline D$,
+\[
+ \liminf_{L\to\infty} L^{-2}E_{\rm ph}(X_L)\ \ge\
+ {\cal F}(\mu)=
+ \begin{cases}
+ \displaystyle\int_D f(r(x))\,dx,&\mu=r\,dx,\quad r\in L^7(D),\\
+ +\infty,&\text{otherwise}.
+ \end{cases}
+\]
+For every such $\mu$ of finite cost there exist configurations of exactly $n_L$ points with this weak limit and with convergence of the energies to the displayed bound.
+
+\pf Pass to a subsequence with bounded normalized energy when proving a finite lower limit. Write $R=\sum_{i<j}r_{ij}^{-12}$ and $B=\sum_{i<j}r_{ij}^{-6}$. The bulk bound applied at all dilations gives $B^2\le n_L K_* R$ by minimizing the quadratic in inverse sixth scale. Since $R-2B\ge R/2-2n_L K_*$ we have $R=O(L^2)$.
+
+\paragraph{Concentration control.}
+Partition physical space into half-open unit squares, with occupancies $a_k$, $k\in\Z^2$. For $a_k\ge8$ subdivide a square into $\lfloor\sqrt{a_k/2}\rfloor^2$ equal squares. There are at least $a_k/2$ pairs inside common subsquares, since $\binom l2\ge l-1$ for $l\ge1$. Their distances are at most $C/\sqrt{a_k}$. Hence $\sum a_k^7\le C(R+n_L)=O(L^2)$. Replacing each atom by uniform mass on its unit square and then rescaling gives densities bounded in $L^7$ on a fixed larger box. The weak measure limit is unchanged by uniform continuity of continuous tests. Weak compactness gives $\mu=r\,dx$ with $r\in L^7$, supported in $\overline D$. The boundary is Lebesgue null.
+
+\paragraph{Lower bound.}
+Fix a finite square grid in the larger box in macroscopic coordinates. Half-open conventions assign each point to exactly one square. The negative part of $v$ between two unit squares of indices $k,l$ is bounded per pair by $C(1+|k-l|)^{-6}$. For $|k-l|>H$ all such interactions cost in negative part at most $C H^{-4}\sum a_k^2=O(L^2 H^{-4})$ by $2a_ka_l\le a_k^2+a_l^2$. For $|k-l|\le H$ and atoms in different macroscopic squares, both unit squares are within distance $H+4$ of a grid line in physical space. For fixed $H$ and fixed grid there are $O_H(L)$ such occupied unit squares. Their sum of squares is $O_H(L^{5/7}L^{4/7})=o(L^2)$ by H\"older and the seventh-moment bound. The negative part across distinct macroscopic squares is therefore $o(L^2)$, by taking $L$ first and then $H$ to infinity.
+
+Apply Theorem~I.3 in each full macroscopic grid square $Q$ of side $\delta$, including squares that meet $\partial D$. The counts divided by $L^2$ tend to $\mu(Q)$, since boundaries have zero mass. In cells of zero limiting mass the bulk lower bound suffices. We obtain the lower bound $\sum_Q |Q| f(\mu(Q)/|Q|)$. Extend $r$ by zero, take nested mesh sizes tending to zero, and use convergence of cell averages in $L^7$ and polynomial growth of $f$ to pass to the integral. For example, approximate $r$ in $L^7$ by continuous functions and use contraction of averaging, then the bound
+$|f(x)-f(y)|\le C(1+x^6+y^6)|x-y|$ for $x,y\ge0$.
+
+\paragraph{Upper bound.}
+Approximate $r$ by nonnegative functions constant on finitely many grid squares with closure inside $D$, zero elsewhere. Take the averages on these squares, omit cells meeting the boundary, then renormalize to mass $m$. The omitted $L^7$ mass tends to zero by absolute continuity of the integral on boundary layers. The normalization tends to one. Thus both $L^7$ convergence and convergence of the cost hold.
+
+For a fixed such approximation, allocate exactly $n_L$ particles to its nonempty squares in proportion to their prescribed masses, rounding with bounded error. Shrink each physical square by moving its sides inward by one. This changes limiting densities by $o(1)$. Use the upper bound in Theorem~I.3 separately. Interactions between occupied squares are negative since the distance is at least two. The resulting upper limit is at most the cost of the approximation. For a continuous test function the distribution inside a square changes its integral by at most the total mass there times the oscillation on that square. Let the mesh shrink along a diagonal sequence, choosing the successive size thresholds so the finite count errors, the energy errors and the changes of mass tend to zero. This gives weak convergence to $\mu$. The lower bound forces energy convergence. \qedm
+
+\claim{Corollary I.5.}
+Write $\overline\rho=m/|D|$. If the energy differs from the finite-window minimum by $o(L^2)$ and $\overline\rho\ge\rho_*$, then the empirical measures converge to $\overline\rho\,\mathbf1_D\,dx$. If $\overline\rho<\rho_*$ the possible weak limits are exactly $r\,dx$ with mass $m$ and $0\le r\le\rho_*$ almost everywhere in $D$.
+
+\pf Theorem~I.3 fixes the limiting minimum as $|D| f(\overline\rho)$. Equality in Jensen's inequality above the affine segment requires the density to be constant. At its endpoint, the density must be at most $\rho_*$ and hence equal to $\rho_*$ almost everywhere. Below the endpoint, equality holds exactly when the density takes values in the affine segment. The recovery part of Theorem~I.4 attains every such limit. Compactness of measures of bounded mass on the fixed compact set gives the assertion for whole sequences when the limit is unique. \qedm

@@ -1,0 +1,179 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Sharp comparison for finite sets of orientations}\label{sec:sector}
+For two labels Theorem~J.1 gives a sharp bound depending on the angle. Here we prove the sharp linear coefficient $1/12$ for arbitrary sets of up to 61 solid orientations, with no lower bound on the angles and no condition on the junctions. We will also prove it for arbitrary laws of labels omitting an arc of a specified length. The argument changes the starting points of the area parameters in Section~6. It uses no inference from finite tests on sample bodies.
+
+Normalize $M=1$, put $P=\pi/3$, $b=\sqrt3/2$ and set
+\[
+ \lambda_0=0.162,\qquad h_0=0.000893,\qquad
+ B(x)=(\lambda_0 x-h_0)_+,\qquad
+ d_W=\frac{A}{3m^2}-P.
+\]
+The subscript in $d_W$ here denotes a number determined by the shape. From the inscribed disc and circumscribed hexagon,
+\[
+ 0\le d_W\le 1/b-P<0.107504 .
+\]
+Take distinct solid labels ordered on the unit circle. Divide the successive angular gaps by $2\pi$, including the gap across the origin of angles, to obtain $x_1,\dots,x_k$ with sum one.
+
+\claim{Theorem N.1.} If
+\eqn{N1}{
+ \sum_{i=1}^k B(x_i)\ \ge\ 1/b-P ,
+}
+then every integrable BV field with these solid labels and vacuum satisfies, on restoring the scale,
+\eqn{N2}{
+  2\sqrt{A|\Omega|}\ \le\ P_W(z)+\frac{M}{12}|Dz|(\Omega^{(1)}).
+}
+In particular this holds for $k\le61$. It also holds for arbitrary integrable fields of the stated BV class whose solid labels lie almost everywhere in any one closed semicircle, with no cardinality restriction. The coefficient is optimal uniformly over the bodies, already with two labels. For the matching procedure requiring the first estimate in \eqref{eq:23} for all pairs at once with one additive shift per label, 61 cannot be increased to 62.
+
+\paragraph{Angle conventions.}
+The positive physical rotation along a normalized gap $x$ is $Px$. The first comparison needed at a separation $0<x\le1/2$ is a maximum distance of $\sin(\pi x)/6$ at equal parameters. The second is a maximum difference of parameters at equal angle of $m\sin(\pi x)/6$. Both refer to \eqref{eq:23}, with charge $G_{ij}=J_{ij}/12$. We prove them for polygonal $W$.
+
+\subsection{A pair of shifted parametrizations}
+Let $S=S_0$ and $T=T_0$ be the base functions of Section~6.1. In particular $S'=\rho^2$, $S(\theta+P)=S(\theta)+A/3$ and $T(s+A/3)=R(P)T(s)$. For a rotation $\alpha_i$ we can use any constant $p_i$ in
+\eqn{N3}{
+ T_i(s)=R(\alpha_i)T(s-p_i),\qquad
+ S_i(\theta)=S(\theta-\alpha_i)+p_i .
+}
+Increasing $\alpha_i$ by $P$ and $p_i$ by $A/3$ changes neither function. The equality for $S_i$ is for real lifts, with no leftover constant.
+
+\claim{Lemma N.2.} Suppose $\alpha_j-\alpha_i=Px$, $0<x\le1/2$, and
+\eqn{N4}{
+ p_j-p_i=m^2(Px+a),\qquad 0\le a\le B(x).
+}
+Then the two comparisons above hold.
+
+\pf At equal angle the difference of the parameters is the difference between $m^2(Px+a)$ and the integral of $\rho^2$ over an interval of length $Px$. Its absolute value divided by $m$ is at most
+\[
+ \max\{ma,(1-m^2)Px/m\}
+ \le \max\{\lambda_0,P/(4b)\}x
+ <x/3\le \sin(\pi x)/6 .
+\]
+The remaining task is the distance at equal parameter. Use the two base points a parameter distance $\ell=m^2(Px+a)$ apart. The earlier point is rotated by $Px$ relative to the later one. Write $r_-\le r_+$ for their radii, $r(s)=|T(s)|$ along this interval, and let
+\[
+ \delta=Px-\int_{\rm interval}\frac{ds}{r(s)^2},\qquad
+ y=b(Px+a),\qquad
+ v=\min\{y,\tfrac12-\sqrt{r_-^2-b^2}\}.
+\]
+We have $0\le v\le1/2$, $v\le y\le1.048x$, $\delta\ge-a$. Put $R(v)=\sqrt{1-v+v^2}$. The following estimates keep the two effects of a radius change together.
+\eqn{N5}{
+ \begin{aligned}
+ r_+-r_-&\le 1-R(v),\qquad r_+r_-\le R(v),\\
+ \delta&\le U(v):=Px/4-3a/4-
+              b\int_0^v\frac{t-t^2}{1-t+t^2}\,dt .
+ \end{aligned}
+}
+To see the first bound, the variable $\sqrt{3(r^2/m^2-1)}$ of Section~6.1 has change at most $\sqrt3(Px+a)=2y$. The same ratio argument as in \eqref{eq:24} gives $r_+-r_-\le1-R(y)$ for $y\le1/2$. Independently $r_+-r_-\le1-r_-$, with $r_-=R(\tfrac12-\sqrt{r_-^2-b^2})$. Since $R$ decreases on $[0,1/2]$ we get the claim in both cases. Also $r_-\le R(v)$.
+
+For the angle, the variable $u(s)=\sqrt{r(s)^2-b^2}$ is $1/b$-Lipschitz. Indeed for supporting distance $h\ge b$ the derivative magnitude at $u>0$ is $\sqrt{r^2-h^2}/(hu)\le1/b$, with extension across the finitely many pieces. Measured from the endpoint of smaller radius, at parameter distance $s'\in[0,bv]$,
+\[
+ u\le \tfrac12-v+s'/b,\qquad
+ r^2\le 1-t+t^2,\quad t=v-s'/b .
+\]
+This part fits since $bv\le by\le\ell$. Integrate the excess of $r^{-2}$ over one on this part and use $r^{-2}\ge1$ on the rest. The result is \eqref{eq:N5} since $\ell\ge b^2(Px+a)$. In particular
+\[
+ U(v)\le 0.262x-0.866(v^2/2-v^3/3).
+\]
+
+\subsection{Proof of the distance comparison}
+The squared distance to bound is
+\[
+ H^2=(r_+-r_-)^2+2r_+r_-(1-\cos\delta).
+\]
+Write $G=\sin(\pi x)/6$ and $D_0(v)=v(1/2-3v/8-v^2/6)$. By Section~6.1, $1-R(v)\le D_0(v)$. The polynomial $D_0$ is increasing on $[0,1/2]$ by differentiation.
+
+
+\paragraph{Large gaps, $0.15\le x\le1/2$.}
+It suffices to check
+\eqn{N6}{
+ D_0(v)^2+\max\{0.162x,\ 0.262x-0.866(v^2/2-v^3/3)\}^2<G^2
+}
+for $0\le v\le\min\{1.048x,1/2\}$. This follows by a short rational subdivision given below. It uses $2(1-\cos\delta)\le\delta^2$ and $r_+r_-\le1$.
+
+\paragraph{Small gaps, $0<x\le0.15$, negative angle.}
+Here $y<0.158$. If $\delta\le0$, it suffices to use
+\eqn{N7}{
+ D_0(0.907x+0.8661a)^2+a^2
+ \le (0.5235 x-0.862 x^3)^2\le G^2 .
+}
+Indeed $y\le0.907x+0.8661a<0.158$, and the first expression increases in $a$. The sine Taylor bound gives the last inequality. The first is checked below at $a=B(x)$.
+
+\paragraph{Small gaps, positive angle.}
+When $\delta>0$ and $v\le0.7x$, use $H\le x\sqrt{0.35^2+0.262^2}<x/2\le G$. Otherwise, by \eqref{eq:N5},
+\[
+ H^2\le F(v)=(1-R(v))^2+2R(v)(1-\cos U(v)).
+\]
+On the whole interval $0.7x\le v\le y$ we have $0<U(v)\le0.262x<0.04$. For positivity bound the integral term in $U$ by $b v^2/(2\cdot0.84)$, using $v<0.158$. This is at most $0.086x$, while $P/4-3\lambda_0/4>0.14$. The derivative satisfies
+\[
+ F'(v)=2(-R')\big[1-R-(1-\cos U)\big]+2R\sin U\,U'>0 .
+\]
+Indeed $-R'>0.34$, $1-R\ge v(1-v)/2>0.42v$, $1-\cos U\le (0.262x)^2/2<0.008v$ and $|U'|\le 1.1v$. Thus the first term exceeds $0.28v$ and the possible loss is at most $0.088v$.
+
+At $v=y$ the angular integral can be evaluated exactly. With $\theta=Px$,
+\[
+ U(y)=\theta-b\int_0^y\frac{dt}{1-t+t^2}
+     =\theta-\arctan\frac{by}{1-y/2}.
+\]
+The last equality follows by differentiation at fixed $b=\sqrt3/2$ and equality at zero. Consequently
+\[
+ F(y)=\left|1-e^{\mathrm i\theta}(1-y/2-\mathrm i b y)\right|^2
+     =(2-y)(1-\cos\theta)+y^2-2by\sin\theta .
+\]
+The occurrence of the same point as on a hexagon is a result of the upper estimate, even when the actual body is different. Use
+\[
+ 1-\cos\theta\le\theta^2/2-\theta^4/24+\theta^6/720,\quad
+ \sin\theta\ge\theta-\theta^3/6,\qquad
+ G^2\ge\theta^2/4-3\theta^4/4.
+\]
+In the last inequality use $\sin(3\theta)$ and square the nonnegative cubic lower bound. Since $y=b(\theta+a)$, the quadratic terms satisfy $\theta^2+y^2-2by\theta=\theta^2/4+3a^2/4$. With $(1-y/2)(1-\theta^2/30)>0.92$, subtracting gives
+\[
+ \begin{aligned}
+ G^2-F(y)
+ &\ge \frac{bP^2}2 x^2(Px+a)-\frac34 a^2
+       -\frac{P^3}4 x^3(Px+a)
+       -\left(\frac34-\frac{0.92}{12}\right)P^4x^4\\
+ &\ge 0.4748x^2(1.047x+a)-\tfrac34a^2
+       -0.2872x^3(1.048x+a)-0.81x^4 .
+ \end{aligned}
+\]
+The last polynomial is concave in $a$. It suffices to check nonnegativity at $0$ and $B(x)$.
+
+\paragraph{Reproducible rational checks.}
+All decimals are exact. The bounds for $b,\pi$ in \texttt{checks/exact.py} give the indicated rounded constants. In \eqref{eq:N6} start at $[0.15,1/2]\times[0,1/2]$. For a rectangle $[l,u]\times[v,w]$ discard it if $v>1.048u$. Otherwise use $w$ in $D_0$, $u,v$ in the maximum, and lower bound $G$ by
+\[
+ (t-t^3/6+t^5/120-t^7/5040)/6,\qquad t=3.14159\,l .
+\]
+Both substitutions in the maximum raise it by monotonicity. The sine lower bound uses its increase up to $\pi/2$ and the alternating Taylor series. Unless the test succeeds, bisect the longer interval, choosing the second in a tie. The computation terminates on 122 rectangles including exclusions.
+
+For the small-gap polynomials substitute $a=0$ on $[0,0.15]$ and $a=\lambda_0x-h_0$ on $[h_0/\lambda_0,0.15]$. On $[l,u]$ write the polynomial under test at $l+(u-l)t$ as $\sum_{j=0}^n q_jt^j$. Use the Bernstein coefficients $\sum_{j\le i} q_j\binom ij/\binom nj$. Accept if all are nonnegative, otherwise bisect. For the difference of the right and left members of the first inequality in \eqref{eq:N7} the two tests terminate with 1 and 2 intervals. For the concave comparison above the numbers are 1 and 7. This uses 61 coefficients in total. All operations are rational and listed in \texttt{checks/sector.py}. This finishes Lemma~N.2. \qedm
+
+
+\subsection{Allocating the parameter differences and the obstruction}
+
+\paragraph{Proof of Theorem N.1.}
+
+Under \eqref{eq:N1} choose $0\le a_i\le B(x_i)$ with $\sum a_i=d_W$, for example by proportional allocation. Starting with $p_1=0$, set
+\[
+ p_{i+1}-p_i=m^2(Px_i+a_i).
+\]
+The sum around the circle is exactly $A/3$, so the convention in \eqref{eq:N3} holds across the last gap. For consecutive gaps of total length $x$ the sum of the chosen increments $a_i$ is at most $B(x)$, because $B(u)+B(v)\le B(u+v)$ for $u,v\ge0$. Use the shorter arc between each pair, choosing either in a tie. Lemma~N.2 proves \eqref{eq:23} with $G_{ij}=J_{ij}/12$. Also $G_{ij}\le1/6<m$ and $G_{ii}=0$. Adding constants preserves the derivative, the half-turn increment $A$ and the full-turn increment $2A$ for every label. The same constants are used at the two ends of each segment, so the telescoping in \eqref{eq:31} still holds. Lemma~8, the exceptional-edge comparison in Lemma~9b and the integration in Section~7 therefore give \eqref{eq:N2}. In filling holes choose a label already present. Polygonal approximation of $W$ and the finite-valued argument of Section~8.1 give the result for general bodies and BV partitions, since the gap condition is independent of the approximants.
+
+For $k\le61$ use
+\[
+ \sum_i B(x_i)\ \ge\ \lambda_0-kh_0
+ \ \ge\ 0.107527\ >\ 1/b-P .
+\]
+The same proof works when the labels omit a gap of length greater than a half-circle without requiring \eqref{eq:N1}. Put the whole increment $d_W$ on that gap. No shorter arc used by a pair meets its interior, so all comparisons use $a=0$. For a gap exactly half a circle take the other arc in the tie. This proves the claim for finite subsets of a closed semicircle. For a possibly infinite range there, use the random quantization of Section~8.1 with one modification. In coordinates with that arc $[0,\pi]$, lift the nearby output midpoints to $[-\delta,\pi+\delta]$ and clamp them into $[0,\pi]$, with $\delta<\pi/4$. Clamping cannot increase chord distance between two outputs whose lifted separation is at most $\pi$. For a larger separation the possible increase factor is at most $1/\cos\delta$, since the original distance is at least $2\cos\delta$. Distances to vacuum stay one. Thus \eqref{eq:33} holds with a factor $1/\cos\delta$ for the clamped fields, by the same interior difference-quotient argument. More explicitly the global variation bound after clamping counts the exterior exactly once, so the interior estimate also follows by applying the Lipschitz composition bound on the finite set of rounded labels directly on $\Omega^{(1)}$. The error of the labels tends uniformly to zero on the solid. The trace bound and a choice of shifts as in Section~8.1 prove the result. The sharpness of the coefficient follows from Theorem~J.1.
+
+\paragraph{Sixty-two labels.}
+Let $W$ be a unit regular hexagon with vertex $1$, and let $x=1/62$. Take the orientations at successive physical angles $Px$. Each side has parameter length $b$, since $\det(T,T')=1$ and the support line is at distance $b$. For any choices of the additive origins in \eqref{eq:N3}, put $p_{63}=p_1+b$. Write $z_i$ here for the signed representative of $(p_{i+1}-p_i)/b$ modulo $6$ in $[-3,3)$. Test the equal-parameter comparison at the vertex of the first body corresponding to $1$. Undo its rotation. On the second body the point before the relative rotation must be at distance at most
+\[
+ G+Px\le(\pi/6+P)x<0.026
+\]
+from $1$. Indeed the rotation moves every point by at most $Px$. The other four closed sides of the hexagon are at distance at least one from $1$. On each incident side distance to $1$ is arclength, hence $|z_i|<0.026$. For a nonnegative $z_i$ the square of the distance after rotation is
+\[
+ (2-z_i)(1-\cos(Px))+z_i^2-2b z_i\sin(Px).
+\]
+Its minimum in the real variable $z_i$ is at $(1-\cos(Px))/2+b\sin(Px)<x$. Already at $z_i=x$ the value exceeds $G^2$. The last strict comparison uses the lower bound $t^2/2-t^4/24$ for $1-\cos t$ and the upper bound $t-t^3/6+t^5/120$ for each sine, at $t=Px$ and $t=\pi x$ as appropriate, checked in \texttt{checks/sector.py}. Thus $z_i<x$ in every case. But $\sum_i z_i$ belongs to $1+6\Z$ and lies strictly between $-5$ and $1$, a contradiction. This obstruction concerns simultaneous shifts in the equal-area correspondence. It gives no counterexample to the area inequality. \qedm
+
+\claim{Corollary N.3.} In \eqref{eq:C4} and \eqref{eq:G9a}, when the limiting solid labels satisfy Theorem~N.1, one may replace $c_6$ by $1/12$. In particular, the coefficient of $T$ in \eqref{eq:C4} then exceeds $0.05354$.
+
+\pf Use \eqref{eq:N2} for the limiting field, which also applies after the projection argument for \eqref{eq:G9a}. The level cuts there use subsets of the same labels. For a finite subset, deleting labels preserves the sufficient gap condition by superadditivity of $B$. The strict coefficient follows from $9/52-1.43435433/12>0.05354$. \qedm

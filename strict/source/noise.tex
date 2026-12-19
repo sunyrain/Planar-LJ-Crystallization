@@ -1,0 +1,51 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\subsection{What remains distinguishable with position errors}
+\newtheorem*{noisy}{Corollary 5a}
+\begin{noisy}
+Use the same representatives and the full rectangle of cutoffs and half-widths in Theorem~\ref{thm:meas}. Move each particle independently in any direction by at most $d a_*/100$. Recompute the centroid as well as the neighbours. The following strict bounds hold in degrees. They also apply to perturbations of the primary decimal records. For the second list the same statement holds after the rigid placements specified in Section~\ref{sec:flow}.
+\end{noisy}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Maximum error as a percentage of $a_*$ & 1 & 2 & 3 & 4\\
+\midrule
+$n=19,37$, \tilt & $<3$ & $<5$ & $<8$ & $<10$\\
+$n=37$, \offset & $>25$ & $>22$ & $>20$ & $>17$\\
+$n=50$, \tilt & $>23$ & $>20$ & $>18$ & $>16$\\
+All tested $n>50$, \tilt & $>26$ & $>23$ & $>21$ & $>19$\\
+\midrule
+$n=397$, \tilt, local $L$ & $>0.9578$ & $>0.9287$ & $>0.8866$ & $>0.8298$\\
+$n=397$, \tilt, global $G$ & $<0.1221$ & $<0.2405$ & $<0.3556$ & $<0.4672$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the test $\beta>15^\circ$ separates the first row from the next three at all four tolerances. These statements make no assumption of independent random errors or a particular distribution. The cuts are measured in the specified frame. The result allows different choices of the neighbour cutoff at different particles.
+
+\begin{proof}
+The checker \code{checks/noise.py} starts from each rational centre. With $a_1$ the upper bound in \eqref{eq:astar}, use the physical tolerance
+\[
+ e=Q^{-1}\lceil Q(0.00011+d a_1/100)\rceil .
+\]
+This includes the placement error in each case by Lemma~\ref{lem:local}, Theorem~\ref{thm:orbits} and the comparison with the second list in Section~\ref{sec:flow}. Neither of the two identifiers in the table is among the nine additional centres there. The placement estimate uses only the coordinates. It is independent of all sixfold measurements.
+
+\paragraph{A bound for one directed projection.}
+The maximum change of a separation vector of length $r$ is $2e$. We check $u=2e/r<1/10$ for every pair. The angular change is at most $\arcsin u$ by the tangent to the disk of possible vectors. For the sixth power of the direction the change of angle $\xi$ satisfies $|\xi|\le6\arcsin u<\pi/2$. Hence
+\[
+ 1-\cos\xi\le c_0=18u^2-48u^4+32u^6,\qquad
+ |\sin\xi|\le s_0=\sqrt{2c_0-c_0^2}.
+\]
+This follows by expanding $\cos(6\arcsin u)$. Write $\zeta$ for the unperturbed unit sixth power and $A=a\cdot\zeta$, $B=\det(a,\zeta)$ for any real vector $a$. The projection after perturbation is bounded below by
+\[
+ \max\{-|a|,\ A-\max(A,0)c_0-|B|s_0\}.
+\]
+The code computes the exact rational $\zeta$ directly and rounds $c_0,s_0$ up on the $1/P_0$ grid by rational division and integer square root. Projection lower bounds are rounded down on the same grid. Upper bounds follow by reversing $a$.
+
+\paragraph{Variable neighbours and masks.}
+Use the required and optional bonds as in Theorem~\ref{thm:meas}, replacing $\eps$ by $e$. The required list is nonempty for every site in these tests. For a fixed number of optional bonds add the smallest of their individual lower projections, divide by the total count and round down. Minimize over that number. This gives the bound \code{lower} for an entire site, even if different bonds attain their bounds at mutually inconsistent perturbations. To treat a side sum, use the minimum with zero at each optional particle. Divide the interval of width thresholds at every signed centred abscissa plus or minus $2e$, testing all endpoints and one midpoint in every remaining open interval. At a tie both choices are allowed. This finite set covers every mask as in the preceding proof.
+
+Take the sum of the rounded required-bond means on the two nominal sides at width $a_*$ as a nonzero trial axis $v$, reversing the right sign for the last three angle rows. The actual axis proposal uses the lower endpoint of \eqref{eq:astar} for this nominal width. For a bound of $k$ degrees from zero or $30^\circ$, let $\alpha=k\pi/60$. Choose integers $a,b>0$ with $a/P_0\le\sin\alpha$, $b/P_0\ge\cos\alpha$ by the same Taylor bounds. Test the two vectors $av\pm bJv$ on each side, negating them on the right if required. The lower bound on each sum is strictly positive for every mask tested. The corresponding signed sums are nonzero and lie within $\arctan(a/b)\le\alpha$ of $v$. Their angular difference divided by six is strictly less than the asserted tolerance $k\pi/180$. This verifies the four angle rows in all 60 cases of \code{data/noise.csv}.
+
+\paragraph{The local and global statistics.}
+At $n=397$ use the sum of rounded required directions as a separate axis at each particle. For a nonzero axis divide the positive part of the lower projection by an upper bound on the axis length. A zero axis gives zero. Averaging gives a lower bound for $L$. For $G$ project the full average onto the unit directions proportional to $(6,j)$ for integers $-6\le j\le6$, including all quarter-turn rotations. Divide positive upper projections by lower bounds on the lengths. The angular gap between consecutive directions is at most $1/6$ by the derivative bound for arctangent. A direction is within $1/12$ of the mean direction, so dividing the largest nonnegative upper bound by $1-1/288$ gives an upper bound on $G$. This also holds for zero mean. Integer square roots and rational comparisons give the two remaining rows.
+\end{proof}

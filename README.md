@@ -7,6 +7,10 @@ Department of Chemical Engineering, Tsinghua University · 15 December 2026 · C
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
+**19 December 2026 update** · [Independent revision · 141 pages](strict/output/pdf/Planar-LJ-Strict.pdf) · [Finite configurations · 18 pages](strict/output/pdf/Finite-Certificates.pdf) · [复算说明](strict/README.md) · [证明索引](strict/PROOFS.md)
+
+The original paper above is unchanged. The independent revision gives the optimal geometric charge for two orientations and bounds the cost of a prescribed orientation distribution. The companion study certifies local stationary configurations. Independent review of the candidate proof remains open. Lean covers selected steps.
+
 [Appendix H](source/main.tex#L3360-L3406) gives $M<1.4358$. Under the hypotheses of (35), the saving at the surface is at most $35T/288$, leaving an energy gap of at least $13T/288$ in units of $\sqrt N$. The diagram uses blocks of $T/24$ for scale.
 
 **Rotate a whole crystal by 30°. Its energy stays exactly the same. What if only one grain has that orientation?**

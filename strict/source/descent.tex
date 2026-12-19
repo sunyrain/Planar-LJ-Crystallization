@@ -1,0 +1,124 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Validated descent from the recorded coordinates}\label{sec:flow}
+
+The first certificate identifies a stationary point very near each integer centre. Here we show how the actual input coordinates are related to it. We also resolve the discrepancy between two finite lists produced using the same set of 210 identifiers. All assertions below use the exact decimal coordinates stored in those two lists. They do not assume a deterministic relationship between a random seed and the point to which a numerical optimizer returns.
+
+\subsection{Controlling a neighbourhood in every direction}
+Use the definitions of $P,\Phi,A,Q,M$ from Section~\ref{sec:critical} at a rational centre $p$. For brevity, a matrix inequality denotes order of quadratic forms. Write
+\[
+ R=0.000120,\qquad \xi=0.000170 .
+\]
+For \tilt{} entries use the larger values $R=0.000300$, $\xi=0.000425$. In either case $\sqrt2 R<\xi$. Thus in a ball of radius $R$ each separation vector changes by at most $\xi$. We will construct one positive semidefinite error bound $W$ for the ball. All uses of $W$ in this section concern a finite matrix.
+
+For a single separation vector $z$ with $r=|z|$, set
+\[
+ f(r)=12(r^{-8}-r^{-14}),\qquad q(r)=12(14r^{-16}-8r^{-10}).
+\]
+The Hessian on differences is $f(r)I+q(r)zz^t$, with $f'=rq$ and $q'=12(80r^{-11}-224r^{-17})$. For a centre separation $z=p_i-p_j$ choose $r_0\le r<r_1$ and positive numbers $u,d$ dominating $|q|,|q'|$ respectively on $[r_0-\xi,r_1+\xi]$. For any change $|h|\le\xi$, the scalar coefficient changes by at most $(r_1+\xi)u\xi$. For the matrix term first change the coefficient on $zz^t$, then use
+\[
+ \|(z+h)(z+h)^t-zz^t\|_{\op}\le(2r_1+\xi)\xi .
+\]
+Consequently a two-sided bound for the change on this pair is given by the positive matrix
+\begin{equation}\label{eq:pairerr}
+ W_{ij}=\xi\big((3r_1+2\xi)uI+dzz^t\big).
+\end{equation}
+Assemble $W$ by evaluating each such form on the pair difference of the test vector and summing. This retains the direction of the larger radial contribution. For $x$ in the whole closed ball,
+\begin{equation}\label{eq:env}
+ A-W\le D^2\Phi(x)\le A+W .
+\end{equation}
+
+\paragraph{Integer calculation.}
+With $H_1=10^6$ take $r_0=\lfloor H_1 r\rfloor/H_1$ by integer square root, $r_1=r_0+1/H_1$. Write $l=r_0-\xi$ and $h=r_1+\xi$. For $q$ take the two bounds
+\[
+ 12(14l^{-16}-8h^{-10}),\qquad 12(8l^{-10}-14h^{-16}).
+\]
+In each difference take the floor of both positive terms in units $10^{-8}$ before subtracting. The maximum plus one such unit gives $u$. The same rule for $q'$ using the two terms with coefficients $12\cdot224$ and $12\cdot80$ gives $d$. Multiplication in \eqref{eq:pairerr} is exact. Assembly takes a floor in units $1/M$ on each entry of each signed pair matrix, adding a row error of at most $4n/M$ to the earlier $8n/M$. These are the \code{extra} and standard allowances in \code{check\_factor}. The signs in the off-diagonal blocks of the particle matrix are opposite to those on its diagonal blocks.
+
+\paragraph{Spectral tests.}
+The program \code{checks/descent.py} certifies the following facts using the signed factors of Section~\ref{sec:critical}.
+\begin{itemize}
+\item For each centre with index zero, $A-W$ has all eigenvalues greater than $0.01$. For the \tilt{} centres they exceed $0.10$. Since $W\ge0$ and $\|A\|_{\op}<4000$, the upper matrix is then bounded above by $2A\le8000 I$.
+\item For each centre of positive index $k$ both $A-W$ and $A+W$ have exactly $k$ negative eigenvalues and no eigenvalue in $[-0.01,0.01]$.
+\end{itemize}
+Hence every matrix between the two endpoints has the same index and the same exclusion of $[-0.01,0.01]$, by the min-max principle. This holds for the integral of the Hessian on any line segment inside the ball. In particular two distinct critical points of $\Phi$ in the ball are impossible, since the difference of their gradients would be an invertible matrix applied to their difference. By the closest-placement argument of Lemma~\ref{lem:local}, the larger ball still identifies only one critical orbit of $E$.
+
+In addition to the 214 centres, the same program checks nine new ones. For these it checks minimum separation greater than $0.91$, the gradient bound $10^{-15}$ and $\|A\|_{\op}<4000$, with all eigenvalues of $A$ greater than $1/40$. To apply the local argument take radius $10^{-9}$ in Lemma~\ref{lem:local}. Its Hessian error is less than $0.0016$, hence the contraction constant is less than $0.064$ and the fixed-point distance is less than $5\cdot10^{-14}$. Taylor's inequality still gives energy error below $10^{-23}$. The larger-neighbourhood test applies to these centres too.
+
+\subsection{Attraction and a positive barrier}
+\begin{theorem}\label{thm:attr}
+For any of these index-zero orbits let $d(X)$ be Euclidean distance to the certified stationary orbit, allowing translations, orthogonal maps and permutations. Set
+\[
+ (r_*,m_*)=(0.000119,0.0099),\qquad
+ (r_*,m_*)=(0.000299,0.099)\quad\text{for \tilt{}}.
+\]
+Every $X$ with $d(X)\le r_*$ satisfies
+\[
+ E(X)\ge E(x_*)+\tfrac12m_* d(X)^2 .
+\]
+Starting there, the ordinary differential equation $\dot X=-\nabla E(X)$ converges to a point of the orbit and $d(X(t))\le e^{-m_*t}d(X(0))$. The exact iteration $X_{j+1}=X_j-\tau\nabla E(X_j)$ with any fixed $0<\tau\le1/8000$ converges to a point of the orbit and contracts the distance by a factor at most $1-m_*\tau$ at each step. Any continuous collision-free path to a strictly lower energy starting on the orbit must rise above its initial energy by more than $7\cdot10^{-11}$, and for \tilt{} by more than $4.4\cdot10^{-9}$.
+\end{theorem}
+
+
+\begin{proof}
+Choose a placement $Y$ of $X$ closest to $x_*$ and write $w=Y-x_*$. Differentiating the squared distance along translation and rotation gives $w\perp T_1,T_2,Jx_*$. Although the gauge uses $Jp$, we have
+\[
+ \|Pw\| \le 4\|p-x_*\|\,\|w\|/\|p\| < 10^{-12}\|w\|
+\]
+for $w\ne0$ by the bound on $\|p\|$ in the local lemma. At zero the error vanishes. The whole line segment $x_*+sw$, $0\le s\le1$, lies inside the radius $R$ ball about $p$. Each Hessian of $\Phi$ there has spectrum in $[m_*+0.0001,8000]$. The integral $B$ of these Hessians over $0\le s\le1$ has the same bounds. Thus
+\[
+ \nabla E(Y)=(B-P)w,\qquad
+ w\cdot\nabla E(Y)\ge m_*\|w\|^2 .
+\]
+Taylor's integral formula gives the energy bound, since the same form bound on $w$ holds all along the segment. In particular $\|\nabla E(Y)\|\le8001\,d(X)$. For one iteration compare to the same placed stationary point and apply the spectral theorem:
+\[
+ d(X-\tau\nabla E(X))\le
+ \|(I-\tau B)w\|+\tau\|Pw\|
+ \le (1-m_*\tau)d(X).
+\]
+The equivariance of the gradient permits this comparison without any change of the actual iteration. Geometric summability of the step lengths gives convergence in the ambient Euclidean space.
+
+For the flow, the distance to the fixed orbit is locally Lipschitz and has derivative almost everywhere along a smooth solution. At any time use a closest placement held fixed for the next time increment. The upper right derivative of $d^2$ is at most $-2m_*d^2$ by the scalar product bound. The estimates also hold in a slightly larger neighbourhood since $r_*+5\cdot10^{-14}<R$. Thus the solution stays in the neighbourhood, has the stated exponential bound and has finite total length by the gradient bound. The positive separation bound excludes collisions and permits continuation for all positive times. The limit lies on the orbit. Finally a path to a lower energy has to cross the distance sphere of radius $r_*$. The two barrier bounds follow by substituting $m_*,r_*$. These are certified lower bounds on the path energy maximum relative to the orbit. They do not determine lifetimes.
+\end{proof}
+
+\subsection{A second list of coordinates}
+The file \code{data/second.csv} is an exact projection onto the columns for size, identifier, atom number and both coordinates of a second run of the archived experiment. The original positions file of this second run has SHA-256
+\begin{center}\small\ttfamily
+64922d99df2079cfc8bc0158fa4c6f743153658d53d23fbc8940b22e6d70ba5d
+\end{center}
+Only the retained columns are needed. Neither reported energies nor the outcome of any future optimization serve as premises. The following identification uses at most one integer centre per row of the first list, plus the nine centres in \code{data/additional.json}.
+
+For each pair of lists $X_i=(x_i,y_i),Y_i=(u_i,v_i)$ with centroids subtracted and fixed correspondence, the squared minimum distance over proper rotations is
+\[
+ \sum_i |X_i|^2+\sum_i |Y_i|^2
+ -2\sqrt{\left(\sum_i(x_i u_i+y_i v_i)\right)^2+
+          \left(\sum_i(x_i v_i-y_i u_i)\right)^2}.
+\]
+This follows by maximizing the scalar product over the unit circle. The checker takes an integer square root rounded down after clearing the denominators, giving an upper bound on the distance. The primary coordinates are within $0.00011$ of their centres. For all 210 secondary lists the same bound holds against the primary centre for the given key, except that for the nine keys displayed below the comparison uses the corresponding additional centre. Hence in each case the input is within $r_*$ of the certified orbit. The ball of radius $0.000009$ about each placed input lies inside the larger ball about its centre, so it contains no point from any other stationary orbit. The existence of the assigned orbit itself was proved at the centre, with distance from the recorded input bounded by $0.00011+5\cdot10^{-14}$.
+
+For an index-zero input, composition with the invariances verifies the dynamical conclusions of Theorem~\ref{thm:attr} directly from the recorded list. For a saddle the assertion is identification by the certificate only. In particular no convergence of an open set to a saddle is inferred.
+
+
+\begin{theorem}\label{thm:paired}
+Of the 210 matched identifiers, 201 are certified against the same stationary orbit. Among them 190 are index zero and 11 have positive index. The other nine identify strict local minima distinct from all the primary orbits and from one another. Thus the two lists together with the four ring configurations certify 145 different strict local minimum orbits, eight index-one orbits and three index-two orbits. The lowest certified stationary energy at every size in the primary list is unchanged by adding the second list. For all 199 matched index-zero identifiers, exact steepest descent under Theorem~\ref{thm:attr} from the two recorded coordinate lists converges to distinct orbits exactly in the following nine cases.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+$n$&Identifier&Second stationary energy minus first\\\midrule
+110 & \code{random\_a}& $(-7.705152,-7.705151)$\\
+169 & \code{random\_b}& $(-4.060833,-4.060832)$\\
+217 & \code{random\_b}& $(-0.777839,-0.777838)$\\
+271 & \code{random\_a}& $(-4.691440,-4.691439)$\\
+271 & \code{random\_b}& $(0.404954,0.404955)$\\
+331 & \code{random\_a}& $(8.446410,8.446411)$\\
+331 & \code{random\_b}& $(-0.422950,-0.422949)$\\
+397 & \code{random\_a}& $(-15.542571,-15.542570)$\\
+397 & \code{random\_b}& $(36.861932,36.861933)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+For the 201 shared centres use the distance and index certificates just proved. For the nine new centres the interval \code{second\_lo}, \code{second\_hi} of \code{data/second-orbits.csv} uses the full pair sum and the stationary error bound. The program checks that each such interval lies above the best primary value at its size and is disjoint from every primary stationary interval there and each earlier new interval of the same size. It subtracts the interval at the corresponding primary centre using opposing endpoints. The resulting bounds imply the displayed table by outward rounding. It also checks directly on both decimal lists that the absolute energy change between them is less than $10^{-7}$ at each shared centre and exceeds $0.4$ in the nine other cases. These strict gaps avoid any reliance on rounded optimizer summaries. Apply Theorem~\ref{thm:attr} at the index-zero centres. Counting the additional disjoint intervals and using Theorem~\ref{thm:orbits} proves the claims.
+\end{proof}

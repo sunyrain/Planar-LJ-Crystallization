@@ -1,0 +1,41 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\clearpage
+\subsection{Reduction to a scalar test or the mean}
+
+\claim{Theorem M.2.}
+For $S=\mathcal S(\lambda)$ and $v=(1-|\int q\,d\lambda|^2)^{1/2}$ we have $0\le S\le2(\sqrt2-1)<1$ and
+\eqn{M5}{
+\begin{aligned}
+ 0.018\,\sigma S &\le \mathcal I(\lambda)
+      \le C S(1+\log(1/S)),\\
+ 0.06421045\,v &\le \mathcal I(\lambda)
+      \le C v(1+\log(1/v))^{3/2}.
+\end{aligned}
+}
+The upper bounds have value zero at zero, with the same all-count interpretation as in Theorem~M.1. In particular $\mathcal I\to0$ if and only if $v\to0$.
+
+\paragraph{A common error estimate.}
+Extend $\mathcal C=(\pi/2)\mathcal A$ to laws on the closed unit disc by projections. For coupled labels of laws $\mu,\nu$ at random distance $Z$ with $\|Z\|_2=t$,
+\[
+ |\mathcal C(\mu)-\mathcal C(\nu)|\le\pi B(t),\qquad
+ B(t)=\inf_{0<h\le2}\left(h+t\sqrt{\tfrac12\log(2/h)}\right).
+\]
+Indeed on $n$ independent pairs the change in any projected range is at most twice the largest distance. With the weights of Section~M.1 the sum of the expected maxima is
+\[
+ \int_0^2\sum_{n\ge1}a_n(1-\Pr(Z\le r)^n)\,dr
+ =\int_0^2\sqrt{\Pr(Z>r)}\,dr\le B(t).
+\]
+Use Cauchy--Schwarz above $h$ with $\int_0^2 r\Pr(Z>r)\,dr=t^2/2$. The function $B$ is nondecreasing and concave, continuous also at zero by choosing $h=t$ for small positive $t$.
+
+\pf Use the maximum of $\psi$ for the bound on $S$. The lower estimates follow from \eqref{eq:M1} and the covariance calculation in Proposition~O.1 below. For the upper bounds it suffices by \eqref{eq:M1} to prove
+\eqn{M6}{
+ \mathcal C_{\omega_0}\le C S(1+\log(1/S)),\quad
+ (2-\sqrt2)v\le S\le C v\sqrt{1+\log(1/v)} .
+}
+Indeed the lower comparison with $v$ bounds $\log(1/S)$ from above. Point masses are immediate. On $0<r<S^2$ use $g_{\omega_0}(r)\le\omega_0(2\pi r)$ and integrate against $r^{-3/2}$ to obtain $O(S(1+\log(1/S)))$. Elsewhere use
+$\omega_0(x)\le C(1+\log(1/S))(x+S^2)$ for $0\le x\le2$, by monotonicity below $S^2$ and the formula above it. The two integrals remaining are bounded by $8\mathcal C$ and $2S$, respectively.
+
+The lower bound on $S$ is Step~3 of Proposition~G.3. For the reverse comparison couple $\lambda$ to the point mass at its mean. Then $t=v$, so $S\le\mathcal C\le\pi B(v)$ and taking $h=v$ gives \eqref{eq:M6}. The square root of the logarithm in the comparison of $S$ with $v$ is necessary. In the multiscale example of Section~G.3, $S\ge c m2^{-m}$ and $v$ is comparable to $\sqrt m\,2^{-m}$. For the lower bound on $v^2$ pair each $q_j$ with the atom at $1$ of mass at least $2/3$, using $p_j|q_j-1|^2\ge4^{-m}/4$. This sharpness concerns the statistics only. \qedm
+
+\paragraph{What is minimized.}
+The upper bounds concern the least cost compatible with the law. Even in separated tests one may move one site arbitrarily close to another. For each fixed radius only a vanishing fraction of rooted windows change by packing, while the repulsion can make the energy arbitrarily large.

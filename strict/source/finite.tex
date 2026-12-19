@@ -1,0 +1,533 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[a4paper,11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[margin=26mm,top=26mm,bottom=25mm,headheight=16pt,headsep=10pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{16364C}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{A74021}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Critical orbits and boundary relaxation in finite planar Lennard--Jones clusters},pdfsubject={Computer-assisted proofs, integer certificates and a uniform hexagon comparison}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink} Planar Lennard--Jones clusters \quad / \quad Finite certificates}
+\fancyhead[R]{\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{sea}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\emergencystretch}{1.7em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\clubpenalty=8000 \widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\tilt}{\code{tilt\_30}}
+\newcommand{\offset}{\code{offset\_30}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+
+\noindent\textcolor{sea}{\sffamily\bfseries COMPUTATIONAL MATHEMATICS \enspace / \enspace 18 DECEMBER 2026}
+\par\vspace{7pt}
+\noindent{\huge\bfseries\color{ink} Critical orbits and boundary relaxation\\[3pt]
+in finite planar Lennard--Jones clusters\par}
+\vspace{7pt}
+\noindent{\large Integer certificates, a measurement test and a comparison for every shell}
+\par\medskip
+\noindent We consider distinct labelled points $x_i\in\R^2$ with no container, no external field and all pair interactions,
+\[
+  E(x)=\sum_{1\le i<j\le n} v(|x_i-x_j|),\qquad v(r)=r^{-12}-2r^{-6}.
+\]
+Let $F_n$ denote the infimum. A \emph{critical orbit} is a stationary configuration up to Euclidean isometries and permutations. Its index counts negative Hessian eigenvalues. A nondegenerate orbit has precisely the three infinitesimal rigid motions as null vectors.
+
+\paragraph{What is certified.}
+For the 210 archived configurations and four additional competitors we locate actual stationary points. They give 136 strict local minimum orbits and 11 saddle orbits. A second list adds nine distinct local minima. For all index-zero records we prove convergence of exact gradient descent from the stored decimals. Each of the 14 standard $30^\circ$ records identifies a nonglobal local minimum. At the largest tested size the local sixfold order exceeds $0.9741$ while the global order is below $0.0014$. Even at a position error of $4\%$ of one spacing, the angular test at $15^\circ$ separates the two 37-particle examples.
+
+For a regular triangular-lattice hexagon we prove a second result with no cutoff in size. Moving the noncorner outer row out by $3/800$ of a lattice spacing beats the best uniform dilation exactly from shell four onwards, among shells $m\ge2$. The row gain grows like the perimeter, while the dilation gain has a finite positive limit. Neither result needs a crystallization theorem for unrestricted ground states.
+
+\paragraph{Meaning of the data.}
+The strings naming initial conditions are identifiers. Each inference starts from a list of rational numbers. The conclusions concern the certified stationary points or the specified trial configurations. The attraction results start at the recorded coordinates. They give no convergence claim for the original search algorithm, no transition times and no claim of completeness or positive-temperature equilibrium.
+
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+
+\smallskip\noindent{\footnotesize
+This independent supplement uses the 17 December 2026 data of Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen, \href{https://github.com/sunyrain/Planar-LJ-Crystallization/tree/aa2f075ae90187db2b01a4b36d13578241a48f33}{\emph{Single-crystal selection and the Wulff shape for the planar Lennard--Jones potential}}, revision \code{aa2f075}. New certificates, estimates and exposition were prepared with OpenAI Codex. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\clearpage
+
+\section{From finite data to critical orbits}\label{sec:critical}
+Write coordinates in the order $(x_1,\ldots,x_n,y_1,\ldots,y_n)$ and use the Euclidean norm. All constants printed as terminating decimals represent rational numbers. We first give the analytic implication of a finite certificate.
+
+\subsection{A fixed slice for rigid motions}
+Given a centre $p$, let $T_1,T_2$ be the vectors of common unit translation and let $J$ rotate each two-vector through $90^\circ$. Set
+\[
+ P=4\left(\frac{T_1T_1^t+T_2T_2^t}{n}
+       +\frac{(Jp)(Jp)^t}{\norm{p}^2}\right),\qquad
+ \Phi(x)= E(x)+\tfrac12(x-p)^tP(x-p).
+\]
+The three directions are independent for distinct points. Neither centring nor mutual orthogonality of the three vectors is needed. We have $\norm{P}_{\op}\le8$.
+
+\begin{lemma}[Quantitative local test]\label{lem:local}
+Suppose $2\le n\le400$, all distances at $p$ exceed $0.91$, $\norm{\nabla E(p)}<10^{-15}$ and $A=D^2\Phi(p)$ satisfies
+\[
+ \min_{\lambda\in\operatorname{spec} A}|\lambda|>1/20,\qquad
+ \norm{A}_{\op}<4000 .
+\]
+There is a unique critical point $x_*$ of $\Phi$ in $\overline B(p,10^{-8})$. It satisfies
+\[
+ \nabla E(x_*)=0,\qquad
+ \norm{x_*-p}<3\cdot10^{-14},\qquad |E(x_*)-E(p)|<10^{-23}.
+\]
+Its orbit is nondegenerate and its index is the number of negative eigenvalues of $A$. Every critical point of $E$ that can be placed in this ball lies on the same orbit.
+At index zero this orbit is a strict local minimum. Any continuous path of distinct configurations from it to a strictly lower energy must rise by more than $1.6\cdot10^{-18}$ in energy.
+\end{lemma}
+
+\begin{proof}
+For $U(z)=v(|z|)$, differentiation of $|z|^{-a}$ produces three terms with one Kronecker delta and one term with three radial factors in the third derivative. Thus
+\[
+ \norm{D^3 U(z)}_{\op}\le C(|z|),\qquad
+ C(r)=12\cdot14\cdot19\,r^{-15}+2\cdot6\cdot8\cdot13\,r^{-9}.
+\]
+Here the norm is the supremum on triples of unit vectors. In particular $C(0.9)<19000$ and $C(1.49)<100$. With $R=10^{-8}$, at most 18 neighbours of any centre lie at distance $\le1.5$, by placing disjoint open disks of radius $0.455$ in a disk of radius $1.955$. Use the first bound on these pairs and the second on all others. For $\norm{x-p}\le R$ each separation vector changes by at most $2R$. On a test vector $h$, each pair contributes at most $2R C_{ij}|h_i-h_j|^2$ in absolute value to the change of the Hessian form. Since $|h_i-h_j|^2\le2(|h_i|^2+|h_j|^2)$,
+\[
+ \norm{D^2\Phi(x)-A}_{\op}
+ \le4R(18\cdot19000+400\cdot100)<0.016 .
+\]
+The map $x\mapsto x-A^{-1}\nabla\Phi(x)$ contracts the closed ball with constant at most $0.32$ and moves its centre by less than $2\cdot10^{-14}$. The contraction theorem gives the claimed point and the distance estimate since $2/0.68<3$. In this ball $\norm{D^2E}_{\op}<4009$. Taylor's theorem gives the stated energy error.
+
+At $x_*$ the vector $\nabla E(x_*)$ lies in the span of $T_1,T_2,Jp$ and is orthogonal to $T_1,T_2,Jx_*$ by invariance. Projecting off translations amounts to subtracting the centroid. If $p_c,x_c$ denote the corresponding centred lists then
+\[
+ (Jp_c)\cdot(Jx_c)\ge\norm{p_c}(\norm{p_c}-R)>0,
+\]
+because $\norm{p_c}>0.91/\sqrt2$ by any pair. Hence $\nabla E(x_*)=P(x_*-p)=0$. Infinitesimal translations and rotation at $x_*$ lie in the kernel of $D^2E(x_*)$ by differentiating the equivariant gradient at a zero. Their span intersects $\ker P$ only at zero by the same scalar product. In the direct sum of these spaces, $D^2\Phi(x_*)$ is the direct sum of a positive three-dimensional form and the restriction of $D^2E(x_*)$ to $\ker P$. Its inertia is unchanged along the segment from $p$ by the norm estimate. This proves the index and nullity claims.
+
+For any configuration minimize its distance to $p$ over all placements. The translation aligns centroids and the remaining choices form a compact set. At a closest placement $y$ one has $(y-p)\perp T_1,T_2,Jy$ and hence $(y-p)\perp Jp$. Thus $P(y-p)=0$. If the configuration is stationary and the distance is at most $R$, uniqueness for $\Phi$ implies $y=x_*$. At index zero $\Phi$ is strongly convex on the ball with modulus $0.034$. Comparing closest placements proves strict local minimality modulo the symmetries. On the distance sphere of radius $R$,
+\[
+ E(y)=\Phi(y)\ge E(p)-10^{-15}R+0.017R^2>E(x_*)+1.6\cdot10^{-18}.
+\]
+Distance to the orbit of $p$ is continuous. A path reaching lower energy must leave that neighbourhood, proving the final assertion.
+\end{proof}
+
+
+\subsection{Integer tests for energy, gradient and inertia}
+The centres in \code{data/centres.json} are integer vectors scaled by $Q=10^{20}$. Use $H=10^{40}$ for energy and gradient, $L=2^{25}$ and $M=L^2$ for the matrix. For one pair let $u=Q(p_i-p_j)$, $d=u^tu$ and $D=Q^6$. Before scaling, its energy, gradient at $i$ and diagonal Hessian block are respectively
+\[
+ \frac{D(D-2d^3)}{d^6},\qquad
+ \frac{12Q^7(d^3-D)}{d^7}\,u,\qquad
+ \frac{12Q^8}{d^8}\big[d(d^3-D)I+(14D-8d^3)uu^t\big].
+\]
+Scale and round each entry down. Give the negative gradient to $j$ and assemble the block as a two-vertex graph Laplacian. If the integer energy sum is $e$ and gradient sum is $g$, then
+\[
+ \frac eH\le E(p)\le\frac{e+\binom n2}{H},\qquad
+ H^2\norm{\nabla E(p)}^2\le\sum_\ell (|g_\ell|+n-1)^2.
+\]
+Add to the scaled matrix the exact rational translation and rotation terms, each separately rounded down after scaling. The resulting symmetric integer matrix $C$ satisfies
+\[
+ \norm{MA-C}_{\op}\le\norm{MA-C}_{\infty}<8n .
+\]
+Here $\norm{\cdot}_\infty$ is the maximum absolute row sum. There are four unit errors per incident pair and at most $3n$ from the added terms per row.
+
+\begin{lemma}[Signed square factor]\label{lem:signed}
+Let $B$ be an integer square matrix of size $2n$, $S$ diagonal with entries $\pm1$, and put
+\begin{align*}
+ m_B&=\min_i\big((B^t B)_{ii}-\textstyle\sum_{j\ne i}|(B^tB)_{ij}|\big),\\
+ \rho_B&=\norm{C-BSB^t}_{\infty},\qquad \eta=m_B-\rho_B-8n .
+\end{align*}
+If $\eta>0$, $A$ has the inertia of $S$ and all absolute eigenvalues exceed $\eta/M$.
+\end{lemma}
+\begin{proof}
+Gershgorin's bound gives $B^tB\ge m_B I$. Hence $B$ is invertible. The inverse of $BSB^t$ has operator norm at most $1/m_B$ since $S^{-1}=S$. Its inertia is that of $S$ by congruence. Moving on a segment by a symmetric perturbation of norm less than $\rho_B+8n$ cannot cross zero, and the least singular value decreases by at most the perturbation norm.
+\end{proof}
+
+\noindent The checker \code{checks/stationary.py} proposes $B$ by rounding $L$ times columns of approximate orthonormal eigenvectors multiplied by square roots of absolute eigenvalues. Acceptance uses only the two integer products, the rounded matrix, the signs and integer inequalities. An inaccurate proposal can fail the test. It cannot justify an erroneous index. Before either product the checker bounds the squared norm of every row and column of $B$ by $2^{63}-1$ in arbitrary precision. Cauchy--Schwarz bounds the sum of the absolute values of the summands in every dot product by the same constant. Consequently signed 64-bit multiplication and accumulation are exact, even for the signed product. The remaining arithmetic uses unbounded integers.
+
+\subsection{Enumeration and elimination of repetitions}
+\begin{theorem}\label{thm:orbits}
+For all 214 centres, the hypotheses of Lemma~\ref{lem:local} hold. The complete classification \emph{within this list} is as follows. Each row groups the indicated sizes, with counts per size.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$n$ & Records & Minima & Index 1 & Index 2\\
+\midrule
+19 & 15 & 7 & 1 & 0\\
+37, 61, 91, 127 & 15 & 10 & 0 & 0\\
+50 & 16 & 8 & 3 & 0\\
+75 & 16 & 11 & 0 & 0\\
+110 & 16 & 8 & 1 & 2\\
+150 & 16 & 7 & 3 & 1\\
+169, 217, 271, 331, 397 & 15 & 11 & 0 & 0\\
+\midrule
+All sizes combined & 214 & 136 & 8 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+The finite input is the 14 sizes in the table crossed with the 15 names in \code{TAGS} in \code{stationary.py}, followed by the four rows labelled \code{ring}. The checker requires exactly this ordered list. It compares the centres to the decimal records in \code{experiments/positions.csv} and \code{data/rings.csv}, with error less than $0.00011$ in the full Euclidean norm. It checks the distance and gradient conditions as above, $20\eta>M$ and $\norm C_\infty+8n<4000M$ at every centre. For every \tilt{} it also checks $4\eta>M$ and zero negative signs. The counts before merging are 203, 8 and 3 in increasing order of index. The complete sign counts by key are in \code{data/index.csv}.
+
+The energy intervals in \code{data/critical.csv} follow by the floor bound and Lemma~\ref{lem:local}, rounded outwards. Disjoint intervals separate orbits at each fixed $n$. To prove all remaining coincidences \code{checks/orbits.py} verifies an explicit permutation and a similarity of the centred lists. Specifically let $X_i=nQ(p_i-\bar p)$ and $Y_i=nQ(q_i-\bar q)$ in complex notation. Match an outermost $X_i$ to a nonzero $Y_j$ or its conjugate. This proposes a rational complex multiplier $c=X_i/Y_j$ after any conjugation. The checker requires a bijection $\pi$ with
+\[
+ \sum_j |X_{\pi(j)}-cY_j|^2 < (10^{-13} nQ)^2 .
+\]
+An independent integer inequality requires
+$\big|\sum |X_i|^2-\sum |Y_i|^2\big|<10^{-13}(nQ)^2$.
+Write $p',q'$ for the centred rational lists after matching. Their norms sum to more than one since each exceeds $0.91/\sqrt2$. Thus their norms differ by less than $10^{-13}$, so that
+\[
+ \big||c|-1\big|\norm{q'}\le
+ \big|\norm{cq'}-\norm{p'}\big|+\big|\norm{p'}-\norm{q'}\big|<2\cdot10^{-13}.
+\]
+Removing the scale costs less than $2\cdot10^{-13}$. After the resulting isometry and permutation the centre distance is below $3\cdot10^{-13}$. The exact critical point attached to the second centre therefore has a placement inside the first ball. Lemma~\ref{lem:local} proves identity of the orbits. The checker first orders records by the lower energy endpoint, then either proves separation from the last representative or verifies the match to that representative. It checks the indices agree within each group. The resulting ordered classes and witnesses by name are listed in \code{data/classes.csv}.
+\end{proof}
+
+\paragraph{Saddles.}
+For $n=19$ the saddle is \code{aligned\_30}. At $n=50$ the index-one entries are \code{aligned\_0}, \code{aligned\_30} and \code{centered\_30}. At $n=110$ the first of these has index one and the other two have index two. For $n=150$ the index-one entries are \offset, \code{aligned\_0} and \code{centered\_30}, with index two for \code{aligned\_30}. A saddle is a legitimate trial configuration in an upper bound for $F_n$.
+
+\section{The lattice constants}\label{sec:lattice}
+Put $b=\sqrt3/2$, $\omega=1/2+ib$, $\Lambda=\Z+\omega\Z$ and $q(i,j)=i^2+ij+j^2$. The sum $Z_{2s}=\sum_{p\in\Lambda\setminus\{0\}}|p|^{-2s}$ converges for $s>1$. The per-site energy of $a\Lambda$ is a quadratic in $a^{-6}$ with unique minimizing scale $a_*$, where
+\[
+ \alpha=a_*^{-6}=Z_6/Z_{12},\qquad e_*=-Z_6^2/(2Z_{12}).
+\]
+The following bounds are independent of the Fourier comparison in the main paper.
+\begin{align}
+ 0.990193636287355187 &< a_* < 0.990193636287355188,\label{eq:astar}\\
+ -3.382123478611066302 &< e_* < -3.382123478611066301,\nonumber\\
+ 1.060911640402089195039944766321 &< \alpha <
+ 1.060911640402089195039944766322 .\nonumber
+\end{align}
+
+\subsection{Arithmetic derivation}
+The norm $q$ makes $\Z[\omega]$ Euclidean. Indeed, round both coordinates of a complex quotient in the basis $1,\omega$ to nearest integers. The error has squared modulus at most $3/4$. The ring has unique factorization and six units, the solutions of $q=1$. For a rational prime $p$, reduction modulo $p$ gives $\mathbb F_p[X]/(X^2-X+1)$. For $p=2$ the polynomial is irreducible. For $p>3$ its roots are primitive sixth roots, so it splits exactly for $p\equiv1\bmod 3$ by cyclicity of $\mathbb F_p^\times$. In that case the two distinct prime ideals are principal of index $p$, and their product is $(p)$. Multiplication by a generator has determinant equal to its norm. For $p=3$ the ideal ramifies, as $(1+\omega)^2=3\omega$. Every prime element divides its integer norm and therefore some rational prime. The Euler products over elements up to units now give
+\[
+ Z_{2s}=6\zeta(s)\sum_{k=0}^\infty\big((3k+1)^{-s}-(3k+2)^{-s}\big).
+\]
+Indeed the second factor after $\zeta$ has the multiplicative character of residues modulo three, and the local products are $(1-p^{-s})^{-2}$, $(1-p^{-2s})^{-1}$ and $(1-3^{-s})^{-1}$ for split, inert and ramified primes.
+
+\subsection{Rational summation}
+For each progression $(a+hk)^{-s}$ sum the first $K=100$ terms exactly. With $x=a+hK$, rising factorial $(s)_k$ and Bernoulli numbers $B_j$ with $B_1=-1/2$, include the tail
+\[
+ \frac{x^{1-s}}{h(s-1)}+\frac{x^{-s}}2+
+ \sum_{j=1}^{12}B_{2j}\, c_{2j},
+ \qquad
+ c_l=\frac{(s)_{l-1}h^{l-1}}{l!\,x^{s+l-1}} .
+\]
+Its absolute error is at most $c_{24}\sum_{j=0}^{24}\binom{24}j|B_j|$. Indeed Euler--Maclaurin gives the integral remainder with the periodic Bernoulli polynomial of order 24 divided by $24!$. Its sup norm before division is bounded by the stated coefficient sum on $[0,1]$ and the integral of the absolute 24th derivative is $(s)_{23}h^{23}x^{-s-23}$. The numbers are generated from $B_0=1$ and $\sum_{j=0}^k\binom{k+1}j B_j=0$ for $k\ge1$. This proves \eqref{eq:astar} by the rational tests in \code{checks/exact.py}.
+
+The cut $|i|,|j|\le256$ gives $0.99019363629989<a_{256}<0.99019363629991$. Here the checker groups by $q$, rounding each multiplicity divided by $q^s$ down on a $10^{-30}$ grid and adding one grid unit per group for the upper sum. We keep the two scales separate. All infinite-size statements below use $a_*$.
+
+
+\section{Energy competitors and orientation measurements}
+\subsection{Energy comparisons}
+Let $T_n$ be the energy of the certified \tilt{} stationary point, $A_n$ the smaller energy of the two certified aligned entries, and $B_n$ the least of the 15 certified energies indexed by the archive. The four additional energies are $R_n$. The following rounded bounds use outward rounding before any comparisons.
+\begin{theorem}\label{thm:energy}
+For each of the 14 tested sizes the \tilt{} orbit is a strict nonglobal local minimum. For each of the four additional sizes there is a strict local minimum with energy below every one of the 15 archived configurations and every one of their certified counterparts. At each such size $F_n\le R_n<B_n$. Specifically,
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & Interval containing $B_n-R_n$ & Upper bound on $F_n$\\
+\midrule
+50  & $[1.90103953,1.90103954]$ & $-137.48826772$\\
+75  & $[2.85472776,2.85472777]$ & $-215.39749445$\\
+110 & $[1.71250378,1.71250379]$ & $-324.96234613$\\
+150 & $[1.61781367,1.61781368]$ & $-452.51197017$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Apply the energy bounds of Section~\ref{sec:critical}. Use the minimum of the lower endpoints and the minimum of the upper endpoints for any finite minimum. Subtract intervals by opposite endpoints and enclose square roots by integer square root on a $10^{-19}$ grid. The tests of \code{checks/observables.py} give
+\[
+ \begin{array}{ll}
+ (T_n-B_n)/\sqrt n>0 &\text{for all 14 sizes},\\
+ (T_n-A_n)/\sqrt n>0.3268 &\text{for the 12 sizes with }n\ge50,\\
+ 1.30153322\le (T_{397}-B_{397})/\sqrt{397}\le1.30153323.&
+ \end{array}
+\]
+For $n=19$ the ratio $(T_n-A_n)/\sqrt n$ lies in $[-0.21882246,-0.21882245]$. For $n=37$ it lies in $[0.15515325,0.15515326]$. Exact decimal-coordinate energies are also evaluated by clearing all denominators in each record, then using the pair formulas of Section~\ref{sec:critical} with that common denominator. Each differs from its certified stationary energy by less than $10^{-7}$. The lower bounds on the four improvements exceed this by more than one. The negative signs are excluded for all the claimed minima by \code{data/index.csv}. This proves the assertions. In particular a lower bound obtained for $T_n-B_n$ also bounds $T_n-F_n$ from below.
+\end{proof}
+
+\paragraph{Controlling the status of a decimal record.}
+For all 214 decimal-coordinate records the maximum absolute gradient component exceeds $10^{-9}$. Thus none of those lists is itself stationary. For the original 210, the recomputed energies agree with the energy column within $2\cdot10^{-10}$ and the maximum absolute gradient components agree with the corresponding column within $10^{-10}$. Both tests use the initial integer bounds, without solving a minimization problem.
+
+\subsection{Sixfold observables}
+For a cutoff $c$ write
+\[
+ \psi_i=\frac1{|D_i|}\sum_{j\in D_i}\frac{(x_i-x_j+\mathrm i(y_i-y_j))^6}
+ {((x_i-x_j)^2+(y_i-y_j)^2)^3},\qquad D_i=\{j\ne i:r_{ij}<ca_*\}.
+\]
+An empty set gives zero. Let $G=|\sum_i\psi_i|/n$ and $L=\sum_i|\psi_i|/n$. For two side means $z_-,z_+$ over the masks $\pm(x_i-\bar x)>wa_*$, put
+\[
+ \beta=\tfrac16|\arg(z_-\overline{z_+})|\in[0,\pi/6].
+\]
+We only evaluate the angle where both means are nonzero. The coordinate frame matters. We take the unique representative furnished by Lemma~\ref{lem:local} for each centre.
+
+\begin{theorem}\label{thm:meas}
+At $(c,w)=(1.2,1)$, the 19- and 37-particle \tilt{} representatives have $\beta<0.1^\circ$. Each tested \tilt{} representative with $n\ge50$ has $\beta>26.579^\circ$. At $n=397$,
+\[
+ 0.9741327692\le L\le0.9741327693,\qquad
+ 0.0013404924\le G\le0.0013404925 .
+\]
+At $n=37$ the angles for \tilt{} and \offset{} belong respectively to
+$[0.087922^\circ,0.087926^\circ]$ and $[28.690486^\circ,28.690490^\circ]$.
+For \emph{every} $(c,w)\in[1.14,1.30]\times[0.5,1.5]$, these latter two satisfy $\beta<0.12^\circ$ and $\beta>28^\circ$ respectively. On the entire same rectangle every tested \tilt{} representative with $n\ge50$ has $\beta>25^\circ$.
+\end{theorem}
+\begin{proof}
+Use $\eps=3\cdot10^{-14}$, $P_0=10^{19}$. The bond vector changes by at most $2\eps$, as does each signed centred abscissa. All intermediate bond lengths exceed $0.9$. Along the segment, the differential norm of the sixth angular power is bounded by $6/0.9$. Thus the change in one term is at most $14\eps$. At a rational centre round the real and imaginary bond components down on the $1/P_0$ grid using integer sixth powers and squared norms. Average and round down again. The total vector error for a fixed neighbour set is less than
+\[
+ \delta=14\eps+3/P_0 .
+\]
+An integer square root costs at most another grid step for a modulus. Both $G$ and $L$ are therefore enclosed with error $14\eps+4/P_0$.
+
+For the fixed measurements test each squared distance against the two endpoints obtained by replacing $a_*$ with the bounds from Section~\ref{sec:lattice} and shifting the distance cutoff by $\pm2\eps$. The stable masks are tested the same way. The implementation widens the upper scale to include the truncated value $a_{256}$. No ambiguity occurs in the reported fixed tests. For decimal data take $\eps=0$. The 31,575 stored complex fields agree with direct decimal-coordinate evaluation to within $6\cdot10^{-15}$ in modulus of the difference. The two order parameters at the central cutoff and global parameters at $1.14$ and $1.30$ agree to within $10^{-13}$.
+
+For the angle test take integer sums of the rounded fields on each side. Put $X$ equal to their dot product and $Y$ to the absolute determinant. These represent the upper half-plane vector with angle $6\beta$ up to the rounding and positional error. The code verifies each rounded mean has modulus greater than $1/2$. If a proposed endpoint for $\beta$ is $k\cdot10^{-6}$ degrees, set $\theta=k\pi/(30\cdot10^6)$. The test for an upper endpoint is
+\[
+ X\sin\theta-Y\cos\theta>4n^2P_0^2\delta ,
+\]
+with the reverse sign and negative bound for a lower endpoint. Indeed each mean has exact norm at most one, so the complex product changes by at most $2\delta+\delta^2<4\delta$, also after taking the absolute imaginary part. The sign of the determinant locates the angle since both arguments belong to $[0,\pi]$. The trivial endpoints zero and $30^\circ$ need no test.
+
+All trigonometric comparisons allow the Taylor error through order 40, bounded by $4^{41}/41!$, plus the width of the enclosure of $\pi$. For the latter use $\pi=16\arctan(1/5)-4\arctan(1/239)$ with 32 alternating terms and the next-term bound. The identity follows from applying the tangent doubling formula twice to $\arctan(1/5)$, obtaining $120/119$, then subtracting $\arctan(1/239)$ in the first quadrant. This proves the fixed tests in \code{data/critical.csv}. Floating angles merely suggest endpoints.
+
+\medskip\noindent\textit{All cutoffs and widths.}
+For each site, neighbours strictly below the smallest cutoff minus $2\eps$ are required. Those above the largest cutoff plus $2\eps$ are forbidden. Enumerate every subset of the remaining neighbours independently at each site. This includes every feasible choice, even when several bonds tie. For either mask allow an uncertain point to contribute zero as well as any of its field values. Test sums instead of means, since multiplying a nonzero mean by its count preserves its argument.
+
+For the large-angle test negate the right side. The checker \code{checks/robust.py} chooses a nonzero integer axis $v$ by summing one proposed vector from each list. For every permitted vector $z$ in grid units, write $X_z=v\cdot z$, $Y_z=\det(v,z)$ and $d_v=5000000(|v_1|+|v_2|)$. This is a valid error bound because $P_0\delta<5000000$. For each side separately require
+\[
+ \sum_i\min_{z\in\mathcal Z_i}(X_z-d_v)>0,
+\quad
+ \sum_i\min_{z\in\mathcal Z_i}
+ \left[s(X_z-d_v)\pm Y_z-d_v\right]>0
+\]
+for both signs. Here $\mathcal Z_i$ is the list just constructed. This proves that every allowed sum is nonzero and within angle $\arctan s$ of $v$.
+
+For the smaller sizes use one common physical half-width. Partition its closed interval at all $|x_i-\bar x|\pm2\eps$ from the centre lying inside it. Test every endpoint and one midpoint in each complementary interval. The lists are constant on the open intervals and include both choices at uncertain endpoints. For $n>50$ one can even use all optional masks independently over the full range. The following upper bounds on the slopes are checked by integer tests.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Representative & Right side negated & $10^6s$ at most\\
+\midrule
+37, \tilt & no & 5843\\
+37, \offset & yes & 104455\\
+50, \tilt & yes & 238923\\
+All tested $n>50$, \tilt & yes & 93000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The angle $\beta$ differs from zero or $30^\circ$ as appropriate by at most $60\arctan(s)/\pi$ degrees. Using $\arctan(s)\le s$ and $\pi>3.14$ proves the uniform claims.
+\end{proof}
+
+\noindent These measurements are finite observables of the stated placements. In particular $\beta$ neither tracks the time evolution of a seam nor defines a continuum grain-boundary energy.
+
+
+\input{noise}
+\section{A comparison for every regular hexagon}\label{sec:hex}
+For $p=i+j\omega$ let $h(p)=\max(|i|,|j|,|i+j|)$. The shell $h=m$ has $6m$ sites. Write $H_m=\{h\le m\}$ and $N_m=1+3m(m+1)$. We use $a_* H_m$ as the reference and measure displacements in lattice units. Set
+\[
+ W(s)=\alpha^2s^{-6}-2\alpha s^{-3},\qquad t=3/800 ,
+\]
+so $v(a_*|p|)=W(|p|^2)$. For each noncorner point of the outer shell let $\nu_p$ be the outward unit normal to its facet. Set $\nu_p=0$ elsewhere, including at corners. Define gains
+\begin{align*}
+ U_m&=E(a_*H_m)-\min_{\lambda>0}E(a_*\lambda H_m),\\
+ G_m^\pm&=E(a_*H_m)-E\big(\{a_*(p\pm t\nu_p):p\in H_m\}\big).
+\end{align*}
+
+\begin{theorem}\label{thm:hex}
+For $m=2,3$ one has $G_m^-<0<G_m^+<U_m$. For every $m\ge4$,
+\[
+ G_m^-<0<U_m<G_m^+ .
+\]
+In fact $G_m^+/\sqrt{N_m}$ is strictly increasing and $G_m^-/\sqrt{N_m}$ strictly decreasing for $m\ge2$. Their limits lie respectively in
+\[
+ [0.004352090361,\,0.004352090362],\qquad
+ [-0.010559605429,\,-0.010559605427].
+\]
+The uniform gain itself tends to a constant in $[0.0229810692,0.0229811033]$.
+\end{theorem}
+The smallest shell $m=1$ has only corners in its outer row, so both row gains vanish. The theorem compares the stated trials on a fixed set of indices. It requires no optimality of that hexagonal cut or of the normal shift.
+
+\subsection{Uniform dilation and lost pairs}
+For $p\ne0$ write $I_m(p)=\#(H_m\cap(H_m-p))$, $M_m(p)=N_m-I_m(p)$, $z_p=\alpha |p|^{-6}$. Set
+\[
+ C_{12}=\tfrac12\sum_{p\ne0} I_m(p)z_p^2,\quad
+ C_6=\tfrac12\sum_{p\ne0} I_m(p)z_p,\quad
+ S=\sum_{p\ne0}h(p)(z_p-z_p^2).
+\]
+Minimizing $C_{12}\lambda^{-12}-2C_6\lambda^{-6}$ gives
+\begin{equation}\label{eq:uniform}
+ U_m=\frac{(C_{12}-C_6)^2}{C_{12}},\qquad
+ C_{12}-C_6=\tfrac12\sum_{p\ne0}M_m(p)(z_p-z_p^2).
+\end{equation}
+The latter equality uses $\alpha^2 Z_{12}=\alpha Z_6$.
+
+Rotate to the sector $u,v\ge0$ with $p=u+v\omega$, $u+v=h$. There are no overlaps for $h>2m$. For $h\le2m$, after adding $m$ to both coordinates of the base point, count pairs of integers in $[0,a-1]\times[0,d-1]$ with sum between $m$ and $3m-h$, where $a=2m+1-u$, $d=2m+1-v$. The excluded tails are equal by central symmetry. With $B(l)=\binom{l+2}{2}$ for $l\ge0$, zero otherwise, inclusion and exclusion give
+\begin{equation}\label{eq:count}
+ I_m(p)=ad-2\big[B(m-1)-B(m-1-a)-B(m-1-d)+B(m-1-a-d)\big].
+\end{equation}
+For $u,v\le m$, this gives $M_m(p)=(2m+1)h-uv$. In particular a unit step loses $2m+1$ points. Translating one unit at a time gives $M_m(p)\le(2m+1)h$ for all $p$, since $2M_m(p)$ is the size of a symmetric difference and there is a path of $h$ unit steps.
+
+Only the unit shell contributes negative weights in \eqref{eq:uniform}. Its loss is exact. For $m\ge2$ the six points $q=3$ have loss $2(2m+1)-1\ge(9/5)(2m+1)$. Since $(9/5)(\alpha/27-\alpha^2/729)>\alpha^2-\alpha$, it follows that
+\[
+ 0<C_{12}-C_6\le(m+1/2)S,\qquad
+ C_{12}\ge3\alpha^2(3m^2+m).
+\]
+The unit bonds give the second inequality. We show below that $0.4828<S<0.483$. Thus $U_m<0.027$ for $m\ge5$, by substitution at $m=5$ and the negative derivative of $(m+1/2)^2/(3m^2+m)$. Dominated convergence using the loss bound yields
+\[
+ \lim_m\frac{C_{12}-C_6}{m}=S,\qquad
+ \lim_m\frac{C_{12}}{m^2}=\tfrac32\alpha^2Z_{12},\qquad
+ \lim_m U_m=\frac{2S^2}{3\alpha^2 Z_{12}}.
+\]
+
+\subsection{The half-plane contribution and its tail}
+For either sign the per-site straight-edge gain is
+\begin{equation}\label{eq:edge}
+ g_\pm=\sum_{j\ge1,\ i\in\Z}
+ \left[ W(q(i,j))-W\big(q(i,j)\pm\sqrt3\,jt+t^2\big)\right].
+\end{equation}
+All sites in the top row move together. The layer $j$ below has depth $bj$, giving \eqref{eq:edge}. We record summable estimates that apply also to finite facets and infinite wedges.
+
+At shell $h$ one has $\sqrt{q}\ge bh$, by completing the square in a nonnegative sector. For $h\ge2$, under any segment of relative displacement of length $\le2t$ the radial derivative satisfies
+\[
+ \left|\frac{\dd}{\dd r}W(r^2)\right|\le 12\alpha r^{-7}
+ \le 12\alpha(1-2t)^{-7}b^{-7}h^{-7}<40h^{-7}.
+\]
+Indeed $r\ge bh-2t>\alpha^{1/6}$. Charge the entire gain of a moving--fixed pair to the moving site and half a moving--moving gain to each endpoint. Each charge is then bounded in modulus by $40t h^{-7}$, even though the relative displacement in a moving--moving pair can be $2t$. In the open lower half-plane the number of displacements in shell $h$ is $3h-1$. The absolute tail after $h=K$ in \eqref{eq:edge} is at most $24t/K^5$. In $S$ the tail is positive, bounded by $6/K^3$ since $6\alpha b^{-6}<18$.
+
+The rational sums through $K=256$ in \code{checks/hexagon.py}, with these tails, give
+\begin{align}
+ 0.4828813944&< S < 0.4828817522,\nonumber\\
+ 0.0012563402708&< g_+ <0.0012563402710,\label{eq:g}\\
+ -0.0030482955184&< g_- <-0.0030482955181.\nonumber
+\end{align}
+The checker forms the limit of $U_m$ before decimal rounding. It uses a half-open sector $0\le i<h$, $j=h-i$, with multiplicity six for $S$. For $g_\pm$ it takes the two points $i=-h,h-j$ in each layer $1\le j<h$ and all $-h\le i\le0$ in the layer $j=h$.
+
+
+\subsection{Exact finite gains}
+For the top edge, sum over moving sites $(i,m)$ with $1-m\le i\le-1$. In a row $j$ of targets, the horizontal indices run from $-m+\max(0,-j)$ to $m-\max(0,j)$. Separate into consecutive intervals $[a,d]$ with common target normal $(bp,r/2)$. The interior and the corners have $(p,r)=(0,0)$. On the six open faces $j=m$, $i+j=m$, $i=m$, $j=-m$, $i+j=-m$, $i=-m$, the pairs are respectively
+\[
+ (0,2),\ (1,1),\ (1,-1),\ (0,-2),\ (-1,-1),\ (-1,1).
+\]
+Skip targets with the same normal as the moving site. For displacement $(u,v)$ with $v=m-j$, the multiplicity of horizontal differences $u$ in the interval is
+\[
+ \max\{0,\min(-1,d+u)-\max(1-m,a+u)+1\}.
+\]
+Multiply this by six for a fixed target and by three for a moving target. This implements the charge convention and sixfold symmetry. By direct scalar products the new squared distance is
+\[
+ q(u,v)\pm\sqrt3\,kt+lt^2,\quad
+ k=-pu+(2-r-p)v/2,\quad l=(3p^2+(2-r)^2)/4 .
+\]
+The resulting counts are checked against direct enumeration of every unordered pair for $2\le m\le8$. For dilation use \eqref{eq:count} with the same half-open sector as before and weight three for unordered pairs.
+
+Here are the interval operations for both finite and infinite sums. Use $D=10^{30}$, the endpoints for $\alpha$ in \eqref{eq:astar} and the two consecutive multiples of $1/D$ enclosing $\sqrt3$ obtained by integer square root. For a positive squared-distance interval $[s_0,s_1]$, enclose $z=\alpha/s^3$ by rounding $\alpha_{\rm lo}/s_1^3$ down and $\alpha_{\rm hi}/s_0^3$ up on the $1/D$ grid. Square the interval for $z-1$, including zero in the range if appropriate, then subtract one. Subtract potentials by opposite endpoints, multiply by integer counts and sum. For the dilation coefficients both powers are positive and are rounded separately on the $1/D^2$ grid. The complete finite enclosures are in \code{data/hexagons.csv}. For example,
+\begin{center}
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+$m$ & $N_m$ & $U_m$ & $G_m^+$\\
+\midrule
+2 & 19 & $[0.02117035,0.02117036]$ & $[0.00810036,0.00810037]$\\
+3 & 37 & $[0.02189948,0.02189949]$ & $[0.01557258,0.01557259]$\\
+4 & 61 & $[0.02221224,0.02221225]$ & $[0.02308590,0.02308591]$\\
+5 & 91 & $[0.02238299,0.02238300]$ & $[0.03061429,0.03061430]$\\
+128 & 49537 & $[0.02295837,0.02295838]$ & $[0.95778417,0.95778418]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison uses the unrounded intervals. With $2\le m\le40$ the checks give the asserted order and strictly ordered consecutive normalized gains for both signs. The additional finite-square calculation in \code{data/hexagons-256.csv} uses the exact truncated reference of Section~\ref{sec:lattice}. It plays no role in the limit.
+
+
+\subsection{Corner expansion with an explicit remainder}
+\begin{lemma}\label{lem:corner}
+For each sign there is a constant $K_\pm$ such that, with $r=\lceil m/2\rceil\ge2$,
+\begin{align}
+ G_m^\pm&=6(m-1)g_\pm+K_\pm+e_m^\pm,\nonumber\\
+ |e_m^\pm|&\le
+ \frac{96t}{(r-1)^5}\big(6(m-1)+12+3(r-1)\big).\label{eq:corner}
+\end{align}
+Moreover $0.0004525<K_+<0.0004533$ and $-0.0002643<K_-<-0.0002634$.
+\end{lemma}
+\begin{proof}
+At a corner form the infinite lattice wedge bounded by the two incident lines. Move the two open rays by their respective signed normals, leaving the vertex and interior sites fixed. For the site $k$ unit steps from the vertex along either ray, denote its charge minus $g_\pm$ by $d_k^\pm$. The two rays give the same value by reflection. At displacements with $h<k$ the wedge agrees with the single half-plane in both occupied sites and their displacements. For example at the corner $(0,m)$ the two bounding inequalities are $j\le m$ and $i+j\le m$. From the point $(-k,m)$ the second inequality is strict at all such displacements. For $k\ge2$, using both charge bounds with $6h$ sites per shell gives
+\[
+ |d_k^\pm|\le 480t\sum_{h\ge k} h^{-6}\le96t/(k-1)^5 .
+\]
+For $k=1$ the finitely many additional charges are finite because all distances remain positive. Define $K_\pm=12\sum_{k\ge1}d_k^\pm$.
+
+On a finite facet assign each moving site to the nearer corner, choosing either in case of a tie. At a point $k$ steps from that corner the other four inequalities of the hexagon have slack at least $m-k\ge r$. Membership and displacement labels agree with the wedge for $h<r$. Hence the charge error is at most $96t/(r-1)^5$ per moving site. For $k<r$ there are exactly 12 occurrences of $k$ in this assignment. For $k\ge r$ the missing multiplicity is at most 12, including the even-$m$ tie. Summing the tail bound using
+\[
+ \sum_{l\ge r-1} l^{-5}\le (r-1)^{-5}+\tfrac14(r-1)^{-4}
+\]
+gives \eqref{eq:corner}. Substitution of $m=128$ using the finite intervals, \eqref{eq:g} and \eqref{eq:corner} proves the displayed enclosures for $K_\pm$. In particular this estimate accounts for interactions between different moving facets and for the omitted corners.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:hex}]
+Since $6(m-1)=2\sqrt3\sqrt{N_m-1/4}-9$, the normalized gains equal
+\begin{equation}\label{eq:normgain}
+ 2\sqrt3\,g_\pm\sqrt{1-\frac1{4N_m}}
+ +\frac{K_\pm-9g_\pm}{\sqrt{N_m}}
+ +\frac{e_m^\pm}{\sqrt{N_m}} .
+\end{equation}
+The limits follow immediately from \eqref{eq:g} with the unrounded intervals. For $m\ge40$, we have $r-1\ge0.475m$ and the bracket in \eqref{eq:corner} is at most $8m$. Thus $|e_m^\pm|<120m^{-4}$. The last term in \eqref{eq:normgain} changes between two successive sizes by less than $139m^{-5}$. The first term is increasing for $+$ and decreasing for $-$. The second has the same respective monotonicities, since $9g_+-K_+>0.0108$ and $9g_--K_-<-0.0108$. Its successive change in absolute value exceeds
+\[
+ 0.0108\left(\frac1{\sqrt{N_m}}-\frac1{\sqrt{N_{m+1}}}\right)
+ >\frac{0.0108\cdot3}{8(m+1)^2}>\frac{139}{m^5}.
+\]
+For the middle inequality rationalize the difference, use $N_{m+1}-N_m=6(m+1)$ and bound both square roots by $2(m+1)$. This proves both strict monotonicities from $m=40$ onwards. The finite interval comparisons cover the remaining consecutive pairs. In particular $G_m^-<0<G_m^+$ for all $m\ge2$ and $G_m^+\ge G_5^+>0.0306>U_m$ for $m\ge5$. The first three rows of the finite comparison settle $m=2,3,4$.
+\end{proof}
+
+\input{descent}
+\section{How to audit the finite proof}
+Run \code{python -B verify.py --finite} in the directory containing this supplement's \code{checks} and \code{data} subdirectories. The main numerical inputs are the integer centres. Their discovery by \code{propose.py} is optional. Both the squared-gradient test and the signed square factor are validated afresh. The following files are read as part of the proof or compared to recomputed outputs.
+\begin{center}\small
+\begin{tabular}{@{}p{.32\linewidth}p{.61\linewidth}@{}}
+\toprule
+File inside \code{data/} & Mathematical role\\
+\midrule
+\code{centres.json}, \code{rings.csv} & Exact test centres and the four extra decimal records.\\
+\code{second.csv}, \code{additional.json} & Second coordinate list and the nine new centres.\\
+\code{second-orbits.csv} & Paired orbit classifications and stationary energy changes.\\
+\code{index.csv} & Number of verified negative directions per record.\\
+\code{critical.csv}, \code{classes.csv} & Energy and field bounds, angle enclosures and ordered congruence classes.\\
+\code{comparison.csv} & Enclosures for comparisons of the actual critical points.\\
+\code{decimal-comparison.csv} & Separate enclosures for rational decimal input lists.\\
+\code{noise.csv} & Angular and order bounds with position errors.\\
+\code{cones.csv} & Sufficient slopes for the continuum of masks and cutoffs.\\
+\code{hexagons.csv} & Uniform dilation, signed row gains and normalized outward gains at $a_*$.\\
+\code{hexagons-256.csv} & The corresponding finite calculations at $a_{256}$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full particle energy always uses all unordered pairs. A neighbour cutoff appears only in the observables. All numerical claims of this supplement use integer or rational acceptance tests and the proved error estimates above. The execution assumptions are correct integer operations, ordinary file parsing, the specified signed 64-bit matrix products within the verified range, and faithful execution of the published checker. The checker is a computer-assisted proof component. It does not require a formalization of calculus or a theorem about the limit of free-cluster minimizers.
+
+\clearpage
+\section{Applying the measurement test to another list}
+\noindent The utility \code{checks/measure.py} accepts one CSV table of coordinates in columns \code{x,y}. For tables combining several configurations, use the columns \code{N,start} to select just one. Decimal strings are read as rational numbers. For instance the following inputs reproduce the distinction of the two 37-site records with a positional tolerance of $4\%$.
+\begin{small}
+\begin{verbatim}
+python -B checks/measure.py ../experiments/positions.csv \
+    --size 37 --start tilt_30 --error 0.04
+python -B checks/measure.py ../experiments/positions.csv \
+    --size 37 --start offset_30 --error 0.04
+\end{verbatim}
+\end{small}
+Both the width and the cutoff range over the full intervals from Theorem~\ref{thm:meas}. For single values use, for example, \code{--widths 1 1 --cutoffs 1.2 1.2}. The side statistic uses the reported horizontal coordinate for the split. The frame must be fixed before interpreting this statistic.
+
+\paragraph{Calibration.}
+In the absence of the option \code{--spacing}, the input has the original potential units. A supplied positive spacing $s$ means $s$ units in the data represent $a_*$ in the model. The error $h$ supplied by \code{--error} is always a fraction of $a_*$ in Euclidean distance per point. First subtract the reported position of the first point as a common translation. For a supplied $s$ multiply the coordinates by the interval enclosure for $a_*/s$ using \eqref{eq:astar}. Otherwise use multiplier one. Enclose each resulting vector by a centre on the $1/Q$ grid and use the sum of the two largest component errors for that vector as a Euclidean error bound. Take the maximum over the list, add $h$ times the upper bound on $a_*$ and round up in units of $1/Q$. This gives a common radius $e$. The translation used the reported coordinates on both lists, so it does not double the observation error.
+
+\paragraph{An all-pairs energy interval.}
+For a centre distance $r$ put $j=\lfloor Qr\rfloor$ by integer square root. The actual pair distance belongs to
+\[
+ [l,u]=[j/Q-2e,(j+1)/Q+2e].
+\]
+The utility requires $l>0$ on all pairs. The pair potential decreases up to one and increases thereafter. The maximum is bounded by the larger endpoint value. For the lower bound take the smaller endpoint value, or $-1$ if the interval contains one. Sum with outward rounding in units of $10^{-22}$ per pair. These enclosures can widen considerably with positional error.
+
+\paragraph{Bounds for the measurements.}
+Apply the projection test of Corollary~5a. When $2e/r\ge1/10$ use the unconditional bounds $|\sin\xi|\le1$ and $1-\cos\xi\le2$. With no required term the empty list contributes zero as an additional choice in minimizing the projection. For $G$ use the directions $(12,j)$ for $-12\le j\le12$ and their quarter turns, replacing the cosine lower bound by $1-1/1152$. Report a side bound only on success of the two strict projection tests for both sides. Failure yields no angular inference. Every claim made this way holds for all positions in the specified balls under the calibration assumption. Neither a dynamical trajectory nor a global energy comparison is implicit in a measurement.
+\end{document}

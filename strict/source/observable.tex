@@ -1,0 +1,128 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{A test using bond directions and imperfect positions}\label{sec:observable}
+We connect the observable in the finite study to a lower bound in the macroscopic problem. This test requires no interface tracing, choice of a left and a right grain or common location of the centre of a crystal. It uses all the measured bond directions in one sample.
+
+\subsection{A variance bound from all projections}
+
+For a law $\lambda$ on the label circle write $\bar q=\int q\,d\lambda$ and let $C_\lambda$ be the $2\times2$ covariance matrix of the real and imaginary parts. Recall $\gamma=9/52-c_6M\ge\gamma_1>0.05167258$ and the projected average $\mathcal A=2\mathcal C/\pi$ from Appendix~M.
+
+\claim{Proposition O.1.}
+For every law,
+\eqn{O1}{
+\begin{aligned}
+ \mathcal I(\lambda)
+ &\ge \frac{\pi\gamma\sigma}{4M}\mathcal A(\lambda)\\
+ &\ge \frac{\pi(\sqrt2-1)\gamma\sigma}{2M}
+      \int_{S^1}\sqrt{u^t C_\lambda u}\,d\upsilon(u)\\
+ &\ge 3(\sqrt2-1)\gamma_1\sqrt{1-|\bar q|^2}
+ \ \ge\ 0.06421045\sqrt{1-|\bar q|^2}.
+\end{aligned}
+}
+For two labels at $30^\circ$ with prescribed fractions $p,1-p$, \eqref{eq:G9b} also gives the numerical bound $0.24756383\,\psi(p)$, greater than $0.10254429$ for $p=1/2$.
+
+\pf The first line is \eqref{eq:M1}. Apply the centred indicator estimate of Step~3 of Proposition~G.3 to each projection for the second.
+The eigenvalues $r_1,r_2$ of $C_\lambda$ are nonnegative and sum to $w=1-|\bar q|^2$. For $w>0$ use the orthonormal eigenbasis and concavity of the square root to obtain
+\[
+ \sqrt{r_1u_1^2+r_2u_2^2}\ge
+ \sqrt w\left(\frac{r_1}{w}|u_1|+\frac{r_2}{w}|u_2|\right).
+\]
+Averaging gives $2\sqrt w/\pi$ as a lower bound, also valid for $w=0$. Since $A\ge3bM^2$ by inclusion of a regular hexagon, $\sigma=2\sqrt{bA}\ge3M$. This proves the third line. For the two-label result, use $d_{12}\le M(1-b)$ in \eqref{eq:G9b}. The prefactor including $\sigma$ is bounded below by
+\[
+ \frac{\sigma}{M}\frac{9/26-M(1-b)}{1+b}
+ \ge \frac{3\cdot0.15398680}{1+b}.
+\]
+For all decimal bounds see the rational tests in \texttt{checks/frozen.py}. \qedm
+
+\subsection{Local and global measurements}
+
+Use coordinates in units of $a_*$. For distinct positions $Y=(y_i)_{i=1}^N$ choose cutoffs $c_i\in[1.14,1.30]$ independently, and average over
+\[
+ \mathcal N_i=\{j\ne i:|y_j-y_i|<c_i\},\qquad
+ \Psi_i=\frac1{\#\mathcal N_i}
+        \sum_{j\in\mathcal N_i}\left(\frac{y_j-y_i}{|y_j-y_i|}\right)^6 .
+\]
+An empty average is set to zero. Either convention for a tie is permitted. Define
+\[
+ L_Y=\frac1N\sum_i|\Psi_i|,\qquad
+ G_Y=\left|\frac1N\sum_i\Psi_i\right|,\qquad
+ V_Y=\left(\frac1N\sum_i|\Psi_i|^2-G_Y^2\right)^{1/2}.
+\]
+In particular $V_Y\ge\sqrt{L_Y^2-G_Y^2}$. The labels $q_x$ and their mean $m_X$ at the true configuration $X$ are as in Corollary~G.3b. All energies below refer to $X$.
+
+\claim{Theorem O.2.}
+Let $k$ of the $N$ reported positions be arbitrary. For the other indices assume $h_i=|y_i-x_i|\le1/20$ and put
+\[
+ R=\left(N^{-1}\sum_{\rm other\ indices}h_i^2\right)^{1/2}.
+\]
+An arbitrary bijection supplying these bounds suffices. Then, uniformly in $X$, these observations and all the cutoffs,
+\eqn{O2}{
+ \frac{E(X)-F_N}{\sqrt N}\ \ge\
+ 0.06421045\,\left[V_Y-14R-11\sqrt{k/N}\right]_+-o(1).
+}
+The whole distribution can also be used. Use the disc extension of $\mathcal C$ and the function $B$ in Section~M.4, with $\nu_Y=N^{-1}\sum_i\delta_{\Psi_i}$ and $\delta=14R+11\sqrt{k/N}$. Then
+\eqn{O2a}{
+ \frac{E(X)-F_N}{\sqrt N}\ge
+ \frac{\gamma\sigma}{2M}\left[\mathcal C(\nu_Y)-\pi B(\delta)\right]_+-o(1).
+}
+In \eqref{eq:O2} one may replace $V_Y$ by $\sqrt{L_Y^2-G_Y^2}$. The remainder tends to zero with $N$ and no bound on the diameter is needed. With exact positions one also has the finite estimates for a model-dependent constant $C$,
+\eqn{O3}{
+ 1-L_X+\left|G_X-|m_X|\right|+
+ \left|V_X^2-(1-|m_X|^2)\right|\le C\,\Delta(X)/N .
+}
+In particular, a sequence at bounded normalized gap with vanishing $R$ and $k/N$ satisfies $L_Y\to1$ and
+\[
+ \liminf_N\frac{E(X)-F_N}{\sqrt N}\ge
+ 0.06421045\liminf_N\sqrt{1-G_Y^2}.
+\]
+These conclusions concern the stated deterministic model. The error budget permits coordinate errors on a known count. It makes no thermodynamic assumption on how errors are produced.
+
+\pf Call a true root regular if its six nearest neighbours have distances in $[0.98,1.02]$ and all other sites are farther than $1.45$. Let $f_X$ be the fraction of roots that fail this condition. Denote the exact average at a regular root by $s_i$ and put
+\[
+ e_X=\left(\frac1N\sum_{\rm regular}(1-|s_i|)^2\right)^{1/2}.
+\]
+The two finite estimates we need are
+\eqn{O4}{
+ f_X+\frac1N\sum_{\rm regular}(1-|s_i|)\le C\Delta(X)/N
+}
+and
+\eqn{O5}{
+ \left(\frac1N\sum_i|\Psi_i-q_{x_i}|^2\right)^{1/2}
+ \le e_X+14R+2\sqrt{f_X+28k/N}.
+}
+
+\paragraph{True roots.}
+For \eqref{eq:O4}, an open neighbourhood of $\mathcal T$ in the rooted point measures has exactly one central point inside radius $0.97$, exactly six further points before radius $1.03$, all of these six with distances strictly between $0.98$ and $1.02$, and no additional point up to radius $1.45$. More precisely, use local constancy of the four integer counts at each of the perfect rooted lattices on radii $0.98,1.02,1.45,1.46$, with a small open margin at the endpoints. These radii avoid all their sites. This assertion is relative to integer-valued point measures with an atom at the origin and hence is induced by an ambient open neighbourhood. Therefore Proposition~G.2 bounds $f_X$ by $C\Delta(X)/N$.
+
+First suppose $X$ is $s_0$-separated. Discard incomplete vertices at cost $C\Delta(X)$ in the sum. At every remaining regular root the star has six edges, necessarily the six neighbours just specified. On each incident triangle the angle between successive edges differs from $\pi/3$ by at most $C\sqrt{Q_T}$ by the cosine rule on the compact range of good triangles. The sixth powers of their directions thus differ by at most $6C\sqrt{Q_T}$. Choose one of the six powers $q$. Every other one, say $q_j$, differs from it by at most the sum of these bounds around the star. Hence
+\[
+ 1-|s_i|\le 1-\operatorname{Re}(\bar q s_i)
+ =\frac1{12}\sum_{j=1}^6|q_j-q|^2
+ \le C'\sum_{T\ni x_i}Q_T .
+\]
+Sum using the bounded multiplicity of the edges and \eqref{eq:5}. For general $X$, apply Lemma~3. At most $C\Delta(X)$ roots are changed, deleted or within distance two of a recorded edit position, counting unchanged neighbours by packing in the final separated set. At all other roots regularity and the six directions are unchanged. This proves \eqref{eq:O4}.
+
+At a regular root $|s_i-q_{x_i}|=1-|s_i|$ also when $s_i=0$. At other roots the error in the vector average is at most two. For exact positions this bounds $1-L_X$ and $|G_X-|m_X||$ using \eqref{eq:O4}. Finally $1-|s_i|^2\le2(1-|s_i|)$ and $|G_X^2-|m_X|^2|\le2|G_X-|m_X||$. These estimates prove \eqref{eq:O3}.
+
+\paragraph{Exceptional measurements.}
+Regular roots have mutual separation at least $0.98$. Every closed ball of radius $1.4$ contains at most 14 such roots by disjoint open discs of radius $0.49$, since $(1.89/0.49)^2<15$. Exclude regular roots within distance $1.4$ of the old or reported location of any of the $k$ exceptional sites. At most $28k$ regular roots are excluded, including any exceptional regular root itself. On the retained regular roots the six neighbours are all nonexceptional and no exceptional site enters any measured list, since $1.4-1/20>1.30$. Each of the original six distances is now at most $1.12$, and all other nonexceptional distances exceed $1.35$. The neighbour set is unchanged.
+
+For retained roots, the differential of $u\mapsto(u/|u|)^6$ has operator norm at most $6/0.88<7$ along the straight displacement of each separation vector. Consequently
+\[
+ |\Psi_i-s_i|\le7\left(h_i+\frac16\sum_{j\in\mathcal N_i}h_j\right).
+\]
+Each index $j$ occurs in at most six such averages. Indeed the corresponding distinct roots around $x_j$ have mutual distances at least $0.98$ and distances in $[0.98,1.02]$ from $x_j$. Their angular gaps exceed $56^\circ$ by the same cosine rule as in Section~2.3, using only the lower bound on the opposite side for the lower angle bound. Thus Jensen's inequality and the triangle inequality give a normalized Euclidean error at most $14R$ on these roots. On every excluded or irregular root the error to its unit label is at most two. This proves \eqref{eq:O5}. It also gives $1-L_Y$ bounded by the right side of \eqref{eq:O5}.
+
+\paragraph{Transfer of the bound.}
+Subtracting a mean is an orthogonal projection in the Euclidean space of lists. Thus the right side of \eqref{eq:O5} dominates $|V_Y-\sqrt{1-|m_X|^2}|$. In particular,
+\[
+ \sqrt{1-|m_X|^2}\ge
+ [V_Y-14R-11\sqrt{k/N}]_+ -e_X-2\sqrt{f_X},
+\]
+using $2\sqrt{28}<11$. For sequences with bounded normalized gap, $\Delta(X)=O(\sqrt N)$ and \eqref{eq:O4} gives $e_X+2\sqrt{f_X}=O(N^{-1/4})$.
+
+Couple the two lists index by index. By Section~M.4 and \eqref{eq:O5} the error in $\mathcal C$ is at most $\pi B(\delta)+o(1)$ on the same sequences, by continuity and monotonicity of $B$.
+
+Any fixed violation of either uniform estimate on a subsequence has bounded normalized gaps since both statistics are bounded. Extract convergent gaps and weakly convergent true shell laws $\widehat\lambda_X\to\lambda$ as in Corollary~G.3b. Then $\mathsf P_X\to\iota_\#\lambda$, $m_X\to\bar q$ and $\mathcal C(\widehat\lambda_X)\to\mathcal C(\lambda)$ by dominated convergence of projected tails outside the countably many atoms for each direction. Apply the subsequential lower bound of Theorem~M.1, \eqref{eq:O1} and both transfer estimates for a contradiction. When $R,k/N\to0$ the same estimates give $L_Y\to1$, hence $V_Y-\sqrt{1-G_Y^2}\to0$ by $L_Y^2\le N^{-1}\sum|\Psi_i|^2\le1$. This proves all assertions. \qedm
+
+\paragraph{Scope of the test.}
+The geometric error in \eqref{eq:O5} is a finite inequality. The passage from a law to the free minimum in \eqref{eq:O2} uses a limit and supplies no effective finite-size remainder. For a particular recorded cluster the independent energy comparisons of the finite study apply. A low value of $V_Y$ alone cannot certify low energy, since it does not require a good local fit.

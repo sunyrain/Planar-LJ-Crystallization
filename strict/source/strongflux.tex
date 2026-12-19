@@ -1,0 +1,120 @@
+% A new piecewise flux and two ways to verify its long-side cases.
+\subsection{An improved coefficient and the nearly collinear cases}
+
+\claim{Proposition C.2.} There is an odd edge function with the same value and first differential on unit equilateral faces as $f_-$ in Section~3 for which
+\eqn{C2}{
+ \left|\sum_{j=1}^3 f(v_j)\right|\le\frac{26}{9}\sum_{j=1}^3 w(|v_j|),
+ \qquad |f(v)|\le 1.0284+\frac{26}{9}w(|v|).
+}
+The hypotheses are those of \eqref{eq:C1}. In particular the coefficient on the right side of the localized bound \eqref{eq:14} may be increased from $1/6$ to $9/52$.
+
+\pf Write $C=26/9$, $B=1.0284$, $d=0.7713$. Keep the fifth angular power and change the radial factor to
+\[
+ F(r)=1-5(r-1)-k(r-1)^2,\quad
+ k=\begin{cases}107&r\le1,\\28&1<r\le1.12.\end{cases}
+\]
+Starting at $1.12$ use linear interpolation, with zero beyond $2.10$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$r$&$F(r)$&$r$&$F(r)$&$r$&$F(r)$\\\midrule
+1.12&$-0.0032$&1.85&$-0.37$&1.96&$d$\\
+1.30&$-0.57$&1.87&$-0.08$&2.00&$d$\\
+1.31&$-0.581$&1.90&$0.33$&2.02&$0.70$\\
+1.50&$-d$&1.92&$0.55$&2.04&$0.56$\\
+1.83&$-d$&1.94&$0.70$&2.07&$0.29$\\
+&&&&2.10&0\\\bottomrule
+\end{tabular}
+\end{center}
+The two jets agree at one and the radial derivative is Lipschitz near one, which suffices for the quadratic error of Section~3.
+
+\paragraph{Three short sides.}
+Use the squared polynomial test of Section~C.1 with the following substitutions. In each orthant set $k$ separately on each side as above and replace the factor $99+66(r-1)$ by $C\min(36,36+60(r-1))$. This times $q(r)$ is at most $Cw(r)$, since $36-60(0.07)=31.8<32$ and the factor is positive throughout. Multiply the polynomial by $9^2$. Its integral coefficients in the three deviations give 13,792 nonzero terms of degrees 4 to 52 in each orthant. In each of the six substitutions of Section~C.1 the 35,721 coefficients after the three projective changes are strictly positive. The map on exponents is $(i,j,k)\mapsto(i+j+k-4,j,k)$, injective after division by $t^4$. The projective changes use the binomial coefficients of $(1+X)^{d-i}X^i$ in each variable of degree $d$. Thus these finite positive sums suffice on every closed cube, including at ties for the largest normalized deviation. At the origin the circulation vanishes.
+
+\paragraph{One-dimensional check.}
+The checker \texttt{checks/strongflux.py} verifies
+\[
+ |F(r)|-Cw(r)\le
+ \begin{cases}
+ B & 0.855\le r\le1.12,\\
+ -B/2 & r\ge1.12 .
+ \end{cases}
+\]
+The quadratic critical radius below one is now $1-5/(2\cdot107)$, of value $1+25/(4\cdot107)$. The quadratic decreases above one. The other ranges are as in Section~C.2. The 95 accepted intervals include the constant zero range up to $2.24$, with the same inequalities persisting thereafter. This proves the second bound of \eqref{eq:C2} and the first whenever at least two sides are long.
+
+\paragraph{Two constant portions of the long side.}
+Here is an analytic estimate which substantially reduces the box count in the remaining case. For $0.97\le r\le1.02$ we have
+\[
+ 0.88<F(r)<1.1,\qquad
+ F(r)-Cw(r)\le B-20(r-0.989)^2 .
+\]
+The first follows from the endpoints and critical value. For the second, the polynomial
+\[
+ \left[B-F(r)-20(r-0.989)^2\right]r^8+104(r-1)^2
+\]
+has positive degree-10 Bernstein coefficients on each of the 50 successive intervals of length $1/1000$ in this range. All 550 tests use the change of variable described in Appendix~H.2, with degree 10. The polynomial is selected on each side of 1 separately.
+
+Let both short lengths $x,y$ belong to this range and take the long length $z$ in $[1.50,1.83]$ or $[1.96,2]$. Orient the sum of the two short vectors horizontally. Their angles are $\alpha,-\beta$ with $\alpha,\beta\ge0$ and $\theta=\alpha+\beta$. In the first range $\pi/5\le\theta\le\pi/2$, and in the second $0\le\theta\le\pi/5$. Indeed $\cos\theta=(z^2-x^2-y^2)/(2xy)$ is decreasing in $x,y$ and increasing in $z$. In the first range it lies between zero and $0.80$, in the second it exceeds $0.81$ for all feasible triples. Moreover
+\[
+ |\alpha-\beta|\le
+ \frac{2|x-y|}{x+y}\tan(\theta/2)
+ =\frac{2|x-y|}{x+y}
+   \sqrt{\frac{(x+y)^2-z^2}{z^2-(x-y)^2}}
+ \le |x-y|.
+\]
+The first inequality uses $x\sin\alpha=y\sin\beta$ and $|\arctan t|\le |t|$. For the last use $1.94\le x+y\le2.04$, $|x-y|\le0.05$, $z\ge1.50$. The formula extends to collinear data.
+
+Write $p=F(x)$, $q_*=F(y)$ and let $(a,b')$ be $(5\alpha-\pi,5\beta-\pi)$ in the first range, $(5\alpha,5\beta)$ in the second. In both cases the circulation modulus is
+$|p e^{\mathrm i a}+q_*e^{-\mathrm i b'}-d|$, with $|a+b'|\le\pi$. Set $D_1(t)=1-\cos t$. Then
+\[
+ \begin{aligned}
+ D_1(a)+D_1(b')-D_1(a+b')
+ &=2\cos((a+b')/2)
+       [\cos((a+b')/2)-\cos((a-b')/2)]\\
+ &\le (a-b')^2/4.
+ \end{aligned}
+\]
+Since $\min(p,q_*)>d$, the difference of the squared modulus from $(p+q_*-d)^2$ is
+\[
+ \begin{aligned}
+  &2d[pD_1(a)+q_*D_1(b')]-2pq_*D_1(a+b')\\
+  &\quad\le 2d\max(p,q_*)\, (a-b')^2/4
+    \le 11(x-y)^2 .
+ \end{aligned}
+\]
+On the other hand, setting $H=C(w(x)+w(y)+D)$, $S=p+q_*-d$, the improved radial inequality gives
+\[
+ H-S\ge CD+d-2B+10(x-y)^2\ge10(x-y)^2,\qquad H+S>2.
+\]
+Here $CD+d>2B$ and $S>0.98$. Hence $H^2$ bounds the squared modulus as claimed.
+
+\paragraph{Completing the cover.}
+Use the integer interval algorithm of Section~C.2 with the new $F$. All edge endpoints, critical values and cosines are rounded outwards in units of $10^{-14}$, keeping the factors 26 and 9 as integers in both tests. The analytic case is used only when the whole active box is in the indicated ranges. The 16 successive long-side intervals, including the final zero piece to $2.24$, have terminal counts
+\[
+\begin{gathered}
+ 291,\ 21,\ 149,\ 632,\ 73,\ 49,\ 110,\ 192,\\
+ 414,\ 1128,\ 324,\ 692,\ 341,\ 237,\ 86,\ 49 .
+\end{gathered}
+\]
+The 4,788 boxes include whole-box exclusions, applications of the analytic case and direct interval tests. The subdivisions are exhaustive. For a second check the option \texttt{--boxes-only} bypasses the analytic shortcut and verifies the bound on 793,083 terminal boxes, using the same integer arithmetic and subdivision code.
+
+Finally all properties of $f_-$ used in Sections~3 and 4 hold for this function. Apply the curl identity with the new constants, using two incidences in total per edge. For the global estimate $B<2CD$ pays for the hull. Thus
+\eqn{C3}{
+ \mu\ge\omega\ge\frac9{52}|Dz|\quad\text{on }\omint,
+ \qquad |Dz|(\R^2)\le\frac{52}{9}\liminf\eps\Delta .
+}
+The assignment of weights in Lemma~6 is independent of the circulation function. \qedm
+
+\claim{Corollary C.3.}
+Under the same hypotheses as \eqref{eq:35},
+\eqn{C4}{
+ \liminf_N \frac{E(X_N)-F_N}{\sqrt N}
+ \ \ge\ \left(\frac9{52}-c_6 M\right)T(z)
+ \ \ge\ 0.05167258\,T(z).
+}
+If the solid takes only two labels with separation $\beta$ and common interface length $L$, then the same left side is at least
+\eqn{C5}{
+ \left[\frac9{26}\sin(3\beta)-M\big(\cos(\pi/6-\beta)-\sqrt3/2\big)\right]L .
+}
+For a $30^\circ$ mismatch the coefficient in brackets exceeds $0.15398680$.
+
+\pf Repeat the proof of \eqref{eq:35} with \eqref{eq:C3}. Use \eqref{eq:32} for all fields, or Theorem~J.1 and $T(z)=2L\sin(3\beta)$ for two labels. The numerical inequalities follow from $M<1.43435433$ in Corollary~H.3 and the exact expression for $c_6$. The rational checks are in \texttt{checks/frozen.py}. These refinements leave the original constants in earlier sections available independently. \qedm

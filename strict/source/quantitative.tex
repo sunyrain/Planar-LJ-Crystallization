@@ -1,0 +1,109 @@
+% Additional rational and integer estimates for the relaxed and frozen bodies.
+\subsection{A larger uniform gain using the second projection}
+
+\claim{Proposition H.1.} In \eqref{eq:E4}, \eqref{eq:E7}, \eqref{eq:E7a} and \eqref{eq:E8} one may replace $\delta_0$ by
+\[
+ \delta_1=13/10000.
+\]
+This improvement uses the same count of affected bonds as in Section~E.2. The following interval computation is independent of the Taylor estimate there.
+
+\pf By reflection and rotation fix $0\le\theta\le\pi/6$ and write
+\[
+ u=\sqrt3\tan\theta\in[0,1],\quad
+ c=\sqrt{3/(3+u^2)},\quad \nu=(c,cu/\sqrt3).
+\]
+For this trial the width is the second largest unit projection, with multiplicity. In these coordinates the thickness $h$ and displacement $t\nu$ are specified by
+\[
+ h=(1+u)c/2,\qquad t=93/20000.
+\]
+In particular $h$ is still an exact projection, that of $(1/2,\sqrt3/2)$. With the same conventions at zero depth, the collar and separation checks of Section~E.2 hold since $1-t>s_0$. For the lattice vector $p=(i+j/2,bj)$ set $n=i^2+ij+j^2$, $x=|p\cdot\nu|=c|2i+j+ju|/2$ and $v_a(N)=a^2N^{-6}-2aN^{-3}$. The signed change per unit length, multiplied by $b$, is
+\eqn{H2}{
+ \sum_{\{p,-p\}}\min(h,x)
+ \left[v_{\alpha_0}(n+2tx+t^2)-v_{\alpha_0}(n)\right].
+}
+This follows because the interacting strip has width either $h$ or $x$, both covered by \eqref{eq:19a}. At $x=0$ the width vanishes. The half-open rules at an end row are the same as for the original trial. Every other estimate in the count uses only fixed bounded thickness, bounded displacement and summable forces.
+
+Keep the 258 opposite pairs with $0<n\le144$. For an omitted vector the length never decreases and the derivative of $V$ is bounded by $12\alpha_0 |p|^{-7}$ along the move. The tail of \eqref{eq:H2} is at most
+\[
+ \mathcal R=12\alpha_0 t\,\frac45(12-1/2)^{-5}<0.000000236 .
+\]
+Indeed $h\le1$, and the full disc-mean bound for the seventh power is $8(12-1/2)^{-5}/5$ before pairing.
+
+\paragraph{The interval test.}
+On a closed dyadic interval $[a/d,(a+1)/d]$ bound $c$ by the endpoint values in decreasing order using integer square roots, rounded outwards on a grid of mesh $Q^{-1}=10^{-12}$. Clamp the upper bound by one. Bound $h$ by multiplying the positive intervals for $c,(1+u)/2$, again rounding outwards and capping at one. For $x$ use the exact minimum and maximum of the absolute affine factor on the interval and then the bounds on $c$. The minimum is zero if that factor crosses zero.
+
+For $n=1$ the increment is negative and decreases in $x$, since $(1+t)^6<\alpha_0$. Hence insert the lower endpoints of $x$ and $h$ for an upper bound on the product. For $n\ge3$ it is nonnegative and increasing, so insert the upper endpoints. To bound the moved value from above use the upper endpoint of $\alpha_0$ for the first shell and the lower one otherwise. To bound the unmoved value from below reverse these choices. They are justified by $v_a(N)+1=(a/N^3-1)^2$. The implementation uses the following strict enclosure derived by Euler--Maclaurin summation in the finite supplement, also checked by \texttt{checks/exact.py}:
+\[
+ \frac{1060911640402089195039944766321}{10^{30}}
+ <\alpha_0<
+ \frac{1060911640402089195039944766322}{10^{30}} .
+\]
+For $N=D/Q^2$ and $a=A_0/10^{30}$ the expression for $v_a(N)+1$ is the exact rational square
+\[
+ \left(\frac{A_0 Q^6-10^{30}D^3}{10^{30}D^3}\right)^2 .
+\]
+Round the two values respectively up and down in units $Q^{-1}$ before subtracting. Multiplication by the already chosen nonnegative width bound is exact.
+
+Starting at $[0,1]$, split an interval in half unless the finite upper sum plus the upper bound on $\mathcal R$ is at most $-b^+\delta_1$, with $b^+$ obtained by rounding $\sqrt3$ upwards at 30 decimal places and dividing by two. The checker \texttt{checks/layer.py} obtains the complete terminal counts
+\[
+\begin{array}{c|rrrrrrr}
+ d&32&64&128&256&512&1024&2048\\ \hline
+ \#&1&10&14&62&108&143&226 .
+\end{array}
+\]
+Thus all 564 intervals pass, including their endpoints. This proves the claim on cell tensions. The finite polygon proof of \eqref{eq:E7a} uses this same trial with the corresponding width on each side. Brunn--Minkowski and the argument of Section~E.4 give the other conclusions. \qedm
+
+\subsection{Enclosing the entire frozen support body}
+
+\claim{Proposition H.2.} Write $M_{\fr},m_{\fr}$ for the circumscribed and inscribed radii about zero of $W_{\fr}$,
+$\sigma_{\fr}=2\sqrt{b A_{\fr}}$ and $K_{\fr}=\sqrt{b/A_{\fr}}\,W_{\fr}$. The entries in the following table are strict endpoints.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity&Lower endpoint&Upper endpoint\\\midrule
+$M_{\fr}$&1.43565422&1.43565433\\
+$m_{\fr}$&1.29019932&1.29019943\\
+$A_{\fr}$&5.73287373&5.73287462\\
+$\sigma_{\fr}$&4.45637264&4.45637300\\
+$\operatorname{Per}(W_{\fr})$&8.74644761&8.74644824\\
+$\operatorname{Per}(K_{\fr})$&3.39946671&3.39946722\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\pf Truncate \eqref{eq:E3} at $|p|\le R=256$, keeping one representative of each opposite pair with $j>0$ or $j=0,i>0$. There are $118863$ such representatives, enumerated using $|i|,|j|\le 2R$. For each weight $w_p=|V(\sqrt n)|$ take lower and upper multiples of $10^{-30}$ by bounding $2\alpha_0 n^{-3}-\alpha_0^2 n^{-6}$ on the preceding interval, with its monotonicity reversed at $n=1$. For either choice of rounded weights the associated polygon is the sum of segments
+\[
+ Z=\sum_{p}\frac{w_p}{\sqrt3}[-p,p].
+\]
+The smaller polygon is contained in the true body and the latter is contained in the larger polygon plus a disc of radius
+\[
+ r=\frac1{4b}\,\frac{8}{3}\,(2\alpha_0)(R-1/2)^{-3}.
+\]
+Indeed subharmonicity bounds the omitted sum of $|p|^{-5}$ by the indicated disc integral. Containment follows from ordering support functions.
+
+Sort the representatives by polar angle on $[0,\pi)$, first horizontal and then by increasing $-i/j$. Starting from the vector sum of all generators $w_p p/\sqrt3$, subtract twice each generator in this order. This traces half the boundary. The maximizing sign of a segment flips precisely when the normal passes its perpendicular, and parallel generators merely subdivide one edge. Central reflection gives the second half. For a current vector of lattice coordinates $(X,Y)$ before division by $\sqrt3$, the squared radius of the vertex and the squared distance of the next supporting line from zero are
+\[
+ \frac{X^2+XY+Y^2}{3},\qquad \frac{(iY-jX)^2}{4n}.
+\]
+The maximum of the first and minimum of the second give the two squared radii. In the same ordering,
+\[
+ |Z|=\frac{2}{\sqrt3}\sum_{p<q}w_p w_q(i_p j_q-j_p i_q),
+ \qquad \operatorname{Per}(Z)=\frac4{\sqrt3}\sum_p w_p\sqrt{n_p}.
+\]
+The first identity follows by summing the signed triangular areas of the successive vertices, or by adding the segments one at a time. Each added segment sweeps its length times the perpendicular projection width of the previous sum. The angle ordering makes all pair determinants nonnegative. The computation uses a running weighted prefix sum for this determinant.
+
+For the larger polygon of radius $M_+$, adding the disc increases each radius by $r$, the perimeter by $2\pi r$ and the area by at most $\pi r(2M_++r)$. The last two facts follow by adding the rectangles along edges and the circular sectors of total angle $2\pi$, with perimeter at most $2\pi M_+$ by the projection formula. Perimeter is monotone under convex inclusion by the same formula. Integer square roots and the rational bounds for $\pi$ complete the calculation in \texttt{checks/frozen.py}. This establishes the table without sampling normal directions. \qedm
+
+\claim{Corollary H.3.}
+The relaxed body and its coefficient satisfy
+\eqn{H3}{
+\begin{gathered}
+ m\ge0.44356,\qquad M<1.43435433,\qquad
+ 1.46326377<\sigma<4.45195369,\\
+ \sigma_{\fr}-\sigma>0.00441930,\qquad
+ 1/6-c_6M>0.04526232 .
+\end{gathered}
+}
+The lower bound in Corollary~J.2 at $\beta=\pi/6$ exceeds $0.14116629$ per unit interface length.
+
+\pf For $m$ use \eqref{eq:H1} and for $M$ use $M\le M_{\fr}-\delta_1$. The inscribed disc gives $\sigma\ge 2 c_{\rm edge}\sqrt{\pi b}$. For the difference use $\sigma_{\fr}-\sigma\ge\delta_1\operatorname{Per}(K_{\fr})$ from \eqref{eq:E8}. Substitution gives all bounds with outward rounding, using the unrounded interval endpoints for arithmetic. The last coefficient is $1/3-M(1-b)$. In particular any threshold on uniform spacing allowed in Section~E.5 retains the surface-order difference, since an $O(1)$ error is negligible on this scale. \qedm

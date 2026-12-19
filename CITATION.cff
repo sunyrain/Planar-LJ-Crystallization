@@ -17,7 +17,7 @@ authors:
     given-names: Honghao
     orcid: "https://orcid.org/0009-0001-6218-2845"
     affiliation: "Department of Chemical Engineering, Tsinghua University"
-version: "2026.12.17"
+version: "2026.12.19"
 repository-code: "https://github.com/sunyrain/Planar-LJ-Crystallization"
 license: CC-BY-4.0
 keywords:

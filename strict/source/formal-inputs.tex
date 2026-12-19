@@ -1,0 +1,85 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{The three analytic inputs in the real-number specification}\label{sec:formal}
+This appendix gives mathematical proofs against the definitions in the archived \texttt{RealProofs} project. The original theorem \texttt{selection\_three} is a logical implication. We spell out its three hypotheses over the real numbers, including the order of their quantifiers. The new Lean file \texttt{formal/FrontExact.lean} checks the algebraic equivalence in K.3. The analytic arguments in this appendix and the rest of the paper are given in ordinary mathematical form.
+
+\subsection{Identification of the data and the comparison kernel}
+The field is $\R$ with the nonnegative square root, zero on negative arguments. Identify ordered pairs with complex coordinates, so that \texttt{rot} is multiplication, \texttt{norm2} is squared modulus and \texttt{d2} is squared Euclidean distance. A finite list without repetitions represents a finite set with no multiplicity. The function \texttt{natR} is the usual embedding of the naturals by induction. The list \texttt{axis} enumerates the integer interval $[-k,k]$ once. The two sides with both corners and the other two without them in \texttt{shell} complete successive square boxes in the lattice indices, without overlap. The lattice map is one-to-one since $b>0$. Hence \texttt{Bulk.correct} fixes $b=\sqrt3/2$ and $Z_6,Z_{12}$ uniquely by absolute convergence. In particular \texttt{alpha}, \texttt{eStar} and the half ordered sum in \texttt{energy} agree with \eqref{eq:1}. The list of length zero has energy zero.
+
+\claim{Proposition K.1.} For every correct bulk datum $B$ there is an element of \texttt{Comparison} for $B$ and the real square root.
+
+\pf Use $K(x,y)=H(x-y)$ from Appendix~A. The sum over all ordered pairs including the diagonal is nonnegative by Fourier positivity, applied with coefficients one. Its diagonal is $d_0-6D=-2e_*-6(445/1000)$. For $t=r^2>0$ we have
+\[
+ \texttt{penal}(\sqrt{\,\cdot\,},t)=\frac{(\sqrt t-1)^2}{t^4}=q(r).
+\]
+The three remaining fields are exactly the three inequalities in \eqref{eq:3}, on the closed intervals $[0.855,1.31]$, $[1.2091,1.31]$ and $[1.31,\infty)$ respectively. In the middle inequality the argument $t/2$ gives $q(r/\sqrt2)$. The point $1.31$ is included in all the required tests. This proves every field of the record. \qedm
+
+\paragraph{Cell and area identification.}
+In \texttt{LJ/Model.lean}, the two coordinates of the square are the dot product with $\nu$ and the cross product with $\nu$ first. The square is half-open and the condition \texttt{interiorBox} is strict. Its complement inside the square includes the inner edge of the collar of width $\sqrt l$. The reference half-lattice has strict negative dot product. The separation condition is imposed on the combined list and infinite exterior, including sites on a square edge under that convention. These are exactly the admissibility rules of Section~5.1 for orientation zero. For fixed large $l$, both the number of sites and the absolute interaction per site are uniformly bounded in terms of $l$ by packing. The reference list is admissible. The exterior sum over lattice boxes in \texttt{cellPartial} converges by the summable tail and its factor is $1/2$, also for exterior partners. The infimum is finite. Thus \texttt{cellInf} fixes the cell infimum and the lower limit in \texttt{tension} fixes $c(\nu)$ uniquely for every unit normal. Values on nonunit vectors are never needed. In particular any correct surface datum gives the same body $W$.
+
+The rule \texttt{quad} uses mesh $1/k$ on $[-k,k)^2$ with lower left sample points. For a bounded Riemann-integrable function of compact support, these sums converge to its integral. One may take a fixed integral box containing the support in its interior, since the outside terms vanish for large $k$. A bounded convex body has boundary of area zero, for instance by the graph description of its vertical sections and the two extreme abscissae. Thus \texttt{Surface.correct} fixes the area $A=|W|$. Conversely the data of this paper satisfy these definitions by \eqref{eq:16}, the two radius bounds and the same Riemann argument. Section~2 supplies the actual minima $F_n$ for all $n$, so every sequence of values satisfying \texttt{minimum} coincides with them.
+
+\subsection{All finite outer tests}
+
+\claim{Proposition K.2.} For every correct bulk and surface datum the assertion \texttt{PolygonTests18} holds.
+
+\pf Let $g$ satisfy \texttt{FiniteOuter} with its witnessing finite list, and suppose $\texttt{areaGrid}(g)$ converges to $V>0$. The set $P=\texttt{wulff}(g)$ is exactly the intersection of the indicated closed half-planes $x\cdot\nu\le c(\nu)$ for the unit members of the list. It contains a common disc about zero since $c\ge 1/6$ by the rectangle argument of Section~5.4. If it were unbounded, its convex hulls of a point at distance $R$ and a perpendicular diameter of this disc would contain triangles of area at least $R/6$ for arbitrarily large $R$. For each fixed triangle its grid sum converges to its area and is at most the corresponding grid sum of $P$. This contradicts finite $V$. Hence $P$ is a bounded convex polygon of area $V$, by the Riemann argument above.
+
+At a relative interior point of each side at least one of the finitely many inequalities is active. Otherwise a small ball there would lie in $P$. Its unit normal must be the outward side normal, since both signs of a tangential displacement are feasible. Redundancies, corner contacts and repeated constraints give no further terms. Therefore
+\[
+ \sum_{e\subset\partial P} |e|\,c(\nu_e)
+ =\int_{\partial P}x\cdot\nu_P\,d\cH^1=2V .
+\]
+For arbitrary $d>0$ take the recovery \eqref{eq:18} for this fixed polygon. There is $L$ such that for every real $T\ge L$ the tests of cardinality $m$ satisfy
+\[
+ (V-d)T^2\le bm\le(V+d)T^2,\qquad E-m e_*\le(2V+d)T.
+\]
+Indeed the count converges after division by $T^2$ and the excess has the required upper limit after division by $T$. The construction uses only a fixed finite set of edges before the large dilation and works for all sufficiently large real dilations. Enumerating the test without repetition gives the required list. \qedm
+
+\subsection{The algebraic history condition}
+\claim{Lemma K.3.} For $A,b>0$ the record condition in \texttt{LJ/Front.lean} satisfies
+\eqn{K1}{
+ \texttt{FrontApproximation}(A,b,P)
+ \quad\Longleftrightarrow\quad P\ge0\quad\text{and}\quad P^2\ge4Ab .
+}
+
+\pf In one direction \texttt{historyBound} says $4A(V-U)\le(p+J)^2$ with $p,J\ge0$ for each admissible history. It follows by integrating the slope bound on a regular interval and absorbing jumps into $J,U$, or by induction on the three constructors in that file. The definition gives $b-d\le V-U$ and $p+J\le P+d$ for every tolerance $d>0$. Thus $P+d\ge0$ and $4A(b-d)\le(P+d)^2$. Let $d\downarrow0$.
+
+For the converse $P>0$. Use one regular interval of length $P/(2A)$, initial and final values $P,0$, equal exterior endpoint values respectively, constant rate $-2A$ and no jumps. The integrated loss $P^2/(4A)$ is at least $b$. A permitted loop for the rate consists of a single crossing from parameter $0$ to $2A$. Set the speed and its cap to one, both height functions to zero, the parameters of the two bottoms to $0,2A$, and the charge to $2A$. The two scores are the negative parameter. Thus the requisite left minimum and right maximum coincide at each bottom, with values $0,-2A$, giving the arrival condition and the prescribed derivative. The terminal history at zero completes the data for every tolerance. These substitutions are verified in \texttt{front\_exact}. They represent a scalar inequality by the specified records. The geometric proof of that inequality for partitions is in Sections~6--8. \qedm
+
+\subsection{Profiles, equality and common coordinates}
+
+\claim{Proposition K.4.} For every correct $B,S$ and every sequence of minimum values $F$ the condition \texttt{ProfilesAvailable} holds for the real square root.
+
+\pf Take any list-valued ground sequence $X$, any increasing subsequence $f$ and a limit $e$ of its normalized excess in the indicated range. Omit finitely many initial counts so $n=f(j)\ge1$. Apply Lemma~3, Section~2.3 and Lemma~5. After translations and a further strictly increasing selection $g$ we have bounded rescaled support, a field $z$ and limiting occupation $b^{-1}\ind_\Omega\,dx$, with $|\Omega|=b$. Section~3.3 transfers the convergence to the original lists. The $O(1)$ edits have $O(1)$ cost by the original separation and the intermediate half-unit separation. Apply the common extraction of Sections~4--5 and let
+\[
+ P_{\rm ext}=P(z),\qquad T=|Dz|(\Omega^{(1)}),\qquad
+ v=\mu(\Omega^{(0)}) .
+\]
+These are finite. Equations \eqref{eq:10}, \eqref{eq:14} and \eqref{eq:17}, with the boundary decomposition used in \eqref{eq:34}, give
+\[
+ T,v\ge0,\qquad 6P_{\rm ext}+T+6v\le6e .
+\]
+The full mass of the limiting site measure is $e$, by a fixed cutoff on the common support. For every positive outer bound $M'$ on the Euclidean radius of $\texttt{wulff}(S.c)$, Lemma~10 and $c_6<1/10$ give
+\[
+ P_{\rm ext}+M'T/10\ \ge\ P_{\rm ext}+c_6 M T
+     \ \ge\ 2\sqrt{Ab}.
+\]
+Lemma~K.3 gives the requested algebraic history condition for each $M'$. These facts provide the numerical fields and inequalities of \texttt{ProfileData}.
+
+Suppose now $T=0$ and $P_{\rm ext}=2\sqrt{Ab}$. The upper bound \eqref{eq:21} gives $e\le2\sqrt{Ab}$, hence $v=0$ and equality throughout the lower estimate. The coarea cut of Section~8.3 excludes two positive-area parts with distinct orientations even if they are separated by vacuum. By equality in the Wulff inequality there is a complex unit $u$ such that, after absorbing one translation into the translations already used,
+\[
+ K=\sqrt{b/A}\ uW,\qquad z=u^6\ind_K\quad\text{almost everywhere}.
+\]
+The set on the left is precisely \texttt{crystal} in the specification. Write $h(j)=f(g(j))$ and choose $p_j$ with relocated coordinates $x/\sqrt{h(j)}-p_j$ as above. The same translations and the same $u$ work in all the following assertions.
+
+\begin{itemize}
+\item A test in \texttt{jointAlong} is bounded and continuous. Its quadrature on $K$ converges to its integral since $\partial K$ has area zero. Occupation convergence gives that integral divided by $b$ as the limit of the empirical averages.
+\item The original lists have separation greater than $0.82$. Hence every triple with the specified bonds is a face by Section~2.3. Its open interior is disjoint from other open face interiors. Ordering the least vertex first and the other two counterclockwise selects exactly the directed edge in \texttt{labelWitness}. The value \texttt{sixth} is the sixth power of its direction. Outside these open triangles the value is zero. For each fixed $j$ the norm of the pointwise error against $u^6\ind_K$ is a bounded function of compact support with discontinuities confined to finitely many edges and $\partial K$. Its quadrature converges to its $L^1$ integral. Use these integrals as the sequence of errors, tending to zero by strong convergence. There is no interchange of limits in $j$ and the grid mesh.
+\item For each $r>0$ the exposed centres at relocated distance at least $r$ from $K$ have count $o(\sqrt{h(j)})$. Indeed except for $O(1)$ neighbours of edits they correspond to incomplete sites in the edited lists by Section~2.3. More explicitly, the formal predicate \texttt{supportedAt} asks for neighbours within distance two with strictly positive cross component relative to a unit vector and with the two weak signs of the dot component. Each of the two open quadrants of aperture $90^\circ$ contains a neighbour of a complete star, since successive gaps are less than $64^\circ$. Their distances are at most $1.02$. Thus a complete star disqualifies exposure in this precise sense, independently of the circle argument. Test the limiting incomplete-site measure on the compact part of the common support at distance at least $r$ from $K$. It vanishes there by \eqref{eq:10} and $v=0$. The closed-set bound gives the claim. Take as the exceptional list exactly those original exposed sites, with $C=0$ in \texttt{ExteriorControl}. For each tolerance $d>0$ the required bound follows eventually. This argument precedes the Hausdorff step of Section~8.4.
+\end{itemize}
+Thus the second alternative of \texttt{zeroVariation} holds whenever its premise holds. This supplies the full profile at $h$, with all choices made after the specified $f$ and $e$. \qedm
+
+\paragraph{Relation to the two targets.}
+The three propositions supply the analytic hypotheses of \texttt{selection\_three}. The real interpretation of the grid statements agrees with the integrals and Euclidean Hausdorff distance by the preceding argument and Section~8.4. In particular the real mathematical assertion of \texttt{RealTarget} follows. The proof of Theorem~1 in the main text is independent of this reduction.
+
+Take the field in \texttt{LJ/Paper.lean}. Its completeness and the Archimedean property give a unique order-preserving identification with $\R$ fixing the rationals. To see this, send $x$ to the real supremum of the rationals below $x$. Rational density follows by bounding $1/(y-x)$ by a natural number and taking an integer in the dilated interval, using a strictly larger dilation if needed. It proves strict monotonicity. Completeness in the original field applied to the rational lower cut of each real gives surjectivity. Rational brackets shrinking around two elements give preservation of addition and multiplication by interval bounds, using first nonnegative elements for products. The square-root rule is preserved by uniqueness on nonnegative arguments and its specified value on negative arguments. Transport the bulk data, lists, area, costs, rotations and translations through this identification. Finite sums, inequalities, extrema and the quantified limit tests are preserved exactly. The only choice of a face label on the ground lists is unique on open triangles as shown above, with zero elsewhere. Hence the synchronization of the three conclusions also transports, giving the assertion of \texttt{AbstractPaperTarget} in ordinary mathematics. The archived Lean projects provide checked implications and many of their components. This appendix does not assert that either entire target is a theorem of the Lean files.

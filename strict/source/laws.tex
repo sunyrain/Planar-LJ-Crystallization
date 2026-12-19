@@ -1,0 +1,107 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Bounds from ordered orientations}\label{sec:laws}
+Use the rooted laws and cost $\mathcal I$ of Section~G.3. Choose an angular quantile $F$ of $\lambda$ on any half-open turn of the label circle (six times the physical angles). Thus $F$ is nondecreasing, obtained by inverting the cumulative mass, and $Q(t)=e^{\mathrm i F(t)}$ has law $\lambda$ for uniform $t\in[0,1)$. Extend by $F(t+1)=F(t)+2\pi$. For $\phi(x)=x$ or $\omega_0(x)=x(1+\log(2\pi/x))$ of Lemma~L.2, define
+\[
+ g_\phi(r)=\int_0^1\phi(|Q(t+r)-Q(t)|)\,dt,\quad
+ \mathcal C_\phi=\frac18\int_0^1 g_\phi(r)\frac{dr}{r^{3/2}},
+ \qquad \mathcal C=\mathcal C_{\rm id}.
+\]
+Changing the initial angle just shifts the parameter cyclically up to null sets. The mean lifted angular increment is $2\pi r$ since $F(t)-2\pi t$ is periodic. Concavity gives $g_\phi(r)\le\phi(2\sin(\pi r))$ on $[0,1]$, ensuring integrability.
+
+\claim{Theorem M.1.} Let $\gamma=9/52-c_6M\ge\gamma_1>0$ as in Corollary~G.3a. For every law, with a constant $C$ depending only on the model,
+\eqn{M1}{
+ \mathcal S\le\mathcal C\le\tfrac\pi2\mathcal S,\qquad
+ \frac{\gamma\sigma}{2M}\,\mathcal C
+ \ \le\ \mathcal I(\lambda)\ \le\ C\mathcal C_{\omega_0}.
+}
+Equality $\mathcal S=\mathcal C$ holds exactly for laws on at most two points. For two labels with chord distance $J$ and fractions $p,1-p$,
+\eqn{M2}{
+ \mathcal C_\phi=\phi(J)\psi(p),\qquad
+ \mathcal I(\lambda)\le C\sqrt p\,\omega_0(J).
+}
+The uniform law uniquely maximizes each $\mathcal C_\phi$. Among $N\ge2$ equally weighted observations the maximizers are the regular $N$-gons up to rotation. These statements concern the statistics. We make no assertion about maximizers of $\mathcal I$.
+
+For an arc of length $D$ carrying mass $1-p$,
+\eqn{M3}{
+ \mathcal I(\lambda)\le C\big(\omega_0(D)+\sqrt p\big).
+}
+In particular use $D=4\arcsin(\rho/2)$ for a chord ball of radius $\rho\in[0,2]$. All upper bounds hold for upper limits along sequences indexed by every sufficiently large integer. The cost is lower semicontinuous for weak convergence and continuous at point masses.
+
+\subsection{One identity for projections and cyclic sums}
+
+\pf For uniform directions $u$ with probability measure $\upsilon$ set
+\[
+ \mathcal A(\lambda)=\int_{S^1}\int_{-1}^1
+ \psi(\lambda\{q:u\cdot q>s\})\,ds\,d\upsilon(u).
+\]
+We prove $\mathcal C=(\pi/2)\mathcal A$. Write $1-\sqrt{1-x}=\sum_{n\ge1}a_nx^n$ with $a_n>0$ and $\sum a_n=1$ by monotone convergence. Then $\psi(p)=\sum a_n(1-p^n-(1-p)^n)$. Thus an integrated level test in $\mathcal S$ equals the sum with weights $a_n$ of the expected ranges of $f$ on $n$ independent samples. Indeed the factor in parentheses is the probability of straddling the level.
+
+Order the samples cyclically and let $P_{\phi,n}$ be the sum of $\phi$ of successive chord lengths, including the return. The mean projected range is $P_{{\rm id},n}/\pi$ since projections traverse their range twice and the mean absolute projection of a unit vector is $2/\pi$. This includes repeated samples and segments traversed twice. For any admissible $f$, its range is at most the diameter, at most half the perimeter. The latter inequality is strict on three distinct points, an event of positive probability for $n=3$ if the support contains at least three points.
+
+For $n\ge2$ order the independent uniform inputs before applying $Q$. Two specified inputs $t,t+r$ modulo one are successive if the open arc between them contains none of the other $n-2$ inputs. Thus
+\[
+ \mathbb E P_{\phi,n}=n(n-1)\int_0^1(1-r)^{n-2}g_\phi(r)\,dr,\qquad
+ \tfrac12\sum_{n\ge2}a_n\mathbb E P_{\phi,n}=\mathcal C_\phi.
+\]
+The last equality follows by differentiating the series twice at $1-r$ and using Tonelli. This proves the projection identity and both comparisons with $\mathcal S$, since shifted projections are admissible. The strict deficit from triples is independent of $f$. Two labels give two transitions exactly on mixed samples, proving the identity in \eqref{eq:M2}. Projection along their chord attains $\mathcal C$.
+
+The uniform law attains the pointwise bound on $g_\phi$. Strict concavity of the sine on $[0,\pi]$ forces $F(t+r)-F(t)=2\pi r$ for almost every $(t,r)$ in case of equality in the integral. Thus $F(t)-2\pi t$ is constant almost everywhere by Fubini. For equally weighted $q_i$ in cyclic order with repetitions allowed, take indices modulo $N$ and write $D_j=N^{-1}\sum_i\phi(|q_{i+j}-q_i|)$. Then
+\[
+ \boxed{\displaystyle
+ \mathcal C_\phi=\frac{\sqrt N}{2}\sum_{j=1}^{N-1}
+ (2\sqrt j-\sqrt{j-1}-\sqrt{j+1})D_j .}
+\]
+Indeed $g_\phi$ interpolates $D_j$ linearly at $j/N$ by the lengths of overlaps between shifted input intervals. Integrate each triangular basis function against $r^{-3/2}=-4(\sqrt r)''$ by parts on the two pieces, using $D_0=D_N=0$. All weights are positive. The mean lifted gap over $j$ steps is $2\pi j/N$, so the same concavity bound holds at every node and equality for $j=1$ forces equal spacing.
+
+For example two opposite labels and three equally spaced labels, each with equal weights, both have mean zero. Their respective $\mathcal C$ are $2(\sqrt2-1)$ and $\tfrac32(1+\sqrt2-\sqrt3)$.
+
+\paragraph{Lower bound.}
+Along any subsequence realizing a finite lower limit $d$ with prescribed law, Steps~1 and 2 of Proposition~G.3 and \eqref{eq:C3} give $d\ge H+\gamma T$ with $\tau=c_6M$. We have $0<\gamma<M/\pi$ by $M\ge m\ge0.44356$ and $c_6>1/12$. Average the first inequality of \eqref{eq:G8a} for $f=1+u\cdot q$ and $M'=M$. The polar of $Dz$ in the solid has rank one by Section~4.4, so averaging the projected variation gives $2T/\pi$. Hence
+\[
+ \sigma\mathcal A\le 2H+4MT/\pi\le 4Md/(\pi\gamma).
+\]
+This proves the lower estimate, with $\gamma\sigma/(2M)\ge3\gamma_1/2$ since $A\ge3bM^2$ by the inscribed regular hexagon.
+
+\subsection{Changing labels in the interior of a polygon}
+
+
+Choose a background label $q_0$ as below. First fix a convex polygon $P$ of area $b$ from the outer approximation to the Wulff body at label $q_0$ in Section~5.4, including the area normalization. Write $S_P$ for the sum of edge costs. We can arrange $S_P\to\sigma$ and common upper bounds on diameter and perimeter, with a common inner disc centred at zero. Indeed the unscaled polygons have a fixed inner and outer disc and the normalization factors are bounded above and below. The perimeter bound follows from the projection formula. Take a fixed surrounding square of side $H$ containing every such polygon strictly inside. Use \eqref{eq:18} at dilation $r\to\infty$. Denote its tests by $Y_r$. Then
+\[
+ \limsup_{r\to\infty}\Delta(Y_r)/r\le S_P,\qquad
+ \#Y_r=r^2+o(r^2).
+\]
+They are $s_0$-separated. In the core at every fixed positive scaled distance from $\partial P$ they agree with a single translated lattice of label $q_0$ for all large $r$. The region near the boundary affected by the construction and all sites outside $rP$ have count $o(r^2)$, as follows directly from the cell sizes $o(r)$ and packing.
+
+Take any finite family of disjoint half-open axis-parallel squares in this core, whose closures are at positive distance from $\partial P$. They may share edges or parts of edges. Assign any one label to each square. On it use the corresponding full perfect lattice, with arbitrary translation, keeping the full source $Y_r$ on the complement, with one owner on every boundary. Use $q_0$ for the outside label. Subdivide segments at all their endpoints, counting each interface just once. Write $l_e$ for the scaled lengths and $a_e$ for the chord differences across these interfaces. Then tests with the same leading count can be chosen with
+\eqn{M4}{
+ \limsup_{r\to\infty}\Delta(Y'_r)/r
+ \ \le\ S_P+C\sum_e l_e\omega_0(a_e).
+}
+The limiting law in these tests is the label distribution of normalized area on $P$.
+
+Indeed each removed original site has full-source excess $O(r^{-4})$ with a constant allowed to depend on the finite system of squares, by the distance to the original boundary zone and summability. New full-source excesses are zero. Thus $Q_0=\Delta(Y_r)+o(r)$, in the notation of Lemma~L.2. Fundamental cells give the same density $1/b$ in each square before and after. At each join both full sources agree with their prescribed perfect lattices on every fixed window for all large $r$. Apply the logarithmic version of Lemma~L.2. For fixed $L$ we may take any positive tolerance tending to zero, since there is exact agreement. The count change in the joins is $O_L(r+1)$. Take $r\to\infty$ and then $L\to\infty$ along a sufficiently slow diagonal to get \eqref{eq:M4}. The count remains $r^2+o(r^2)$. For any fixed observation radius, all but $o(r^2)$ roots see their exact assigned lattices on that radius, by keeping $L=o(r)$. Their proportions converge to the specified area fractions by fundamental-cell counting. Agreement on increasing windows implies convergence in the vague metric, uniformly for the target labels by compactness. This proves the law assertion. The constants multiplying the sum in \eqref{eq:M4} are independent of the subdivision. All geometry-dependent errors were taken to zero for a fixed subdivision.
+
+\paragraph{Exact counts.} In \eqref{eq:M4} take $r=\sqrt{(1-\delta)N}$ for fixed $0<\delta<1$. Add a distant lattice test at the missing count $k_N=\delta N+o(N)$, positive for large $N$, as in Section~2.2. Keep its distance from the main configuration at least $N$, so all cross terms are nonpositive and the old roots keep their bounded observation windows. The extra cost normalized by $\sqrt N$ is at most $C\sqrt{\delta+o(1)}$ and the effect on bounded tests of the law is at most $2\delta$ times the test supremum in the limit. Now let $\delta\downarrow0$ by a diagonal choice. Since $a_N/\sqrt N\to\sigma$, this realizes an upper estimate on the normalized gap of
+\[
+ S_P-\sigma+C\sum_e l_e\omega_0(a_e).
+\]
+Here and below diagonals can be taken for every large integer, by using the $j$-th construction after an increasing threshold $N_j$ where all the needed errors are at most $1/j$ in addition to the displayed allowances. One may test the laws by the bounded Lipschitz distance for $d_{\rm v}$. This metrizes weak convergence on the separable space of point measures. Alternatively, couple the roots to their assigned perfect measures by the construction. Their mean bounded distance tends to zero apart from the extra fraction. Bounded continuous tests are uniformly controlled near the compact set $\mathcal T$.
+
+\subsection{One shift for all squares}
+
+Put $g=g_{\omega_0}$. Use a background label $q_0$ with $\int\omega_0(|q-q_0|)\,d\lambda(q)\le\int_0^1 g(r)\,dr$, which exists by averaging $q_0$ under $\lambda$. Divide the surrounding square dyadically to depth $m$. To each square $B$ give a parameter interval of length $|B\cap P|/b$, splitting its parent's interval consecutively in any fixed order, starting from $[0,1)$. Ignore empty intervals. Use the label $Q(t+s)$ at each leaf with interval midpoint $t$, using a common uniform shift $s$ modulo one.
+
+Keep only leaves inside $P$ at distance at least their side $l=H2^{-m}$ from the boundary. Elsewhere keep $q_0$. The omitted part of $P$ and all kept leaves touching it lie in a band of width $O(l)$, covered by $O(1/l)$ discs of radius $O(l)$ along the perimeter. Thus the omitted area is $O(l)$ and the total edge length against the background is bounded. Its expected charge is at most $C\int_0^1 g$. Uniformly in the shift the area laws approach $\lambda$. Indeed before omission, for any $1$-Lipschitz test the quadrature error is at most the largest interval length $l^2/b$ times the total angular variation $2\pi$ over one shifted turn.
+
+Assign each internal edge to the smallest common ancestor of its two leaves. At level $j$ such edges lie on two midlines per square, of total length at most $2H2^j$ over the level. The parameter distance $\theta$ of the two midpoints is at most $a_j=\min(1,H^2 4^{-j}/b)$. Their expected charge per unit length is $g(\theta)$. Since $\omega_0$ is increasing and subadditive on chord sums, the triangle inequality and translation invariance give $g(\theta)\le g(r)+g(|r-\theta|)$. Averaging over $0<r<a_j$ gives
+\[
+ g(\theta)\le \frac3{a_j}\int_0^{a_j}g(r)\,dr,\qquad
+ \sum_{j:a_j\ge r}2^j/a_j\le C r^{-3/2}\quad(0<r\le1),
+\]
+the latter by geometric summation. Thus the total expected charge is at most $C\mathcal C_{\omega_0}$. Choose a shift with at most this cost at each depth. Apply \eqref{eq:M4} with exact counts, then increase the depth and send $S_P$ to $\sigma$ by the same diagonal rule. This proves \eqref{eq:M1} and hence \eqref{eq:M2}.
+
+\paragraph{Concentration.}
+For \eqref{eq:M3} start the angular turn at the left endpoint of the arc. Pairs with an endpoint outside have input measure at most $2p$. For $0<r<p$ their contribution to $g(r)$ is at most $2p\,\omega_0(\pi r/p)$ by Jensen, padding with zeros to mass $2p$ and using the total lifted increment $2\pi r$. For $r\ge p$ use $2p\,\omega_0(2)$. Integration against $r^{-3/2}$ gives $O(\sqrt p)$ by scaling. On the remaining pairs clip the angular quantile on $[0,1)$ to the arc and extend it periodically. Its variation per period is at most $2D$, so the mean absolute increment is at most $2Dr$ by integration of its variation measure. For $D\le\pi$ Jensen gives a contribution at most $\omega_0(2Dr)$, whose weighted integral is $O(\omega_0(D))$. For larger $D$ the uniform bound suffices.
+
+\paragraph{Limits of laws.}
+For $\lambda_j\rightharpoonup\lambda$ choose counts $N_j$ strictly increasing from near-minimizing sequences in \eqref{eq:G7} with rooted laws within $1/j$ of $\iota_\#\lambda_j$ in bounded Lipschitz distance and normalized gaps at most $\mathcal I(\lambda_j)+2/j$. Such counts occur arbitrarily far out by the definition of lower limit. Fill the other counts by the construction for $\lambda$. This gives lower semicontinuity, and for constant $\lambda_j$ attainment of the infimum in the lower-limit sense. At point masses \eqref{eq:M3} gives continuity by taking any fixed positive arc neighbourhood and then shrinking it. \qedm

@@ -1,0 +1,232 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\section{Changing a sublinear number of particles}\label{sec:fragment}
+In this appendix $a_n=F_n-ne_*$ and all lengths at the particle scale are in units of $a_*$. A small region near a boundary can absorb particles more cheaply than a separate large fragment. We prove this without a rate of convergence in Theorem~1 or a regularity assumption on the atomistic boundary.
+
+\claim{Theorem L.1.} For integers $n\to\infty$, $k\to\infty$ with $k/n\to0$,
+\eqn{L1}{
+ |a_{n+k}-a_n|=o(\sqrt k).
+}
+Consequently, with $B_{N,k},B_N$ as in Section~F.4, there is a constant $c>0$ such that
+\eqn{L2}{
+ B_{N,k}\ge c\sqrt k\qquad(1\le k\le N/2).
+}
+Every split attaining $B_N$ has its smaller fragment bounded in size independently of $N$. For nonnegative budgets $h_N$, every sequence with $g_N\le h_N$ has the Hausdorff conclusion up to rigid motions if and only if
+\eqn{L3}{
+ N^2(B_N-h_N)\longrightarrow+\infty .
+}
+No convergence of the sequence $B_N$ or specific value of the bounded fragment size is needed.
+
+\subsection{A local estimate for joining two orientations}
+We first prove an upper estimate for a join. This takes account of the two different orientations on the two sides. It will be applied to full copies of a separated configuration and to perfect lattices, all restricted to rectangles. The original site energy of each source is evaluated \emph{before} restriction. In particular every site from a full perfect lattice has zero original excess.
+
+Use the alphabet $\mathcal Z=\{0\}\cup S^1$, with distance given by the ordinary chord in $\mathbb C$. A match to a nonzero letter on an atomic ball means a two-sided match as in Section~5 to a full translated perfect lattice of that orientation. A match to zero means that the window is empty. We always allow a fixed extra buffer at the edge of a match. All sources have separation at least $s_0$.
+
+\claim{Lemma L.2.} Consider a rectangular subdivision with straight joins, all horizontal or vertical in an orthonormal frame. Outside a bounded region there is a single finite source. Use one full source on each piece, with a disjoint half-open convention at the cuts. Denote by $Q_0$ the sum of the original site excesses in the assigned pieces. Keep the subdivision fixed in scaled coordinates and dilate by $r\to\infty$. Write $\mathcal S$ for the union of the joins in scaled coordinates. For a fixed sufficiently large $L$ in atomic units and $0<\eta\le\eta_0$, suppose that at each $x\in\mathcal S$ two letters $q_\pm(x)$ are specified. Mark $x$ bad if either source fails to match its specified letter in the ball of radius $20L$ about $rx$ to tolerance $\eta$. A measurable majorant of this bad set, denoted by $B$, suffices. There is a separated finite set $Y'$ with
+\eqn{L4}{
+ \frac{\Delta(Y')-Q_0}{r}
+ \le C\int_{\mathcal S}\!
+ \left[L^{-2/3}+|q_+-q_-|^{2/3}+\ind_B+\eta L\right]\,d\cH^1
+ +o_{r\to\infty}(1).
+}
+The site count changes from the number assigned to the pieces by at most $O(Lr\cH^1(\mathcal S))+O_L(1)$ for a fixed subdivision. The constant $C$ is absolute for the model. The vanishing error and the last constant may depend on $L$, the number of segments and the geometry. They are uniform for bounded families with a common positive lower bound on nonzero separations of nonincident pieces, or for the rectangular grids with comparable panel widths used below.
+
+\paragraph{Logarithmic version.}
+Set
+\[
+ \omega_0(t)=t(1+\log(2\pi/t))\quad(0<t\le2\pi),\qquad \omega_0(0)=0 .
+\]
+Both terms $L^{-2/3}$ and $|q_+-q_-|^{2/3}$ in \eqref{eq:L4} can simultaneously be replaced by $\omega_0(1/L)$ and $\omega_0(|q_+-q_-|)$, with a possibly different absolute constant.
+
+\pf Use coordinates $(x,y)$ with the join on $y=0$. In this proof they are in \emph{atomic} units. Subdivide each straight join outside $O(L)$ neighbourhoods of the vertices into blocks of length $L$, leaving end remainders shorter than $L$. At ends and junctions simply remove sites within distance 3 of a cut. This gives separation there. The entire $O(L)$ neighbourhood of each vertex, enlarged by a constant factor if necessary, costs $O(L^2)$ by packing. For the portions away from these neighbourhoods we give bounds independent of the subdivision.
+
+\paragraph{Choosing one match for a block.}
+On a block of length $L$, consider the average of $|q_+-q_-|^{2/3}+\ind_B$. If at least half the block is bad, a hard cut, deleting within distance 3 of the straight line, costs at most $CL$. The cost includes all near sites, and the changes of retained sites at distance $s>6$ from the line sum using the bound $C(1+s)^{-4}$ per site. Otherwise choose a good point for which the first summand is at most three times the indicated average. A zero average permits an exact zero choice. The two matches at this one point cover the block and its $2L$-neighbourhood. If both letters are zero, no construction is needed on the empty portion. If one is zero, or if the chord $a=|q_+-q_-|$ exceeds a fixed small constant, use the hard cut, paid for by the average.
+
+For two nonzero letters use rotations differing by the reduced angle $\varphi$ with $|\varphi|\le C a$ (including zero). Subdivide the block into $\max(1,\lceil La\rceil)$ equal subintervals of length $l$. Thus $l|\varphi|\le C$ and $l^{-1}\le L^{-1}+a$. Take $L$ large and the small-chord threshold small enough that $l$ exceeds a fixed large constant in the construction below. Within each subinterval choose an isometry $A$ carrying the first matching lattice onto the second. It has the chosen linear rotation and moves the centre of the subinterval by at most one, by reduction modulo the second lattice. Hence $|Ap-p|\le C$ in its $2l$-neighbourhood. The constant and all subsequent geometric cutoffs are independent of the particular lattices.
+
+\paragraph{Joining inside one subinterval.}
+With the ends at $0,l$ put $d(x)=x(l-x)/l$ for $0<x<l$ and
+\[
+ D(p)=p+\chi(y/d(x))(Ap-p),\qquad p=(x,y).
+\]
+Here $\chi$ is a smooth function with values in $[0,1]$, zero on $(-\infty,-1/8]$ and one on $[1/8,\infty)$. The lower half uses the first lattice. We have
+\[
+ \tfrac12\min(x,l-x)\le d(x)\le\min(x,l-x),\quad
+ |d'|\le1,\quad |d''|=2/l .
+\]
+On $|y|\le d(x)$ the displacement $D-\mathrm{id}$ is bounded, its first derivative is bounded by $C/d(x)$ and its second by $C/d(x)^2$. The rotation term contributes at most $C/l$ to the first derivative. These bounds follow by differentiating the formula for $\chi$, whose derivatives are supported where $|y|\le d/8$.
+
+Here are precise selection rules. Use a fixed $D_0$ much larger than the displacement bound, chosen so that the first derivative of the displacement is smaller than $(1-s_0)/4$ when $d\ge D_0/2$ on the relevant region. Start with the two originally assigned half-sets. Replace their portion in
+\[
+ U=\{0<x<l,\ d(x)\ge D_0,\ |y|\le d(x)/2\}
+\]
+by the deformed sites of the first lattice. Take candidate indices within the displacement bound plus 3 of $U$. Where $y\le-d(x)/8$ use the actual matched first-source point in place of $p$, and where $y\ge d(x)/8$ use the actual matched second-source point in place of $Ap$. Keep the resulting points lying in $U$, using the same ownership rule at its boundary. The matching tolerance is chosen much smaller than $1-s_0$. Finally clear the discs of radius $10D_0$ at each subinterval endpoint. One may increase the lower bound on $l$ to $100D_0$.
+
+To verify separation, two candidate indices whose images are within one unit are at bounded distance from one another. Their segment stays in $d\ge D_0/2$, $|y|\le d$, so the derivative bound and the two errors of size $\eta$ give separation at least $s_0$. At the sloping sides of $U$ the map is already a rigid motion with actual matched positions substituted. In a two-unit neighbourhood of these sides, away from the cleared discs, the resulting set agrees exactly with the assigned source. This follows in both directions by the displacement buffer and uniqueness of the matches. The remaining ends with $d=D_0$ are within the cleared discs since $d\ge\min(x,l-x)/2$. The cleared discs cover every uncovered point of the dividing line at the ends, together with a fixed buffer. Adjacent intervals, including intervals using a hard cut, therefore introduce no close pair. Endpoint deletion itself only removes points.
+
+\paragraph{Energy cost.}
+Each fixed enlarged endpoint disc costs $O(1)$, including both removed and inserted sites and all site comparisons made inside it. Elsewhere, in the strip $|y|\le d(x)/2$, take a window of radius $c d(x)$ for a sufficiently small constant $c>0$. It lies in the same subinterval and $d$ stays comparable to its central value. The full original sources in these windows are within $\eta$ of their respective perfect lattices. The new configuration matches the local deformed lattice within $\eta$, including across the sloping sides because the exterior there coincides with the matched plateau. The change in a single site energy due to the matching tolerance is $O(\eta)$ by uniform summability of forces. In using windows for the deformed coordinates, one can first reduce $c$ by a fixed factor and include a fixed buffer in the larger window. The displacement is bounded and the map has local lower Lipschitz factor at least $1-(1-s_0)/4$. These bounds ensure that all required neighbours occur, with the remaining tails $O(d^{-4})$.
+
+For each ideal index in the strip, write $w=D-\mathrm{id}$. In the above window,
+\[
+ |w(p+v)-w(p)|\le C|v|/d,\qquad
+ |w(p+v)-w(p)-\nabla w(p)v|\le C|v|^2/d^2 .
+\]
+Use the zero-stress tensor of Section~5.2, extending the linear sum over all lattice vectors. The omitted linear tail costs at most $C d^{-1}\sum_{|v|\ge cd}|v|^{-6}=O(d^{-5})$. The same Taylor estimate as in Lemma~6a now bounds each new site excess by $C(\eta+d^{-2})$ in modulus. The original site excesses in the replaced strip are bounded by $C(\eta+d^{-4})$ in modulus. This comparison sums the two lists separately and needs no equality of their counts. A unit tangential interval at coordinate $x$ contains $O(1+d(x))$ sites of either list in the strip. Summation gives $C(\eta l^2+1+\log l)$.
+
+At $|y|>d(x)/2$, beyond the enlarged endpoint discs, retained sites see their own source unchanged to distance at least $c'|y|$, as long as the window is near this join alone. Indeed actual changes to the assigned sides are confined to $|y|\le d(x)/8+C$ and fixed endpoint discs. The function $d$ extended by zero outside each subinterval and on hard cuts is globally 1-Lipschitz along the line. A sufficiently small $c'$ therefore works even near the next subinterval. For $|y|$ bounded, the uniform separation bound suffices. Summing $C(1+|y|)^{-4}$ outside the strip is $O(1)$ per subinterval, by the lower bound on $d(x)$. A hard-cut portion costs $O(1)$ per unit length by the same argument with $d=0$. When a whole matched block is vacant there are no sites within distance $L$ there, apart from the already allowed end effects.
+
+One can carry out these strip counts only to depth $2L$ and overcharge all sites within $20L$ of the original subdivision vertices by packing. All other sites at depth at least $2L$ from the union of joins cost in total at most
+\[
+ C\big[r\cH^1(\mathcal S)L^{-3}+(\#\text{segments})L^{-2}\big].
+\]
+Indeed the distance to the changes from their own source is at least a fixed fraction of the depth. A dyadic layer of width comparable to $s$ along a segment of length $H$ has at most $C(Hs+s^2)$ sites, and the per-site error there is $O(s^{-4})$. These estimates also account for nonlocal interactions with all other joins. All sources used for site energy comparisons have a common separation bound.
+
+Finally $(1+\log l)/l\le C l^{-2/3}$ for $l\ge1$. Summing the subintervals of a matched block costs at most $CL(L^{-2/3}+a^{2/3}+\eta L)$. The choice of the match point pays for this by the indicated integral. The modified region has width $O(L)$ along the joins, giving the count estimate by packing. The $O_L(1)$ contributions at vertices and remainders vanish after division by $r$. This proves \eqref{eq:L4}.
+
+For the other version take the average and choose the match point using $\omega_0(|q_+-q_-|)+\ind_B$ throughout. The hard cuts are still paid for since $\omega_0$ is increasing. The same proof applies, now using
+\[
+ \frac{1+\log l}{l}\le\omega_0(1/l)
+ \le\omega_0(1/L)+\omega_0(a).
+\]
+Indeed $l^{-1}\le L^{-1}+a<2\pi$, and $\omega_0$ is increasing, concave and zero at zero, hence subadditive on this range. The far-tail term per unit length is $O(L^{-3})$, smaller than either allowance. \qedm
+
+\subsection{A window containing both phases at a prescribed scale}
+
+\claim{Lemma L.3.}
+Let $X_n$ be exact minimizers after translation and extraction as in Theorem~1. Write $Y_n$ for the separated sets obtained by Lemma~3. For any $r\to\infty$ with $r=o(\sqrt n)$, there exist squares of side $8r$ which, after recentering, have the following properties. For $Z_n=Y_n\cap[-4r,4r)^2$,
+\[
+ \#Z_n\asymp r^2,\qquad 0\le\Delta(Z_n)\le Cr .
+\]
+In $[-1,1]^2$ after division by $r$ the limiting field of $Z_n$ has both a solid and a vacuum portion, each of area at least $1/2$. The constants do not depend on the sequence of radii.
+
+\pf All $Y_n$ have a common separation bound, $\Delta(Y_n)\le a_n=O(\sqrt n)$ and $\#Y_n=n-O(1)$. Their limiting occupation is unchanged by the edits. Use an axis-parallel square of fixed positive side strictly inside the limiting body in macroscopic coordinates. Tile its dilation by $\sqrt n$ with full grid squares of side $r$, omitting only the incomplete marginal rows and columns. The omitted sites are $O(\sqrt n\,r+r^2)=o(n)$ by packing. The average count per full square divided by $r^2$ tends to $1/b$ by occupation convergence and the zero area of the boundary. The counts are bounded above by $Cr^2$, so a fixed fraction of all squares have at least $r^2/(2b)$ sites. In particular at least $c\sqrt n/r$ distinct vertical columns contain such a square.
+
+In each of these columns go up to the topmost grid square with count at least $r^2/(2b)$, extending the column beyond the original region. It exists by finiteness. The square directly above it has count below this threshold. Centre a square of side $8r$ at the midpoint of their common side. A fixed fraction of the chosen columns give disjoint enlarged squares, by selecting one class of column indices modulo ten. Within any enlarged square the absolute interaction across its boundary is $O(r)$ by the depth tail and packing. Split $Y_n$ into the selected squares and a remainder. Subtracting cross interactions increases the sum of excesses by at most $Cr$ per selected square. The remainder has nonnegative excess. The average excess per selected square is therefore bounded by
+\[
+ \frac{C\sqrt n}{c\sqrt n/r}+Cr\le C'r .
+\]
+Choose one at or below this average. Each of the two central grid squares lies inside $[-r,r]^2$. In the limit with scale $1/r$ their occupancies equal their solid areas divided by $b$. The lower square has solid area at least $1/2$ and the upper one has vacuum area at least $1/2$. Boundaries have zero limiting area. This proves the assertion. \qedm
+
+\paragraph{Uniform estimates on the chosen square.}
+Apply Sections~3--4 with $\eps=1/r$ to $Z_n$. After extraction we obtain a field $z$, a solid $\Omega$ and a finite signed measure $\mu$ with
+\[
+ \|z\|_{L^1}+|Dz|(\R^2)+|\mu|(\R^2)\le C,\qquad
+ r^{-2}\sum_{p\in Z_n}\delta_{p/r}\rightharpoonup b^{-1}\ind_\Omega\,dx .
+\]
+The constant is uniform by Lemma~L.3 and the measure bounds in Sections~3--4. In particular the signed Euler part is bounded using the numbers of bad faces and hull vertices, and all other limiting parts of the site excess are positive with bounded mass. For every fixed Lipschitz $f$ supported inside $(-3,3)^2$,
+\eqn{L5}{
+ \frac1r\sum_{p\in Y_n}f(p/r)u_p(Y_n)\longrightarrow \mu(f).
+}
+Indeed the difference from the truncated source is at most $C\|f\|_\infty r^{-3}$ after normalization by the site tail. For any fixed $L,\eta$, the full source $Y_n$ matches the letter $z(x)$ within $\eta$ on the $20L$ window about $rx$ for all $x\in(-3,3)^2$ outside a set of area $o(1)$. This follows from Section~3.2 at a slightly enlarged radius, rotating to the specified letter using strong $L^1$ convergence and assigning the exceptional set where the letter is not close enough. The additional buffer also allows both centres and partners on an observation boundary.
+
+\subsection{Changing the count inside a rectangle}
+We prove an upper bound for $a_{n+\epsilon k}-a_n$ with either $\epsilon=+1$ or $\epsilon=-1$. Here $\epsilon$ is a sign, distinct from the scale $\eps$. Suppose to the contrary that on some sequence it is at least $\gamma\sqrt k$ for a fixed $\gamma>0$. Extract as in Theorem~1. For each positive integer $m$ use Lemma~L.3 at
+\[
+ r=m\sqrt k .
+\]
+Take $n\to\infty$ at fixed $m$. The extracted subsequence can depend on $m$, since the same alleged gap holds on every subsequence. Write $z_m,\Omega_m,\mu_m$ for the corresponding limits. By the uniform estimates extract $m\to\infty$ with $z_m\to z_\infty$ in $L^1$. The limiting alphabet is closed and $|\Omega_m\triangle\Omega_\infty|\to0$. The two portions of Lemma~L.3 persist.
+
+\paragraph{Choice of coordinates and cut distribution.}
+Take two Lebesgue density points in the central square, one solid and one vacuum for $z_\infty$. Use coordinates $(x,y)$ with the first at $(0,0)$ and the second at $(0,H)$ in a positively oriented orthonormal frame, $H>0$. For addition take the lower point in the solid. For removal interchange the choices by taking the lower point in vacuum. Coordinates are geometric only, so the orientation labels in every comparison are measured in the same fixed frame. Take $0<\zeta<1/8$ and choose $s>0$ sufficiently small with $8s<H$. In the two squares of half-side $2s$ about the selected points the area in the wrong phase of $z_\infty$ is at most $\zeta s^2$ in each. All regions below are in the core $(-3,3)^2$ of the original square. Choose four independent cut variables with smooth probability densities supported in
+\[
+ \begin{aligned}
+  -(1+\zeta)s<X_-<-s,\quad &s<X_+<(1+\zeta)s,\\
+  -s/4<Y_0<s/4,\quad & H-s/4<Y_1<H+s/4 .
+ \end{aligned}
+\]
+Use rescaled copies of one smooth compactly supported density on $(0,1)$, so the two vertical-coordinate densities are bounded by $C/s$ independently of $\zeta$. Set $I=[X_-,X_+)$, $w=|I|$ and
+\[
+ h=\frac{b}{2s\,m^2}.
+\]
+Take $m$ large enough that $h<s/10$. All these coordinates refer to the scale $1/r$. In particular the physical shift in atomic units will be $hr$. When estimating expectations we use $C_{\zeta,s}$ for constants allowed to depend on the fixed cut distribution and the chosen frame, uniformly in $m$.
+
+\paragraph{Sources before joining.}
+Outside $I\times[Y_0,Y_1)$ retain the original source. In $I\times[Y_0+h,Y_1)$ use the source translated by $hr$ in the positive $y$ direction. Thus all original sites in $I\times[Y_0,Y_1-h)$ have been moved together. The sites of
+\[
+ D=I\times[Y_1-h,Y_1)
+\]
+in the original configuration have been discarded. Divide $I$ into $\lceil w/h\rceil$ equal intervals $I_j$, of length between $h/2$ and $h$. On each panel $I_j\times[Y_0,Y_0+h)$ take a perfect lattice or the vacuum as follows.
+
+By BV slicing \cite{AFP}, for almost every $Y_0$ the trace along the line is a one-dimensional BV function $u(x)=z_m(x,Y_0)$ with values in $\mathcal Z$ almost everywhere. Write $V_0$ for its variation on the full horizontal part of the core in this frame. By slicing and the density bound $\mathbb E V_0\le C_{\zeta,s}$. Choose a letter $q_j$ at any interior Lebesgue point of $u$ in $I_j$ where the representative belongs to the alphabet. A nonzero letter prescribes the orientation of a full lattice with any translation, zero prescribes the empty set. The order of these points gives
+\eqn{L6}{
+ \sum_j\int_{I_j}|u-q_j|\,dx\le h V_0,\qquad
+ \sum_j|q_{j+1}-q_j|\le V_0 .
+}
+The first bound sums the variations on the disjoint open intervals. The second is the variation bound for the ordered list of chosen points. These estimates use a precise one-dimensional representative and are valid for every such choice.
+
+Let $N_0$ be the assigned count and $Q_0$ its original excess sum in the sense of Lemma~L.2, with the configuration and frame from Lemma~L.3. Before joining the exact identities and estimates are
+\eqn{L7}{
+ \begin{aligned}
+ Q_0&=\Delta(Y_n)-Q(Y_n,rD),\\
+ N_0&=\#Y_n-\#(Y_n\cap rD)
+            +\frac{r^2h}{b}\sum_j|I_j||q_j|+O_m(r+1) .
+ \end{aligned}
+}
+The notation $rD$ incorporates the fixed choice of frame and origin of the box. In the first line every translated site has exactly its former full-source energy. All new perfect sites have zero original excess. The second line follows from the area count by fundamental cells for each panel, uniformly in orientation and translation. At fixed $m,s,\zeta$ the number of panels is bounded independently of $n$.
+
+\paragraph{Averaged cost of the joins.}
+Take $L\ge1/h$ sufficiently large, fixed as $n\to\infty$. On the long sides of the translating rectangle and its top the source letters being joined are $z_m(x,y)$ and $z_m(x,y-h)$. On the two horizontal edges of the panel strip the actual-source letter from the corresponding full configuration is $u(x)$ on both, and the other letter is $q_j$. On vertical panel seams the letters are $q_j,q_{j+1}$. Bound the two short side portions at the ends of the panel strip by the diameter 2 of the alphabet. Equations \eqref{eq:L6} and the BV translation estimate give
+\eqn{L8}{
+ \mathbb E\int_{\mathcal S}|q_+-q_-|\,d\cH^1\le C_{\zeta,s} h .
+}
+Indeed, for a long side with random $X_\pm$ its expected integral is bounded by the supremum of that density times the full integral of $|z_m(x,y)-z_m(x,y-h)|$ over the plane. The same estimate uses the density of $Y_1$ at the top. The integral is bounded by $h|Dz_m|(\R^2)$, for example by approximation by convolution. The two panel edges and all internal panel boundaries together cost at most $3h V_0$ before averaging. Their total geometric length stays bounded, since $h\lceil w/h\rceil\le w+h$.
+
+By \eqref{eq:L5} and the matching assertion following it, the expected length of bad cuts is $o(1)$ as $n\to\infty$ at fixed $m,L,\eta$. In fact for every cut where a source other than a full lattice or vacuum occurs, its original coordinate lies on one of the random lines $x=X_\pm$, $y=Y_0$, $y=Y_1$ or $y=Y_1-h$. Each line has a bounded density in its transverse variable. Fubini bounds the expected bad length by a constant times the exceptional area. There is no such term on the interior vertical joins of the panels because both sources are perfect there. Corner costs are uniform by the lower panel-width bound. By concavity, the integral of the $2/3$ power is at most the $1/3$ power of the total length times the $2/3$ power of the integral. Applying Lemma~L.2 and averaging therefore bounds the excess of the joined list above $Q_0$, divided by $r$, by
+\[
+ C_{\zeta,s}\big(h^{2/3}+L^{-2/3}+\eta L\big)+o_{n\to\infty}(1).
+\]
+
+\paragraph{Averaged cost of the deleted sites.}
+Set $f_h(x,y)=\mathbb P((x,y)\in D)$. It is the product of the two smooth cumulative probabilities in the horizontal coordinate and the integral of the top-coordinate density over $[y,y+h]$. Hence $\|f_h\|_\infty+\Lip(f_h)\le C_{\zeta,s}h$ and it is supported inside the core. It follows from \eqref{eq:L5} that
+\[
+ \lim_{n\to\infty}\frac1r\,\mathbb E Q(Y_n,rD)
+ =\mu_m(f_h),\qquad |\mu_m(f_h)|\le C_{\zeta,s} h .
+\]
+This is a bound on a signed average. No absolute-value estimate for the energy of a sharp strip with arbitrarily chosen sides is being used.
+
+\paragraph{Averaged count error.}
+Let $N'$ be the joined count, let $\chi_m=\ind_{\Omega_m}$ and let $b_0,b_1$ be the desired occupations at the lower and upper point, respectively. Thus $b_0-b_1=\epsilon$. At fixed $m$ the join changes $N_0$ by $o(r^2)$, uniformly for the chosen cuts at fixed $L$. The deleted count divided by $r^2$ tends to $b^{-1}\int_D\chi_m$ by occupation convergence, since each rectangle boundary has zero area. The counts are bounded by packing, so the convergence of the absolute errors also holds in the mean over the cuts by dominated convergence. In the panel sum one may replace the sample values by $|u|$ with error at most $h V_0$ by \eqref{eq:L6}. Thus a bound for the upper limit of $\mathbb E|N'-(n+\epsilon k)|/k$ is obtained by averaging
+\eqn{L9}{
+ \begin{aligned}
+ \frac{|w-2s|}{2s}
+ &+\frac{h V_0}{2s}
+ +\frac{1}{2s}\int_I|\chi_m(x,Y_0)-b_0|\,dx\\
+ &+\frac{1}{2sh}\int_D|\chi_m(x,y)-b_1|\,dx\,dy .
+ \end{aligned}
+}
+Indeed $r^2 h/(bk)=1/(2s)$ and $\#Y_n-n=O(1)$. The mean of the first term is at most $\zeta$. The second tends to zero as $m\to\infty$ at fixed $\zeta,s$. For the last two, the density of $Y_0$ is at most $C/s$, and the probability of belonging to the deleted strip at any given height is at most $Ch/s$. Each term is therefore bounded in the mean by $C/s^2$ times the area of the wrong phase in the respective square of half-side $2s$. By the convergence to $z_\infty$ the upper limits of these areas are at most $\zeta s^2$. In particular the iterated upper limit of the relative count error is at most $C\zeta$, with $C$ independent of $\zeta,s$.
+
+\paragraph{Comparison at the exact target count.}
+For every resulting test the definition of $a_j$ and \eqref{eq:6} give
+\[
+ a_{n+\epsilon k}\le a_{N'}+C\sqrt{|N'-(n+\epsilon k)|}
+   \le \Delta(Y')+C\sqrt{|N'-(n+\epsilon k)|}.
+\]
+One can integrate this inequality using only measurable upper bounds on its right. Explicitly, in the join estimate use the integrals on the three long cuts, $3h V_0$ and $4h$ as majorants of the total chord integral before taking its fractional power. Use the bad lengths on the random lines and the uniform bound for corners. For the count use \eqref{eq:L7} with $hV_0$ as the panel error and the uniform packing bound for the join. These bounds apply for almost every choice of the cuts, regardless of the letters chosen at Lebesgue points, the match points in the blocks or the particular test list. Thus no selection of an optimizing family is required. The deleted energy in \eqref{eq:L7} is integrated with its sign.
+
+Average and use Jensen's inequality for the square root. As $\Delta(Y_n)\le a_n$ and $r/\sqrt k=m$, taking $n\to\infty$ and then $\eta\downarrow0$ gives
+\[
+ \gamma\le
+ C_{\zeta,s}\,m\big(h+h^{2/3}+L^{-2/3}\big)
+ + C\big(\mathbb E[\text{right side of \eqref{eq:L9}}]\big)^{1/2}.
+\]
+Here the right side of \eqref{eq:L9} refers to its nonnegative sum of four terms. Since $L\ge1/h$ and $h=b/(2sm^2)$, the first term tends to zero as $m\to\infty$ and the second has upper limit at most $C'\sqrt\zeta$. Taking $\zeta\downarrow0$ gives a contradiction. The choice of $s$ depending on $\zeta$ causes no loss in this order. This proves the upper bound for either sign. Starting the negative-sign bound at $n+k$ proves the reverse estimate in \eqref{eq:L1}.
+
+\subsection{Size of the fragment and the threshold}
+If $k\to\infty$ and $k/N\to0$, then \eqref{eq:L1} and Theorem~1 give
+\[
+ \frac{B_{N,k}}{\sqrt k}
+ =\frac{a_k+a_{N-k}-a_N}{\sqrt k}\longrightarrow \sigma.
+\]
+If $k/N\to t\in(0,1/2]$ the limit instead is
+\[
+ \sigma\,\frac{\sqrt t+\sqrt{1-t}-1}{\sqrt t}>0 .
+\]
+For bounded $k$ use $B_{N,k}\ge1$. A subsequence contradicting \eqref{eq:L2} is therefore impossible. The upper bound $B_N\le-2e_*$ now gives $k\le(-2e_*/c)^2$ for the smaller fragment of a minimizing split.
+
+Finally \eqref{eq:F5a} implies $N^2(B_N-h_N)\to+\infty$ by testing a split attaining $B_N$. Conversely if the latter limit holds then $h_N<B_N\le-2e_*$ eventually. Were \eqref{eq:F5a} false, there would be a subsequence with $k\le N/2$ and
+\[
+ B_{N,k}\le h_N+Ck/N^2=O(1)
+\]
+for a fixed $C>0$. Equation \eqref{eq:L2} bounds $k$. Thus $N^2(B_N-h_N)\le Ck$ stays bounded there, a contradiction. Corollary~F.3a proves \eqref{eq:L3}. This deduction uses only the original criterion in F.4. All arguments leading to it are independent of Theorem~L.1. \qedm
