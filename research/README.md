@@ -2,6 +2,14 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Sharp orientation costs for planar crystals
+
+**Jiangjie Qiu** · 19 December 2026 · [Preprint](sharp/output/pdf/Sharp-Orientations.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25407623) · [中文导读](sharp/README.md) · [Reproduction guide](sharp/REPRODUCE.md)
+
+For a planar convex body with $n$-fold rotational symmetry, $n\ge6$, the optimal coefficient across this class is $\sin(\pi/n)/n$ after normalization by the circumradius. It applies to arbitrary BV orientation fields. Each interface can simultaneously be charged the sharp angle-dependent price. The proof varies the common boundary parameter along a path of equal-area bodies. For rotations of an ellipse the same principle gives the exact price $(M-m)\sin\beta$ for semiaxes $M\ge m$.
+
+The geometric proof is independent of the particle model. Section 11 applies it conditionally to [the earlier revision](https://doi.org/10.5281/zenodo.25403983). The preprint awaits independent review. Run `python -B research/sharp/check.py` from the repository root for its scalar checks.
+
 ## Two and three orientations in a sixfold crystal
 
 [18 December 2026 draft](Two-Orientations.pdf) · [TeX](Two-Orientations.tex) · [Exact checks](check_arcs.py) · [Lean](TwoOrientations.lean)
@@ -14,9 +22,9 @@ $$
 
 The proof compares open curves at fixed signed area. For short sections, both neighbouring projections at angle difference $\pi/3$ enter the estimate. On a disc one can remove disjoint cuts in the order of leaves of the adjacency tree. For two labels, resolving even-valent vertices and passing to BV yields the result with vacuum allowed. The regular hexagon test removes a corner and assigns a thin strip to the second orientation.
 
-For three labels the new draft also proves a proposed bound of $MT/12$ on the total saving. If any pair of physical orientations is within $2.5^\circ$, insert layers of a third label along one type of interface to resolve all junctions. For labels spaced by at least $2.5^\circ$, the moving-front argument of the manuscript applies with sharpened sector estimates. This last case and a separate tree criterion allow more than three labels. In the two-label application, assuming the original atomic estimates, the mixture factor at $30^\circ$ improves from $5/161$ to more than $21/400$.
+For three labels this earlier draft also proves a proposed bound of $MT/12$ on the total saving. If any pair of physical orientations is within $2.5^\circ$, insert layers of a third label along one type of interface to resolve all junctions. For labels spaced by at least $2.5^\circ$, the moving-front argument of the manuscript applies with sharpened sector estimates. This last case and a separate tree criterion allow more than three labels. In the two-label application, assuming the original atomic estimates, the mixture factor at $30^\circ$ improves from $5/161$ to more than $21/400$.
 
-The check uses exact section clipping in coordinates $(x,\sqrt3 y)$ for rational $x,y$. It tests 9,248 cap comparisons, 2,176 rotations and four sharp support examples. It checks all ten Bernstein coefficients for the separated angles, the scalar layer bounds and the mixture factor. The Lean lemmas cover the charge inequalities, section algebra and scalar bounds. The arc replacement, junction resolution and BV step are not formalized. The unrestricted sharp constant remains open.
+The check uses exact section clipping in coordinates $(x,\sqrt3 y)$ for rational $x,y$. It tests 9,248 cap comparisons, 2,176 rotations and four sharp support examples. It checks all ten Bernstein coefficients for the separated angles, the scalar layer bounds and the mixture factor. The Lean lemmas cover the charge inequalities, section algebra and scalar bounds. The arc replacement, junction resolution and BV step are not formalized. The unrestricted case is treated in the later preprint above.
 
 From the repository root run `python -B research/check_arcs.py`. From `lean/` with the pinned Mathlib cache run `lake env lean -DwarningAsError=true ../research/TwoOrientations.lean`. These lemmas have their own axiom reports and are counted separately from the archived Lean modules. OpenAI Codex assisted with this draft and its checks. Independent review is pending.
 

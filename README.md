@@ -11,7 +11,11 @@ Department of Chemical Engineering, Tsinghua University · 15 December 2026 · C
 
 The original paper above is unchanged. The independent revision gives the optimal geometric charge for two orientations and bounds the cost of a prescribed orientation distribution. The companion study certifies local stationary configurations. Independent review of the candidate proof remains open. Lean covers selected steps.
 
-[Appendix H](source/main.tex#L3360-L3406) gives $M<1.4358$. Under the hypotheses of (35), the saving at the surface is at most $35T/288$, leaving an energy gap of at least $13T/288$ in units of $\sqrt N$. The diagram uses blocks of $T/24$ for scale.
+**Separate preprint by Jiangjie Qiu** · [Sharp orientation costs for planar crystals](research/sharp/output/pdf/Sharp-Orientations.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25407623) · [中文导读](research/sharp/README.md) · [Reproduction guide](research/sharp/REPRODUCE.md)
+
+The preprint obtains the sharp uniform coefficient $1/12$ for sixfold symmetry and arbitrarily many orientations. It includes a conditional application to the [version 3 particle estimates](https://doi.org/10.5281/zenodo.25403983). Independent review is pending.
+
+In the original manuscript, [Appendix H](source/main.tex#L3360-L3406) gives $M<1.4358$. Under the hypotheses of (35), the saving at the surface is at most $35T/288$, leaving an energy gap of at least $13T/288$ in units of $\sqrt N$. The diagram uses blocks of $T/24$ for scale.
 
 **Rotate a whole crystal by 30°. Its energy stays exactly the same. What if only one grain has that orientation?**
 
@@ -95,7 +99,7 @@ The [matching upper bound](source/main.tex#L964-L976) forces $T=0$ for a minimiz
 \le c_6=\frac{\sqrt{1/4+(\pi/3-\sqrt3/2)^2}}{2\pi}<\frac{1.016}{12}.
 ```
 
-The lower test changes the orientation of a small triangular cap at a corner of a regular hexagon. The exact optimum is open.
+The lower test changes the orientation of a small triangular cap at a corner of a regular hexagon. The [separate geometric preprint](research/sharp/README.md) proves the matching upper bound $1/12$ by varying the boundary parameter.
 
 </details>
 
@@ -157,7 +161,7 @@ For a tolerance $0<\eta\le1$, dividing the right side by $\eta^2$ bounds the num
 
 The [alternative triangle argument](research/Flux-Budget.pdf) checks a smaller positive orientation gap by two exact reconstructions of 14,610 Bernstein coefficients. It retains the geometric hypotheses of the main paper. Formula (34) still uses the stronger margin $13/288$. The [free-cluster experiments](experiments/README.md) describe local minimization and its limits.
 
-The [new research draft](research/Two-Orientations.pdf) proposes the sharp universal factor $1/12$ for at most three solid orientations, including junctions. For two labels it also gives the optimal charge at each angle. At a mismatch of 30° the resulting mixture factor is greater than $21/400$ under the manuscript’s particle estimates. The unrestricted threshold remains open.
+The [18 December draft](research/Two-Orientations.pdf) proposes the sharp universal factor $1/12$ for at most three solid orientations, including junctions. For two labels it also gives the optimal charge at each angle. At a mismatch of 30° the resulting mixture factor is greater than $21/400$ under the manuscript’s particle estimates. For arbitrary BV fields, [Section 11 of the subsequent preprint](research/sharp/output/pdf/Sharp-Orientations.pdf#page=16) obtains a gap of at least $0.05354739\,T$ under the revised particle hypotheses.
 
 The [experiment replay](research/verification/README.md#cluster-replay-discrepancy) found nine random starts with different final energies. The lowest candidate energies agreed at all 14 sizes. The finite proof certificates were reproduced separately.
 
