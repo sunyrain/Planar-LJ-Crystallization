@@ -1,173 +1,86 @@
 # Single-crystal selection and the Wulff shape for the planar Lennard–Jones potential
 
-**Jiangjie Qiu · Yijun Li · Wentao Li · Honghao Chen**<br>
-Department of Chemical Engineering, Tsinghua University · 15 December 2026 · Candidate computer-assisted proof
+**Version 4 · 20 December 2026** · [Zenodo 10.5281/zenodo.25434874](https://doi.org/10.5281/zenodo.25434874)
 
-[Paper · 87 pages](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Verification guide](supplement/README.md) · [Zenodo series](https://doi.org/10.5281/zenodo.25234850)
+[Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
-[Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
+The free planar model has pair potential $r^{-12}-2r^{-6}$ with all pairs included. The [main theorem](source/main.tex#L176) shows that a single macroscopic orientation determines the rotation of the relaxed Wulff shape. The entire rescaled minimizing point set converges up to rigid motion. The argument allows local shifts and surface relaxation. Independent mathematical review is pending.
 
-**19 December 2026 update** · [Independent revision · 141 pages](strict/output/pdf/Planar-LJ-Strict.pdf) · [Finite configurations · 18 pages](strict/output/pdf/Finite-Certificates.pdf) · [复算说明](strict/README.md) · [证明索引](strict/PROOFS.md)
+**Formal result.** The [real-number target](lean/RealProofs/RealSelection.lean#L67) now has a [proof with no input hypotheses](checks/SignSelection.lean#L41). The [extended theorem](checks/SignTheorem.lean#L38) includes the local energy limit and both defect estimates for exact minimizers. The proof constructs the comparison kernel, assembles the required polygonal competitors and derives compactness, boundary estimates and rigidity in the original model.
 
-The original paper above is unchanged. The independent revision gives the optimal geometric charge for two orientations and bounds the cost of a prescribed orientation distribution. The companion study certifies local stationary configurations. Independent review of the candidate proof remains open. Lean covers selected steps.
+![Two triangular grains with a 30° mismatch and two neighbourhoods sharing one orientation.](docs/figures/orientations.svg)
 
-**Separate preprint by Jiangjie Qiu** · [Sharp orientation costs for planar crystals](research/sharp/output/pdf/Sharp-Orientations.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25407623) · [中文导读](research/sharp/README.md) · [Reproduction guide](research/sharp/REPRODUCE.md)
+## How the proof fits together
 
-The preprint obtains the sharp uniform coefficient $1/12$ for sixfold symmetry and arbitrarily many orientations. It includes a conditional application to the [version 3 particle estimates](https://doi.org/10.5281/zenodo.25403983). Independent review is pending.
+In units of optimal lattice spacing, let $b=\sqrt3/2$ be the lattice cell area, $A$ the relaxed Wulff area, and $M$ its circumradius. The minimum satisfies $F_N=Ne_*+2\sqrt{Ab}\sqrt N+o(\sqrt N)$. The sixfold field $z=e^{6i\theta}$ records the local orientation and vanishes in vacuum. Write $T$ for its variation on the density-one part of the solid.
 
-In the original manuscript, [Appendix H](source/main.tex#L3360-L3406) gives $M<1.4358$. Under the hypotheses of (35), the saving at the surface is at most $35T/288$, leaving an energy gap of at least $13T/288$ in units of $\sqrt N$. The diagram uses blocks of $T/24$ for scale.
-
-**Rotate a whole crystal by 30°. Its energy stays exactly the same. What if only one grain has that orientation?**
-
-![Two triangular grains with a 30° mismatch across a dashed interface, compared with two neighbourhoods sharing one orientation.](docs/figures/orientations.svg)
-
-Each circled atom has six neighbours in a regular hexagon. On the left, the hexagons differ by 30°. On the right, one orientation fits both. Choosing a fresh orientation at every atom gives a perfect local fit in either picture. [Choosing once for the sample](source/main.tex#L193-L226) distinguishes them.
-
-Why should a free ground state pass this second test? The proposed answer is that **the cost of changing orientation inside the crystal exceeds the largest saving on the outer surface**. The crystal remains free to rotate as a whole.
-
-> **What has been checked?** The numerical certificates have been regenerated and their terminal sign tests recomputed. The [Lean project](lean/README.md) verifies selected lemmas and conditional steps. Theorem 1 remains a candidate proof. The gluing of translated lattices in §5 and the evolution of polygonal fronts in §§6–7 particularly merit independent review. All diagrams are schematic.
-
-## Why the bulk energy cannot decide
-
-Place $N$ atoms anywhere in the plane, with no container or prescribed lattice. Every pair interacts, however far apart. In the original length units, the potential and the minimum total energy are
-
-```math
-v(r)=r^{-12}-2r^{-6}, \qquad
-F_N=\min_{y_1,\ldots,y_N\in\mathbb{R}^2}
-\sum_{i<j}v(|y_i-y_j|).
-```
-
-The first term repels atoms at short distances. The second attracts them at longer distances. Every pair distance within a grain survives a rotation. The two grains therefore have the same bulk energy per atom $e_\ast$. What matters is how they meet and which facets they can expose on the outside.
-
-For a compact planar sample at fixed density, a boundary crossing the sample and its exterior can both have length of order $\sqrt N$. Dividing the energy by $N$ loses this competition. We subtract the bulk term $Ne_\ast$ and study the remainder in units of $\sqrt N$.
-
-## Can a better outer surface pay for a grain boundary?
-
-A triangular lattice repeats after a 60° rotation. The label $z=e^{6\mathrm i\theta}$ records this symmetry. The two views on the left have labels $+1$ and $-1$. Let $T$ be the total variation of this label **inside** the limiting solid. In this example, a straight interface of rescaled length $\ell$ contributes $2\ell$.
-
-The key is to use **the same $T$** for both effects. For $T \gt 0$, count in blocks of $T/24$.
-
-![Interior cost of at least four blocks compared with an exterior saving of less than three blocks. Each block represents T divided by 24.](docs/figures/margin.svg)
-
-- **At least four blocks inside.** The [atomic estimates](source/main.tex#L666-L712) give a cost of at least $T/6$.
-- **Less than three blocks saved outside.** The [polycrystalline isoperimetric inequality](source/main.tex#L978-L1001) bounds the saving by $c_6 M T$. Matching sectors of equal area gives $c_6$, which [Appendix H](source/main.tex#L3404-L3406) bounds by $84641/10^6$. The relaxed Wulff body has circumradius $M \lt 7179/5000$. Hence $c_6 M \lt 35/288 \lt 1/8$.
-- **At least one block left.** For bounded rescaled support and sixfold labels converging in $L^1$, [equation (35)](source/main.tex#L1520-L1583) gives the following lower bound on the energy gap above the free minimum.
-
-```math
-\liminf_{N\to\infty}\frac{E(X_N)-F_N}{\sqrt N}
-\ge \left(\frac16-c_6M\right)T\ge\frac{13T}{288}.
-```
-
-Return to the 30° interface and give it rescaled length one. It contributes 2 to $T$. Even after allowing exterior relaxation, the normalized gap has lower limit at least **1/12**. This bound concerns the entire sample. The microscopic grain-boundary tension remains unknown.
-
-## What if the grains separate?
-
-With vacuum between them, there is no common interface and $T$ can be zero. Each grain now needs its own exterior. In the plane, the least surface energy at fixed orientation scales as the square root of area.
-
-Let $\sigma$ be the surface cost of one optimal crystal of the full area. Two separated crystals of equal area cost at least $2\sigma/\sqrt{2}=\sqrt{2}\sigma$. More generally, $\sqrt{a}+\sqrt{c} \gt \sqrt{a+c}$ for any two positive areas. This is why the [equality argument](source/main.tex#L1456-L1476) needs a second step even after the interior variation has vanished.
-
-## One orientation fixes the rotation of the shape
-
-With a common orientation, the same directional surface energy applies everywhere on the boundary. The **Wulff shape** minimizes that energy at fixed area. Since surface atoms can rearrange, the relevant energy is the *relaxed* one.
-
-[Theorem 1](source/main.tex#L171-L190) predicts that after dividing lengths by $\sqrt N$ in lattice units, the entire point set approaches a translated and rotated copy of the relaxed Wulff body $W$ scaled to area $b=\sqrt{3}/2$. The rotation agrees with the crystal orientation. The cost of that shape gives the next term in the minimum energy.
-
-```math
-F_N=Ne_\ast+\sigma\sqrt N+o(\sqrt N),
-\qquad \sigma=2\sqrt{b\,|W|}.
-```
-
-This ties three questions together. The strict margin selects one orientation. Equality determines the shape. The surface cost of that shape gives the coefficient.
-
-<details>
-<summary>How the comparison works and what could carry over to other models</summary>
-
-For the limiting solid $\Omega$, write $P$ for the exterior energy. On the convergent sequences of §8.2, [equation (34)](source/main.tex#L1433-L1454) combines the atomic and geometric estimates.
-
-```math
-\liminf_{N\to\infty}\frac{E(X_N)-Ne_\ast}{\sqrt N}
- \ge P+\frac{T}{6}
- \ge 2\sqrt{|W|\cdot|\Omega|}+\frac{13T}{288}.
-```
-
-The [matching upper bound](source/main.tex#L964-L976) forces $T=0$ for a minimizing limit of area $b$. A split by orientation rules out coexistence across vacuum. A [separate argument](source/main.tex#L1477-L1518) excludes even one atom a macroscopic distance away. When the interface stays deep inside the solid, the [depth-weighted estimate](source/main.tex#L1520-L1539) gives a further positive term.
-
-[Appendix G.1](source/main.tex#L3015-L3079) defines $\kappa_c(W)$ as the greatest exterior saving per unit of interior variation. To use this criterion in another model one needs an interior cost coefficient above $\kappa_c(W)$, compactness and matching energy bounds. For planar convex bodies with sixfold symmetry, the manuscript places the optimal **universal** constant in a short interval.
-
-```math
-\frac1{12}\le \sup_W\frac{\kappa_c(W)}{M(W)}
-\le c_6=\frac{\sqrt{1/4+(\pi/3-\sqrt3/2)^2}}{2\pi}<\frac{1.016}{12}.
-```
-
-The lower test changes the orientation of a small triangular cap at a corner of a regular hexagon. The [separate geometric preprint](research/sharp/README.md) proves the matching upper bound $1/12$ by varying the boundary parameter.
-
-</details>
-
-## How much freedom remains?
-
-A common orientation allows local translations, defects and surface motion. For instance, moving the outermost layer can reduce the energy while preserving the interior orientation.
-
-![A frozen triangular lattice and the same interior with the outer row moved outward. The arrows exaggerate the displacement.](docs/figures/surface.svg)
-
-The open circles mark the original sites. The trial moves a layer by $3/800$ of a lattice spacing. Its depth depends on the direction of the face. If $F_N^{\mathrm{fr}}$ denotes the minimum on one ideal triangular lattice at optimal spacing, [equation (E8)](source/main.tex#L2496-L2516) gives
-
-```math
-\liminf_{N\to\infty}\frac{F_N^{\mathrm{fr}}-F_N}{\sqrt N}>\frac{3}{1000}.
-```
-
-A [finite comparison for each fixed convex polygon of area $b$](source/main.tex#L2496-L2508) uses exactly $N$ atoms at any lattice translation, with a bounded error depending on the polygon. This makes it possible to review the gap independently of the selection theorem. It uses [a trial displacement](source/main.tex#L2281-L2398) and [the frozen expansion](source/main.tex#L2400-L2480). For the frozen problem the claimed remainder after the surface term is $O(1)$ and the Hausdorff error after rescaling is $O(N^{-1/4})$. These two rates apply to the lattice-constrained problem.
-
-<details>
-<summary>What if only the proportions of the orientations are known?</summary>
-
-Suppose half the atoms see each orientation from the first picture. The grains may touch, split or separate. [Proposition G.3](source/main.tex#L3146-L3185) bounds the infimum of the lower limit of the normalized gap between $5\sigma(\sqrt{2}-1)/161$ and $\sigma(\sqrt{2}-1)$. The upper bound is the cost of separating the two grains.
-
-For positive limiting fractions $p_i$ in finitely many distinct orientations, let $r$ be the least chord distance between their sixfold labels. Write $\mathcal I$ for the infimum over sequences realizing these fractions. With $L=\sum_i\sqrt{p_i}-1$ the bounds are
-
-```math
-\frac{5r}{352-15r}\sigma L\le\mathcal I\le\sigma L.
-```
-
-For two fixed distinct orientations, take the particle limit first and then let the minority fraction $p$ tend to zero. Both bounds have order $\sqrt p$.
-
-</details>
-
-## How large a neighbourhood still looks crystalline?
-
-For each atom, compare the configuration in a disc of radius $R$ with an ideal lattice through that atom. Use the best rotation for this disc. Let $d_R(x)$ be the largest distance to a match in either direction, allowing a partner just outside the disc. Write $g_N=E(X)-F_N$. [Corollary F.4a](source/main.tex#L2858-L2889) gives a finite bound for every configuration and every $R\ge 1$.
-
-```math
-\sum_{x\in X}\min\{1,d_R(x)^2\}
- \le C R^2\big[\sqrt N+\log(2R)g_N\big].
-```
-
-For a tolerance $0<\eta\le1$, dividing the right side by $\eta^2$ bounds the number of failed windows. The bound uses the defect estimate in §2 and the local force analysis in Appendices D and F. It can be checked without Theorem 1. The [perturbed patches](source/main.tex#L2891-L2929) explain the logarithm. At $R=L N^{1/4}$, the first term is already of order $N$. [Theorem F.4](source/main.tex#L2782-L2856) also uses decay of interior defects to reach this scale.
-
-## Reading guide
-
-| Question | Manuscript |
+| Where to read | What the argument supplies |
 | --- | --- |
-| Where does a local fit fall short? | [Two tests in §1.3](source/main.tex#L193-L226) and [rooted configurations in G.2](source/main.tex#L3081-L3125) |
-| Can a long Delaunay edge spoil the window estimate? | [§3.2](source/main.tex#L508-L532) counts marked vertices. It includes a counterexample to excluding tubes around all segments. |
-| How is exterior energy retained in the lower bound? | [Interior localization](source/main.tex#L540-L718), [joining translated lattices](source/main.tex#L756-L860) and [recovery](source/main.tex#L862-L976) |
-| How does geometry limit the saving? | [Sector comparison](source/main.tex#L978-L1171), [propagation and changes of topology](source/main.tex#L1173-L1364) and [BV extension](source/main.tex#L1370-L1431) |
-| How do small energy gaps affect a sample? | [§9](source/main.tex#L1586-L1662) and [Theorems F.3–F.4](source/main.tex#L2710-L2856) distinguish mass, outliers and growing windows. |
-| Does one orientation give a common lattice translation? | [Proposition F.5 in §F.7](source/main.tex#L2931-L3010) constructs near-minimizers for which a single translated lattice fails. The corresponding question for exact minimizers remains open. |
-| Which arguments are independent? | [Verification and proof dependencies](source/main.tex#L3408-L3435) |
+| [Sections 2–3](source/main.tex#L292) | Separation by bounded local edits, compactness of labels and occupation, and fixed-window lattice matching |
+| [Section 4](source/main.tex#L842) | One allocation of angles and bond weights gives a positive limiting energy measure controlling both curl and incomplete stars |
+| [Section 5](source/main.tex#L1049) | A cut averaged over square sizes gives the exterior lower bound. Lattice-centred cells give recovery on any fixed simple polygon |
+| [Section 6](source/main.tex#L1411) | [Theorem A of the geometric preprint](research/sharp/Sharp-Orientations.tex#L55) gives exterior savings at most $MT/12$ for arbitrarily many orientations, including diffuse variation |
+| [Section 7](source/main.tex#L1489) | Cancellation of oriented edges bounds the limiting count from below. The subset estimate of Section 2 also bounds finite counts on discs |
+| [Section 8](source/main.tex#L1605) | Equation (29) combines the bounds without charging twice. Equality gives the shape, the boundary count and convergence of the whole point set |
+| [Appendix A](source/main.tex#L1961) | A trial inverse controls the exact finite solution. A contraction gives the unique summable tail. Fourier inversion and closed interval bounds give strict positivity off the prescribed nodes. |
+| [Appendix I](source/main.tex#L4324) | A triangular rearrangement proves the comparison and rigidity needed for selection independently of the sharp geometric theorem. |
 
-[Colbrook](https://doi.org/10.5281/zenodo.23835694) gives the bulk energy. [He](https://doi.org/10.5281/zenodo.24958981) identifies complete triangular lattices in the microscopic limit, allowing mixtures. [Yue](https://github.com/steinlong/Mathematics/blob/edf4029102f28330210392f4474f38d8cedbcf5f/Planar-Lennard-Jones/Crystallization_for_the_Planar_Lennard_Jones_Potential.tex#L1898-L1931) obtains quantitative local order, the frozen coefficient and strict surface relaxation and asks about common orientation, the free surface coefficient and the limiting shape.
+Appendix I gives the following comparison for bounded profiles and a sixfold convex target. The Lean proof uses it for the relaxed Wulff body $W$ at area $|\Omega|=b$.
 
-## A second bound for orientation selection
+$$
+2\sqrt{A|\Omega|}\le P+\frac{25M}{212}T,\qquad
+\frac9{52}-\frac{25M}{212}>\frac1{8268}\quad\text{if } M<22/15 .
+$$
 
-The [alternative triangle argument](research/Flux-Budget.pdf) checks a smaller positive orientation gap by two exact reconstructions of 14,610 Bernstein coefficients. It retains the geometric hypotheses of the main paper. Formula (34) still uses the stronger margin $13/288$. The [free-cluster experiments](experiments/README.md) describe local minimization and its limits.
+A regular hexagon puts a lower bound of $1/(6\sqrt3)$ on the pointwise label constant of this particular map when $M=1$. The sharp comparison for arbitrary orientations uses the separate geometric argument of Section 6.
 
-The [18 December draft](research/Two-Orientations.pdf) proposes the sharp universal factor $1/12$ for at most three solid orientations, including junctions. For two labels it also gives the optimal charge at each angle. At a mismatch of 30° the resulting mixture factor is greater than $21/400$ under the manuscript’s particle estimates. For arbitrary BV fields, [Section 11 of the subsequent preprint](research/sharp/output/pdf/Sharp-Orientations.pdf#page=16) obtains a gap of at least $0.05354739\,T$ under the revised particle hypotheses.
+Already $1/6-M/12>2/45$ by $M<22/15$. The stronger bounds in Appendices C and H give, for bounded rescaled support and strong $L^1$ convergence of the labels as in [equation (35)](source/main.tex#L1806),
 
-The [experiment replay](research/verification/README.md#cluster-replay-discrepancy) found nine random starts with different final energies. The lowest candidate energies agreed at all 14 sizes. The finite proof certificates were reproduced separately.
+$$
+\liminf_{N\to\infty}\frac{E(X_N)-F_N}{\sqrt N}
+\ge (9/52-M/12)T \ge 0.05354739\,T .
+$$
 
-The [research notes](research/README.md) are separate drafts for review. Run `python verify.py --full` for the finite checks and `python verify.py --lean` for the Lean checks, including the supplementary lemmas.
+A jump through physical angle $\beta\in[0,\pi/6]$ contributes at least $(9/26)\sin(3\beta)-M[\cos(\pi/6-\beta)-\sqrt3/2]$ per unit length. At 30° this exceeds $0.15398680$. These are asymptotic lower bounds for the entire sample. The coefficient $1/12$ is sharp over sixfold bodies. The best coefficient for this specific relaxed body may be smaller.
 
-## Reproduce the finite calculations
+## Incomplete stars and the boundary
+
+The count includes ordinary surface sites. For the separated sequences of Lemma 6, write $\lambda$ for a weak limit of the count weighted by $\varepsilon$ per site, $\ell$ for reduced-boundary length and $\mu$ for limiting excess energy. Equation (26) gives $(50/51)\ell\le\lambda\le C_B\mu$, with $C_B=325.460939167296$.
+
+At energy equality, [equation (32)](source/main.tex#L1657) identifies $\mu=h_i(\nu)\ell$. The two deletion examples in Section 8.3 show why shape convergence alone is insufficient and why the limiting density estimate does not imply a uniform bound on shrinking discs. For exact minimizers [equation (28)](source/main.tex#L1602) gives a separate bound at every radius. The [alignment and density law](checks/CapCountComplete.lean#L20) fixes the perimeter and the outward normal before quantifying over further subsequences. Every fixed Lipschitz test of the signed site excesses on the original aligned samples converges to its integral against this same boundary energy. The incomplete-star measure may have several limits. No optimality of the density constants is asserted.
+
+## Manuscripts and attribution
+
+- The [original paper](archive/2026-12-15/Planar-LJ-Crystallization.pdf) and [source](archive/2026-12-15/source/main.tex) of 15 December 2026 by Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen, Department of Chemical Engineering, Tsinghua University, are preserved byte for byte. [Original verification guide](supplement/README.md) · [中文审读](research/Review.zh-CN.md)
+- The [independent revision](strict/output/pdf/Planar-LJ-Strict.pdf) and [finite configuration study](strict/output/pdf/Finite-Certificates.pdf) remain available with [Zenodo version 3](https://doi.org/10.5281/zenodo.25403983). Version 4 incorporates expanded arguments from that revision. The depth refinement with its older coefficient and the additional results in Appendices I–O remain in the companion. [复算说明](strict/README.md) · [证明索引](strict/PROOFS.md)
+- Jiangjie Qiu's [Sharp orientation costs for planar crystals](research/sharp/output/pdf/Sharp-Orientations.pdf) supplies the geometric theorem independently of its application to particles. [Zenodo](https://doi.org/10.5281/zenodo.25407623) · [中文导读](research/sharp/README.md) · [Reproduction guide](research/sharp/REPRODUCE.md)
+- [Research notes](research/README.md) · [Numerical experiments](experiments/README.md) · [Earlier verification record](research/verification/README.md). The two exploratory runs reach distinct local minima in [nine paired cases](strict/data/second-orbits.csv). The [coordinate check](research/verification/README.md#cluster-replay-discrepancy) covers both runs. These samples play no role in the proof of the asymptotic theorem.
+
+Version 4 integrates the new proof with the original manuscript. Original authorship is recorded for attribution. The changes do not imply approval by all original authors.
+
+## Checking version 4
+
+Extract `Planar-LJ-Crystallization.zip` from [Version 4](https://doi.org/10.5281/zenodo.25434874) into a fresh directory. The single archive contains the paper, its source, the Lean proofs and the supporting calculations. The separate [verification record](https://zenodo.org/records/25434874/files/Selection-audit.txt?download=1) lists the checks and the SHA-256 digests of the release files.
+
+Use Python 3.12 with assertions enabled and the [pinned dependencies](strict/requirements.txt) plus SciPy 1.13.1. The [reproduction guide](docs/README.md) separates the Lean checks, the finite calculations, and the arguments requiring mathematical review.
+
+```sh
+python -B verify.py
+python -B verify.py --integrated
+python -B verify.py --selection
+python -B strict/verify.py --theory --lean
+```
+
+The [selection replay](checks/verify_selection.py) checks 657 modules and audits the axiom dependencies of 2,815 public theorems in the extension and its supporting `FrontExact` file. Use `--selection` for the current theorem. The `--lean` commands check the earlier projects and supplementary lemmas. See the [proof guide](checks/Selection.zh-CN.md) for the precise quantifiers.
+
+- [Interpolation](checks/InterpExact.lean#L33) gives existence and uniqueness in the specified coefficient space, the block equations, node conditions and rigorous error bounds. [SignFinal](checks/SignFinal.lean#L45) supplies the actual comparison kernel. [SignSharp](checks/SignSharp.lean#L20) determines the complete spectral zero set. The contact at squared radius 40 lies outside the occupied lattice shells.
+- [Polygon recovery](checks/RecRecovery.lean#L87) proves the original finite outer polygon tests, including separation and preservation of the core. [The area calculation](checks/RecBelt.lean) yields the surface upper bound.
+- [Compactness and localization](checks/CapField.lean#L17), [geometric comparison](checks/CapTravel.lean#L54) and [rigidity](checks/CapOptimum.lean#L31) give the [universal selection theorem](checks/SignSelection.lean#L21). The older profile premise is a [corollary](checks/SignSelection.lean#L28).
+- [Local energy](checks/CapEnergyWall.lean#L26), [two-sided density](checks/CapCountComplete.lean#L42) and [all disc radii](checks/CapCountDisk.lean#L67) use the original minimizers, with weight $1/\sqrt N$ per site.
+
+The claim concerns the real model and Theorem 1. The [bounded-gap extension](source/main.tex#L561) and general simple-polygon recovery have paper proofs. The sharper $M/12$ inequality and the full stability appendices are outside this Lean claim.
+
+## Reproduce the original finite calculations
 
 Use Python 3.12 with assertions enabled, Node.js 24 and the versions in [requirements.txt](requirements.txt). On Windows use the Python launcher or a Python 3.12 environment. Check the release manifest before running the programs. Verify LF line endings when transferring the files.
 
@@ -189,27 +102,27 @@ On macOS the equivalent checksum command is `shasum -a 256 -c SHA256SUMS.txt`. T
 | 5–6, E and G | [Geometric constants](calculations/bounds.py) and [trial displacement](calculations/verify_surface_bound.py) | Exact rational checks, including the coefficients for orientation mixtures |
 | Cross-check | [JavaScript](calculations/lj_check.js) | Separate integer and fixed-point implementation of the principal numerical bounds |
 
-The generator and both JSON records are unchanged from [e01602b45c56](https://github.com/Knitua/LJ-Crystallization/tree/e01602b45c5613d33670c6629b4d46332fa258d4). This project extends the audit and tests in [029d9045a127](https://github.com/Knitua/LJ-Crystallization/tree/029d9045a127b10d1a1a6df13efe64b328936603). Its exact script versions are identified by the [ancillary manifest](calculations/SHA256SUMS.txt), whose SHA-256 digest appears in the manuscript. The two Git links identify earlier snapshots.
+The generator and both JSON records are unchanged from [e01602b45c56](https://github.com/Knitua/LJ-Crystallization/tree/e01602b45c5613d33670c6629b4d46332fa258d4). This project extends the audit and tests in [029d9045a127](https://github.com/Knitua/LJ-Crystallization/tree/029d9045a127b10d1a1a6df13efe64b328936603). Its exact script versions are identified by the [ancillary manifest](calculations/SHA256SUMS.txt), whose SHA-256 digest appears in the [15 December manuscript](archive/2026-12-15/source/main.tex). The two Git links identify earlier snapshots.
 
 Both sign computations use Arb. A tolerance of $10^{-30}$ checks consistency of reported numerical estimates. The sign tests use rigorous intervals. The finite checks leave the passage to an infinite system, localization, gluing, the geometric inequality and limiting arguments to mathematical review.
 
-The [Lean guide](lean/README.md) covers two projects using Lean 4.24.0. The window project checks 215 named results. The [real-variable project](lean/RealProofs/README.md) checks 1,145, including conditional implications. Its reduction of the main theorem still requires a comparison kernel, recovery on polygons and limiting profiles.
+The [Lean guide](lean/README.md) covers two projects using Lean 4.24.0. The window project checks 215 named results. The [real-variable project](lean/RealProofs/README.md) checks 1,145, including conditional implications. The original three-input reduction and its historical logs are preserved. Run `--selection` to check the current proof, including the original target.
 
 ## Typesetting and diagrams
 
-Run `python source/build.py` with XeLaTeX and PyMuPDF installed. The script runs XeLaTeX three times and saves the result as `build/Planar-LJ-Crystallization.pdf`. The archived PDF stays at the repository root. The [Unicode mapping step](docs/math_text.py) checks that adding font maps preserves the content streams and page renderings. Use the TeX source for exact formulas. Embedded timestamps can change on rebuilding.
+Run `python source/build.py` with XeLaTeX and PyMuPDF installed. The script runs XeLaTeX three times and saves the result as `build/Planar-LJ-Crystallization.pdf`. The build leaves the root PDF and the original archive untouched. The [Unicode mapping step](docs/math_text.py) checks that adding font maps preserves the content streams and page renderings. Use the TeX source for exact formulas. Embedded timestamps can change on rebuilding.
 
-The README figures are explanatory schematics. Run `python docs/figures.py` to regenerate the SVGs from [their geometric construction](docs/figures.py) with the Python standard library.
+The illustrations are explanatory schematics. Run `python docs/figures.py` to regenerate the SVGs from [their geometric construction](docs/figures.py) with the Python standard library.
 
 ## Use of large language models (LLMs)
 
-OpenAI Codex also assisted with the 17 December research note, computational checks, Lean extensions and release documentation.
+OpenAI Codex assisted with version 4, earlier research notes, computational checks, Lean extensions and release documentation.
 
-OpenAI Codex assisted with drafting, typesetting, mathematical derivations and verification code, including the sector and depth bounds, frozen-lattice argument, window estimates, stability examples and Lean checks. The full proof requires independent review.
+That work included drafting, typesetting, mathematical derivations and verification code for the sector and depth bounds, frozen-lattice argument, window estimates, stability examples and Lean checks. The full proof requires independent review.
 
 ## Citation and license
 
-[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25234850) · [BibTeX](docs/citation.bib). The concept DOI follows the preprint across versions. Use the version DOI for a particular deposit and the commit for the exact code and supplement.
+[Version 4 · 10.5281/zenodo.25434874](https://doi.org/10.5281/zenodo.25434874) · [All versions](https://doi.org/10.5281/zenodo.25234850) · [BibTeX](docs/citation.bib). Cite the version DOI for this paper and the Git commit for the exact source snapshot.
 
 Copyright 2026 Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen.
 

@@ -31,7 +31,8 @@ def files():
               'data/centres.json','data/second.csv','data/additional.json','data/riesz224.json',
               'data/riesz320.json','source/main.tex','source/finite.tex','formal/FrontExact.lean')]
     required.extend(PROJECT/p for p in ('calculations/SHA256SUMS.txt','lean/RealProofs/rings.json',
-                    'experiments/positions.csv','experiments/clusters.csv','source/main.tex',
+                    'experiments/positions.csv','experiments/clusters.csv',
+                    'archive/2026-12-15/source/main.tex',
                     'docs/math_text.py','research/flux_minima.json'))
     for directory in ('source','checks','formal','data'):
         required.extend(p for p in (HERE/directory).rglob('*')

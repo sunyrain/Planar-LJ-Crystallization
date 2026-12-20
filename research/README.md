@@ -32,11 +32,13 @@ From the repository root run `python -B research/check_arcs.py`. From `lean/` wi
 
 [Four-page review draft](Flux-Budget.pdf) · [TeX](Flux-Budget.tex) · [Exact coefficient record](flux_minima.json) · [Lean](../lean/WindowAudit/AlternativeFlux.lean)
 
-This note combines a four-shell exterior bound with a polynomial triangle estimate. It uses the weight in [§2 of the manuscript](../source/main.tex) and assumes the other compactness, boundary and geometric estimates. It preserves a strict qualitative selection argument with a smaller quantitative margin.
+This note combines a four-shell exterior bound with a polynomial triangle estimate. It uses the weight in [§2 of the 15 December manuscript](../archive/2026-12-15/source/main.tex#L276) and assumes the other compactness, boundary and geometric estimates. It preserves a strict qualitative selection argument with a smaller quantitative margin.
 
-## Consequence and integration points
+## Comparison with the 15 December manuscript
 
-| Quantity | Current manuscript | Alternative |
+This comparison uses the equation numbers and coefficients of the archived manuscript. For the current argument, see [version 4](../README.md#how-the-proof-fits-together).
+
+| Quantity | 15 December manuscript | Alternative |
 |---|---|---|
 | Triangle coefficient in (13) | $3$ | $39/10$ |
 | Interior cost in (14) | $1/6$ | $5/39$ |
@@ -49,7 +51,7 @@ $$
 M\le\frac{1+2.122(3^{-5/2}+4^{-5/2}+2\cdot7^{-5/2})}{b}
 +\frac{2.122\cdot8}{18b(5/2)^3}<1.497.
 $$
-Using $c_6<0.085$ yields $5/39-c_6M>7489/7800000>0.00096$. The ten-shell estimate $M<22/15$ already in §5.4 raises the margin to $5/39-(17/200)(22/15)=23/6500$. Both options retain qualitative selection. Keep the existing Appendix C and H estimates for (34) and its quantitative consequences.
+Using $c_6<0.085$ yields $5/39-c_6M>7489/7800000>0.00096$. The ten-shell estimate $M<22/15$ already in §5.4 raises the margin to $5/39-(17/200)(22/15)=23/6500$. Both options retain qualitative selection. The quantitative consequences of (34) use the stronger estimates in Appendices C and H of that manuscript.
 
 ## An alternative continuation
 

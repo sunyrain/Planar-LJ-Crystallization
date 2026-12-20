@@ -1,4 +1,4 @@
-"""Build the paper from source/main.tex without overwriting the archived PDF."""
+"""Build the paper from source/main.tex without overwriting the root PDF."""
 from pathlib import Path
 import re
 import shutil

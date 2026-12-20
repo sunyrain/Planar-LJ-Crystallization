@@ -43,4 +43,4 @@ python -B checks/measure.py ../experiments/positions.csv --size 37 --start offse
 
 **重新排版**　安装 XeLaTeX、TikZ、titlesec、fancyhdr、booktabs 等宏包以及 `python -m pip install PyMuPDF==1.28.0` 后，运行 `python -B build.py --out build`。输出与交付文件分开。PDF 时间戳可能不同，可比较页面文字和渲染结果。
 
-本版独立修订自 Jiangjie Qiu、Yijun Li、Wentao Li、Honghao Chen 的[原稿](../source/main.tex)（`aa2f075`），并采用本地双取向研究笔记。改动与归属见主文第 139–140 页。文稿按 [CC BY 4.0](../LICENSE) 分发。原项目及旧数值表保留各自的出处。
+本版独立修订自 Jiangjie Qiu、Yijun Li、Wentao Li、Honghao Chen 的[原稿](../archive/2026-12-15/source/main.tex)（`aa2f075`），并采用本地双取向研究笔记。改动与归属见主文第 139–140 页。文稿按 [CC BY 4.0](../LICENSE) 分发。原项目及旧数值表保留各自的出处。

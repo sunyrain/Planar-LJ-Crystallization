@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the preprint for the argument and the Git commit for the supporting materials."
+message: "Please cite version 4 of the preprint for this release. The independent sharp geometric comparison has DOI 10.5281/zenodo.25407623."
 type: software
 title: "Single-crystal selection and the Wulff shape for the planar Lennard–Jones potential"
 authors:
@@ -17,7 +17,9 @@ authors:
     given-names: Honghao
     orcid: "https://orcid.org/0009-0001-6218-2845"
     affiliation: "Department of Chemical Engineering, Tsinghua University"
-version: "2026.12.19"
+version: "4"
+date-released: 2026-12-20
+doi: "10.5281/zenodo.25434874"
 repository-code: "https://github.com/sunyrain/Planar-LJ-Crystallization"
 license: CC-BY-4.0
 keywords:
@@ -45,6 +47,6 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0001-6218-2845"
       affiliation: "Department of Chemical Engineering, Tsinghua University"
   year: 2026
-  doi: "10.5281/zenodo.25234850"
-  url: "https://doi.org/10.5281/zenodo.25234850"
-  notes: "Concept DOI for the preprint series. Specify the version DOI when citing a particular deposit and the Git commit for this source snapshot."
+  doi: "10.5281/zenodo.25434874"
+  url: "https://doi.org/10.5281/zenodo.25434874"
+  notes: "Zenodo, version 4. The concept DOI for all versions is 10.5281/zenodo.25234850."
