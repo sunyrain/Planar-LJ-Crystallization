@@ -71,6 +71,40 @@ def identities():
                               - S(3, 1024)*(1-4*z)*(1456*z**3+712*z**2+95*z+89))
 
 
+    # Sections 12–16. Work in a moving frame with complex z*exp(-inu)
+    # written as (x,y). Its norm is one on the boundary.
+    m, q, l, r, v, y = symbols("m q l r v y", positive=True)
+    yield "(26) speed", 1-2*q+q**2/m**2 - (1-m**2+m**2*(q/m**2-1)**2)
+    yield "(29) cut", (1+2*v-(1+v**2)**2) - v*(2-2*v-v**3)
+    # v is sqrt(p(1-p)) in the cut, hence v is between 0 and 1/2.
+    mass, moment = symbols("mass moment", positive=True)
+    reward = (mass+2*v*x)/(moment+x)**S(3, 2)
+    yield "(30) derivative", (diff(reward, x).subs(x, 0)
+        - (2*v/moment-S(3, 2)*mass/moment**2)/sqrt(moment))
+
+    def unit(poly):
+        from sympy import expand
+        return expand(poly).subs(y**2, 1-x**2)
+
+    # Y, normal and dN/du after rotation by exp(-iu).
+    xx, yy = 1+r*x, r*y
+    nx, ny = 1-l*r*x, -l*r*y
+    dnx, dny = -l**2*r*y, 1+l**2*r*x
+    yield "(31) area density", unit(xx*nx+yy*ny) - (1-l*r**2-(l-1)*r*x)
+    yield "(31) normal length", unit(nx**2+ny**2) - (1+l**2*r**2-2*l*r*x)
+    yield "(31) curvature", (unit(nx*dny-ny*dnx) -
+        ((1+l*r)*(1-l**2*r)+l*(l-1)*r*(1+x)))
+    yield "(32) common parameter", unit((1+l*r*x)*nx+l*r*y*ny) - (1-l**2*r**2)
+    yield "(32) area derivative", (1-l*r**2 + l*r**2*(1-l) - (1-l**2*r**2))
+    yield "(32) support minimum", 1-l*r**2-(l-1)*r - (1+r)*(1-l*r)
+    yield "(32) density ratio", (1-l**2*r**2)/((1+r)*(1-l*r)) - (1+l*r)/(1+r)
+    # A layer with w = (x,y), c = 2 Re(w) / |w|^2.
+    c = 2*x/(x**2+y**2)
+    yield "(16, section) coating label", (1-c*x)**2+(c*y)**2-1
+    yield "(16, section) normal", (x+l*r-l*r*(1-c*x))-(1+l*r*c)*x
+    yield "(16, section) projection", ((x+l*r)-l*r*(1-c*x))*y-(y+l*r*c*y)*x
+
+
 def atan_bounds(n):
     """Two consecutive alternating sums for atan(1/n)."""
     x = Q(1, n)
@@ -132,6 +166,20 @@ def bounds():
     radius = Q("1.43435433")  # Input from the separate particle estimates
     yield "(25) linear coefficient", Q(9, 52)-radius/12 > Q(".05354739")
     yield "30 degrees", Q(9, 26)-radius*(1-blo) > Q(".15398680")
+
+
+    yield "(26) area ratio", 12 < (Q(9, 8)*pi_lo)**2
+    yield "(26) speed cap", 1-Q(3, 4)*(1-Q(1, 64)) == Q(67, 256)
+    yield "(26) speed at switch", Q(67, 256)*(pi_hi/10)**2 < Q(".161")**2
+    yield "(26) diameter", (1-blo)**2+(pi_hi/36)**2 < Q(".161")**2
+    yield "(26) sine at switch", (Q(".161")*20-1)**2 < 5
+    yield "(27) selection margin", Q(1, 6)-Q(22, 15)/10 == Q(1, 50)
+    yield "(29) cut comparison", 2-2*Q(1, 2)-Q(1, 2)**3 > 0
+    yield "(29a) linear addition", Q(3, 2)/16/12 == Q(1, 128)
+    yield "(29a) angle addition", Q(3, 2)/16/2 == Q(3, 64)
+    yield "(30) absorption", (1+Q(3, 8))/(1-Q(5, 8)) == Q(11, 3)
+    yield "(30) reward", (1+2*Q(11, 3))/16 < Q(9, 16) < 1
+    yield "(32) normalized sixfold example", Q(1, 25)/(1+Q(1, 25)) == Q(1, 26)
 
 
 if __name__ == "__main__":

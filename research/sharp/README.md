@@ -1,10 +1,55 @@
 # 平面晶形的取向代价与边界匹配原理
 
-[完整证明 · 16 页](output/pdf/Sharp-Orientations.pdf)　[TeX](Sharp-Orientations.tex)　[精确代数检查](check.py)
+[完整证明 · 23 页](output/pdf/Sharp-Orientations.pdf)　[TeX](Sharp-Orientations.tex)　[精确代数检查](check.py)
 
-**邱江杰（Jiangjie Qiu）** · *Sharp orientation costs for planar crystals* · 2026 年 12 月 19 日 · [Zenodo 预印本第 1 版](https://doi.org/10.5281/zenodo.25407623) · [Reproduction guide](REPRODUCE.md)
+**邱江杰（Jiangjie Qiu）** · *Sharp orientation costs for planar crystals* · 2026 年 12 月 25 日 · [Zenodo 第 2 版](https://doi.org/10.5281/zenodo.25632891) · [第 1 版](https://doi.org/10.5281/zenodo.25407623) · [Reproduction guide](REPRODUCE.md)
 
-新稿待独立审读。[已归档的第 3 版](https://doi.org/10.5281/zenodo.25403983)保留原文。下文的 $I$ 是几何代价，和修订稿附录 G 中由取向分布约束的粒子能差是两个量。
+本预印本由邱江杰独立署名，仍待独立审读。[四人合著第四版](https://doi.org/10.5281/zenodo.25434874)及其 Lean 证明保持原样。[已归档的第 3 版](https://doi.org/10.5281/zenodo.25403983)保留原文。下文的 $I$ 是几何代价，和修订稿附录 G 中由取向分布约束的粒子能差是两个量。
+
+## 只想知道为什么会选出单晶
+
+直接看[第 17 页命题 D](output/pdf/Sharp-Orientations.pdf#page=17)。它用到第 2–6 页的通用比较和第 13 页的 BV 逼近。六重对称下，用外接半径归一化晶形。不同取向的边界按扫过的面积配对。小错角用移动速度，大错角用配对点的直径，两条估计在 $18^\circ$ 接起来。全程固定晶形，可跳过第 7–12 页为最优常数准备的变形和扇区估计。
+
+$$
+2\sqrt{AV}\le P_W+\frac{M}{10}T,\qquad
+e-2\sqrt{AV}\ge\left(\frac16-\frac M{10}\right)T\ge \frac{T}{50}.
+$$
+
+第二式沿用[主论文第四版第 8 节](../../source/main.tex#L1605)的原子下界和 $M<22/15$。单晶竞争构型迫使 $T=0$。再对两个取向坐标分别切层，就连被真空隔开的两块也不能有不同取向。单相等周不等式的等号确定 Wulff 形。这个论证简化了从表面能到共同取向的一步。原子估计、紧性、边界计数和整团收敛仍需主论文的其余论证。
+
+## 临界代价下，哪种取向差能被能量看见
+
+**按面积抽样。** 在固体中独立均匀取两点 $X,Y$。若每条晶界至少支付 $\xi|z^+-z^-|$，且满足定理 E 的边界匹配和一致有界条件，新式 (28) 给出
+
+$$
+\frac{E-2\sqrt{AV}}{\sqrt V}
+\ge \frac{\sqrt{A_0}\,\xi}{16K\max(M,\pi\xi)}
+\,\mathbb E|z(X)-z(Y)|.
+$$
+
+因此只要两种不同取向各占正面积，就会产生正的代价。该式在临界系数处也成立。第 18–19 页把平均取向差加入目标函数，计算每一类晶粒对应的曲率，再用切分估计控制边界项。它也适用于原稿的正多边形极值情形。
+
+**回到自由平面的粒子。** 记 $Z=\mathbb E|z(X)-z(Y)|$。在式 (25) 的假设下，第 18 页式 (29a) 给出
+
+$$
+\mathcal G\ge\left(\frac9{52}-\frac{M}{12}\right)T+
+M\max\left\{\frac Z{128},\quad
+\int_J(G-d)\,d\mathcal H^1+\frac{3(1-b)}{64}Z\right\}.
+$$
+
+这里 $b=\sqrt3/2$，$G=\sin(3\beta)/6$。取第一项时只用线性价格。第二项保留逐条晶界的错角收益。两个括号项取较大者。同一份几何余量只使用一次。对面积份额 $p,1-p$ 的两种取向，$Z=2p(1-p)|z_1-z_2|$，即便两者之间隔着真空也成立。若同时采用[细网格与表面松弛预印本第 11 节](https://doi.org/10.5281/zenodo.25632048)的半径上界，第一项中 $T$ 的系数大于 $0.0535932$。
+
+**一族可算到底的晶形。** 第 20 页考虑 $n\ge2$、$\ell=n-1$、$0<r\le1/\ell^2$ 且 $r<1$ 时的边界
+
+$$
+Y_z(u)=e^{iu}+r z e^{-i\ell u}.
+$$
+
+每对取向的最小各向同性晶界价格恰为 $r|z-z'|$。同一组价格对任意多晶粒同时充分。$n=2$ 给出椭圆，$n=6$ 取 $r=1/25$ 时按外接半径归一化的最优线性系数为 $1/26$。第 21–22 页还证明同一取向下的平均偏差和形状相对面积误差的平方均受归一化能量差控制。真实 Lennard–Jones 弛豫晶形是否属于这族仍未知。
+
+**为什么能量差趋零时总变差仍可能很大。** 第 23 页保持整个形状不变，沿一小段表面加上厚度为 $\varepsilon$ 的转向层。在这个晶形族的精确临界价格下，内部总变差 $T$ 趋于正数，归一化能量差和按面积抽样的平均取向差都只有 $\varepsilon$ 阶。主论文的粒子代价严格超过几何阈值，所以仍然可以控制 $T$。
+
+## 最优统一常数
 
 **六重对称的 $1/12$ 来自同一个通式。** 对每个整数 $n\ge6$，整个 $n$ 重旋转对称凸体类中 $MT$ 前的最优线性系数为 $\sin(\pi/n)/n$。这里 $n$ 是晶形的对称阶数，取向的个数没有限制。还可以让每条晶界都按自己的实际错角取最优统一价格。证明先对等面积凸体族建立一个充分判据，应用到旋转晶形时才需要对称性。
 
@@ -46,9 +91,9 @@ $$
 
 就能对任意有限面积、有限周长分区用同一组连续非负代价 $g_{ij}(\nu)=g_{ji}(-\nu)$，其中 $g_{ii}=0$。这里 $\nu$ 从 $i$ 指向 $j$，$h_i$ 为支撑函数。按初始晶形计算的外缘能加上全部内部代价，至少是 $2\sqrt{A(0)V}$。
 
-1. 假设存在反例。对多边形分区切去三角剖分的顶点，在每个剩余小区内允许一块凸集或空集，同时选择路径时刻，使带小正扰动的等周比最小。
+1. 假设存在反例。对多边形分区切去三角剖分的顶点，在每个剩余小区内允许一块凸集或空集，同时选择路径时刻，使能量差 $D=E-2\sqrt{AV}$ 最小，零面积也允许。负的最小值自动排除空集。
 2. 缩短一段接缝给出式 (11)。匹配条件迫使正向外圈跨缝时参数不增加。沿一条总转角为 $2\pi$ 的外圈，光滑段累计的参数增量至少是 $C$。
-3. 在同一个极小点改变晶形，式 (9) 给出上界。式 (12) 两侧的同一个 $C$ 消去，和严格反例矛盾。凸化使用有向弦的次可加性，允许非中心对称晶形。
+3. 在同一个极小点改变晶形，式 (9) 给出上界。式 (12) 消去 $C$，得到该极小点的 $D\ge\Sigma\ge0$，其中 $\Sigma$ 是内部代价。这与负的最小值矛盾。凸化使用有向弦的次可加性，允许非中心对称晶形。
 4. 用[多面体分区逼近定理](https://arxiv.org/pdf/2105.14530)处理有限标签。对一般圆周值场，随机平移同一个量化网格，可选一次使 $T$ 不增。再在原跳跃集上用两侧迹保留逐角收益。
 
 **旋转晶形怎样找到参数。** 旧稿[附录 N](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/85ed0b240cd290db72b8fc5f7319027cef2fb026/strict/source/sector.tex)中，只给等面积参数加常数，遇到 62 个等间隔标签可能失效。新证明把 $M$ 归一到一，令
@@ -115,11 +160,18 @@ $$
 
 ## 复核
 
-几何论证是解析证明。用项目已有的 SymPy 1.14 运行下列第一条命令可复核 24 个代数或微分恒等式和 34 个有理数比较。第二条命令需 ReportLab 及含 Latin Modern、microtype、hyperref 的 pdfLaTeX，生成图和 PDF。两条命令均在本目录执行。
+几何论证是解析证明。用项目已有的 SymPy 1.14 运行下列第一条命令可复核 37 个代数或微分恒等式和 46 个有理数比较。第二条命令需 ReportLab 及含 Latin Modern、microtype、hyperref 的 pdfLaTeX，生成图和 PDF。两条命令均在本目录执行。
 
 ~~~sh
 python -B check.py
 python -B build.py
 ~~~
 
-这些检查不覆盖变分、拓扑、BV 极限或离散粒子模型。旧稿的 Lean 复核范围见[证明索引](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/85ed0b240cd290db72b8fc5f7319027cef2fb026/strict/PROOFS.md)及[附录 K](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/85ed0b240cd290db72b8fc5f7319027cef2fb026/strict/source/formal-inputs.tex)。本稿没有声称已完成端到端形式化或独立同行评审。OpenAI Codex 协助推导、复核与整理。沿用 [CC BY 4.0](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/85ed0b240cd290db72b8fc5f7319027cef2fb026/LICENSE)。
+新增的 [Lean 文件](ShortSelection.lean) 以数学证明给出的配对速度上界、极径范围与极角变化约束为输入，核验全部错角的代数和三角比较、$T/50$ 差额及等号推论，并检查定理 E 的常数和式 (31) 的曲率估计。使用仓库已有的 Lean 4.24.0 和 mathlib 版本。
+
+~~~sh
+cd ../../lean
+lake env lean --trust=0 -DwarningAsError=true ../research/sharp/ShortSelection.lean
+~~~
+
+这些新增检查不覆盖变分、拓扑、BV 极限或离散粒子模型。旧稿的 Lean 复核范围见[证明索引](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/85ed0b240cd290db72b8fc5f7319027cef2fb026/strict/PROOFS.md)及[附录 K](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/85ed0b240cd290db72b8fc5f7319027cef2fb026/strict/source/formal-inputs.tex)。本稿没有声称已完成端到端形式化或独立同行评审。OpenAI Codex 协助推导、复核与整理。沿用 [CC BY 4.0](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/85ed0b240cd290db72b8fc5f7319027cef2fb026/LICENSE)。

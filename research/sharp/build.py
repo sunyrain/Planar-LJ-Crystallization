@@ -135,19 +135,86 @@ def projection(path):
     c.save()
 
 
+def coating(path):
+    """Two exact n = 3 profiles and a layer drawn along inward normals."""
+    from cmath import exp
+
+    c = Canvas(str(path), pagesize=(436, 130), invariant=True)
+    ink, green, ochre, guide = [HexColor(v) for v in
+                               ("#173552", "#11695e", "#a16429", "#70889a")]
+    r = .19
+    scale = 54
+
+    def point(x, u, label=1, depth=0):
+        a, b = exp(1j*u), r*label*exp(-2j*u)
+        normal = a-2*b
+        w = a+b-depth*normal/abs(normal)
+        return x+scale*w.real, 65+scale*w.imag
+
+    def stroke(points, color, width, fill=None):
+        p = c.beginPath()
+        p.moveTo(*points[0])
+        for xy in points[1:]:
+            p.lineTo(*xy)
+        if fill:
+            p.close()
+            c.setFillColor(fill)
+        c.setStrokeColor(color)
+        c.setLineWidth(width)
+        c.drawPath(p, stroke=1, fill=int(bool(fill)))
+
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for x, label, col in [(81, 1, ink), (81, -1, green), (301, 1, ink)]:
+        stroke([point(x, j*pi/320, label) for j in range(641)],
+               col, 1.6, HexColor("#e2edf5") if x == 301 else None)
+    left, right = [point(81, 0, z)[0] for z in (-1, 1)]
+    for x, col in [(left, green), (right, ink)]:
+        stroke([(x, 37), (x, 96)], col, .8)
+        c.setFillColor(col)
+        c.circle(x, 65, 2.2, stroke=0, fill=1)
+    stroke([(left, 65), (right, 65)], ochre, 2)
+    stroke([(right+3, 65), (195, 65)], guide, .9)
+    stroke([(189, 68), (195, 65), (189, 62)], guide, .9)
+    c.setFillColor(ochre)
+    c.setFont("Times-Italic", 12)
+    c.drawCentredString((left+right)/2, 73, "2r")
+    c.setFillColor(ink)
+    c.drawString(159, 73, "normal")
+    c.setFont("Times-Roman", 11)
+    c.setFillColor(green)
+    c.drawString(5, 110, "z = -1")
+    c.setFillColor(ink)
+    c.drawString(5, 12, "z = 1")
+    c.setStrokeColor(HexColor("#d8e0e8"))
+    c.setLineWidth(.6)
+    c.line(216, 12, 216, 118)
+    arc = [j*.36/80 for j in range(-80, 81)]
+    stroke([point(301, t) for t in arc]+[point(301, t, depth=.13) for t in reversed(arc)],
+           ochre, 1.1, HexColor("#f8c98f"))
+    stroke([point(301, .175, depth=.065), (382, 93), (392, 93)], ochre, .9)
+    c.setFillColor(ochre)
+    c.drawString(396, 90, "layer")
+    c.setFillColor(ink)
+    c.drawCentredString(298, 62, "z = 1")
+    c.showPage()
+    c.save()
+
+
 def build():
     name = "Sharp-Orientations"
     out = ROOT / "output" / "pdf"
     out.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ, SOURCE_DATE_EPOCH="1797638400", FORCE_SOURCE_DATE="1")
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1798156800", FORCE_SOURCE_DATE="1")
     with tempfile.TemporaryDirectory(prefix="orientations-") as tmp:
         folder = Path(tmp)
         diagram(folder / "contact.pdf")
         projection(folder / "projection.pdf")
+        coating(folder / "coating.pdf")
         shutil.copyfile(ROOT / (name + ".tex"), folder / (name + ".tex"))
         for _ in range(2):
             proc = subprocess.run(
-                ["pdflatex", "-halt-on-error", "-interaction=nonstopmode", name + ".tex"],
+                ["pdflatex", "-no-shell-escape", "-halt-on-error", "-interaction=nonstopmode", name + ".tex"],
                 check=False, cwd=folder, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             )
             if proc.returncode:

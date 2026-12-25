@@ -10,9 +10,11 @@ Theorems C–E on page 13 give exact selection of a single translate for every s
 
 ## Sharp orientation costs for planar crystals
 
-**Jiangjie Qiu** · 19 December 2026 · [Preprint](sharp/output/pdf/Sharp-Orientations.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25407623) · [中文导读](sharp/README.md) · [Reproduction guide](sharp/REPRODUCE.md)
+**Jiangjie Qiu · 25 December 2026 · v2** · [Preprint](sharp/output/pdf/Sharp-Orientations.pdf) · [Zenodo v2](https://doi.org/10.5281/zenodo.25632891) · [v1](https://doi.org/10.5281/zenodo.25407623) · [中文导读](sharp/README.md) · [Reproduction guide](sharp/REPRODUCE.md)
 
 For a planar convex body with $n$-fold rotational symmetry, $n\ge6$, the optimal coefficient across this class is $\sin(\pi/n)/n$ after normalization by the circumradius. It applies to arbitrary BV orientation fields. Each interface can simultaneously be charged the sharp angle-dependent price. The proof varies the common boundary parameter along a path of equal-area bodies. For rotations of an ellipse the same principle gives the exact price $(M-m)\sin\beta$ for semiaxes $M\ge m$.
+
+For strict selection, [page 17](sharp/output/pdf/Sharp-Orientations.pdf#page=17) combines speed and diameter at a fixed area parameter. With the matching theorem and BV passage this gives the sufficient coefficient $1/10$. Under the particle bounds it leaves a margin of $T/50$. The sharper estimate (29a) additionally charges the mean orientation difference of two uniform solid points. Theorems E–G study stability at critical prices and give exact prices for (31). A surface layer explains why the total variation may stay positive at vanishing deficit in that family. [Lean file](sharp/ShortSelection.lean) · [Source](sharp/Sharp-Orientations.tex)
 
 The geometric proof is independent of the particle model. Section 11 applies it conditionally to [the earlier revision](https://doi.org/10.5281/zenodo.25403983). The preprint awaits independent review. Run `python -B research/sharp/check.py` from the repository root for its scalar checks.
 

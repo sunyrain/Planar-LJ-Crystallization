@@ -1,4 +1,5 @@
 % SPDX-License-Identifier: CC-BY-4.0
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,graphicx,xcolor,microtype}
@@ -11,8 +12,8 @@
 pdftitle={Sharp orientation costs for planar crystals},pdfauthor={Jiangjie Qiu},
 pdfsubject={A boundary matching principle for several anisotropies},pdflang={en}}
 \makeatletter
-\def\ps@research{\def\@oddhead{\small\color{grey}\itshape Planar crystals\hfill\upshape Jiangjie Qiu\enspace/\enspace Preprint 1}
-\def\@oddfoot{\footnotesize\color{grey}19 December 2026\hfill\small\color{navy}\thepage}
+\def\ps@research{\def\@oddhead{\small\color{grey}\itshape Planar crystals\hfill\upshape Jiangjie Qiu\enspace/\enspace Preprint 2}
+\def\@oddfoot{\footnotesize\color{grey}25 December 2026\hfill\small\color{navy}\thepage}
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{research}
@@ -47,7 +48,7 @@ pdfsubject={A boundary matching principle for several anisotropies},pdflang={en}
 \vspace{4pt}
 \noindent{\color{sea}\bfseries A boundary matching principle for several anisotropies\par}
 \vspace{4pt}
-\noindent\href{https://orcid.org/0009-0002-3658-4733}{Jiangjie Qiu}\enspace{\small Tsinghua University}\hfill{\small\href{https://doi.org/10.5281/zenodo.25407623}{10.5281/zenodo.25407623}}\par
+\noindent\href{https://orcid.org/0009-0002-3658-4733}{Jiangjie Qiu}\enspace{\small Tsinghua University}\hfill{\small\href{https://doi.org/10.5281/zenodo.25632891}{10.5281/zenodo.25632891}}\par
 \vspace{4pt}
 
 \noindent A change of crystal orientation can expose cheaper facets. We determine exactly how much a grain boundary must cost at each angle to offset this saving, uniformly over shapes with a given rotational symmetry. All these prices work simultaneously for any network of grains.
@@ -79,11 +80,11 @@ Each jump price and both diffuse coefficients are sharp. Only regular $n$-gons n
 
 For diffuse variation rotate continuously through $\beta$ across the strip, retaining the two edge values. The same saving holds to first order. A linear profile has gradient norm $n\beta/l^2$ there, so $T=n\beta(l+O_\beta(l^2))$. For a continuous Cantor staircase the chain rule gives $n\beta$ times its transverse derivative measure in norm, integrated against parallel section lengths $l+O_\beta(l^2)$. Both cases force $\lim_{\beta\downarrow0}d(\beta)/(n\beta)=\kappa$.
 
-\head{Proof guide.} Sections 1--5 give a sufficient condition for several anisotropies, with ellipses as an example. Sections 6--8 verify it for crystals by comparison with one regular polygon sector. Section 9 treats general fields. Sections 10--11 give stability and a conditional particle application.
+\head{Reading routes.} For single-crystal selection use Sections 1--5, 9 and 12. Sections 6--8 give the optimal price. Sections 13--16 prove stability in area at critical prices, solve a family of smooth examples exactly and show how a surface layer can retain variation at vanishing deficit.
 
 \medskip
 
-\noindent{\footnotesize\color{grey}Preprint, version 1. Independent review is pending. Only the final application uses atomistic hypotheses. OpenAI Codex assisted with the derivation, verification and writing. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\noindent{\footnotesize\color{grey}Preprint, version 2. Independent review is pending. Particle inputs enter only the applications in Sections 11--13. OpenAI Codex assisted with the derivation, verification and writing. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
 
 \topic{mechanism}{1. Matching boundaries of equal-area bodies}
 
@@ -153,37 +154,28 @@ For a convex polygon $K$, the full $h_i$-perimeter is, by angular integration by
 \end{equation}
 Indeed $h_K+h_K''$ is atomic at edge normals with masses the edge lengths, by the jumps of $h_K'$. Thus the full perimeter extends continuously under Hausdorff convergence, with a segment counted in both directions. Inscribed polygons prove \eqref{8} for convex bodies. The hull comparison extends to Lipschitz Jordan curves with local graph charts. Sufficiently fine inscribed polygons are simple by the charts and compactness, the averaged velocities converge in $L^1$ in arclength parameters, and their hulls converge. For varying supports use uniform convergence and the Euclidean perimeter bound by twice the sum of coordinate widths.
 
-\head{Joint minimum.} Choose $\epsilon>0$ sufficiently small that
+\head{Minimize the deficit.} Write $\Sigma$ for the total interior cost and set
 \[
- \frac{E+\epsilon}{2\sqrt{A V}}<1
+ D=E-2\sqrt{AV},\qquad E=P_{\rm out}+\Sigma .
 \]
-at the filled cells for $t=0$. Minimize this ratio over $t$ and the allowed pieces of positive total area $V$, with the data at $t$, including the common limit when the path varies. A minimum exists. Use compactness of convex subsets of each closed cell in the Hausdorff metric, allowing segments and points and treating the empty choice as isolated. Vanishing total area is excluded by $\epsilon$. Areas and full perimeters are continuous, using \eqref{8} and counting a segment in both directions. Any positive limiting shared length survives by taking limits of both endpoints. Thus shared lengths are upper semicontinuous. The fixed mesh normals and the nonnegative sign in \eqref{7} give lower semicontinuity of the ratio.
+Minimize $D$ over the pieces and time, adjoining the common limit at infinity for a varying path. The minimum is negative by assumption. Convex subsets of each cell form a compact family in Hausdorff distance, allowing segments and points and adjoining the empty set as an isolated choice. Areas and full perimeters are continuous by \eqref{8}. Any limiting shared interval of positive length survives by taking limits of its endpoints. Hence the rebates are upper semicontinuous by \eqref{7}, so the minimum exists.
 
 \topic{variations}{3. Two first variations at the same minimum}
 
-\head{Removing degeneracies.} A segment with positive shared length lies on a single cell side, which has at most one neighbour. Its rebate is at most $h_i(n)+h_i(-n)$ per unit length by \eqref{5} with labels and normal reversed. Its full cost covers this rebate, and isolated points carry zero cost. Discard degeneracies one at a time. Even if both pieces on a seam degenerate, each deletion loses at most the deleted cost in rebates and preserves $V$. A common limit at infinity satisfies \eqref{4} by the one-body Wulff inequality and nonnegative prices. The minimum is below one and occurs at a finite time, also on a constant path.
+\head{Removing degeneracies.} A segment with positive shared length lies along just one cell side and has at most one neighbour there. Its rebate per unit length is at most $h_i(n)+h_i(-n)$ by \eqref{5} with labels and normal reversed. Deleting it cannot increase $D$. Points cost nothing. Remove all degeneracies one by one, also when both neighbours degenerate. Now $V>0$ since the minimum is negative. At a common limit at infinity the one-body Wulff inequality gives $D\ge\Sigma$, so the minimum occurs at finite time.
 
-\noindent Evaluate all data at the minimizing time. Write $\int_{\rm out}$ for integration in length over the entire exterior, including holes, and set
-\[
- \lambda=(E+\epsilon)/(2V).
-\]
-The two variations have complementary roles. The first bounds the weighted length available on the exterior. The second determines the rate of change of the boundary parameter on every free arc.
+Evaluate the data there. Put $\lambda=\sqrt{A/V}$ and write $\int_{\rm out}$ for integration in arclength over the entire exterior, including holes.
 
-\head{Increasing $t$.} Take a right derivative with the partition fixed. The prices do not vary. Minimality of $(E+\epsilon)/\sqrt A$ and \eqref{2} give
-\[
- P_{\rm out}-\int_{\rm out} k_i(\nu)=\dot E\ge
- (E+\epsilon)\frac{\dot A}{2A}=(E+\epsilon)\left(1-\frac C{2A}\right).
-\]
-Since $P_{\rm out}\le E+\epsilon$ we have
+\head{Increasing $t$.} The right derivative of $D$ with the pieces fixed is nonnegative. The prices are fixed, so $\int_{\rm out}\dot h_i\ge \dot A/\lambda$. Subtract from $P_{\rm out}=2A/\lambda+D-\Sigma$ to obtain
 \begin{equation}
- \int_{\rm out} k_i(\nu)\le \frac{C}{2A}(E+\epsilon).
+ \int_{\rm out} k_i(\nu)\le C/\lambda+D-\Sigma,\qquad C=2A-\dot A .
  \tagg{9}
 \end{equation}
-For a constant path $C=2A$ and this is simply $P_{\rm out}\le E+\epsilon$. The freedom to use other paths will allow a change of speed along the crystal boundary, while preserving the factor that cancels in Section 5.
+On a constant path this is an identity. Keeping $\Sigma$ in \eqref{9} will also give stability at the critical price in Sections 13--15.
 
 \head{Varying a free arc.} With the body fixed, first variations have the sign of those of $E-\lambda V$. In the open cell arbitrary small graph variations of a piece are allowed in a boundary chart. Indeed the perturbed Jordan domain may be replaced by its closed convex hull. This cannot increase its full anisotropic perimeter, can only increase its area, and preserves at least the previous contact rebates.
 
-Test both signs of a smooth variation supported in a compact subchart before taking any hull. For sufficiently small amplitude this changes neither the graph outside the chart nor any trace along a cell side. If the ratio decreased, the hull would also improve it. A convex piece of positive area admits local Lipschitz graph charts, for example by using the direction towards a fixed interior ball as the vertical at the point of interest.
+Test both signs of a smooth variation supported in a compact subchart before taking any hull. For sufficiently small amplitude this changes neither the graph outside the chart nor any trace along a cell side. If the deficit decreased, the hull would also improve it. A convex piece of positive area admits local Lipschitz graph charts, for example by using the direction towards a fixed interior ball as the vertical at the point of interest.
 
 In local orthonormal graph coordinates $(s,u(s))$, with solid above the graph, the integrand is $h_i(u',-1)+\lambda u$. For each test function $\zeta$,
 \[
@@ -194,6 +186,8 @@ Thus the first component of $\nabla h_i(u',-1)$ has distributional derivative $\
  w_i(\nu(x))=\lambda x+\text{constant}.
  \tagg{10}
 \end{equation}
+
+\head{In particular, a constant path needs only one variation.} The two estimates reduce to a pressure $\sqrt{A/V}$ and a total exterior weight $P_{\rm out}$. The remaining issue is whether the pieces can jointly supply a complete turn with that weight. This is where comparison at the same boundary parameter enters.
 
 \topic{turn}{4. Ordering the boundary parameters at a seam}
 
@@ -207,7 +201,7 @@ Thus the first component of $\nabla h_i(u',-1)$ has distributional derivative $\
 
 \head{Shortening the overlap.} Move the endpoint to $y+td$ for $t>0$ and join it by chords to points at arclength $t^{2/3}$ along the two old exterior arcs. This cuts caps inside the convex pieces and loses $O(t^{4/3})$ area. Locally each arc is straight or smooth of bounded curvature. When one extends along the same line through $y$, simply expose a further length $t$ on this side. Both cannot extend there since the overlap ends. Away from this collinear case each chord joins a point of the outer arc to the side and cuts off precisely the intervening part of that piece. The other shared intervals are a positive distance away. The cuts retain convexity since each noncollinear chord cuts by a half-plane. If a limiting tangent is collinear but the arc curves away, the same chord test still applies.
 
-The exterior cost of a directed chord $v$ is $h_i(-\J v)$ with derivative $\J w_i(\nu)$. With the endpoint still at $y$, replacing each small arc by its chord incurs an error $O(t^{4/3})$, by the curvature bound. The change of chord direction due to the move is $O(t^{1/3})$. The change of exterior cost divided by $t$ thus tends to $n\cdot(w_i(\nu_i)-w_j(\nu_j))$, also in the collinear case. Indeed the incoming chord gains $td$ and the outgoing one loses it, and $(\J w)\cdot d=w\cdot n$. The interior loses length $t$ at price $g_{ij}(n)$. The area loss is $o(t)$, so the right derivative of the ratio has the sign of the first-order energy change. Minimality gives
+The exterior cost of a directed chord $v$ is $h_i(-\J v)$ with derivative $\J w_i(\nu)$. With the endpoint still at $y$, replacing each small arc by its chord incurs an error $O(t^{4/3})$, by the curvature bound. The change of chord direction due to the move is $O(t^{1/3})$. The change of exterior cost divided by $t$ thus tends to $n\cdot(w_i(\nu_i)-w_j(\nu_j))$, also in the collinear case. Indeed the incoming chord gains $td$ and the outgoing one loses it, and $(\J w)\cdot d=w\cdot n$. The interior loses length $t$ at price $g_{ij}(n)$. The area loss is $o(t)$, so the first-order change in the deficit equals that in the energy. Minimality gives
 \begin{equation}
  n\cdot(w_i(\nu_i)-w_j(\nu_j))\ge g_{ij}(n) .
  \tagg{11}
@@ -229,11 +223,10 @@ The total turn of each walk is preserved. On one convex piece, start along a sha
 
 \head{Curvature integral.} Along a walk of turn $2\pi$ the net increment of the lifted parameter is $C$ by telescoping. Shifting a normal lift by a turn adds $C$ for every label. At seams the jumps are nonpositive. By \eqref{10} and \eqref{2}, the rate of increase on a free arc is $\lambda k_i(\nu)$ per unit arclength. Straight constrained parts contribute zero and Section 4 excludes other corners. Since $k_i>0$ we may add the rest of the exterior and apply \eqref{9} to conclude
 \begin{equation}
- C\ \le\ \lambda\int_{\rm out} k_i(\nu)
-       \ \le\ \frac{E+\epsilon}{2V}\,\frac{C}{2A}(E+\epsilon) .
+C\le\lambda\int_{\rm out} k_i(\nu)\le C+\lambda(D-\Sigma).
  \tagg{12}
 \end{equation}
-Cancelling $C>0$ gives $E+\epsilon\ge 2\sqrt{A V}$, contrary to the strict violation. This proves Theorem B for polygons.
+Thus $D\ge\Sigma\ge0$ at a negative minimum, a contradiction. This proves Theorem B for polygons. Section 9 completes the proof. The two occurrences of $C$ explain the choice of parameter in \eqref{2}.
 
 \subt{Proof of Corollary C}
 \noindent Write $B_i=m\,{\rm Id}+(M-m)e_{\alpha_i}\otimes e_{\alpha_i}$. The difference of the two orthogonal projections has trace zero and determinant $-\sin^2\beta$. By symmetry, for every unit normal,
@@ -703,4 +696,228 @@ These are lower bounds on the entire limiting energy gap. They do not determine 
 \bibitem{LJ} J. Qiu, Y. Li, W. Li and H. Chen. \emph{Single-crystal selection and the Wulff shape for the planar Lennard--Jones potential}. See the independent revision in the \href{https://github.com/sunyrain/Planar-LJ-Crystallization/tree/85ed0b240cd290db72b8fc5f7319027cef2fb026/strict}{strict edition}, archived with \href{https://doi.org/10.5281/zenodo.25403983}{version 3}. Sections 6--8 and Appendices G, J and N motivate this further independent development. The present results are separate from that joint work.
 \end{thebibliography}
 \endgroup
+\topic{short}{12. A short route to single-crystal selection}
+
+\noindent For the sixfold particle problem, strict selection already follows from the following elementary use of the constant path in Theorem B. One can skip Sections 6--8 and 10. The estimate sacrifices some of the margin in \eqref{25}.
+
+\subt{Proposition D. A sufficient coefficient without deformation}
+\noindent For any sixfold convex body of circumradius $M$ and any field as on page one,
+\begin{equation}
+                  2\sqrt{AV}\le P_W+\tfrac1{10}M T .
+ \tagg{26}
+\end{equation}
+Normalize $M=1$ and start with smooth positive curvature. The hexagons through a farthest point and tangent at a nearest point give
+\[
+ b=\sqrt3/2\le m,\qquad m^2\le q=A/\pi\le(2\sqrt3/\pi)m^2<\tfrac98 m^2,\qquad q\le1.
+\]
+Use swept area on the positive boundary, $\dd s=h\dd\ell=r^2\dd\theta$, where $r,\theta$ are polar coordinates and $h$ is the support at the current outer normal. Let $Y$ be the corresponding point map. Match rotations at fixed $s$ by
+\[
+ Y_\alpha(s)=R_\alpha Y(s-q\alpha).
+\]
+Each sixth of the boundary has parameter length $q\pi/3$. Thus the map is periodic in $\alpha$ with period $\pi/3$. If $w=Y(s-q\alpha)$ and $\nu$ is its normal, the speed satisfies
+\[
+ |\partial_\alpha Y_\alpha|^2=|w-q\nu/h|^2
+ \le 1-2q+q^2/m^2
+ =1-m^2+m^2(q/m^2-1)^2\le 67/256.
+\]
+
+\head{The same match has small diameter.} Its lifted polar angle $\phi$ has derivative $1-q/r^2\in[-1/8,1/4]$ and returns to its value after a period. Indeed the polar angle of $Y$ decreases by $\pi/3$ in the argument shift. A rise of size $u$ takes at least $4u$ in angle and the return at least $8u$. Hence the oscillation is at most $\pi/36$. Each normal is within $\pi/6$ of its radius, giving consistent lifts as in \eqref{3}. Two matched points at reduced angle $\beta$ therefore satisfy
+\[
+ |Y_\alpha-Y_{\alpha'}|\le
+ \min\left\{\frac{\sqrt{67}}{16}\beta,\sqrt{(1-b)^2+(\pi/36)^2}\right\}
+ \le \frac{\sin(3\beta)}5 .
+\]
+Use the first bound up to $\pi/10$ by concavity of $\sin(3\beta)$, and the second thereafter by monotonicity. At the switch both bounds are below $.161$, while $(1+\sqrt5)/20>.161$. This proves \eqref{5} since $\sin(3\beta)/5\le1/5<2b$. Pass by support smoothing and the first rounding argument of Section 9 to get \eqref{26}. The universal optimal coefficient remains $1/12$. A tighter analysis of this same constant parameter appears in Section 6.1 of \cite{LJ}.
+
+\head{The sign for particles.} In \href{https://doi.org/10.5281/zenodo.25434874}{version 4 of the joint paper}, retain the compactness, the measure bounds (9), (17b), (19), the elementary $M<22/15$ and recovery (21). Weaken the interior coefficient to $1/6$. In the notation of its Section 8,
+\begin{equation}
+ e-2\sqrt{AV}\ge (1/6-M/10)T\ge T/50 .
+ \tagg{27}
+\end{equation}
+For exact minimizers $V=b$ and recovery forces $T=0$ and $P_W=2\sqrt{Ab}$. Cutting at almost every level of either label coordinate costs zero inside. Positive areas on both sides would contradict strict subadditivity of the square root by applying \eqref{26} to each. The one-body equality case gives the translated Wulff shape. This replaces the sharp geometric step only. The atomic estimates and the arguments for boundary counts and the whole point set remain separate.
+
+\topic{bulk}{13. Stability in area at the critical price}
+
+\noindent At the least sufficient interface price the deficit need not control the total variation. It still controls the mean difference of the orientations at two uniformly sampled solid points. Retain the interior cost in the curvature argument and perturb the energy by precisely this observable.
+
+\subt{Theorem E. A bulk bound for matched boundaries}
+\noindent In Theorem B label the bodies by $z_i\in\Sone$. Suppose along the path that
+\[
+ A\ge A_0>0,\qquad h_i\le M,\qquad k_i\le K h_i,\qquad K\ge1,
+ \qquad g_{ij}(\nu)\ge d_{ij}=\xi |z_i-z_j|,\quad \xi>0 .
+\]
+Bounds on supports refer to unit normals. Put $L=\max\{M,\pi\xi\}$ and $\eta_0=\sqrt{A_0}/(16KL)$. At time zero,
+\begin{equation}
+ \boxed{\quad D=E-2\sqrt{AV}\ge \eta_0 B,\qquad
+ B=V^{-3/2}\int_{\Om}\int_{\Om}\xi|z(x)-z(y)|\dd x\dd y .\quad}
+ \tagg{28}
+\end{equation}
+In particular, for some label $q$,
+$\xi\int_{\Om}|z-q|\dd x\le B\sqrt V$ by averaging. This gives rigidity even when components are separated by vacuum. At zero deficit the one-body equality case fixes the shape.
+
+\head{Two cut estimates.} Write $v_i$ for the areas, $p_i=v_i/V$, $m_i=\sum_j d_{ij}p_j$ and $\bar m=\sum_i p_i m_i=B/\sqrt V$. All are evaluated at a fixed time. Theorem B applies from that time onward, including at the common limit by the one-body inequality. Denote by $P_i$ the inherited exterior cost of label $i$ and by $\Sigma$ the full interior cost. Then
+\begin{equation}
+ \sqrt A B\le LD+2M\Sigma,\qquad
+ \sum_i m_i P_i\le 3LD+5M\Sigma .
+ \tagg{29}
+\end{equation}
+Indeed a subset of labels of mass fraction $p$ cuts length $J$ in the solid. Apply the inequality to both parts, and then to the complement alone. With $P_{\rm sub}$ the inherited exterior cost of the subset, we get
+\[
+ 2\sqrt{AV}\,(\sqrt p+\sqrt{1-p}-1)\le D+2MJ,\qquad
+ P_{\rm sub}\le D+2\sqrt{AV}\,p+MJ .
+\]
+These follow by dropping the old nonnegative cost on the cut and charging each new face at most $M$ per length.
+
+Integrate the first estimate over the cuts $z_i\cdot e_\theta>t$ with measure $\xi\dd\theta\dd t/4$ on $[0,2\pi]\times[-1,1]$. The measure has mass $\pi\xi$ and separates $i,j$ with mass $d_{ij}$ since $\int_0^{2\pi}|\cos\theta|\dd\theta=4$. Thus $J$ integrates to at most $\Sigma$ and $2p(1-p)$ integrates to $\bar m$. Use $p(1-p)\le\sqrt p+\sqrt{1-p}-1$, which follows by squaring after adding one. This proves the first bound. Integrate the second cut estimate over $m_i>t$ for $0<t<L$. Here $|m_i-m_j|\le d_{ij}$, so
+\[
+ \sum_i m_i P_i\le LD+2\sqrt A B+M\Sigma\le 3LD+5M\Sigma .
+\]
+
+\head{An additional term for particles.} In the setting of \eqref{25}, write $Z$ for the mean of $|z(x)-z(y)|$ on $\Om^2$ with normalized area. Apply \eqref{28} as on the next page with $A_0=3bM^2$, $K=1$, $L=M$ and $V=b$. Since $\sqrt{3b}\sqrt b=3/2$, we obtain
+\begin{equation}
+ \mathcal G\ge(9/52-M/12)T+M\max\left\{\frac{Z}{128},
+ \int_J(G-d)\dd\HH+\frac{3(1-b)}{64}Z\right\}.
+ \tagg{29a}
+\end{equation}
+Use the linear price with $\xi=M/12$ for the first entry, and $Md$ with $\xi=M(1-b)/2$ by \eqref{23a} for the second. In the second entry $3(1-b)Z/64$ may be replaced by $\max\{3(1-b)Z/64,R_*/M\}$ by \eqref{25}. For two orientations of fractions $p,1-p$, $Z=2p(1-p)j$, even across vacuum.
+
+\topic{bonus}{13.1. Varying the reward for mixing}
+
+\noindent Suppose \eqref{28} fails for a polygonal partition. As in Section 2, trim the vertices with the violation preserved, and minimize $D-\eta_0B$ over the pieces and time. This minimum is negative and is attained. Indeed $B=\sqrt V\,\bar m$ is continuous even at zero area when set to zero there. Remove degeneracies as before. If the minimum is at a common limit at infinity, $D\ge\Sigma$ and \eqref{29} already imply $\eta_0B\le 3D/16$. Thus we work at finite time.
+
+\head{A different curvature for each label.} The time inequality \eqref{9} is unchanged since $B$ is independent of time. In each cell the area derivative of the subtracted terms is
+\begin{equation}
+ \lambda_i=\partial_{v_i}(2\sqrt{AV}+\eta_0 B)
+ =\lambda+\frac{\eta_0}{\sqrt V}\left(2m_i-\tfrac32\bar m\right),
+ \qquad\lambda=\sqrt{A/V}.
+ \tagg{30}
+\end{equation}
+This is positive for all positive total areas since $\bar m\le 2\xi\le L$. Thus convexification still improves or preserves the objective, and \eqref{10} holds with $\lambda_i$ in its own cell. The seam test only changes areas by $o(t)$, so \eqref{11} and the ordering argument are unchanged. On the outer walk of Section 5 we get
+\[
+ C\le\int_{\rm out}\lambda_i k_i
+ \le C+\lambda(D-\Sigma)+\frac{2\eta_0 K}{\sqrt V}\sum_i m_iP_i .
+\]
+By \eqref{29} and the choice of $\eta_0$,
+\[
+ \Sigma\le D+\frac{2\eta_0 K}{\sqrt A}(3LD+5M\Sigma)
+        \le D+(3D+5\Sigma)/8 .
+\]
+This yields $\Sigma\le 11D/3$ and $\sqrt A B\le 9LD$. Hence $\eta_0 B\le 9D/16$ at the proposed negative minimum, a contradiction. The cut estimates refer to the minimizing partition, where Theorem B is already available. In particular, the estimate on $\Sigma$ here makes no assertion about the original partition.
+
+\head{Passage to limits.} The double integral is continuous under $L^1$ convergence with convergence of occupied area to $V>0$. For example, split the product into the common solid and its complement, using $d_{ij}\le 2\xi$ on the latter. Thus Section 9 proves \eqref{28} for finite-perimeter partitions. It also proves it for circle-valued labels whenever the support and price extend continuously and the rounded energies have limsup at most the given energy. The constants must be uniform over finite alphabets.
+
+\subt{Two applications}
+\noindent For rotations of an ellipse, take $\xi=(M-m)/2$ when $M>m$, $A_0=\pi M m$ and $K=1$. For Theorem A use the full prices $M d(\beta)$, $\xi=M\pi\kappa/4$, $K=1$ and $A_0=nbc M^2$ by \eqref{12a}--\eqref{12c} and Section 8.1. Thus $L=M$ in the latter case. The rounding in Section 9 preserves the bound for $E=P_W+MI$. The result controls the bulk deviation linearly even at the regular polygon. For a disc the optimal fixed-body price is zero and orientations are unrestricted at that price.
+
+\head{Other label spaces.} For finite alphabets the argument also works with any distance $d_{ij}\le g_{ij}$ represented as a nonnegative sum of cut distances $|\ind_F(i)-\ind_F(j)|$. Take $L$ at least $M$ and at least the sum of their weights. The proof of \eqref{29} uses just this representation and the triangle inequality. For example, assign arbitrary labels to the leaves of a finite weighted tree and take path distance. Each edge defines one cut of weight its length. The same estimate holds with $B$ formed from the tree distance.
+
+\topic{mode}{14. A family with exact prices at every angle}
+
+\noindent Identify the plane with $\mathbb C$. For an integer $n\ge2$ put $l=n-1$. For $0<r\le l^{-2}$ with $r<1$, consider the positive boundary
+\begin{equation}
+ Y_z(u)=e^{\mathrm i u}+r z e^{-\mathrm i l u},\qquad
+ z=e^{\mathrm i n\alpha},\qquad 0\le u\le2\pi .
+ \tagg{31}
+\end{equation}
+Write $W_z$ for the enclosed body. These are rotations through $\alpha$ of $W_1$. The case $n=2$ gives ellipses of semiaxes $1\pm r$.
+
+\subt{Theorem F. Exact cost of rotating a single Fourier mode}
+\noindent The area is $A=\pi(1-lr^2)$ and for every field as on page one,
+\begin{equation}
+ 2\sqrt{AV}\le P_W+r T,\qquad
+ \|h_z-h_{z'}\|_\infty=r|z-z'|=2r\sin(n\beta/2).
+ \tagg{32}
+\end{equation}
+The displayed support difference is the least isotropic jump price for each pair. All these prices suffice simultaneously. The coefficient $r$ is optimal for absolutely continuous and for Cantor variation separately. Equality in the area bound requires a single orientation on its translated, scaled body.
+
+\head{Geometry.} Write $N=e^{\mathrm i u}-lr z e^{-\mathrm i l u}$, so $Y'_z=\mathrm i N$. The lift of $\arg N$ is within $\pi/2$ of $u$ and
+\[
+ |N|^2(\arg N)'=1-l^3r^2+l(l-1)r\,\operatorname{Re}(z e^{-\mathrm i n u})
+ \ge (1+lr)(1-l^2r).
+\]
+Here $\operatorname{Re}$ denotes the real part. The tangent turns once, strictly monotonically even at the endpoint where its derivative vanishes at isolated points. Each normal projection has a unique maximum, giving a simple convex boundary. The radial bounds are $1\pm r$ since the curve winds once about zero. Integrating $\det(Y_z,Y'_z)/2$ gives the stated area.
+
+\head{A parameter common to all labels.} First take $r<l^{-2}$. Use $r_t=r e^{-(l-1)t}$ in \eqref{31}. For $l=1$ the path is constant, otherwise it ends at the unit disc. The normal component of $\partial_t Y_z$ is $\dot h_z$. With $Y_z,N$ evaluated at time $t$,
+\[
+ k_z\,\dd\ell=\det(Y_z-\partial_tY_z,Y'_z)\dd u
+ =\operatorname{Re}\big[(e^{\mathrm i u}+lr_t z e^{-\mathrm i l u})\overline N\big]\dd u
+ =(1-l^2r_t^2)\dd u .
+\]
+Thus one may match at the same $u$. The distance is exactly $r_t|z-z'|$, bounded by the initial price. This verifies \eqref{3} and \eqref{5}, since $2r\le2(1-r)$ for $l\ge2$. For $l=1$ the upper bound in \eqref{5} follows at once from the triangle inequality for the two symmetric matrices in \eqref{6}. Theorem B and Section 9 apply. For \eqref{28} use $\xi=r$, $M=1+r$, $A_0=A$ and $K=3/2$ since
+\[
+ k_z/h_z\le(1-l^2r_t^2)/[(1+r_t)(1-lr_t)]\le 3/2.
+\]
+Approximation from below includes $r=l^{-2}<1$. This proves the inequality and rigidity. Section 16 proves sharpness.
+
+\head{Sixfold example.} At $n=6$ the range is $0<r\le1/25$. Even at the endpoint the optimal coefficient divided by the circumradius is $r/(1+r)=1/26$. A regular hexagon requires $1/12$. The two coefficients refer to the same label $e^{6\mathrm i\alpha}$. The relaxed particle shape has not been identified with the family \eqref{31}.
+
+\topic{shape}{15. Shape control at the critical price}
+
+\subt{Theorem G. Stability for the bodies in (31)}
+\noindent Fix $n,r$ as in Theorem F and set $H=(P_W+rT-2\sqrt{AV})/\sqrt V$. There exist a label $q$ and a translate $U$ of $\sqrt{V/A}\,W_q$ with
+\begin{equation}
+ \frac1V\int_{\Om}|z-q|\dd x+\left(\frac{|\Om\triangle U|}{V}\right)^2
+ \le C_{n,r} H .
+ \tagg{33}
+\end{equation}
+This includes ellipses of every finite aspect ratio after uniform scaling of the target. Section 16 explains why a direct estimate of $T$ cannot prove this at the critical price.
+
+\head{Retain most of the sample.} Normalize the initial area to one. Start with trimmed polygonal cells as in Section 2, $r<l^{-2}$ and $0<H\ll1$. Zero is covered by Theorem F and large deficits by increasing the constant. Take $q$ from \eqref{28} for the initial sample. Put $p=\sqrt H$. On the same compact class of pieces and times minimize
+\[
+ D+p(1-V)+p(1-e^{-t}) ,
+\]
+where $V$ now denotes the retained area. Theorem B gives $D\ge0$ throughout, so the initial competitor forces $D\le H$, $1-V\le p$ and $t\le 2p$. Set $\lambda=\sqrt{A(t)/V}$ and $\Lambda=\lambda+p$. The area variation gives \eqref{10} with $\Lambda$. The time derivative gives $\int_{\rm out} k_i\le C/\lambda+D-\Sigma+p$. All constants in the following $O$ bounds may depend on $n,r$. Hence
+\[
+ C\le \Lambda\int_{\rm out} k_i\le C+O(p)-\Lambda\Sigma .
+\]
+Thus $\Sigma=O(p)$. The rate $k_i=(1-l^2r_t^2)/|N|$ is bounded above and away from zero. On the chosen walk of Section 5 the parameter increases by $\Lambda k_i\dd\ell$ on free arcs, is constant on straight constraints and drops at seams. Its net gain is $C$. The sum of the drops, the total straight constrained length and the length of all other walks are therefore $O(p)$.
+
+\head{Transport along the walk.} In the retained solid $\int |z-q|=O(H)$ by inclusion. Integrate the second cut estimate of Section 13 over $|z_i-q|>s$, $0<s<2$. Its cut lengths integrate to at most $\Sigma/r$. Thus $\int_{\rm out}|z^{\rm in}-q|\dd\ell=O(p)$ since $h_i\ge1-r$. On a free arc the position $x$ satisfies
+\[
+ \dd x=\Lambda^{-1}Y'_{z_i}(u)\dd u,\qquad
+ \dd u=\Lambda k_i\,\dd\ell/(1-l^2 r_t^2).
+\]
+Here $Y$ uses $r_t$ and $|Y'_{z_i}-Y'_q|=lr_t|z_i-q|$. The integral error on replacing $Y'_{z_i}$ by $Y'_q$ is $O(p)$. The straight lengths and drops in $u$ also cost $O(p)$ since $Y'_q$ is bounded. Thus throughout the closed walk $x$ stays within $O(p)$ of one translate of $\Lambda^{-1}Y_q(u)$. Across a drop hold $x$ fixed while interpolating $u$ linearly. The comparison curve winds once since the net change of $u$ is $2\pi$.
+
+\topic{shape-end}{15.1. From winding to area}
+
+\head{Which region is enclosed?} Replace $\Lambda^{-1}$ by $A(0)^{-1/2}$ and $r_t$ by $r$. Both changes are $O(p)$. Denote the enclosed translated Wulff body at time zero by $U$. The comparison curve may backtrack. Its winding number off $\partial U$ still equals $\ind_U$ since its parameter has degree one.
+
+Outside an $O(p)$-neighbourhood of $\partial U$, straight interpolation between corresponding points of the two curves avoids the test point. The winding numbers agree there. The area of the neighbourhood is $O(p)$, for instance by covering the curve by $O(1/p)$ discs of radius $O(p)$ using its bounded length. The remaining walks affect area at most $O(p^2)$ since each winding number vanishes outside a disc of radius the length of that walk. The sum of the winding numbers of all the walks equals the retained indicator almost everywhere. Indeed oppositely directed shared segments cancel in the sum of the convex boundary integrals computing the winding number. This argument includes point contacts, holes and disconnected samples. Restoring the discarded area costs at most $p$. This proves \eqref{33} for the trimmed partition.
+
+\head{Limits.} A general bounded polygonal partition follows by letting the vertex cuts shrink and rescaling to unit area. Apply Section 9 for finite and then general labels. The occupied sets converge in measure and the limsup of the deficits is at most the original one. At the curvature endpoint use $r'\uparrow r$. All estimates are uniform for $r'$ near $r$ since the bounds only need $r'>0$ bounded away from zero, $1-lr'>0$ bounded away from zero and bounded first derivatives in \eqref{31}. For small $H$ the comparison sets overlap the solid in more than half its area. Their centres therefore stay bounded by tightness and bounded diameter. Pass to a subsequence in the centres and labels, using continuity in measure of these convex bodies. Scaling back proves the result.
+
+\subt{The square on the area discrepancy is needed}
+\noindent Already for a fixed $r<l^{-2}$ take a single label $1$ on $S_s W_1$ where $S_s=\operatorname{diag}(e^s,e^{-s})$. The area stays fixed. The exterior cost is the integral of $h_1(S_s^{-T}\nu)$ on $\partial W_1$, smooth in $s$ with a minimum at zero. Hence $H=O(s^2)$. Any label satisfying the first term of \eqref{33} must have $|q-1|=O(s^2)$ and changes the comparison body in area by $O(s^2)$, by \eqref{32} and the boundary neighbourhood estimate.
+
+Translation cannot eliminate the first order change. The centred horizontal second moment per unit area increases by a factor $e^{2s}$ relative to $W_1$. On a fixed bounded region this moment is Lipschitz in the symmetric difference at fixed area, by writing it as the raw second moment minus the squared mean. Translates overlapping $S_s W_1$ lie in such a region, and disjoint translates already have large discrepancy. Thus the area discrepancy is at least a positive constant times $|s|$ for small $|s|$.
+
+\head{Why a common parameter helps.} The proof compares derivatives only on free arcs. It pays for every backward step with the excess in the curvature integral. No estimate on the number of times the boundary changes labels is used.
+
+\head{Extension to distinct shapes.} The same proof of \eqref{33} works for any fixed finite family of distinct labels under Theorem E, with $E$ in the definition of $H$. Choose $q$ among the labels present. Near $t=0$ all the positive densities $k_i$ have uniform upper and lower bounds by smoothness and finiteness. Set $u=2\pi s/C(t)$ at the minimizing time. The derivatives of $Y_i$ in $u$ are uniformly bounded, so their differences are bounded by a constant times $|z_i-z_j|$ by finite separation. This supplies the transport estimate. The scaled body at time $t$ differs from its initial counterpart by $O(p)$ in Hausdorff distance by smoothness, hence also in area of the symmetric difference. These are the only changes required.
+
+\topic{coat}{16. Equality of prices and a thin surface layer}
+
+\head{A common normal for each pair.} Fix $z\ne z'$ in \eqref{31}. Choose a point $X=e^{\mathrm i n u}$ where the line through $lr z,lr z'$ meets the unit circle, on the side beyond $lr z$. Both normals $e^{-\mathrm i l u}(X-lr z_i)$ point along $e^{-\mathrm i l u}(z-z')$. The two supports therefore differ by the full distance $r|z-z'|$ in that direction, proving the identity in \eqref{32}. Matching gives the reverse bound at every normal.
+
+The supporting-line test of Section 5 now forces the price at this pair. To see the area estimate without central symmetry, use the chord at depth $h$ and any fixed deeper parallel chord of positive length. By concavity of the section length and its vanishing at the support point, sections in the removed cap are no longer than the cutting chord for small $h$. The strip argument applies. Interpolating the labels through the shorter arc across the strip, first linearly and then by a Cantor staircase, costs $n\beta$ in variation per limiting unit length. Sending $\beta$ to zero forces both diffuse coefficients to be at least $r$.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{coating.pdf}
+\end{center}
+\noindent{\small\color{grey}Left, the two supports at the same boundary parameter for $n=3$. Right, a layer of variable orientation on an unchanged body. Thickness is exaggerated.}
+
+\subt{Bulk order is optimal even with the shape fixed}
+\noindent Keep the entire solid $W_1$. On a small closed arc around $u=0$ put $w=e^{\mathrm i n u}-lr$ and
+\[
+ z_*(u)=1-2\operatorname{Re}(w)\,w/|w|^2 .
+\]
+This label has modulus one, is smooth and stays away from $1$ since $\operatorname{Re}(w)>0$ on the arc. The same normal calculation gives $h_1(\nu)-h_{z_*}(\nu)=r|1-z_*|$ there. Extend the new label constantly along inward normals to depth $\epsilon$, leaving the rest at $1$.
+
+Let $J_0=\int_{\rm arc}|1-z_*|\dd\ell>0$. The exterior cost falls by exactly $rJ_0$. On the inner arc the line element changes by a factor $1+O(\epsilon)$ by bounded curvature. The two end jumps and the integrated tangential variation in the layer are $O(\epsilon)$. Thus
+\[
+ T=J_0+O(\epsilon),\qquad P_W+rT-2A=O(\epsilon),\qquad
+ B\asymp\epsilon\quad(\xi=r).
+\]
+The last estimate follows by pairing the layer with the unchanged bulk. By \eqref{28} the deficit also has order $\epsilon$. In particular no bound forcing $T\to0$ with the deficit can hold here. This explains the role of the bulk statistic and the separate gain from a strictly supercritical particle estimate.
 \end{document}
