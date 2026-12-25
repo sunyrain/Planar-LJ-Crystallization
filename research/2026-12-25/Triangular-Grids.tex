@@ -2747,7 +2747,7 @@ Every minimizer has period one. For $R<T_2$ it is the complete optimal single ro
 The red path explains a difficulty. Projection onto the horizontal axis underestimates the length of every odd chord in the double row. Even a very small fixed error rules out a sharp comparison at coexistence. We use projections that are exact on each phase and pay for changes of direction at the ends of alternating runs. After this reduction it suffices to check two consecutive steps. The proof uses integer interval bounds outside a neighbourhood of the double row and a quadratic estimate inside. The unrestricted tension at arbitrary depth is still open.
 
 \head{A stronger conclusion.}
-The proof also controls the minimum at a prescribed number $m$ of added atoms. Sections 111--112 give its exact large-period limit up to two atoms per unit length, a uniform cost for intermediate counts and a lower bound for $m>2P$.
+The proof also controls the minimum at a prescribed number $m$ of added atoms. Sections 111--112 give its exact large-period limit up to two atoms per unit length, a uniform cost for intermediate counts and a lower bound for $m>2P$. Sections 113--116 prove a uniform interval of stability above $L_2$ by combining these estimates with the indexed comparison of Section 77.
 
 \topic{stepcomparison}{98. A comparison on three successive atoms}
 
@@ -3120,7 +3120,7 @@ and subtract $0.003$. Horizontal coefficients round down. Vertical errors are be
 Run \texttt{ceiling.py}, \texttt{core.py}, \texttt{zig\_field.py} and \texttt{zigzag.py} with assertions enabled. The last program evaluates 2,042,868 bounds, including parents before subdivision. All sign decisions are rational. Selected identities on weights, projection loss, vertical shifts, clipping, summation and the three supporting lines are checked separately in \texttt{SurfaceBounds.lean}. The mathematical reduction and its correspondence with the interval checks require independent review.
 
 \head{Beyond the free height.}
-If $R>L_2$, an upper atom may rise above the reference height. The estimate for $d\ge0$ in Section 106 then loses its justification. Extending the comparison past $L_2$, or allowing the substrate to reorganize at unbounded depth, requires more information.
+If $R>L_2$, an upper atom may rise above the reference height. The estimate for $d\ge0$ in Section 106 then loses its justification. Sections 113--116 overcome this obstruction for a short interval by using the two-row stability estimate at zero pressure.
 
 \topic{twooccupancy}{111. The cost at a prescribed coverage}
 
@@ -3192,5 +3192,97 @@ Write $N_1,N_2$ for the counts of ordinary and $\mathcal K$ pairs. In ordinary p
  2P=2N_1+N_2+o(P),\qquad m=N_1+N_2+O(1).
 \]
 Consequently $N_1/P\to2-r$ and $N_2/(2P)\to r-1$. There are only boundedly many changes between the two types. Whether exactly two joins minimize the finite-period energy remains open.
+
+\topic{overhead}{113. Stability when the upper row can move further up}
+
+\noindent The one-sided vertical estimate of Section 106 used a ceiling at the reference height. A cutting argument removes this restriction for a uniform interval. We work at the free double row $Y=Y_2(0)$ and put $\rho_2=H_2-H_0$. Its upper height is $L_2$. Divide the line into cells $[j-1/4,j+3/4)$ with $j\in\Z$. Each contains two reference sites, at horizontal coordinates $j,j+1/2$.
+
+Write $D_j(X)=1$ if a cell contains other than two added atoms. Otherwise take the smaller of 1 and the sum of squared distances to the two reference sites, minimized over both assignments. Let $n_r(X)$ count cells per period with $\sqrt{D_j(X)}\ge r$.
+
+\head{Theorem V.}
+There exist constants $\varepsilon,\kappa>0$ independent of the period such that under the separation assumptions of Theorem T, with arbitrary additions up to height $L_2+\varepsilon$,
+\begin{equation}
+ C(X)-P\rho_2\ \ge\ \kappa\sum_{j\bmod P}D_j(X).
+ \label{eq:overhead}
+\end{equation}
+In particular, the free double row remains the unique minimizing addition for $L_2\le R\le L_2+\varepsilon$. The proof gives no numerical value for the extra height.
+
+\head{First ingredient. A cost per exceptional cell.}
+At height at most $L_2$, even for the auxiliary class of Section 98, we claim
+\begin{equation}
+ C(X)-P\rho_2\ge c_r\,n_r(X),\qquad c_r>0,\quad 0<r\le0.01.
+ \label{eq:countcells}
+\end{equation}
+The empty set is immediate. Otherwise combine the second and third lines of \eqref{eq:threelines} with strictly positive weights summing to one so that the coefficient of $m$ vanishes. This is possible since $\rho_2<\eta$. The combined constant per length is $\rho_2$. Denote the same combination of the nonnegative remainders $e_i$ from Section 112 by $E_i$. Then $\sum_i E_i\le2(C-P\rho_2)$.
+
+An ordinary pair has $E_i\ge2(\eta-\rho_2)$ by the retained slack. Every other pair outside $\mathcal K$ pays at least $0.004$. For all pairs there is a uniform estimate $E_i\ge-\rho_2 D-O(1)$ as in Section 112. Thus a large empty interval is charged in proportion to its length. We next identify the only possible limit at vanishing local cost.
+
+\topic{cellcompact}{114. Two ways to control a double row}
+
+\head{From a local cost to the cell count.}
+If $E_i\to0$, the pair eventually belongs to $\mathcal K$. By Section 112, $\delta\to0$. A wrap with $\delta>0$ leaves more than $0.01$ by Section 109, since the low phase in $\mathcal K$ then has magnitude at least $0.47-0.08$. Otherwise the linear term after subtracting $\sigma\Delta f$ is at least $-0.60|\delta|$. On any convergent subsequence of the displacements, $\Phi(a)+\Phi(a')$ therefore tends to $1.6a_{\rm lim}^2$ and must vanish. The strict estimate of Section 108 forces $d,d'\to0$. The continuous vertical remainders of Section 106 then force both endpoint heights to approach their reference heights. The low phase gain forces the low phases to zero and the step lengths give the high phases. In particular the entire triple approaches consecutive sites of $Y$, modulo integer translation.
+
+For each cell choose the step whose half-open horizontal projection contains $j+1/4$, ignoring steps of zero width. If both triples containing this step have sufficiently small cost, the cell contains just the correct two atoms within tolerance $r$. Indeed the four ordered sites must be close to the reference sites at $j-1/2,j,j+1/2,j+1$, by the preceding limit. Consequently an exceptional cell can be charged to one of these two triples with $E_i\ge b_r>0$. Each triple receives at most $D+2$ charges, counting on the periodic extension. For large $D$ use the linear bound of Section 113, and for bounded $D$ use $b_r$. This proves \eqref{eq:countcells}.
+
+\head{Second ingredient. Small displacements in every cell.}
+Put $\tau=0.01$. If $n_\tau(X)=0$, match the two sites in every cell. The unit bond changes are at most $0.006+2\tau<0.10$. Thus \eqref{eq:pressperiod} at $p=0$ gives
+\[
+ C(X)-P\rho_2\ge\tfrac32 B_0\ge \tfrac1{12}\sum_j D_j(X)
+\]
+without any upper height condition. To see the last inequality write $l_j,h_j$ for the displacements of the low and high sites. The squared projections on the two downward unit directions sum to at least half the squared norm of a vector. The bonds from low sites to the substrate therefore contribute $B_l\ge\frac12\sum |l_j|^2$. For bonds from high to low sites, with contribution $B_h$, use $(u+v)^2\le2u^2+2v^2$ to get
+\[
+ \sum |h_j|^2\le4B_h+8\sum|l_j|^2,\qquad
+ \sum D_j\le4B_h+18B_l\le18B_0 .
+\]
+Each low site is used twice in the first bound. The two ingredients apply to different parts of the same configuration.
+
+\topic{twotolerances}{115. Choosing cuts at a finer tolerance}
+
+\noindent Assume $N=n_\tau(X)>0$. Fix $0<\theta<\tau$ and an even integer $M\ge4$, to be chosen below. Repeat the period if needed to make it a multiple of $M$. All asserted inequalities scale with this repetition. Use blocks of $M$ cells. Mark a block when it contains a cell with $\sqrt{D_j}\ge\theta$.
+
+\head{Where to cut.}
+Take all maximal runs of marked blocks containing at least one cell with $\sqrt{D_j}\ge\tau$ anywhere in the run. Include the adjacent half of each neighbouring unmarked block. Call this union $A$ and its complement $B$. If all blocks are marked take $A$ to be the whole period. Every cell of $B$ has error below $\tau$. With $F$ the number of cells of $A$ at or above the finer tolerance $\theta$,
+\[
+ \# A\le 2MF,\qquad \#\{\text{cuts}\}\le 2N .
+\]
+Each selected marked block accounts for at least one of the $F$ cells and each run adds at most one more block in total. At every actual cut the nearest $M/2$ cells on each side have errors below $\theta$.
+
+\head{Two comparison configurations.}
+Let $X_A$ agree with $X$ on $A$ and with $Y$ elsewhere. Define $X_B$ by interchanging the roles of $A$ and $B$. Both preserve separation. Indeed adjacent cells at a join are within $\theta$ of the reference, while cells at distance at least two are horizontally separated by at least one. In the following estimates $K$ is an absolute constant, enlarged as needed. We may assume $\varepsilon\le10^{-5}$, so each cell has bounded occupancy by separation.
+
+Only interactions between cells on different sides enter the difference
+\[
+ \big|C(X)+P\rho_2-C(X_A)-C(X_B)\big|
+        \le K(\theta+M^{-4})N .
+\]
+In fact the fields, atom counts and all within-side pairs cancel. At positive cell offset $k$ there are at most $k$ crossing pairs of cells per cut, including multiplicities for $k>P$. For $k\le M/2$ both cells lie in the fine neighbourhood. The mean value theorem bounds their interaction difference by $K\theta(1+k)^{-7}$, since all intermediate separations are bounded below at small $k$ and grow linearly thereafter. For $k>M/2$ use $Kk^{-6}$ directly for the four interactions of cell sets. Summing proves the estimate.
+
+The cost is proportional to $N$, even if only a very small fraction of the marked blocks contain a cell at the coarser tolerance. This is why all marked blocks in the selected runs were kept together.
+
+\topic{absorbjoins}{116. Paying for clamping only where needed}
+
+\noindent Apply the second ingredient of Section 114 to $X_B$. To use the first ingredient on $X_A$, lower just the atoms exceeding height $L_2$ to $L_2$. Denote the result by $\widehat X_A$. It has mutual separation at least $0.8549$, since each change of a vertical difference is at most $\varepsilon\le10^{-5}$. The heights are at least $0.693$. Each affected atom changes the energy by at most $K\varepsilon$ by the summable gradient bound of Section 79. At most a bounded number of atoms move per cell of $A$. Thus
+\[
+ C(X_A)\ge C(\widehat X_A)-K\varepsilon MF .
+\]
+Errors $\sqrt{D_j}$ change by at most $\sqrt2\,\varepsilon$ by the triangle inequality for either assignment, also after taking the minimum with one. Require $\sqrt2\,\varepsilon\le\theta/2$. The clamped configuration has at least $N$ cells at tolerance $\tau/2$ and $F$ at tolerance $\theta/2$. Averaging the two estimates in \eqref{eq:countcells} now gives
+\[
+\begin{aligned}
+ C(X)-P\rho_2\ \ge\
+ &\big[c_{\tau/2}/2-K(\theta+M^{-4})\big]N\\
+ &+\big[c_{\theta/2}/2-K\varepsilon M\big]F
+      +\tfrac1{12}\sum_{j\in B}D_j(X).
+\end{aligned}
+\]
+
+\head{Order of choices.}
+Fix $K$ first. Choose $\theta$ small and $M$ large enough that the first bracket is at least $c_{\tau/2}/4$. Only then choose a positive $\varepsilon$ so the second bracket is at least $c_{\theta/2}/4$ and the earlier restrictions hold. Since $\sum_{j\in A} D_j(X)\le2MF$, we obtain \eqref{eq:overhead} with
+\[
+ \kappa=\min\{1/12,c_{\theta/2}/(8M)\}>0 .
+\]
+This also covers the case $N=0$. \qed
+
+\head{Scope.}
+Applying a height cutoff everywhere would incur a cost proportional to the full period, too large when there are very few defects. Here the fine tolerance pays for the number of cells on which we apply the cutoff, while the coarse tolerance pays for interactions across the cuts. This gives stability at the free double row without any translation hypothesis. The argument does not locate the next transition for arbitrary periods, nor does it bound the horizontal tension from below by $H_\infty$ when arbitrarily many lower layers can move.
 
 \end{document}

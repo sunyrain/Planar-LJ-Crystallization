@@ -326,6 +326,30 @@ theorem occupancy_sizes {P m s t X Y : ℝ}
     s-(2*P-m) = X-Y ∧ t/2-(m-P) = Y/2-X := by
   constructor <;> linarith
 
+/-- In a fully matched double row, downward edges of the lower row
+    reach fixed sites. Edges of the upper row end at lower sites. -/
+theorem double_anchor {l h Bₗ Bₕ : ℝ} (nonneg : 0 ≤ Bₕ)
+    (low : l ≤ 2*Bₗ) (high : h ≤ 4*Bₕ+8*l) :
+    (l+h)/12 ≤ (3/2)*(Bₗ+Bₕ) := by linarith
+
+/-- Section 116. The loss from cutting is proportional to the coarse
+    count. The loss from clamping is proportional to the fine count. -/
+theorem two_tolerances {E EA EB Eclamp C N F s t M κ c d : ℝ}
+    (cut : EA+EB-C ≤ E)
+    (clamp : Eclamp-d*F/4 ≤ EA)
+    (coarse : c*N ≤ Eclamp) (fine : d*F ≤ Eclamp)
+    (splitting : C ≤ c*N/4) (cn : 0 ≤ c*N)
+    (anchored : t/12 ≤ EB)
+    (cells : s ≤ 2*M*F) (fcount : 0 ≤ F) (rest : 0 ≤ t)
+    (hk : 0 ≤ κ) (kfirst : κ*(2*M) ≤ d/4) (ksecond : κ ≤ 1/12) :
+    κ*(s+t) ≤ E := by
+  have hs : κ*s ≤ d/4*F := by
+    calc
+      κ*s ≤ κ*(2*M*F) := mul_le_mul_of_nonneg_left cells hk
+      _ = κ*(2*M)*F := by ring
+      _ ≤ d/4*F := mul_le_mul_of_nonneg_right kfirst fcount
+  linarith [mul_le_mul_of_nonneg_right ksecond rest]
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -369,3 +393,6 @@ end SurfaceBounds
 #print axioms SurfaceBounds.clipped_low
 #print axioms SurfaceBounds.occupancy_lines
 #print axioms SurfaceBounds.occupancy_sizes
+
+#print axioms SurfaceBounds.double_anchor
+#print axioms SurfaceBounds.two_tolerances

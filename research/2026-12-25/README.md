@@ -2,23 +2,25 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 114 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 118 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## First transition at arbitrary integer periods
 
-[Part VII, pp. 99–114](Triangular-Grids.pdf#page=99) proves the same first transition for every integer period on a fixed perfect substrate. The added atoms may form vertical pairs, occupy positions off the lattice and change their number. The equality cases are explicit. The paper uses analytic estimates and finite rational interval checks, pending independent review.
+[Part VII, pp. 99–118](Triangular-Grids.pdf#page=99) proves the same first transition for every integer period on a fixed perfect substrate. The added atoms may form vertical pairs, occupy positions off the lattice and change their number. The equality cases are explicit. The paper uses analytic estimates and finite rational interval checks, pending independent review.
 
 [Part VI starts on page 73](Triangular-Grids.pdf#page=73). Keep a perfect triangular half-plane fixed, with its top row at height zero. Add any number of atoms up to height $R\ge1$, subtracting the bulk energy per added atom. The length unit is the optimal spacing and the minimum separation is 0.855.
 
 * At horizontal period one, successive layers become favorable one at a time. The first crossing satisfies $1.736440266347<T_2<1.736440266348$. Allowing two fully relaxed rows saves between 0.00002175037650 and 0.00002175037652 per unit length compared with one.
 * [Theorem T](Triangular-Grids.pdf#page=99) gives $T_{\rm free}=T_2$. The only minimizer is the single row below the crossing. Exactly at the crossing both the single row and the alternating double row minimize. Above it through the free double-row height $L_2$ (about 1.73729), only the height-constrained double row minimizes.
 * [Corollary U](Triangular-Grids.pdf#page=113) fixes the number $m$ in a period $P$. For $T_2\le R\le L_2$ the limiting cost per length is piecewise linear in $m/P$ from zero to two. At intermediate densities the excess above interpolation is at least $0.002$ and less than 12 **per period**. For $m>2P$ the cost exceeds the full double-row cost by at least $0.001(m-2P)$.
+* [Theorem V](Triangular-Grids.pdf#page=115) gives a uniform stability interval **above** $L_2$. There are $\varepsilon,\kappa>0$ independent of period such that through height $L_2+\varepsilon$ the excess over the free double row controls $\kappa$ times a sum of local squared position errors. A cell with the wrong atom count contributes one to the sum. The extra height is qualitative.
 * Up to height 1.74, the exact period-one transition still holds for arbitrary periods if only atoms at height at most one have nearby partners after translation one unit both left and right. The tolerance is qualitative. Higher atoms have no such test.
 
 | Location | Result |
 |---|---|
 | [T, pp. 99–112](Triangular-Grids.pdf#page=99) | Odd chords use projections exact at the alternating double row. Changes of direction cost at most 0.048 per boundary. A local estimate over two steps excludes an earlier reconstruction. |
 | [U, pp. 113–114](Triangular-Grids.pdf#page=113) | Three affine lower bounds give the fixed-count result. For densities tending to $r$ strictly between one and two, single and double regions occupy limiting fractions $2-r$ and $r-1$. The number of changes stays bounded. |
+| [V, pp. 115–118](Triangular-Grids.pdf#page=115) | Two tolerances separate regions in which a height cutoff is needed from regions controlled by the anchored two-row comparison. The cost of joining the regions scales with the number of coarse defects. |
 | [O, pp. 73–78](Triangular-Grids.pdf#page=73) | The pressure method determines every transition at period one. If the free truncation error is asymptotic to $D n^{-7}$, the strictly decreasing saving from one further row is asymptotic to $7D n^{-8}$. The height corrections have orders $n^{-3}$ and $n^{-7/2}$. |
 | [p. 79](Triangular-Grids.pdf#page=79) | The long-period comparison for a fully indexed solid survives pressure. The ceiling may be imposed on the mean of the top heights. |
 | [P, pp. 80–83](Triangular-Grids.pdf#page=80) | A translation test with explicit tolerance $10^{-11}/N^2$ and error proportional to the number of failures. $N$ bounds the count of added atoms in any horizontal window of width two. The constants are conservative. |
@@ -94,7 +96,7 @@ The new proof has three separate checks.
 
 * [core.py](core.py) encloses the reference for all three supporting lines, the cost of changing direction, the two vertical field remainders and the Taylor losses. Scaling the nearest interaction by the largest displacement gives 127 interval boxes across eight half-faces. This covers arbitrarily small errors at the double row.
 * [zig_field.py](zig_field.py) bounds the substrate by affine interpolation on 1,046 mesh points, including a second derivative allowance. Minima on pairs of heights respect the vertical separation.
-* [zigzag.py](zigzag.py) uses those bounds in closed boxes for two consecutive steps. It evaluates 2,042,868 lower bounds including parents before subdivision. Ordinary pairs and the innermost alternating region use the separate analytic arguments on pp. 103 and 107–111. Nine Lean lemmas check parts of the algebra and finite summation for Part VII. The analytic and geometric reduction requires independent mathematical review.
+* [zigzag.py](zigzag.py) uses those bounds in closed boxes for two consecutive steps. It evaluates 2,042,868 lower bounds including parents before subdivision. Ordinary pairs and the innermost alternating region use the separate analytic arguments on pp. 103 and 107–111. Eleven Lean lemmas check parts of the algebra and finite summation for Part VII, including the final two-row displacement estimate and the absorption of both cutting and clamping errors. The analytic and geometric reduction requires independent mathematical review.
 
 [The pressure and height checks](ceiling.py) enclose the free two-row saving, bracket the constrained transition and verify the bounds on pressures, translation errors and seams. [The paired-gap check](paired_gaps.py) verifies the three-atom width constraints, the tilted low and high field bounds and the short-gap estimate on 790 accepted rectangles. The scripts use rational inputs and outward rounding. Ten further Lean lemmas check scalar or finite-sum steps in Part VI, including both the pressure residual and the cyclic two-gap comparison.
 
