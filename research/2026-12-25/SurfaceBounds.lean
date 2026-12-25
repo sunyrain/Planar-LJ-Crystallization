@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to VIII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to IX. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -480,6 +480,85 @@ theorem open_cap_cost {E R N N' m a r c B : ℝ}
   linarith [mul_le_mul_of_nonneg_left change hc,
     mul_le_mul_of_nonneg_right small positive]
 
+/-- Squared-length coordinates in the triangular frame, Section 139. -/
+theorem metric_weights (x y b : ℝ) (hb : b^2 = 3/4) :
+    (x^2-y^2/3)^2 + (2*y^2/3+4*b*x*y/3)^2 +
+      (2*y^2/3-4*b*x*y/3)^2 = (x^2+y^2)^2 := by
+  linarith only [congrArg (fun v : ℝ => v*x^2*y^2) hb]
+
+/-- y represents b times the off-diagonal entry of the symmetric form. -/
+theorem metric_triangle_norm (x y z : ℝ) :
+    x^2+(x/4+y+3*z/4)^2+(x/4-y+3*z/4)^2 =
+    3*((x+z)^2+2*(x^2+8*y^2/3+z^2))/8 := by ring
+
+/-- The loss from replacing the exact change m - v/2 by its mean. -/
+theorem metric_variance {m v : ℝ}
+    (low : -(0.013+0.013^2/2) ≤ m) (pos : 0 ≤ v) (top : v ≤ 0.013^2) :
+    112*(m-v/2)^2+12.74*v ≤ 112*m^2+14.3*v := by
+  linarith [mul_le_mul_of_nonneg_right low pos, mul_le_mul_of_nonneg_right top pos]
+
+/-- The coefficient left on the two unshared directions. -/
+theorem metric_jump (a b c d : ℝ) :
+    (4/3)*((a-b)-(c-d))^2+(4/9)*((a-b)+(c-d))^2 ≤
+      (16/3)*(a^2+b^2+c^2+d^2) := by
+  linarith only [sq_nonneg (a+b), sq_nonneg (c+d), sq_nonneg (a-b+c-d)]
+
+/-- Slabwise linear chord coefficient, with k = S / b_i, y = b_i E12
+    and z = b_i^2 E22. -/
+theorem metric_stress (h k x y z : ℝ) :
+    (h^2-k^2/4)*x + (k^2/2+h*k)*(x/4+y+z) +
+      (k^2/2-h*k)*(x/4-y+z) = h^2*x+2*h*k*y+k^2*z := by ring
+
+/-- Four angles in the trace estimate, including the middle weight twice. -/
+theorem metric_trace (a b c : ℝ) :
+    (1.5*(a+2*b+c))^2 ≤ 9*(a^2+2*b^2+c^2) := by
+  linarith only [sq_nonneg (a-b), sq_nonneg (a-c), sq_nonneg (b-c)]
+
+/-- A missing outgoing step has a reserve even at a tilted period. -/
+theorem metric_omission {C D flux V U L : ℝ}
+    (count : C-D = flux) (covered : L ≤ -U) :
+    -V*flux/2 + (U-V) + L ≤ -V*(C+D)/2 + V*(D-1) := by
+  linarith only [congrArg (fun v : ℝ => v*V) count, covered]
+
+/-- Doubled errors in the strip proof, Section 150. -/
+theorem metric_bound {E H M N B : ℝ}
+    (hm : 0 ≤ M) (hn : 0 ≤ N) (hb : 0 ≤ B)
+    (cost : 2*(E-H-0.498*M-0.996*N+0.020*(M+N)) ≥
+      (75-112*0.191-14.3*2.07-54*0.285)*B -
+      (0.00075*(112*0.413+14.3*13.5)+0.248+0.057+0.085)*(M+N)) :
+    E ≥ H+0.19*M+0.69*N+3.5*B := by linarith
+
+/-- Progress towards the second atom after a step in a nearest direction. -/
+theorem metric_shortening {d b : ℝ} (hd : 2 ≤ d) (hb : 0.866 ≤ b) :
+    d^2+1-2*b*d < (d-0.75-0.0047)^2 := by
+  linarith [mul_le_mul_of_nonneg_right hb (by linarith : 0 ≤ d)]
+
+/-- The two scalar products of a lattice point with e-f and f. -/
+theorem metric_sector {j k : ℤ} (ha : -1 < j-k) (hb : -1 < j+2*k)
+    (nz : j ≠ 0 ∨ k ≠ 0) : 1 ≤ j ∧ 1 ≤ j+k := by omega
+
+/-- Removing the nearest unit step decreases the triangular graph distance. -/
+theorem metric_count {j k : ℤ} (ha : 1 ≤ j) (hb : 1 ≤ j+k) :
+    max (max |j-1| |k|) |j-1+k| + 1 = max (max |j| |k|) |j+k| := by
+  simp only [abs_eq_max_neg]
+  omega
+
+/-- Quantitative obstruction from a disjoint family of failed tests. -/
+theorem metric_failure {E H ε P m : ℝ}
+    (deletion : H-64*m ≤ E) (gain : E ≤ H-ε*P) :
+    ε*P/64 ≤ m := by linarith
+
+/-- Face-count and interaction estimates for the detached set. -/
+theorem detached_budget {Δ I sides isolated : ℝ}
+    (edges : 0 ≤ sides) (sites : 0 ≤ isolated)
+    (budget : 0.445*(11/14*sides+3*isolated) ≤ Δ)
+    (attraction : -I ≤ 0.269*sides+0.182*isolated) :
+    Δ/5 ≤ Δ+I := by linarith
+
+/-- Arbitrary deletions may disconnect whole regions from the deep solid. -/
+theorem detached_cut {E X H s Y : ℝ} (detached : 0 ≤ Y)
+    (cut : X+Y/5 ≤ E+32*s) (tested : H ≤ X) : H-32*s ≤ E := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -508,6 +587,8 @@ end SurfaceBounds
 
 #print axioms SurfaceBounds.projected_gap
 #print axioms SurfaceBounds.kernel_gain
+#print axioms SurfaceBounds.inradius
+#print axioms SurfaceBounds.half_plane
 #print axioms SurfaceBounds.surface_sq
 #print axioms SurfaceBounds.trace_positive
 #print axioms SurfaceBounds.path_coefficients
@@ -539,3 +620,18 @@ end SurfaceBounds
 #print axioms SurfaceBounds.lift_cells
 #print axioms SurfaceBounds.mobile_patch
 #print axioms SurfaceBounds.open_cap_cost
+
+#print axioms SurfaceBounds.metric_weights
+#print axioms SurfaceBounds.metric_triangle_norm
+#print axioms SurfaceBounds.metric_variance
+#print axioms SurfaceBounds.metric_jump
+#print axioms SurfaceBounds.metric_stress
+#print axioms SurfaceBounds.metric_trace
+#print axioms SurfaceBounds.metric_omission
+#print axioms SurfaceBounds.metric_bound
+#print axioms SurfaceBounds.metric_shortening
+#print axioms SurfaceBounds.metric_sector
+#print axioms SurfaceBounds.metric_count
+#print axioms SurfaceBounds.metric_failure
+#print axioms SurfaceBounds.detached_budget
+#print axioms SurfaceBounds.detached_cut

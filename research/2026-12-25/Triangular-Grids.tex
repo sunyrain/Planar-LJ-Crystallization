@@ -80,9 +80,9 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Parts III and IV.} Sections 26--42 give an unrestricted inradius above $0.521433$ and a shortest-period tension between $1.2888727119$ and $1.2888727121$. Part IV starts on page 45. It permits $10\%$ bond changes on a full half-lattice. With arbitrary occupancy and atoms within $0.01$ of lattice sites we prove a facet length above $0.346$. The free facet question remains open.
+\head{Parts III--VIII.} The shortest-period tension is $1.2888727119<H_\infty<1.2888727121$ (p.~40). We treat arbitrary occupancy near lattice sites (p.~45), the first transition to two free rows (p.~99) and a moving substrate (p.~128).
 
-\head{Parts V--VIII.} The first two-row transition is exact at every integer period (p.~99). The free double row persists through height $1.80$ (p.~119). Two unlabelled outer layers over a moving solid are treated on p.~128.
+\head{Part IX.} A relative displacement test on pairs within 64 spacings gives horizontal tension $H_\infty$ and a facet longer than $0.438$ (p.~134). Only the part connected to depth needs testing in a strip (p.~158). The unrestricted case is open.
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -3658,5 +3658,678 @@ The sector has angle at most $\pi+2/9<3.4$. At most one atom is inside radius $0
 Consequently a fixed gain below $H_\infty$ needs a positive density of failures, missing sites or extra atoms outside the cap for \emph{every} comparison solid. Constructing one with sublinear errors from an energy bound alone remains open.
 
 \head{Verification.} For Part VIII run \texttt{lift\_bounds.py} and \texttt{lift.py} after the checks for Parts III--VII. The twelve additional lemmas in \texttt{SurfaceBounds.lean} verify selected implications. The geometry, analytic reductions and coverage of the interval computations still require independent review.
+
+\topic{metriclaw}{132. Part IX. A local test without a lattice assignment}
+
+\noindent Can one discard the requirement in Theorem K that all atoms lie near one fixed lattice? Here we impose a condition on relative positions only. The test uses a fixed radius and relative errors. No occupied set is specified.
+
+\head{Theorem Z.}
+In the square cell of Section 6 keep the physical separation $0.855$ and impose just the following additional condition on the configuration, including its prescribed exterior. Set $\delta=0.0055$. Use $R=53$ as the internal cutoff for nominal steps.
+\begin{equation}
+ 0<|y-x|\le64\quad\Longrightarrow\quad
+ \exists p\in\Lambda:\quad |y-x-p|\le\delta|p| .
+ \label{eq:localpair}
+\end{equation}
+Write $h_{\rm pair}$ for this liminf. With $b=\sqrt3/2$, for every unit normal,
+\begin{equation}
+ \boxed{\quad h_{\rm pair}(0,1)=H_\infty,\qquad
+ h_{\rm pair}(\nu)\ge H_\infty|\nu_y|+(0.19/b)|\nu_x| .\quad}
+ \label{eq:pairfacet}
+\end{equation}
+The associated intersection of support half-planes has a horizontal facet of length at least $0.38/b>0.438$. The analogous statement holds in the other five lattice directions.
+
+A second conclusion concerns the \emph{unrestricted} cell. Call a pair violating \eqref{eq:localpair} a failure. Let $m$ be the largest number of failures with no atom used twice. Then
+\begin{equation}
+ Q_l\ge l\big(H_\infty|\nu_y|+(0.19/b)|\nu_x|\big)-64m-O(1).
+ \label{eq:pairfailure}
+\end{equation}
+Translating the reference lattice leaves this count unchanged. Even large accumulated translations are harmless if there are $o(l)$ disjoint failures. A positive density remains possible.
+
+\head{Method.}
+We construct individual directed relations between atoms. Their signed counts depend only on the lattice at depth. By following one descending relation backwards, each atom acquires a rank. We compare to an equilibrated half-plane starting at that rank. Different local comparisons may use different reference gaps at the same atom. The cost of changing rank is controlled by failed nearest steps.
+
+The energy variables are squared lengths on triangles. On a long chord their linear contribution is exact up to a variance of the deformation gradients. This treats rotations locally. One horizontal stress remains at the surface. Its work is bounded by comparing lengths on consecutive rows and summing changes of angle. The proof never asks for a global choice of lattice coordinates on the solid.
+
+\head{How to read the test.}
+The orientation is fixed. There is no prescribed common origin for the local comparisons. For an example with unbounded row shifts and the relation to Theorem K see Section 151. Sections 152--153 reduce the checks to short pairs and pairs facing two empty disks, with a slightly different tolerance. Sections 154--156 show that in a strip only the part connected to the deep crystal needs testing.
+
+\topic{relations}{133. Directed relations and a rank on each chain}
+
+\noindent For this part take the vertical coordinate positive downwards. Use a physical strip of period $T=(P,bK)$, $P\ge1$ integral, $K$ even, with the prescribed lattice sufficiently far inside and vacuum sufficiently far outside. The inward direction is $(-bK,P)$. By reflection and reversal of the period assume $K\le0$. Write
+\[
+ e=(1,0),\qquad f=(1/2,b),\qquad g=f-e,\qquad
+ p=je+kf=(h,kb),\quad r=|p|.
+\]
+Use $k>0$ or $k=0,j>0$ for one representative of each opposite pair. Throughout, sums over physical atoms count a period, with translates retained in all interactions. Assume \eqref{eq:localpair}.
+
+\head{Short matches.}
+The test implies separation $1-\delta$ and the test vector is unique, since its error is at most $\delta\,64/(1-\delta)<0.36$. For $r\le R$ link $x$ to $x_p$ if there is an atom within $\delta r$ of $x+p$. Each link is a partial bijection, by separation, with the reverse link for $-p$. If a displacement within the test radius is already within $0.6$ of a lattice vector then this is the vector selected by the test. In particular an error of $3\delta$ from a unit step implies an error of at most $\delta$.
+
+Write $D_p$ for the number lacking a successor, $C_p$ for the number lacking a predecessor. For any partial bijection of bounded displacement equal to the lattice step $p$ at depth,
+\begin{equation}
+               C_p-D_p=Pk-hK .
+ \label{eq:signedlink}
+\end{equation}
+Indeed truncate by a line parallel to the period far inside. Internal links cancel. The remaining signed flux is that of the lattice, the determinant of $T,p$ divided by $b$ as in Section 46. This includes links to images of the same atom. Set
+\[
+ M=C_e+D_e\ge |K|,\qquad N=D_f,\quad N'=D_g,\qquad D=M+N+N'.
+\]
+Mark the atoms lacking any of the steps $e,-e,f,g$. There are at most $D$ marked atoms per period. These marks differ from the pair failures of Section 132.
+
+\head{Rank.}
+The $f$ steps have strictly positive inward component. Define $n_x$ to be the number of successive $-f$ steps available from $x$. There are $P-K/2+N$ chains beginning at rank zero and $N$ of them terminate in the solid. In particular the number $b(n)$ at rank $n$ decreases from $P-K/2+N$ to $P-K/2$. No condition is imposed on the gaps between distinct chains.
+
+\topic{farlinks}{134. An unmarked half disk and the long matches}
+
+\noindent Let $L\ge52$. Suppose no mark is within $1.30L$ of $x$. Use the words $e^j f^k$ at all integer coordinates satisfying
+\[
+          k\ge0,\quad |j|\le1.25L,\quad |je+kf|\le1.25L .
+\]
+Every prefix stays in this set by convexity along both pieces. The length of the word is at most $1.25(1+1.155)L$ so the accumulated error keeps it inside the unmarked region. Neighbours in successive rows retain their horizontal link by induction, using the short test when their relative error is at most $3\delta$. Diagonal links in each complete triangle follow as well.
+
+\head{A continuous chart.}
+All triangles needed for the closed half disk $k\ge0$, $|je+kf|\le1.055L$ are present since $1.155(1.055+1/52)<1.25$. Interpolate the vertices affinely there. The difference from translation has Lipschitz constant at most $2\delta/\sqrt3<0.0064$. Indeed one of the three unit directions projects at least $\sqrt3/2$ on a maximizing right singular vector of the difference gradient. Integrate along segments in the convex half disk. In particular this chart is injective. Every unit step between vertices in the half disk follows its prescribed link.
+
+\head{Long matches.}
+For $r>R$ match by $e^j f^k$ precisely when there is no mark within $1.30r$ of the start. This is a partial bijection by the inverse word. The endpoint distance $d$ satisfies $r/1.014<d<1.014r$. Two long matches with the same start and end agree by injectivity in the larger chart. For opposite orientations with steps $p,p'$ we would have
+\[
+ |p'|\le1.014^2r,\quad |p+p'|\le0.0064(r+|p'|),\quad
+ k+k'\le |p+p'|/b .
+\]
+Thus $|p+j'e|\le |p+p'|+k'<0.031r$ where $p'=j'e+k'f$. The whole second word starting at $p$ lies in the first half disk. Injectivity forces $p+p'=0$, impossible with our orientations.
+
+A coincidence with a short match requires $r<1.014^2 R$. All prefixes have nominal norm at most $1.155r$. Applying the short test from the start after each step keeps the error within $\delta$ times the nominal norm, since $1.155(1+\delta)1.014^2R+\delta<64$. Thus a coincidence would force the same lattice vector up to sign.
+
+\topic{farcount}{135. Locating an unused physical pair}
+
+\noindent An unused pair $x,y$ has distance $d>(1-\delta)R>52$. At least one endpoint is within $1.36d$ of a mark. To see this suppose otherwise. Put $x$ above $y$, allowing a tie. Use both charts of Section 134 with $L=1.03d$ and follow $s=\lceil0.012d\rceil<0.032d$ steps $f$ from $y$ to $y_s$.
+
+\head{A common vertex.}
+In frozen coordinates the disk of radius $0.008d$ about $y_s-x$ fits in the first half disk, since the depth is at least $(b-\delta)s$ and the norm throughout the small disk is below $1.041d$. The perturbation there has size at most $0.0064(1.041)d<0.008d$. Subtracting it from $y_s-x$ gives a contraction into the small disk. Thus $y_s$ has a preimage. A nearest vertex of its triangle still lies in the half disk since $1.041+1/52<1.055(1.03)$. Its image is within $1.0064/\sqrt3<0.855$ of $y_s$. By separation and injectivity the preimage is that vertex, say $(j,k)$.
+
+Retrace $\min(k,s)$ common $f$ steps. In the case $k\ge s$, $y$ is at $(j,k-s)$ from $x$. Otherwise $x$ is at $(-j,s-k)$ from $y$ by retracing the common horizontal row. All these paths fit since $1.041+0.032<1.055(1.03)$. For equal depths take the rightward direction. The resulting step has $r<1.014d$. This gives a long match if $r>R$ and a short match by the prefix argument otherwise, a contradiction.
+
+\head{Counting by a mark.}
+Fix a mark $z$, write $c=1.36$, $\rho=(1-\delta)/2$ and $a=(2c+1)\rho$. For ordered endpoints with $|x-z|\le c|x-y|$, $|x-y|\le t$, use products of the disjoint open $\rho$-disks about the atoms. For points $u,w$ therein, $v=w-u$ satisfies $|v|\le t+2\rho$ and $|u-z|\le c|v|+a$. Integrating first in $u$ and dividing by $(\pi\rho^2)^2$ bounds the count for $t\ge52$ by
+\[
+ \frac{(t+2\rho)^4}{\rho^4}
+           \left(\frac{c^2}2+\frac{4ca}{3t}+\frac{a^2}{t^2}\right)
+ <18t^4 .
+\]
+Thus unused attractions cost at most $3(2.122)18D/52^2$ by integrating the count against $2.122(6t^{-7})$.
+
+\topic{extension}{136. Filling holes in a short comparison}
+
+\head{The frozen account.}
+Subtract the bulk value at each atom, assigning half of $V(r)$ to each of the two directions of each step. Replacing all matched interactions first by $V(r)$ gives
+\[
+ \sum_p -V(r)(C_p+D_p)/2
+ \ge PH_0+0.498M+0.996(N+N')+\sum_{r>1}-V(r)D_p .
+\]
+Indeed the signed counts for $k>0$ cancel in $h,-h$ except for $Pk$, as in Section 46. For horizontal steps $C_p-D_p\ge0$. Retain the displayed unit losses. Adding all changes from $V(r)$ on matches and the unused interactions gives $E_T$. The rearrangement is absolutely convergent. For a fixed step only $O_X(1+r)$ atoms per period are close enough to the altered band or the boundary for a nonbulk match or a missing direction. One can also bound omitted long starts by $O(r^2D)$ by packing. The unused interactions were bounded separately in Section 135.
+
+\head{Short chords across holes.}
+For $1<r\le R$, take the vertices of all frozen triangles meeting the segment from zero to $p$ or within $0.007$ of it, on the side $k\ge0$. Include the endpoints. For every such offset $v$ use the actual atom at $x+v+u_v$ if available with $|u_v|\le\delta|v|$, with $u_0=0$. On this subset,
+\[
+                         |u_v-u_w|\le\delta |v-w|.
+\]
+Indeed the nominal diameter is less than $R+3$, the actual one less than 64, and the error relative to $v-w$ is at most $2(R+2)\delta$. Even adding the test tolerance $\delta\,64/(1-\delta)$ gives less than one.
+
+Extend these displacement values to all the listed vertices with the same Lipschitz bound. For completeness, at a new vertex $z$ minimize over $u$ the maximum of $|u-u_v|^2-\delta^2|z-v|^2$ on the assigned set. The minimizer is a convex combination of the active $u_v$, since otherwise moving towards their hull improves the maximum. Average the active expressions with these weights. The first average is the variance of $u_v$, at most $\delta^2$ times the variance of $v$ by the pairwise formula for variance. Thus the maximum is nonpositive. Repeat one vertex at a time.
+
+\topic{metricref}{137. A different flat comparison at each atom}
+
+\noindent Write $b_i=b+g_i$ for the optimal vertical gaps of Section 35, starting at index zero, and put $A=0.00548$. We use
+\[
+ 0<g_{i+1}<g_i<0.00466,\qquad \sum_i g_i<A,\qquad
+                              \sum_i i g_i<0.008 .
+\]
+Monotone gap sequences are preserved by the iteration from the bulk. As $i$ increases by one, shift each old crossing interval by one. Its height cannot increase, and the extra intervals beginning at zero give strictly positive stress. The nearest derivative is strictly increasing. This proves strict decrease at the fixed point. For the numerical bounds use the trial of Sections 38--39. The maximum gap error is at most $1.17\cdot10^{-6}$ by the norm bound. The sum of absolute errors is at most
+\[
+     6(1.17\cdot10^{-6})+\frac{20}{78\cdot3(32)^3}.
+\]
+Indeed use Cauchy--Schwarz on the first 32 residuals and Section 38 on the tail, then divide by $95-17$ using the same absolute column sums as for the contraction. For the moment multiply the contraction estimate of Section 35 by $i$. An input at $j$ can affect an output at $i$ only if $i\le j+k$. The term with $j$ uses the same row sum bound 17. Using Section 38 for the other term gives
+\[
+ 78\sum i g_i\le
+ \sum_{k\ge2}\frac{k(k-1)(k-2)}6\frac{70}{k^6}
+                     +600A\sum_{k\ge2}k^{-4}.
+\]
+The sums on the left are finite by Section 35.
+
+\head{Virtual triangles.}
+At a start $x$ of rank $n$, measure offsets from the top of a comparison stack with successive gaps $b_n,b_{n+1},\ldots$. For the step $p$ put
+\[
+ S=\sum_{i=n}^{n+k-1} b_i,\qquad p_*=(h,S),\quad r_*=|p_*|,
+ \qquad \Delta_n=S-kb\ge0 .
+\]
+The sum of $V(r_*)-V(r)$ over all starts and steps differs from $P(H_\infty-H_0)$ by at most $0.020D$. Indeed each rank occurs between $P$ and $P+|K|/2+N$ times, $\sum_n\Delta_n\le kA$, and Section 48 bounds the sum of the gradient majorants times $k$ by $3.60$.
+
+Use Section 136 to fill the triangles for $1<r\le R$. For $r>R$ at a matched start use the half disk of Section 134 with $L=r$. Each unit edge changes from its frozen vector by at most $\delta$. Section 142 explains missing matches. At a missing \emph{unit} step the final chord itself is frozen.
+
+\topic{metricgreen}{138. A chord identity using squared lengths}
+
+\noindent Let $w_a(y)$ be half the change of squared length from one for the step $a\in\{e,f,g\}$ from $y$, set equal to zero when missing. We have $|w_a|\le u=0.00552$. The comparison shifts and the basic sum are
+\[
+ d_e(i)=0,\quad d_f(i)=d_g(i)=(b_i^2-b^2)/2,\qquad
+ \mathcal B=\sum_{y,a}\big(w_a(y)-d_a(n_y)\big)^2.
+\]
+The nonzero shifts decrease, are below $0.00406$ and sum to less than $0.00477$ for each orientation. A triangle in the comparison at $x$ uses
+\[
+ t=w^x_{d,a}-d_a(n+\ell)
+\]
+on the edge in direction $a$ based at offset $d=j'e+\ell f$. Here $w^x$ is computed from the actual or filled vertices of Sections 134 and 136. It can differ from the value based on another atom. Put $\sigma_T^2=\sum_{\rm sides}t^2$ on a triangle $T$.
+
+\head{From a side to the whole chord.}
+Interpolate the final vertices affinely on the comparison triangles. Write $F$ for the gradient and $E=(F^\top F-I)/2$. The change $t$ on a reference side $v$ is $v^\top Ev$. Also $\|F-I\|<0.013$ in operator norm. Indeed the map on frozen triangles has gradient within $1.155\delta$ of the identity, and one composes it with the inverse vertical stretch of factor $b_i/b$. The chord pulled back to frozen coordinates lies within $A/b<0.007$ of the frozen segment by the row interpolation in Section 141, so all its triangles are among those constructed.
+
+Use averages over the reference segment from zero to $p_*$, with unit direction $q=p_*/r_*$. Write
+\[
+ m=\langle q^\top E q\rangle,\qquad
+ v=\langle|Fq|^2\rangle-|\langle Fq\rangle|^2,\qquad
+ t_p=\tfrac12\big(|p_{\rm final}|^2-r_*^2\big).
+\]
+Integrating the gradient on the segment gives exactly
+\begin{equation}
+                     t_p=r_*^2(m-v/2).
+ \label{eq:metricchord}
+\end{equation}
+The average of the side strains gives the first term. The second measures variation of directions as well as lengths. At a shared edge the tangential derivative agrees on both sides. A passage through a vertex may include intervening triangles for zero time. No derivative transverse to an edge is needed on that edge.
+
+\topic{metrictaylor}{139. The cost of the chord variance}
+
+\noindent Put $U(s)=V(\sqrt s)$ and $c_{p,n}=V'(r_*)/r_*$. We work with \emph{twice} the energy change from the comparison at rank $n$. On the three unit steps the lower bound is
+\[
+              2c_{p,n}t_p+75t_p^2 .
+\]
+Here $t_p=w_p(x)-d_p(n)$ even for missing steps. Indeed both lengths lie between $1-\delta$ and $1.006$, and $4U''>75$ there in squared coordinates.
+
+For a longer step the lower bound is
+\begin{equation}
+     2c_{p,n}r_*^2m-r^{-6}(112m^2+14.3v).
+ \label{eq:metricloss}
+\end{equation}
+The final length is at least $0.9936r$ by interpolation in the frozen coordinates and $r_*\le1.007r$. Thus the negative Taylor coefficient times $r_*^4$ is bounded by $96\alpha(1.007)^4r^{-6}/0.9936^{10}<112r^{-6}$. We have $v\le0.013^2$, $|m|\le0.013+0.013^2/2$ and $0<c_{p,n}r_*^2\le12.74r^{-6}$. Inserting \eqref{eq:metricchord} gives the stated constants.
+
+\head{Linear weights.}
+On a triangle with vertical stretch $T_i=\operatorname{diag}(1,b_i/b)$ use $\widehat E=T_i^\top E T_i$. Its three frozen unit evaluations are the $t$ above. For any vector $z$,
+\[
+ z^\top\widehat E z=\sum_{a=e,f,g}\lambda_a(z)t_a,\qquad
+ \lambda_a(z)=\big(4(z\cdot a)^2-|z|^2\big)/3,\qquad
+                       \sum_a\lambda_a(z)^2=|z|^4 .
+\]
+These follow by the three directions or direct multiplication. Use $z=T_i^{-1}p_*/r$ in the linear term. Divide its coefficients by $2(12.74)r^{-6}$ and call the resulting list $F_{d,a}(n)$. It is the segment average of the coefficients $\lambda_a(z)$ assigned to the corresponding offsets and multiplied by $c_{p,n}r^8/12.74$. The absolute sum is at most $1.76$ since $|z|\le1.007$. Also $(q^\top E q)^2\le\sigma_T^2$ by using $T_i^{-1}q$.
+
+\topic{rankrules}{140. Transporting the weights between ranks}
+
+\head{Horizontal variation.}
+For any scalar sequence $F(n)$ tending summably to $F_\infty$,
+\[
+ \sum_{x\to x_e}|F(n_x)-F(n_{x_e})|
+                       \le 2 M\sum_{n\ge0}|F(n)-F_\infty| .
+\]
+To prove this, follow two linked neighbours backwards by $f$ while both have predecessors. The predecessors are neighbours by the short-step test. If the ranks differ, one more predecessor on the longer chain has a missing horizontal neighbour on the shorter side, since such a neighbour would give the missing predecessor. Charge the original link to that oriented failure. For a fixed failure each possible shorter rank $i$ occurs at most once and the longer rank is $i+a$ for a fixed $a>0$. This proves the claim. More generally one may use $M\sum_i\sup_{a\ge1}|F(i+a)-F(i)|$. For a decreasing nonnegative sequence this is at most $M\sum_i F(i)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.12,every node/.style={font=\small}]
+\draw[sea,thick] (0,0)--(1.5,-2.598);
+\draw[navy,thick] (1.5,-.866)--(2.5,-2.598);
+\draw[rust,densely dashed,thick] (0,0)--(1,0)--(1.5,-.866);
+\draw[rust,fill=white,thick] (1,0) circle (2.4pt);
+\fill[sea] (0,0) circle (2.3pt) node[left] {$a-1$};
+\node[above right,rust] at (1,0) {missing};
+\foreach \i/\l/\m in {1/a/0,2/a+1/1,3/a+2/2}{
+ \draw[muted!65] (.5*\i,-.866*\i)--(1+.5*\i,-.866*\i);
+ \fill[sea] (.5*\i,-.866*\i) circle (2.3pt) node[left] {$\l$};
+ \fill[navy] (1+.5*\i,-.866*\i) circle (2.3pt) node[right] {$\m$};
+}
+\node[anchor=west,text width=8.25cm,align=left,text=muted] at (3.75,-1.25) {Ranks along two $f$ chains. Each of the three horizontal links shown is charged to the same missing neighbour. For a given rank on the shorter chain there is only one such link.};
+\end{tikzpicture}
+\end{center}
+
+\head{Transfer to an edge.}
+For an offset $d=j'e+\ell f$ of the triangle list use the word $e^{j'} f^\ell$. The desired replacement in a sum over starts is
+\begin{equation}
+ \sum_x F(n_x)(w^x_{d,a}-d_a(n_x+\ell))
+ \ \longrightarrow\
+ \sum_{y:n_y\ge\ell} F(n_y-\ell)(w_a(y)-d_a(n_y)).
+ \label{eq:transport}
+\end{equation}
+For the $w$ terms, missing starts and targets in the horizontal part cost at most $|j'|M$, with another $\ell N$ missing forward paths. There is no backward vertical loss at a target of rank at least $\ell$. Missing final edges cost at most $D_a$ more by injectivity. On a surviving path the two edge values coincide, by the half disk construction or by applying the short test to each prefix. For short chords every prefix has nominal length at most $\max(|j'|,|d|)\le1.155r+1$ by convexity, with $|d|\le r+1.007$. Thus $(1+\delta)(1.155R+1)+\delta<64$ suffices for induction. The final edge ends at another listed vertex. Variation of $F$ costs at most $|j'|$ times the preceding horizontal bound.
+
+Thus the error is bounded by
+\[
+ u\left[(|j'|M+\ell N+D_a)\sup |F|+
+              2|j'|M\sum_i|F(i)-F_\infty|\right]
+        +0.00477N\sup |F| .
+\]
+The last term compares the two pure rank sums directly, using $0\le b(i)-b(i+\ell)\le N$. In particular no estimate on the sizes of the regions behind missing steps is needed.
+
+\topic{varycoeff}{141. The total transport error}
+
+\noindent For $r>1$ take $F=F_{d,a}$ of Section 139. At parameter $t\in[0,1]$ write $s(t)$ for the reference depth measured in row indices by linear interpolation. In the frozen basis the two coordinates are $ht-s(t)/2,s(t)$. We have
+\[
+                    0\le kt-s(t)\le\Delta_n/b .
+\]
+The first bound follows from decreasing gaps. A triangle is determined by the integer parts of these two coordinates and their sum. This gives the bounds on $j',\ell$ used above. When a coordinate is constantly integral in the flat limit use the side approached by the segment. For horizontal chords always take the triangle below. These conventions give a definite flat coefficient list $F^\circ$.
+
+\head{An estimate summable over the ranks.}
+The time for which one of the three integer parts differs from its flat value is at most $2\Delta_n/b$. Indeed a nonconstant coordinate in the flat case traverses an integer number of unit intervals, and each shift has one sign. For the two slanted families the respective tolerances are $\Delta_n/(2b)$. At a change of triangle pay the two absolute sums. The radial multiplier changes by at most $8\Delta_n/r$ by differentiation. On the slab of index $i$ the change of $z$ is at most $(\Delta_n+k g_i)/r$, with average at most $2.007\Delta_n/r$ since each slab takes at most $1.007/k$ of the time when $k>0$. The derivative of the list of $\lambda_a$ has norm from Euclidean to sum norm at most $2\sqrt3 |z|<3.6$ here, by Section 139. Indeed polarizing the vector of quadratic forms on two unit inputs gives Euclidean norm at most one by the parallelogram law. Thus
+\[
+ \sum_{n,d,a}|F_{d,a}(n)-F^\circ_{d,a}|
+ \le Ak\left(\frac{4(1.76)}b+\frac{8(1.76)+3.6(2.007)}r\right)
+ <0.045k+0.136 .
+\]
+Consequently the sum over $d,a$ of $\sup_n|F_{d,a}|+2\sum_n|F_{d,a}-F^\circ_{d,a}|$ is at most $2.2+0.17r$.
+
+\head{Summing the errors.}
+For $k>0$ the integer offsets have $|j'|\le|j|+1,\ \ell\le k$ by the three coordinates above. For $k=0$ only horizontal weights on the starting row are nonzero. Thus in Section 140 one can use $|j|+2$ for $M$, $k+2$ for $N$ and one for $N'$, since $0.00477<u$. On each shell both $|j|$ and $k$ average at most $0.770r$ by sixfold symmetry as in Section 48. The total cost is at most
+\[
+ 25.48uD\sum_{r>1} r^{-6}(0.770r+2)(2.2+0.17r)<0.248D .
+\]
+Here and below sum over the chosen oriented $p$. The sums of $r^{-6},r^{-5},r^{-4}$ are below $0.188,0.402,0.856$ respectively, by Sections 38 and 149.
+
+\topic{sqtransfer}{142. Transferring squares and omitting a chord}
+
+\head{One triangle.}
+For a fixed triangle offset in a chord calculation, sum $\sigma_T^2$ over any subset of starts where that triangle is used. Then
+\begin{equation}
+                    \sum_x \sigma_T^2\le\mathcal B+0.00075 r D .
+ \label{eq:sqtransfer}
+\end{equation}
+The reference rank is the start's rank plus the corresponding depth offset. The triangle need not be present in the physical configuration. Use the paths of Section 140. When the path and final edge exist, sum the true squares by injectivity. The error in replacing the shift by the true one is at most $2(u+d_*)$ times the shift difference with $d_*=0.00406$. For each diagonal, the horizontal variation of $d_a(n+\ell)$ costs at most $0.00477M$ per horizontal step. Vertical links change rank exactly by one. On missing paths or missing final edges use the whole squared bound. Writing $J=\max |j'|$ over the three sides and $L=\max\ell$, the error is at most
+\[
+ \begin{aligned}
+ &(u^2+2(u+d_*)^2)(JM+LN)+(u+d_*)^2D\\
+ &\hspace{21mm}{}+4(u+d_*)0.00477 JM .
+ \end{aligned}
+\]
+Use $J\le1.155r+1$, $L\le1.155r$ and $r\ge\sqrt3$. For the triangles of Section 145 with $J,L\le1$ use $r=1$. Even an additional $(u+d_*)^2D$ fits there. Restricting to a subset causes no additional loss, since all compared squares are nonnegative.
+
+\head{A missing step with $r>1$.}
+At a missing short match use the full comparison on the filled chord. Section 136 reserved $-V(r)$ there. This covers the entire change $V(|p_{\rm final}|)-V(r)$ since the final length is at least $0.9936r$ and the final interaction is negative.
+
+At an omitted long start use only the reference segment and the linear term. For this term assign $w^x_{d,a}$ the value at the end of the word of Section 140, or zero if unavailable. The transport estimate holds by construction. Before doubling, the absolute linear term is at most
+\[
+          12.74r^{-6}(1.76)(u+d_*)<r^{-6}<-V(r_*).
+\]
+Thus the same reserve covers $V(r_*)-V(r)$ and the linear term. No quadratic cost is required. Only the unused physical pairs of Section 135 remain, costing less than $0.085D$ in doubled units.
+
+\topic{metricstress}{143. Why only a horizontal stress remains}
+
+\noindent For the linear expressions after \eqref{eq:transport}, the coefficient on a given directed edge depends only on its direction and the rank at its base. It is exactly the coefficient in the flat, equilibrated half-plane with that rank. On each reference triangle the expression $p_*^\top E p_*$ in terms of the three side variables is
+\[
+ \left(h^2-\frac{S^2}{4b_i^2}\right)t_e+
+ \left(\frac{S^2}{2b_i^2}+\frac{hS}{b_i}\right)t_f+
+ \left(\frac{S^2}{2b_i^2}-\frac{hS}{b_i}\right)t_g ,
+\]
+with slab index $i$. The diagonal terms use bases on the same row. The horizontal term uses either boundary of the slab, according to the triangle. This formula follows by solving for the three entries of $E$. It also gives the direct expression for a unit edge.
+
+\head{Vertical cancellation.}
+Each chord starting at $n$ with $k>0$ spends time $b_i/S$ in each slab it crosses. Reflection in the vertical cancels the terms odd in $h$. Thus for either diagonal at rank $i$, after removing the common factor two, the coefficient is
+\[
+ \frac{1}{2b_i}\sum_{\substack{k\ge1,\ n\le i<n+k\\h}}
+                V'(r_*)S/r_*=0 ,
+\]
+by the gap equation of Section 35. Rearrangement here is legitimate. After transport the sum of the absolute linear coefficients per edge is bounded uniformly by the summable step majorant of Section 141. The $w$ terms vanish at depth and the $d$ terms are summable by rank. Before transport the same absolute estimates follow from Section 140 applied with absolute values. The remaining doubled linear term is
+\begin{equation}
+                        2\sum_x\beta_{n_x} w_e(x).
+ \label{eq:rowwork}
+\end{equation}
+We next verify
+\[
+             H=\sum_{i\ge0}|\beta_i|<0.285,\qquad
+             H_1=\sum_{i\ge0} i|\beta_i|<0.71 .
+\]
+
+\head{Flat boundary calculation.}
+First set all gaps to $b$. In the whole lattice the coefficient is zero by isotropy and optimal spacing. At rank $m$ the missing terms come from negative start ranks. Write $w_l$ for the fraction of the flat segment spent in triangles with horizontal side on relative row $l$. The boundary coefficient is therefore
+\[
+ \beta_m^\circ=-\sum_{k>0,h} \frac{V'(r)}{r}\,(h^2-k^2/4)
+                                                \sum_{l>m}w_l .
+\]
+The horizontal chords have no boundary loss. For both diagonal axes the factor $h^2-k^2/4$ is zero, so the choice of triangles along those axes is immaterial here.
+
+\topic{stresssum}{144. Summing the changes in horizontal stress}
+
+\noindent For $k>0$ write $a=h^2-k^2/4=j(j+k)$. For $a\ne0$ split $[0,1]$ at all multiples of the reciprocals of $k,|j|,|j+k|$. On a piece with midpoint $t$ the horizontal side lies at
+\[
+ l=\lfloor kt\rfloor+\ind_{\{\{jt\}+\{kt\}>1\}},
+\]
+where the inner braces denote fractional parts. This gives the $w_l$ in Section 143, with $w_{k-l}=w_l$ by half-turn symmetry.
+
+\head{Perturbing the weights.}
+For each $p,n$ the change of the list of horizontal contributions, in sum norm over output ranks, is bounded by $J_p\Delta_n$, with
+\[
+ J_p=12.74r^{-6}
+ \left(\frac{1.18 k}{r^2}
+       +\left(\frac8r+\frac4b\right)\frac{|a|}{r^2}\right).
+\]
+Indeed the factor $h^2-S^2/(4b_i^2)$ differs from $a$ by at most
+$2.007 k(\Delta_n+k g_i)/(4b)$. Average as in Section 141. For the old factor $a$ the radial multiplier and the change of triangle contribute the remaining two terms. For $k=0$ there is no change. Since $\sum_n n\Delta_n\le0.008k$, bounds for the two sums in Section 143 are
+\[
+ \sum_m|\beta_m^\circ|+A\sum_p kJ_p,\qquad
+ \sum_{k>0,h}12.74r^{-8}|a|\,k(k-1)/2
+                           +\sum_p k(0.008+kA)J_p ,
+\]
+where the $J_p$ sums use just $r>1$, $k>0$. Unit diagonals have zero horizontal coefficient at their actual comparison lengths too.
+
+\head{Numerical enclosure.}
+Sum through $r=16$ in \texttt{metric.py}. Use $\alpha=1.06091$ in the signed flat sum with error at most $12(1.061-1.06091)|a|k/r^8$ per step. For the tail use $|a|\le r^2$, $k\le r/b$ and Section 149. The resulting upper bounds are $0.284424$ and $0.707515$ respectively. The signed summation in the first estimate matters. Bounding all flat summands separately before summing the layers would give a larger error.
+
+\topic{traceweights}{145. A horizontal stress acting on actual lengths}
+
+\noindent For a horizontal link starting at $x$ write its vector as $\ell_x\tau_x$ with $\tau_x=(\cos\theta_x,\sin\theta_x)$. Use $\ell_x=1$, $\theta_x=0$ at a missing link. We have $|\theta_x|<0.0056$. Write $L_x$ for the $f$ vector, set to $f$ when missing. Put
+\[
+ W_x=\sum_{i=0}^{n_x}\beta_i,\qquad
+                  |W_x|\le H .
+\]
+Along all present horizontal links the total absolute variation of $W$ is at most $H_1M$ by Section 140, using $\sum_{i>n}|\beta_i|$ at shorter rank $n$. Counting the missing predecessor values as zero adds at most $HM$. The corresponding bound for $b_{n_x}W_x$ is
+\[
+                  [0.871(H+H_1)+AH]M .
+\]
+This uses Section 140 on the decreasing sequence of excess gaps.
+
+\head{First summation by parts.}
+Replacing $w_e(x)$ in \eqref{eq:rowwork} by $\ell_x-1$ costs at most $0.51 H\mathcal B$ before doubling since the difference is $(\ell_x-1)^2/2$. Along all $f$ chains,
+\[
+ \sum_x\beta_{n_x}(\ell_x-1)=\sum_x W_x(\ell_x-\ell_{x_f}),
+\]
+using length one at a missing successor. The sums terminate because the lengths are one at depth.
+
+Use offsets $0,\pm e,f,f\pm e$ with comparison gap $b_{n_x}$. Here put a missing vertex at its frozen position. Use the actual $e+f$ vertex only when both $e,f$ and $e+f$ are available. All sides differ from their frozen vectors by at most $\delta$. In this chart denote the horizontal vector from $f$ by $\ell'\tau'$ with angle $\theta'$, and the descending $f$ vector based at $e$ by $L'$. The identity around the four sides gives
+\[
+ \ell_x-\ell'=\tau_x\cdot(L'-L_x)+
+                            \ell'(1-\cos(\theta'-\theta_x)).
+\]
+Replace $\ell'$ by $\ell_{x_f}$ and $L'$ by $L_{x_e}$, using one and $f$ respectively at missing first steps. Failed two-step paths cost at most $2H\delta D$ in total by injectivity. When a path exists but we froze $e+f$ because the other first step is missing, pay at most $2H\delta$ per such start, at most $2H\delta D$ more. For \eqref{eq:sqtransfer} this exception in the triangle containing $e+f$ affects at most one otherwise valid path at each such start.
+
+\topic{traceangles}{146. Rotation and the trace bound}
+
+\noindent Use a superscript $-$ for the predecessor in direction $e$, with $W^-=0,\tau^-=e,\theta^-=0$ if missing. Horizontal summation on $L-f$ now gives $\sum_x(W^-\tau^--W_x\tau_x)\cdot(L_x-f)$. Replacing this by
+\[
+                     \sum_x W_x(\tau^--\tau_x)\cdot L_x
+\]
+costs at most $(H+H_1)(\delta+0.0056)M$. Indeed move $W^-$ to $W_x$ against $L_x-f$, then sum by parts against $f$ using $\tau-e$, zero on missing links.
+
+\head{Angles from lengths.}
+In the same chart take the triangles $A_x=(0,e,f)$, $B_x=(f,e,e+f)$ and their translates $A_-,B_-$ by $-e$. Every angle changes from its reference value by at most $1.5\sigma_T$. Along the interpolation of squared lengths all lengths lie in $[0.9945,1.006]$. For adjacent lengths $a,c$ and included angle $\gamma$ the gradient in the three half squares, opposite side last, has norm
+\[
+        \frac{|(1-(c/a)\cos\gamma,\ 1-(a/c)\cos\gamma,\ -1)|}
+             {ac\sin\gamma}<1.5
+\]
+by the cosine rule. Also $|L_x-\operatorname{Rot}_{\theta_x}(1/2,b_{n_x})|\le1.85\sigma_{A_x}$, using the radial bound $\sigma_{A_x}/0.9945$ and the cosine rule. Here $\operatorname{Rot}$ denotes rotation. Comparing the two horizontals across the common diagonal, and summing the angles at zero in the fan from $-e$ to $e$, gives
+\[
+ |\theta'-\theta_x|\le1.5(\sigma_{A_x}+\sigma_{B_x}),\qquad
+ |\theta^--\theta_x|\le1.5(\sigma_{A_-}+2\sigma_{B_-}+\sigma_{A_x}).
+\]
+All orientations are preserved. With $\mathcal B'=\mathcal B+0.00075D$, the sums of these squared bounds are at most $9\mathcal B',36\mathcal B'$ by \eqref{eq:sqtransfer}.
+
+\head{The last linear term.}
+Set $z=\theta^--\theta_x$. The rotated dot product is $(\cos z-1)/2+b_{n_x}\sin z$, within $0.26 z^2$ of $b_{n_x}z$. Sum the latter against $W_x$ by parts, paying at most $0.0056[0.871(H+H_1)+AH]M$. The remaining quadratic costs before doubling total at most
+\[
+ H(0.51+0.51\cdot9+0.26\cdot36+1.85\cdot6)\mathcal B'<27H\mathcal B'
+\]
+by Cauchy--Schwarz. Thus \eqref{eq:rowwork} has absolute value at most $54H\mathcal B+0.057D$ including all substitutions.
+
+\topic{jumpmetric}{147. A jump of the deformation gradient}
+
+\noindent For consecutive triangles $T,T'$ crossed by a comparison chord,
+\begin{equation}
+                  \|F-F'\|^2\le5.7(\sigma_T^2+\sigma_{T'}^2).
+ \label{eq:jumpmetric}
+\end{equation}
+First use frozen directions, writing $\widehat E$ as in Section 139 on each triangle. In a frame tangent and normal to the frozen shared side the difference $\Delta\widehat E$ has zero tangential entry. If $x,y$ are the differences on the other two directions, the squared norm of the pair of entries $(2\Delta\widehat E_{12},\Delta\widehat E_{22})$ is
+\[
+ \frac43(x-y)^2+\frac49(x+y)^2
+ \le\frac83(x^2+y^2)\le\frac{16}3(\sigma_T^2+\sigma_{T'}^2).
+\]
+Also $\|\widehat E\|_{\rm F}^2\le(4/3)\sigma_T^2$ in Frobenius norm, since the sum of the three squared evaluations is
+$3((\operatorname{tr}\widehat E)^2+2\|\widehat E\|_{\rm F}^2)/8$.
+
+\head{A slanted shared side.}
+The stretch $T_i$ is common. By agreement on the side, $(F-F')T_i=a\otimes\widehat\nu$ with $\widehat\nu$ its frozen unit normal. With $\bar F=(F+F')/2$,
+\[
+ \Delta\widehat E=
+ \tfrac12\left((T_i^\top\bar F^\top a)\otimes\widehat\nu+
+                  \widehat\nu\otimes(T_i^\top\bar F^\top a)\right).
+\]
+The pair of entries above therefore represents $T_i^\top\bar F^\top a$, of norm at least $0.987|a|$. Since $\|T_i^{-1}\|\le1$ this suffices.
+
+\head{A horizontal shared side.}
+Now $F-F'=a\otimes\widehat\nu$ directly. The same identity for $\Delta E$ gives $\bar F^\top a$. In passing from each $\widehat E$ to $E$, the two entries with the factor two included change in norm by at most $0.014\|\widehat E\|_{\rm F}$, since $2(1-b/b_i)$ and $1-(b/b_i)^2$ are below $0.014$. Combining both triangles gives \eqref{eq:jumpmetric}, as
+\[
+       (2.31+0.014\cdot1.64)^2<5.7(0.987)^2 .
+\]
+This estimate uses no choice of reference rotation shared between different starts.
+
+\topic{crossinglist}{148. The order in which a short chord crosses edges}
+
+\noindent Take $1<r\le42$. The flat crossing times, with multiplicities, are
+\[
+ t_i=m/d,\qquad 0<m<d,\qquad d=k,|j|,|j+k|.
+\]
+Ignore zero denominators. Each actual reference crossing time is within $\eta_i=0.007/d$ of the corresponding $t_i$. Indeed use $s(t)$ from Section 141 and $A/b<0.007$. Its derivative for $k>0$ differs from $k$ by at most $0.007k$, since it is $S/b_i$ on each slab. Thus all families with nonzero flat speed are strictly monotone. For a flat constant coordinate use the convention of Section 141. If $k>1$, the inequality $s(t)<kt$ is strict inside by the strictly decreasing gaps. In particular a constant slanted coordinate in the flat case moves to just one side without crossing.
+
+\head{Order independent of rank.}
+Distinct flat times remain in order since their separation is at least $1/(dd')$ and $0.007(d+d')<1$. At a tied flat time $t_0$ with $k>0$ we have $kt_0$ integral. For $h\ne0$ the crossings cannot stay tied or exchange order as we interpolate between any two starting gap lists. Indeed a tie would be a lattice vertex, hence $s(t)=kt_0$ and $ht$ a half-integer (integer included). But $t>t_0$ and $|h|(t-t_0)\le0.007|h|/k<1/2$. For $h=0$ the vertex passage persists. Resolve it through the same side each time, taking the intervening triangles for zero time. For $k=0$ traverse the two edges below each horizontal vertex with zero time on the intervening triangle. These conventions give a common ordered list of triangles and jumps for all starts.
+
+\head{A bound for summation.}
+Write $\mathcal B_r=\mathcal B+0.00075rD$. By \eqref{eq:sqtransfer} the sum over starts of each triangle square is bounded by $\mathcal B_r$. The sum of the squared means $m^2$ from Section 138 is therefore at most
+\[
+                       (1+2\sum_i\eta_i)\mathcal B_r .
+\]
+Indeed use Jensen's inequality and enlarge the time in each triangle by the tolerances of its two endpoints. The sum of squared jumps of $Fq$ at each fixed crossing is at most $2(5.7)\mathcal B_r$, by Section 147.
+
+\topic{covariance}{149. The total variance of all the chords}
+
+\noindent At times $s_i$ in increasing order let the successive jumps of $Fq$ be $a_i$. Its variance is
+\[
+ \sum_{i,j}\min(s_i,s_j)(1-\max(s_i,s_j))\,a_i\cdot a_j ,
+\]
+by taking the covariance of $\ind_{\{t\ge s_i\}}$ and $\ind_{\{t\ge s_j\}}$. Use $2a_i\cdot a_j\le |a_i|^2+|a_j|^2$. For $1<r\le42$ bound the entries by the flat times plus tolerances. The sum of variances over starts is at most $11.4 Z_p\mathcal B_r$, where
+\[
+ Z_p=\sum_i\left(2\sum_{j<i}(t_j+\eta_j)+t_i+\eta_i\right)
+                           (1-t_i+\eta_i)
+\]
+in flat time order. At equal flat times either ordering gives an upper bound, since the smaller actual time is bounded by either upper estimate, and the larger by either lower estimate.
+
+\head{Longer chords.}
+For $r>42$ all possible triangles pulled back to frozen coordinates lie in the $1.007$ neighbourhood of the flat segment, by Section 141 and their diameter one. Its area divided by $b/2$ is less than $4.85r=:L$. This inventory is independent of the start. Each straight segment in comparison coordinates uses each triangle at most once, resolving vertex ties by a limiting line. The sum of $m^2$ is bounded by $L\mathcal B_r$. Every covariance entry is at most $1/4$ and each visited triangle occurs in at most two jumps. Thus the sum of variances is at most $5.7L^2\mathcal B_r/2$ by summing over the inventory. At omitted starts take no quadratic terms.
+
+\head{Summation.}
+For $a>2$ the oriented sum of $r^{-a}$ beyond $R_0>1$ is at most
+\[
+ \frac{\pi(1+1/R_0)^a}{b(a-2)(R_0-1)^{a-2}} .
+\]
+Integrate over centred lattice cells of radius at most one and area $b$, pairing opposite steps. Through radius 42 use the preceding finite lists. With the bounds of Section 141 this gives, over all starts and steps of length above one,
+\[
+ \sum r^{-6}m^2\le0.191\mathcal B+0.00075(0.413)D,\qquad
+ \sum r^{-6}v\le2.07\mathcal B+0.00075(13.5)D .
+\]
+
+\topic{metricstrip}{150. The strip estimate and passage to a square}
+
+\noindent Combining Sections 135--149 gives the strip estimate
+\begin{equation}
+ E_T\ge P H_\infty+0.19 M+0.69(N+N')+3.5\mathcal B .
+ \label{eq:metricstrip}
+\end{equation}
+In detail, starting with the frozen energy add the rank comparison of Section 137. For unit steps the positive term in twice the remaining change is $75\mathcal B$. The total coefficient left after the chord losses and the horizontal stress is at least
+\[
+                75-112(0.191)-14.3(2.07)-54(0.285)>7.
+\]
+In these doubled units the errors per $D$ from the chord sums, transport, horizontal trace and omitted pairs are at most
+\[
+ 0.00075(112(0.413)+14.3(13.5))+0.248+0.057+0.085<0.570.
+\]
+Undo the doubling and allow $0.020D$ for the rank comparison. The resulting cost of $0.305D$ fits within the two frozen allowances $0.498M+0.996(N+N')$ with the indicated margins.
+
+\head{Square cells.}
+Repeat the physical cell in the rounded strip of Section 52. For all sufficiently large $l$ the prescribed collar separates every altered point from the seams by more than 64. All pairs of test length crossing a seam are between sites of $\Lambda$, since the repeat vector belongs to $\Lambda$. The same $O(1)$ energy comparison applies by physical separation, with the changed points counted directly. Thus \eqref{eq:metricstrip} with $M\ge |K|$ proves the lower bound of \eqref{eq:pairfacet}. For the horizontal upper bound use the truncated gap profiles of Section 35 with the join of Section 52. Every displacement is vertical in the same sense, in an interval of width $A<\delta$ including zero. Hence every pair passes the test, even at a join. This proves equality. Both $(\pm0.19/b,H_\infty)$ satisfy all the supporting inequalities. Lattice symmetries give the five other directions.
+
+\head{Deletion.}
+In a general square remove the endpoints of a largest disjoint collection of failures. All remaining pairs pass. A removed point can be in the prescribed collar, but is within 64 of a changed atom, hence at distance at least $\sqrt l-64$ from the exterior. Use the same strip argument with this thinner collar. The cost of deletion is at most 32 per atom by Section 52. This proves \eqref{eq:pairfailure}. \qed
+
+\topic{metricmeaning}{151. What the pair test leaves open}
+
+\noindent There is also a direct version of \eqref{eq:pairfailure} for a horizontal strip of any integer period $P$. Count a failure between periodic images as an edge between their two orbits. A single orbit cannot fail with itself. The graph of failures is finite after discarding isolated vertices, since it is empty sufficiently deep. Delete both orbits of each edge of a maximum matching. The cost per orbit is at most 32, counting image interactions with their original weights. Thus
+\[
+           E_T\ge P H_\infty-64m,\qquad
+           E_T/P\le H_\infty-\epsilon\ \Longrightarrow\
+                                      m/P\ge\epsilon/64 .
+\]
+This uses no assignment of individual sites, no fixed number of mobile layers and no description of the top row. In the square-cell version the last inequality has an additional $O(1/l)$ error. Many failures concentrated on a few atoms are insufficient.
+
+\head{Accumulated motion.}
+For instance, in the horizontal strip shift all atoms at depth $y\ge0$ horizontally by
+\[
+               u(y)=\frac{\delta}{2}(L-y)_+ .
+\]
+At depth $L$ and below use the unshifted lattice. The required separation follows from the small Lipschitz constant. The relative error on any pair is at most $\delta/2$. Taking $L$ arbitrarily large produces arbitrarily large accumulated shifts of the rows, with intermediate rows far from the original lattice. Conversely Theorem K permits relative displacements up to $0.02$ between nearby atoms. Its test and the present one are distinct. The pair test still refers to a fixed lattice orientation and limits local changes of direction as well as bond lengths.
+
+\head{The unresolved case.}
+The proof gives no positive cost per failure in a dense competing region. In particular it does not establish $h(0,1)=H_\infty$ or a facet of the unrestricted body. A useful next step is to separate slow changes of orientation on large patches from incompatible short triangles. The radius here enters through the cost of unmatched interactions in Sections 135 and 142.
+
+\head{Checks.}
+Run \texttt{metric.py} with assertions enabled after \texttt{layers.py} and \texttt{surface.py}. Its finite sums and inequalities use rational arithmetic. It also tests the rank and flux rules on 13,960 examples of tilted or horizontal strips. Selected algebraic implications are also checked in \texttt{SurfaceBounds.lean}. The geometric constructions, infinite sums and their reduction to these checks are paper arguments pending independent review.
+
+\topic{facing}{152. Reducing the checks to short pairs and facing gaps}
+
+\noindent There is a second way to impose local control. It requires a slightly tighter test on short pairs. Longer pairs need testing only across two empty disks.
+
+\head{Corollary Z.1.}
+Use all six unit lattice directions. For $p=je+kf$ put
+\[
+       n(p)=\max(|j|,|k|,|j+k|),\qquad \eta=0.0047 .
+\]
+This is the number of unit steps in a shortest lattice path, with $|p|\le n(p)\le 2|p|/\sqrt3$. Indeed in each sector between adjacent unit directions it is the sum of the two nonnegative integer coordinates. For distinct atoms use the test
+\begin{equation}
+           \exists p\in\Lambda:\quad |y-x-p|\le\eta n(p).
+ \label{eq:stepmetric}
+\end{equation}
+Apply it to the following pairs, writing $d=|y-x|$.
+\begin{itemize}
+\item All pairs with $d\le2$.
+\item For $2<d\le64$, only pairs for which some unit direction $a$ maximizing $(y-x)\cdot a$ has \emph{both} open disks of radius $0.99$ centred at $x+a$ and $y-a$ empty of atoms.
+\end{itemize}
+These checks imply \eqref{eq:localpair}, so \eqref{eq:pairfacet} holds for this class as well. In the unrestricted problem let $m_{\rm gap}$ count a largest disjoint collection failing these checks in the original configuration. Then the $m$ in \eqref{eq:pairfailure} satisfies
+\[
+                          m\le 84000\,m_{\rm gap}.
+\]
+The same comparison holds between the two counts on orbits in Section 151. In particular a fixed saving requires a positive density of disjoint failures on these specified pairs. The conversion factor is a packing bound and very conservative.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.07,every node/.style={font=\small}]
+\foreach \x/\y in {1/0,4/-1}{
+ \draw[draw=rust!85,fill=rust!7] (\x,\y) circle (.99);
+ \draw[rust,thin] (\x-.06,\y-.06)--(\x+.06,\y+.06) (\x-.06,\y+.06)--(\x+.06,\y-.06);
+}
+\draw[muted,dashed] (0,0)--(5,-1);
+\draw[navy,thick,->] (0,0)--(.91,0);
+\draw[navy,thick,->] (5,-1)--(4.09,-1);
+\fill[navy] (0,0) circle (2.2pt) node[left] {$x$};
+\fill[navy] (5,-1) circle (2.2pt) node[right] {$y$};
+\node[rust,above] at (1,.06) {$x+a$};
+\node[rust,below] at (4,-1.06) {$y-a$};
+\node[anchor=west,text width=6cm,align=left,text=muted] at (6.3,-.5) {The direction $a$ is horizontal here. Test this longer pair if both disks are empty. An atom inside either disk gives a shorter pair to examine.};
+\end{tikzpicture}
+\end{center}
+
+\head{One step.}
+First $\eta n(p)\le0.0055|p|$. Suppose $2<d\le64$ and \eqref{eq:stepmetric} fails. Choose a maximizing $a$. If the two disks are empty this failure is already counted among the pairs to test. Otherwise interchange endpoints if necessary and take an atom $z$ within $0.99$ of $x+a$. If the short test at $x,z$ passes then $|z-x-a|\le\eta$. Indeed $|z-x|<1.99$ implies $n(p)\le2$ for its assigned vector. Thus $|p-a|<0.99+2\eta<1$, forcing $p=a$.
+
+\topic{peeling}{153. Why each step reduces the lattice distance}
+
+\noindent For the step of Section 152,
+\[
+       |y-z|\le\sqrt{d^2+1-2bd}+\eta<d-0.75
+\]
+since $(y-x)\cdot a\ge bd$ and $d>2$. We claim that \eqref{eq:stepmetric} must still fail at $z,y$. Otherwise let $q$ be its test vector and put $p=q+a$. We have
+\[
+               |y-x-p|\le\eta(1+n(q))<1/2
+\]
+by $|q|\le64/(1-\delta)$. Rotate to $a=e$, and write $p=je+kf$. The angle of $y-x$ with $e$ is at most $30$ degrees. Its scalar products with the two unit vectors $e-f$ and $f$ are nonnegative. For $p$ these products are $(j-k)/2$ and $(j+2k)/2$. Both are therefore nonnegative by integrality. In particular $j\ge k$ and $j\ge-2k$. Since $d>2$ excludes $p=0$, considering the two signs of $k$ gives $j,j+k\ge1$ and
+\[
+          n(q)=\max(j-1,j+k-1)=n(p)-1.
+\]
+This gives \eqref{eq:stepmetric} at $x,y$, a contradiction. Iterating proves the implication to \eqref{eq:localpair}.
+
+\head{Simultaneous failures.}
+Starting at any failure of \eqref{eq:localpair}, the preceding procedure ends at a failed short test or at a failed test with both disks empty. At most 83 steps of length at most $1+\eta$ are possible. Both final endpoints are therefore within 86 of the original endpoints, allowing also the last short test. A maximum disjoint collection of the specified failures meets every such terminal pair. Each of its endpoints accounts for at most $(1+172/0.855)^2$ original disjoint pairs by packing in a disk of radius 86. For periodic orbits translate the witnessing atoms into this disk. This proves the count in Section 152.
+
+\head{Attaining the bound.}
+For the horizontal upper bound the truncated optimal profile has relative shifts at most $0.00466|k|$ within a stack. Separate the changed part from the frozen ends by empty gaps of width at least two in the changed band, as in Section 28. Across a gap $n(p)\ge2$, so even the full shift $A$ is allowed. At the deep join the same vertical gap bound holds. Hence the upper construction passes \eqref{eq:stepmetric} and the facet conclusion follows. \qed
+
+\topic{floating}{154. Removing separated matter without a pair test}
+
+\noindent The next reduction applies to unrestricted reconstructions. It uses the finite-set energy bound of the joint paper \cite{v4}. We retain the physical separation $s=0.855$ throughout.
+
+\head{Proposition Z.2.}
+Let $Y$ be any finite set of atoms, $X$ any other set of atoms, possibly infinite. Suppose every distance between the sets is at least five. Write $\Delta(Y)=E(Y)-e_*\#Y$, using just the internal unordered pairs, and use $I(X,Y)$ for the sum of cross interactions. Then
+\begin{equation}
+             \Delta(Y)+I(X,Y)\ \ge\ \tfrac15\Delta(Y).
+ \label{eq:separated}
+\end{equation}
+There is no assumption of crystalline order on either side. Sections 155--156 give the tail calculation and the consequence for a periodic strip. The bulk subtraction in this statement is essential.
+
+\head{Faces that can see the other set.}
+Join each pair of $Y$ at distance at most $l_0=1.31$ whose closed diameter disk contains no third point of $Y$. Call the graph $G$. It is plane since crossing segments would give a quadrilateral with an angle at least $90$ degrees subtending one of them. No edge contains another vertex. By the proof of \cite[Lemma 2, inequality for $G$ following (4)]{v4},
+\[
+                    \Delta(Y)\ge0.445(3\#Y-\#G)
+\]
+where $\#G$ counts edges. We drop the positive kernel form and the nonnegative bond costs. The estimate for $G$ precedes the triangulation step and also holds in the collinear case.
+
+Treat each connected component separately. For one with $n\ge2$ vertices and $e$ edges, let $m_F$ count edge sides along a face, with both sides of a bridge counted. Euler's identity reads
+\[
+      3n-e=3+m_{\rm out}+\sum_{F\ {\rm bounded}}(m_F-3).
+\]
+Retain the outer face and every bounded face containing a point of $X$. In such a bounded face the point is at least $5-l_0/2$ from every edge. Therefore the face contains an open disk of that radius. Its boundary walk has length at least $4(5-l_0/2)$ by projection out and back, giving $m_F\ge14$. Every other bounded face has at least three sides. Thus each retained side has an allowance $0.445(1-3/14)$, and each isolated vertex has $3(0.445)$.
+
+\topic{sidetail}{155. The attraction across a boundary edge}
+
+\noindent Charge a pair $y\in Y$, $x\in X$ to the last point of the component of $y$ on the segment from $y$ to $x$. Here the component includes its edges. For a nonisolated component this point lies on a retained side $S$ whose unit normal $n$ into the face satisfies $(x-y)\cdot n\ge0$. At a vertex choose one of the two sides bounding the outgoing sector. Even in a reflex sector at least one of the two inward half-planes contains the outgoing direction. This also works for a bridge by counting its two sides. An isolated vertex receives its own interactions.
+
+\head{Averaging over separated disks.}
+Put $\rho=s/2$, $B=5-s$. For points $u,w$ in the respective $\rho$-disks about $y,x$, the average of $|w-u|^{-6}$ is at least $|x-y|^{-6}$. Apply the disk mean inequality twice, since the Laplacian of $r^{-6}$ in the plane is $36r^{-8}$ away from zero. The product disks are disjoint up to null sets. Put $v=w-u$, $r=|v|$. Then
+\[
+         r\ge B,\qquad v\cdot n\ge-s,\qquad
+                     \dist([u,w],S)\le\rho .
+\]
+For fixed $r$ the angular range is at most $\pi+2\arcsin(s/B)<3.6$. For fixed $v$ the possible $u$ lie in the $\rho$-neighbourhood of the parallelogram $S-[0,v]$. Its enlarged area is at most
+\[
+                  (l_0+s)r+s l_0+\pi\rho^2
+\]
+by adding side strips and circular sectors. The formula includes the degenerate case.
+
+\head{Integration.}
+Since $-V(d)\le2.122d^{-6}$, the total attraction charged to a side is at most
+\[
+ \frac{2.122(3.6)}{\pi^2\rho^4}
+ \left(\frac{l_0+s}{3B^3}+
+               \frac{s l_0+\pi\rho^2}{4B^4}\right)
+       <0.269<\tfrac45(0.445)(1-3/14).
+\]
+For an isolated vertex replace $l_0$ by zero and $3.6$ by $2\pi$, giving less than $0.182$. Summing over components proves \eqref{eq:separated}. The estimate charges the boundary even if the set has arbitrarily many layers or encloses another component. \qed
+
+\topic{deepcomponent}{156. It suffices to test the part connected to depth}
+
+\noindent In any horizontal strip of Section 28 join physical atoms at distance \emph{strictly less} than five, including periodic copies. Use paths of these steps to define $X$, the component connected to the complete lattice sufficiently deep. This component is unique and periodic. Put $Y=\Omega\setminus X$. It has finitely many orbits, which can have arbitrary internal positions and unbounded total number as the strip varies.
+
+\head{Periodic deletion.}
+With $\Delta_T(Y)$ denoting the sum of the site excesses in $Y$ per period, using only $Y$ interactions,
+\[
+                    E_T(\Omega)-E_T(X)\ge\tfrac15\Delta_T(Y).
+\]
+Indeed take $q$ consecutive copies of the representatives of $Y$ against the whole infinite $X$ in \eqref{eq:separated} and divide by $q$. Each displacement of $j$ periods between two copies receives weight $(1-|j|/q)_+$ internally. Absolute summability gives the limit. For nonempty $Y$ one has $\Delta_T(Y)\ge0.445$. Fix a single orbit. A component of the finite graph in Section 154 containing $m\ge2$ of its $q$ copies has outer walk of length at least $2(m-1)P$ by horizontal projection. Its outer side count plus three is therefore at least $m$. For $m=1$ the same allowance follows directly, including isolated sites. Sum over components before taking the limit. Thus removing nonempty $Y$ saves at least $0.089$ per period.
+
+\head{A test after cutting a small set.}
+One may first delete any $s_1$ atom orbits, recompute the part connected to depth, and test \emph{only that part} by Section 132 or Section 152. If it passes, Sections 52 and 150 give
+\begin{equation}
+              E_T(\Omega)\ge P H_\infty-32s_1 .
+ \label{eq:cutstrip}
+\end{equation}
+There is no charge for discarding the other components. In particular a fixed saving $\epsilon$ per length requires $s_1\ge\epsilon P/32$ for every deletion that makes this test pass. This also covers configurations in which many failures lie on pieces attached by very few atoms.
+
+By Section 28, for the unrestricted horizontal infimum it suffices to consider strips connected to depth by steps shorter than five. The unresolved competitors can therefore be sought among connected strips that still have a positive density of the failures of Section 152. Neither connectedness alone nor the preceding cost comparisons exclude such a reconstruction.
 
 \end{document}

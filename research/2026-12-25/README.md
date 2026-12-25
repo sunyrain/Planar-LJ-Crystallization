@@ -2,7 +2,19 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 133 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 158 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Local displacements and connected reconstructions
+
+[Theorem Z, pp. 134–153](Triangular-Grids.pdf#page=134) uses no site assignment, no fixed number of mobile rows and no common bound on accumulated displacement. For each pair at physical distance at most 64, its vector must differ from some vector $p$ of the fixed triangular lattice by at most $0.0055|p|$. Distances are in units of optimal lattice spacing. This differs from [Theorem K](Triangular-Grids.pdf#page=45), which tests absolute positions but allows larger errors on short bonds. Neither test implies the other.
+
+* The restricted horizontal tension is $H_\infty$, between $1.2888727119$ and $1.2888727121$. At every unit normal the lower bound is $H_\infty|\nu_y|+(0.19/b)|\nu_x|$, giving a facet longer than **0.438** for the restricted body. The [strip bound](Triangular-Grids.pdf#page=152) retains the costs of missing steps and squared changes of local lengths.
+* In an unrestricted horizontal strip with period $P$, an improvement of $\epsilon$ per length requires at least $\epsilon P/64$ disjoint pair failures, counting periodic orbits. [Corollary Z.1](Triangular-Grids.pdf#page=154) gives a second test. It checks all pairs within two spacings and, out to 64, only those facing two specified empty disks. Its tolerance is $0.0047$ times the number of steps in a shortest lattice path. The change of tolerance matters.
+* [Proposition Z.2, pp. 156–158](Triangular-Grids.pdf#page=156) needs only physical separation $0.855$. Join atoms less than five spacings apart. Keeping just the component connected to depth can only lower the strip energy, strictly if anything is removed. The proof uses the short graph estimate from Lemma 2 of the [joint paper](https://doi.org/10.5281/zenodo.25434874). Even after first deleting $s$ arbitrary atom orbits it suffices to test this component, with a loss of at most $32s$ per period.
+
+The proof constructs directed matches and assigns ranks on descending chains. The [rank diagram](Triangular-Grids.pdf#page=142) explains how a single missing step controls many differences of rank. On each triangle squared lengths determine the linear terms in the chord comparison. The remaining cost of a varying rotation is bounded by the variance of the gradients across the crossed triangles.
+
+**Open question.** Can a connected reconstruction with a positive density of short pair failures or failures across facing gaps beat $H_\infty$? The unrestricted horizontal tension and the existence of its facet remain open. [Rational checks and finite examples](metric.py) · [Selected algebraic proofs](SurfaceBounds.lean). Independent review of the geometric and analytic arguments is pending.
 
 ## Two free outer layers
 
@@ -85,7 +97,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The twelve programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The thirteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -100,14 +112,17 @@ python -B zig_field.py
 python -B zigzag.py
 python -B lift_bounds.py
 python -B lift.py
+python -B metric.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
+Part IX adds [metric.py](metric.py). It bounds the first moment of the relaxed gaps, the horizontal stress, chord variances, missing steps, the cost of unpaired interactions, and the interaction across a gap of five. It also checks 13,960 horizontal and tilted strip examples with holes. These finite examples test the proof on special inputs. Fourteen additional Lean lemmas cover parts of the chord, trace, displacement, lattice distance and deletion arguments. All 67 lemmas now have explicit axiom checks, including the earlier inradius and half-plane estimates. The full analysis and the Python certificates are outside this formalization.
+
 Part VIII uses two additional checks.
 
 * [lift_bounds.py](lift_bounds.py) encloses the expanded reference gaps, field variations, cell charges and angular packing in the repair estimate. The three central inequalities use a common cover of 256 boxes in scaled variables.
-* [lift.py](lift.py) uses a height grid of 1,108 nodes and evaluates 472,607 exterior bounds, including parents. Each accepted exterior box retains at least $0.004$. Positive phase wraps are tested separately. Twelve more Lean lemmas cover selected implications, including the signed height bound, completing the vertical squares, cancellation at a shared high site, cell charges and repair. These are partial checks. The 51 Lean lemmas do not formalize the full paper or the Python certificates.
+* [lift.py](lift.py) uses a height grid of 1,108 nodes and evaluates 472,607 exterior bounds, including parents. Each accepted exterior box retains at least $0.004$. Positive phase wraps are tested separately. Twelve more Lean lemmas cover selected implications, including the signed height bound, completing the vertical squares, cancellation at a shared high site, cell charges and repair.
 
 Part VII uses three separate checks.
 
@@ -157,7 +172,7 @@ The results through Section 24 use no lower bound for free configurations. Secti
 
 ## Reproduce version 2
 
-Use Python 3.9 or later with assertions enabled. The ten programs for Parts I and II use only the standard library. Run from this directory. No network, optimizer or files outside this directory are needed.
+Use Python 3.9 or later with assertions enabled. The seven programs for Parts I and II use only the standard library. Run from this directory. No network, optimizer or files outside this directory are needed.
 
 ~~~sh
 python -B selection.py
@@ -176,7 +191,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to VIII.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to IX.
 
 ## Results retained from version 1
 
