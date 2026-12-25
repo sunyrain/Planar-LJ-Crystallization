@@ -1,5 +1,9 @@
 # 平面 Lennard–Jones 晶体，表面能怎样选出共同取向
 
+**2026 年 12 月 25 日独立增补**　[12 页英文证明](2026-12-25/Triangular-Grids.pdf) · [有理数验证与组合反查](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628332)
+
+在最优晶格间距为一的单位下，新证明允许间距随粒子数变化，覆盖 $\lambda\ge0.57$。请重点核对第 3 节每条缺键的容量和第 4 节平滑前的投影抵消。四层试探将冻结和自由模型的表面系数差下界提高到 $0.0047679$。第 11 节的取向应用另依赖文中注明的两项已有结果。原四人合著的第四版和 Lean 证明保持原样，未覆盖本次增补。以下保留早期审读。
+
 [项目首页](../README.md) · [研究笔记](README.md) · [原稿](../archive/2026-12-15/source/main.tex) · [复核导读](../supplement/README.md) · [上轮通量估计](Flux-Budget.tex) · [验证记录](verification/README.md)
 
 2026 年 12 月 18 日 · [原稿版本 aa2f075](https://github.com/sunyrain/Planar-LJ-Crystallization/tree/aa2f075ae90187db2b01a4b36d13578241a48f33) · 本次审读和补充稿由 OpenAI Codex 协助整理，新增论证尚待独立审阅。

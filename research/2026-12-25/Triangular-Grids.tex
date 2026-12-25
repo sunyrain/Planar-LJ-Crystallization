@@ -1,0 +1,504 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{15334C}
+\definecolor{sea}{HTML}{086954}
+\definecolor{muted}{HTML}{526779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Refined triangular grids and surface relaxation for planar Lennard-Jones crystals},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Triangular grids and surface relaxation}
+\fancyhead[R]{\small\color{muted}Independent preprint for review}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 25 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\fr}{\mathrm{fr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\HH}{\mathcal H^1}
+\newcommand{\rot}{\mathsf J}
+\newcommand{\A}{\mathcal A}
+\newcommand{\e}{\varepsilon}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\tagg}[1]{\label{eq:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/10.5281/zenodo.#1}{10.5281/zenodo.#1}}
+\usepackage{tikz}
+\definecolor{rust}{HTML}{AC4D22}
+\linespread{1.135}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Refined triangular grids and surface relaxation}{title}
+\noindent{\color{navy}\LARGE\bfseries Refined triangular grids and surface relaxation for planar Lennard--Jones crystals\par}
+\vspace{5pt}
+\noindent{\large Jiangjie Qiu}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
+\vspace{6pt}
+\noindent A triangular grid of spacing $1/\sqrt3$ contains three translates of a unit triangular lattice. Could a cluster lower the cost of its boundary by switching between these translates? We show that the entire leading surface cost survives, even if the spacing can vary with the number of particles. We also give a competing surface motion in the unconstrained plane and quantify its advantage.
+
+\head{Theorem A. Arbitrary vacancies on a variable grid.}
+Measure lengths in units of the optimal triangular spacing. Let $F_N$ be the free infimum of the pair energy and $G_N$ its infimum for $N$ distinct sites of a single triangular grid of any spacing $\lambda\ge 0.57$. Allow rigid motions, arbitrary vacancies and disconnected samples. With the triangular bulk energy $e_*$ and frozen surface coefficient $\sigma_{\fr}$ defined in Section~1,
+\begin{equation}
+ Ne_*+\sigma_{\fr}\sqrt N-O(N^{1/4})\ \le\ G_N\
+ \le\ Ne_*+\sigma_{\fr}\sqrt N+O(1).
+ \tagg{1}
+\end{equation}
+Any sequence on these grids with energy at most $Ne_*+O(\sqrt N)$ has spacing within $O(N^{-1/4})$ of $\{1/\sqrt3,1\}$. The lower estimate uses local matching of missing bonds followed by a common smoothing of the three classes of sites.
+
+\head{Theorem B. Four depths and a directional comparison.}
+For the planar cell cost $c$ and frozen tension $\varphi$ of Section~6,
+\begin{equation}
+ \inf_\nu(\varphi(\nu)-c(\nu))>0.00132511,\qquad
+ \sup_\nu c(\nu)<1.43380434.
+ \tagg{2}
+\end{equation}
+Furthermore,
+\begin{equation}
+ \limsup_{N\to\infty}\frac{F_N-Ne_*}{\sqrt N}
+ \le \sigma_{\fr}-D_*,\qquad
+ \liminf_{N\to\infty}\frac{G_N-F_N}{\sqrt N}\ge D_*>0.0047679.
+ \tagg{3}
+\end{equation}
+Here $D_*$ weights the saving in each direction by the corresponding side lengths of the frozen body. A certificate covers 32,768 closed slope intervals using only integer and rational calculations.
+
+\head{Scope.}
+The proofs of \eqref{eq:1}--\eqref{eq:3} use the classical Wulff inequality and elementary lattice estimates. They do not require a lower bound for free configurations, a limit for optimal cell energies or a theorem selecting a single crystal. The final application to orientation fields uses separate results of \cite{v4,sharp}.
+
+\medskip
+\noindent{\footnotesize\color{muted}Independent research note. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+
+\topic{scale}{1. The two relevant length scales}
+\noindent Write $e_1=(1,0)$, $e_2=(1/2,b)$, $b=\sqrt3/2$ and $\Lambda=\Z e_1+\Z e_2$. For $p=i e_1+j e_2$ set $n(p)=i^2+ij+j^2$ and define
+\[
+ Z_k=\sum_{p\in\Lambda\setminus\{0\}}|p|^{-k},\qquad
+ \alpha=Z_6/Z_{12},\qquad V(r)=\alpha^2r^{-12}-2\alpha r^{-6}.
+\]
+This is the potential $r^{-12}-2r^{-6}$ after changing the length unit to $\alpha^{-1/6}$. The energy $E(X)$ sums $V$ over unordered distinct pairs. The energy per site of the full lattice of spacing $h$ is
+\begin{equation}
+ e(h)=\tfrac12\sum_{p\ne0}V(h|p|)=e_*+|e_*|(h^{-6}-1)^2,\qquad
+ e_*=-\tfrac12\alpha Z_6.
+ \tagg{4}
+\end{equation}
+For $w(p)=-V(|p|)>0$ define the support function and its body by
+\begin{equation}
+ \varphi(\xi)=\frac1{4b}\sum_{p\ne0}w(p)|p\cdot\xi|,\quad
+ W_{\fr}=\{x:x\cdot\xi\le\varphi(\xi)\ \forall\xi\},\quad
+ \sigma_{\fr}=2\sqrt{b A_{\fr}},\quad A_{\fr}=|W_{\fr}|.
+ \tagg{5}
+\end{equation}
+More explicitly, $W_{\fr}$ is the Minkowski sum of $[-w(p)p/(2b),w(p)p/(2b)]$ over opposite pairs. The series converges in Hausdorff distance since $\sum |p|^2 w(p)<\infty$. We use $1.06<\alpha<1.061$, $Z_6<6.38$, verified in Section~8.
+
+\head{Spacing reductions.}
+Write $X=\lambda S$ with $S\subset\Lambda$. If $\lambda\ge(\alpha/2)^{1/6}$ all interactions on this grid are nonpositive. The missing bonds then give $E(X)\ge Ne(\lambda)$. If $0.71\le\lambda<(\alpha/2)^{1/6}$ the unit bonds are repulsive. Discard them and bound all other attractions by their full sum to obtain
+\[
+ E(X)/N\ge-\alpha\lambda^{-6}(Z_6-6)>-3.15>e_*.
+\]
+For $0.57\le\lambda\le0.71$ put $a=\alpha\lambda^{-6}$, so $8<a<31$. A site with an occupied unit neighbour has incident energy at least $a(a-2)-2a(Z_6-6)>0$. Relocate it sufficiently far away on the same grid to decrease the energy, creating no unit contact. Repetition terminates. For a lower bound at this fixed spacing it therefore suffices to treat $S$ with no unit contacts.
+
+\head{Three classes.}
+The index-three sublattice $L=\{(i,j): i-j\equiv0\bmod 3\}$ is triangular of spacing $\sqrt3$ since $(1,1)$ and $(-1,2)$ generate it. Here and below lattice coordinates mean coefficients of $e_1,e_2$. We call displacements in $L$ same-class displacements, and the remaining ones cross-class displacements. Each triangle $z+\{0,e_1,e_2\}$ with $z\in L$ contains at most one occupied site. These triangles partition the sites of $\Lambda$.
+\medskip
+\begin{center}
+\begin{tikzpicture}[scale=.55,baseline=(current bounding box.center)]
+\foreach \i in {0,...,4}{
+ \foreach \j in {0,...,2}{
+ \begin{scope}[shift={({1.5*\i},{.8660254*\i+1.7320508*\j})}]
+ \path[fill=sea!8,draw=sea!45,thin] (0,0)--(1,0)--(.5,.8660254)--cycle;
+ \fill[navy] (0,0) circle(2.7pt);
+ \fill[sea] (1,0) circle(2.7pt);
+ \fill[rust] (.5,.8660254) circle(2.7pt);
+ \end{scope}
+ }}
+\draw[navy,thick] (0,1.7320508)--(1.5,2.5980762)--(0,3.4641016)--cycle;
+\draw[navy,thick] (1.5,2.5980762)--(3,3.4641016)--(1.5,4.330127)--cycle;
+\draw[navy,thick] (3,3.4641016)--(4.5,4.330127)--(3,5.1961524)--cycle;
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{.52\linewidth}
+\small\color{muted}
+\textbf{Three translates at resonance.}
+The dark sites represent $L$. The other two classes are $L+e_1$ and $L+e_2$. Shaded unit triangles group one site from each class. Their three corners are pairwise unit neighbours. At $\lambda=1/\sqrt3$, the dark edges have physical length one. Projecting onto the dark corner of each triangle preserves the count after unit contacts have been removed.
+\end{minipage}
+\end{center}
+
+\topic{matching}{2. Matching opposite missing bonds}
+\noindent Work at $0.57\le\lambda\le0.71$ after removing unit contacts. For $n\ge3$ write
+\[
+ w_n=\frac{2a}{n^3}-\frac{a^2}{n^6}>0,\qquad
+ W_q=w_{n(q)}\quad(q\in L\setminus\{0\}).
+\]
+For each directed $q\in L\setminus\{0\}$ the outgoing and incoming missing bonds are indexed by
+\[
+ O_q=\{x\in S:x+q\notin S\},\qquad I_q=\{y\in S:y-q\notin S\}.
+\]
+Both have size $M_q$ since they subtract the same number of occupied directed pairs from $N$. Removing missing attractions from the three full classes gives
+\begin{equation}
+ 2\big(E(\lambda S)-Ne(\sqrt3\lambda)\big)
+ =\sum_q W_q M_q-
+  \sum_{\substack{x,y\in S\\p=y-x\notin L}}w_{n(p)}.
+ \tagg{6}
+\end{equation}
+The second sum counts each cross-class pair twice. Its terms have $n(p)\ge4$.
+
+\head{Assignment.}
+For each ordered cross-class pair, distribute its weight among representations $p=kq+e$ with $q\in L\setminus\{0\}$, $|e|=1$ and $k=1$ or $2$. Use the following rules.
+\begin{enumerate}
+\setlength\itemsep{3pt}\setlength\parskip{0pt}\setlength\topsep{4pt}
+\item When $n(p)=4$ or $7$, use $k=1$, $n(q)=3$. Split equally between the two choices at $4$ and use the unique choice at $7$. For example $(2,0)$ has choices $(1,1),(2,-1)$ and $(2,1)$ has choice $(1,1)$. Lattice symmetries cover the shells.
+\item For all remaining $p$ with both coordinates even, use $k=1$ and all three unit vectors $e$ with $p-e\in L$. Give $q=p-e$ the fraction $W_q/\sum_{e'}W_{p-e'}$, with the sum over these three choices. Here $|p|\ge4$.
+\item For every other $p$, use $k=2$ and the unique unit $e$ with $p-e\in 2L$. Indeed the three candidates in rule 2 have distinct nonzero residues modulo $2\Lambda$. Dividing $p-e$ by two preserves the congruence defining $L$.
+\end{enumerate}
+
+\head{Matching.}
+For each share, match an index $z\in O_q$ with an index $t\in I_q$. For $k=1$ take $(z,t)=(x,y)$. The sites $x+q=y-e$ and $y-q=x+e$ are absent. For $k=2$ the two intermediate sites $x+q$ and $x+q+e$ cannot both be present. Use
+\[
+ (z,t)=
+ \begin{cases}
+ (x+q,y)&x+q\in S,\\
+ (x,y-q)&x+q+e\in S,\\
+ (x,y)&\text{otherwise}.
+ \end{cases}
+\]
+The same unit exclusions at $x+e,y-e$ verify membership in $O_q,I_q$. In every case $|t-z-q|\le |q|+1$. This distance control will be used after smoothing.
+\medskip
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.78cm,>=stealth]
+ \foreach \i in {0,1,2}{
+  \begin{scope}[shift={({4.7*\i},0)}]
+  \foreach \x in {0,1.55,3.1}{
+  \draw[muted!55,dotted] (\x,0)--(\x,1);
+  \foreach \y in {0,1}{\draw[muted!75,fill=white] (\x,\y) circle(2.1pt);}
+  }
+  \fill[navy] (0,0) circle(2.3pt) node[below=2pt] {\small $x$};
+  \fill[navy] (3.1,1) circle(2.3pt) node[above=2pt] {\small $y$};
+  \ifnum\i=0
+   \fill[navy] (1.55,0) circle(2.3pt);
+   \draw[sea,thick,->] (1.67,0)--(2.97,0);
+   \draw[rust,thick,->] (1.67,1)--(2.97,1);
+  \fi
+  \ifnum\i=1
+   \fill[navy] (1.55,1) circle(2.3pt);
+   \draw[sea,thick,->] (.12,0)--(1.42,0);
+   \draw[rust,thick,->] (.12,1)--(1.42,1);
+  \fi
+  \ifnum\i=2
+   \draw[sea,thick,->] (.12,0)--(1.42,0);
+   \draw[rust,thick,->] (1.67,1)--(2.97,1);
+  \fi
+ \end{scope}}
+\end{tikzpicture}
+\par\vspace{2pt}\parbox{.93\linewidth}{\small\color{muted}
+The three cases for $p=2q+e$, in the order above. Horizontal steps represent $q$ and dotted steps represent $e$ schematically. Filled dots are occupied. The outgoing bond from $z$ is green and the incoming bond to $t$ is orange. Each pair of arrows uses the same direction $q$.}
+\end{center}
+
+\topic{capacity}{3. An upper bound on the load at each index}
+\noindent We claim that the total assigned weight using any one $z\in O_q$ or any one $t\in I_q$ is at most $19 W_q/20$. The same estimates apply at both ends. A fixed $(q,e)$ with $k=1$ can use an index once. With $k=2$ it can use the index twice, since $z$ is $x$ or $x+q$ and $t$ is $y$ or $y-q$.
+
+\head{Shortest directions.}
+For $q=(1,1)$ the possible one-step displacements are $(2,0),(0,2)$ on shell 4 and $(2,1),(1,2)$ on shell 7. For a fixed outgoing index, the first and third cannot occur together because their other endpoints differ by one unit. The same holds for the second and fourth and for incoming indices. Since $2w_7<w_4$, the one-step load is at most $w_4$. The two-step choices $2q+e$ have two each on shells $7,13,19$, with $7$ already excluded by rule 1. Thus the relative load is at most
+\[
+ \frac{w_4+4w_{13}+4w_{19}}{w_3}<0.91.
+\]
+These checks hold by substitution of $a=31$ since $w_n/w_m$ increases with $a$ for $n>m\ge3$. Rotation covers all directions of squared length three.
+
+\head{Longer directions.}
+Now $|q|\ge3$. Put $c_0=1-31/(2\cdot9^3)$. For $|v|\ge3$ the weight lies between $2ac_0|v|^{-6}$ and $2a|v|^{-6}$. At most two unit vectors $e$ have $q+e$ even in both coordinates. For $p=q+e$ in rule 2, the candidate unit vectors are three equally spaced points on the circle. In complex coordinates they are the roots of $z^3=\zeta$ with $|\zeta|=1$. Hence
+\[
+ \sum_{e'}|p-e'|^{-6}\ \ge\ 3|p^3-\zeta|^{-2}
+ \ \ge\ 3(|p|^3+1)^{-2}.
+\]
+Every $|p-e'|\ge3$. The one-step load divided by $W_q$ is a sum of at most two terms, each bounded by
+\[
+ \frac{w_{n(p)}}{\sum_{e'} W_{p-e'}}
+ \le \frac{(1+|p|^{-3})^2}{3c_0}\le\frac{(65/64)^2}{3c_0}.
+\]
+Together they give less than $0.703$.
+
+For two steps put $s=1/(2|q|)\le1/6$. After dividing by $W_q$ the load is at most
+\[
+ \frac{2}{64c_0}\sum_{j=0}^{5}|1-s\exp(\mathrm i(\theta+j\pi/3))|^{-6}
+\]
+for a suitable $\theta$. Expand each factor as $(1-z)^{-3}(1-\bar z)^{-3}$. The absolutely convergent series has nonnegative coefficients. Summing over $j$ retains only powers whose exponents differ by a multiple of six. The maximum occurs at $\theta=0$, $s=1/6$, giving
+\[
+ \frac{2}{64c_0}
+ \left((1-s)^{-6}+(1+s)^{-6}
+ +\frac{2}{(1-s+s^2)^3}+\frac{2}{(1+s+s^2)^3}\right)<0.246 .
+\]
+The sum of the two bounds is below $19/20$, proving the claim. \qed
+
+\topic{transfer}{4. Recovering the surface term after projection}
+\noindent For a directed $q$, let $R_q$ be $W_q M_q$ less the total weight matched in that direction. Thus $R_q$ is the remaining mass on \emph{each} of the two lists. Put $d=\sqrt3$ and $h=d\lambda$. Equations \eqref{eq:4}, \eqref{eq:6} and the bound of Section~3 give
+\begin{equation}
+ E(\lambda S)-Ne_*=N|e_*|(h^{-6}-1)^2+\tfrac12\sum_q R_q,\qquad
+ R_q\ge W_q M_q/20 .
+ \tagg{7}
+\end{equation}
+In the nonpositive regime of Section~1 the same formula holds with $L=\Lambda$, $d=1$, $W_q=-V(\lambda|q|)$ and no matching. Only samples with $E(\lambda S)-Ne_*\le C\sqrt N$ for a fixed $C>\sigma_{\fr}$ need consideration for the lower bound. Hence $h=1+O(N^{-1/4})$, also proving the assertion on spacings since the relocation step preserves $\lambda$.
+
+\head{A common set of area $b$.}
+Put $\e=N^{-1/2}$, $v_q=q/d$. The lattice $L/d$ is congruent to $\Lambda$. Write $\pi(x)\in L$ for the base of the triangle containing $x$ in Section~1, or take $\pi$ to be the identity when $d=1$. Then $\pi$ is injective on $S$, $|\pi(x)-x|\le1$ and $\pi(x+q)=\pi(x)+q$. Take a half-open unit rhombus $Q$ tiling by $L/d$ and set
+\[
+ C_x=\e(\pi(x)/d+Q),\qquad U=\bigcup_{x\in S}C_x,\qquad |U|=b.
+\]
+The two unit basis displacements in $L/d$ have $M_q=O(1/\e)$ by \eqref{eq:7}, since their weights are bounded below near $h=1$. An exposed edge of a tile requires a missing bond in the corresponding direction. Thus $\Per(U)=O(1)$. Also $M_q\le C_1 |v_q|/\e$ by subadditivity of the missing count under addition of displacements, using a basis path of length $O(|v_q|)$.
+
+\head{Cancellation before passage to the limit.}
+Let $\rho_\delta$ be a nonnegative smooth mollifier of integral one supported in a ball of radius $\delta$, obtained by rescaling a fixed kernel. Set $u=\rho_\delta*\ind_U$ and $\tau_v f(x)=f(x-v)$. Cancelling pairs actually present gives exactly
+\[
+ \ind_U-\tau_{\e v_q}\ind_U
+   =\sum_{t\in I_q}\ind_{C_t}-\sum_{z\in O_q}\ind_{C_{z+q}} .
+\]
+Projecting distinct classes can produce further coincidences, which preserve this signed identity. Multiply by $W_q$ and convolve. Each matched portion of weight $m$ contributes at most $C_2 m b\e^2\,\e|v_q|/\delta$ in $L^1$ since the two tiles differ by a translation of length $O(\e |v_q|)$ and $\|\nabla\rho_\delta\|_1=O(1/\delta)$. The remaining mass has nonnegative weights on each list. In detail, if $\mu_z$ denotes the indicator of $C_z$ convolved with the kernel, then
+\[
+ \|\mu_t-\mu_{z+q}\|_1
+ \le b\e^2\frac{\e}{d}|\pi(t)-\pi(z+q)|\,\|\nabla\rho_\delta\|_1,
+ \qquad |\pi(t)-\pi(z+q)|\le |q|+3.
+\]
+Sum this bound against the matched weights, whose total is at most $W_q M_q$. The unmatched contribution is at most $b\e^2R_q$ per list. Consequently
+\begin{equation}
+ W_q\|u-\tau_{\e v_q}u\|_1
+ \le 2b\e^2 R_q+C_3\e^3 |v_q|W_q M_q/\delta .
+ \tagg{8}
+\end{equation}
+
+\topic{surface}{5. The lower bound and a polygonal upper test}
+\noindent Since $\|D^2u\|_1\le C\Per(U)/\delta$, Taylor's formula with integral remainder bounds the $L^1$ error in replacing $(u-\tau_{\e v_q}u)/\e$ by $v_q\cdot\nabla u$ by $C\e|v_q|^2/\delta$. Divide \eqref{eq:8} by $4b\e$, sum and use $\sum_q W_q |v_q|^2=O(1)$ uniformly for $h$ near one. For $\varphi_h(\xi)=(4b)^{-1}\sum_q W_q|v_q\cdot\xi|$ this gives
+\begin{equation}
+ \int_{\R^2}\varphi_h(\nabla u)\dd x
+ \le \tfrac{\e}{2}\sum_q R_q+C\e/\delta.
+ \tagg{9}
+\end{equation}
+Uniformly in $r\ge1$, the ratio $V(hr)/V(r)=h^{-6}(2-\alpha h^{-6}r^{-6})/(2-\alpha r^{-6})$ is $1+O(|h-1|)$. Thus $\varphi_h$ dominates $1-C|h-1|$ times a rotation of $\varphi$. The coarea formula \cite{AFP}, the planar Wulff inequality \cite{FMP} and the triangle inequality in $L^2$ imply
+\[
+ \int \varphi_h(\nabla u)\dd x
+ \ge (1-C|h-1|)2\sqrt{A_{\fr}}\int_0^1 |\{u>t\}|^{1/2}\dd t
+ \ge (1-C|h-1|)2\sqrt{A_{\fr}}\,\|u\|_2 .
+\]
+Here $u=\int_0^1\ind_{\{u>t\}}\dd t$ and $\int u=b$. Moreover $\int u(1-u)\le\|u-\ind_U\|_1\le C\delta\Per(U)$. Consequently
+\[
+ \e(E(\lambda S)-Ne_*)\ \ge\ \tfrac{\e}{2}\sum_q R_q
+ \ \ge\ \sigma_{\fr}-C\big(|h-1|+\delta+\e/\delta\big).
+\]
+Taking $\delta=\sqrt\e$ proves the lower bound in \eqref{eq:1} by \eqref{eq:7}.
+
+\head{Exactly $N$ sites.}
+For completeness, the upper test of \cite[Appendix E]{v4} works on any convex body $P$ of area $b$ with zero in its interior. Order $\Lambda$ by the gauge of $P$, breaking ties by a linear functional injective on $\Lambda$. The first $N$ sites fill $TP$ up to choices on its boundary. Counting fundamental tiles gives $N=T^2+O_P(T+1)$, so $T=\sqrt N+O_P(1)$. Each lattice row meets the selected sites in an interval, including supporting rows by the tie rule.
+
+Write $p=g p_0$ for a primitive $p_0$ and $g\ge1$. At most $g$ sites per occupied row parallel to $p$ miss the forward bond. Row indices are $\det(p_0,x)/b$, so
+\[
+ M_p\le g+T\,\operatorname{osc}_{x\in P}\det(p,x)/b.
+\]
+Using $\int_{\partial P}|p\cdot\nu|\dd\HH=2\operatorname{osc}_P\det(p,\cdot)$ and summing the missing bonds gives
+\begin{equation}
+ E(S)-Ne_*\le T P_\varphi(P)+O_P(1),\qquad
+ P_\varphi(P)=\int_{\partial P}\varphi(\nu)\dd\HH .
+ \tagg{10}
+\end{equation}
+The projection identity follows by traversing the two monotone boundary arcs between extreme support lines. Take $P=\sqrt{b/A_{\fr}}\,W_{\fr}$. The divergence theorem gives $P_\varphi(P)=\sigma_{\fr}$, proving Theorem A. \qed
+
+\topic{motion}{6. Vector displacements at four projected depths}
+\noindent Use the cell convention of \cite[(16)]{v4}. For a unit normal $\nu$, cut $\Lambda$ by $x\cdot\nu<0$. In the square of side $l$ centred at zero with sides normal and tangent to $\nu$, admissible configurations coincide with the cut lattice outside and on the inner collar of width $\sqrt l$. Require separation at least $0.855$. Let $Q_l$ sum the site energies $\frac12\sum_{y\ne x} V(|x-y|)-e_*$ over sites $x$ in the square, including exterior $y$. Use half-open square coordinates in the frame $(\nu,\rot\nu)$, where $\rot$ is a quarter turn. Define $c(\nu)=\liminf_{l\to\infty} l^{-1}\inf Q_l$. Our upper test also bounds the corresponding upper limit.
+
+\head{A strip count.}
+For a translated lattice, a rectangle of tangential length $L$ and normal width $r=p\cdot\nu>0$, $p\in\Lambda$, contains $Lr/b+O(|p|^2)$ sites with half-open intervals. Indeed for $p=g p_0$ the rows parallel to $p$ are spaced by $gb$ in $\det(p,x)$. Each row has exactly $g$ sites in the normal interval before imposing the tangential cut. As the normal coordinate varies, determinant intervals of length $Lr$ shift by at most $|p|r$. Counting the rows in their intersection and union gives error at most $(|p|r+gb)/b$. This is the strip argument of \cite[(19a)]{v4}.
+
+For each opposite pair $\{\pm p\}$ the frozen missing bonds start in such a strip of width $|p\cdot\nu|$. If the width exceeds $l/2$, the omitted main term is bounded by $2|p|^2/b$. Thus the frozen cell has $Q_l=l\varphi(\nu)+O(1)$ by \eqref{eq:5}.
+
+\head{The displacement.}
+After a lattice symmetry write
+\[
+ 0\le u\le1,\quad C=\frac{\sqrt3}{\sqrt{3+u^2}},\quad
+ \nu=C(1,u/\sqrt3),\quad
+ (d_0,d_1,d_2,d_3,d_4)=\tfrac C2(0,1-u,1+u,2,4).
+\]
+Each $d_i$ is a projection, from $0,e_1-e_2,e_2,e_1,2e_1$ respectively. A site of depth $y>0$ receives the shift $\sum_{k=1}^4 t_k\ind_{\{y\le d_k\}}$. Choose one row of this table for an entire side, interpreting each entry $(a,d)$ as $t_k=10^{-4}(a,d/\sqrt3)$.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Choice & $k=1$ & $k=2$ & $k=3$ & $k=4$\\ \midrule
+I & $(22,-54)$ & $(33,46)$ & $(20,-2)$ & $(4,0)$\\
+II & $(23,-82)$ & $(39,39)$ & $(11,-5)$ & $(5,2)$\\
+III & $(30,-79)$ & $(31,39)$ & $(10,0)$ & $(5,5)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All consecutive sums have length at most $\eta=0.01$, checked by squaring. In particular each atom moves by at most $\eta$ and distinct atoms remain at least $1-2\eta$ apart. The entries are trial choices. No optimality assumption enters the estimates.
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=.75cm,>=stealth]
+\fill[sea!9] (0,0) rectangle (.65,1);
+\fill[sea!17] (.65,0) rectangle (1.35,1);
+\fill[sea!24] (1.35,0) rectangle (2,1);
+\fill[navy!11] (2,0) rectangle (4,1);
+\draw[navy,->] (0,0)--(4.55,0) node[right] {\small depth};
+\foreach \i/\x in {0/0,1/.65,2/1.35,3/2,4/4}{
+ \draw[muted] (\x,1.04)--(\x,-.08) node[below] {\small$d_{\i}$};}
+\foreach \x/\lab in {.325/14,1/24,1.675/34,3/44}{
+ \node[navy] at (\x,.5) {$t_{\lab}$};}
+\end{tikzpicture}
+\parbox{.93\linewidth}{\small\color{muted}
+Depth bands at $u=0.35$. Here $t_{km}=t_k+\cdots+t_m$. For example, a pair with one site in the second band and one in the fourth has relative shift $t_{24}-t_{44}=t_{23}$.}
+\end{center}
+
+\topic{trial}{7. A directional bound for cells and finite clusters}
+\noindent For each opposite pair choose $p$ with $x=p\cdot\nu\ge0$, pointing from the deeper site to the shallower one. Put $d_5=+\infty$. For $1\le k\le m\le4$ the two depths $y,y+x$ lie respectively in $(d_{k-1},d_k]$ and $(d_m,d_{m+1}]$ on an interval of width
+\begin{equation}
+ L_{km}=[\min(d_k,d_{m+1}-x)-\max(d_{k-1},d_m-x)]_+ .
+ \tagg{11}
+\end{equation}
+Their relative shift is $t_{km}=\sum_{i=k}^m t_i$. Every nonzero width is the projection of a lattice vector of length at most $|p|+4$, since the selected endpoints are projections. Coincident depths and $x=0$ give no spurious pairs. For a closed half-plane reverse both half-open conventions. The change per unit length for a choice $r$ is
+\begin{equation}
+ G_r(\nu)=\frac1b\sum_{\{\pm p\}}\sum_{k\le m}
+ L_{km}\big[V(|p+t_{km}|)-V(|p|)\big],\qquad
+ g(\nu)=-\min_{r=\mathrm{I,II,III}}G_r(\nu).
+ \tagg{12}
+\end{equation}
+Extend $g$ by the same sector convention under lattice symmetries, choosing a fixed representative on the endpoints. We will certify $g>0$ everywhere.
+
+\head{Cell test.}
+Apply the shift on a central interval of length $l-4\sqrt l$. The collar is unchanged for large $l$. For each $p$ the strip count has error $O((1+|p|)^2)$, and within $O(1+|p|)$ of the ends at most $O(1+|p|)$ layer sites require separate treatment. This includes pairs in the same layer with only one end moved. The force bound makes each increment $O(\eta |p|^{-7})$ even with a tangential component. All these errors sum to $O(1)$. The missing half of interactions with the exterior costs $O(l\eta(\sqrt l)^{-5})$, since every moved site is at least $\sqrt l$ from it. This proves
+\begin{equation}
+ c(\nu)\le\varphi(\nu)-g(\nu).
+ \tagg{13}
+\end{equation}
+
+\head{Finite test.}
+For a fixed convex polygon $P$ in \eqref{eq:10}, take the same first $N$ sites. On each supporting line the tie rule gives a closed part and an open part separated by at most one cut point. Apply the minimizing choice of \eqref{eq:12} on each side, omitting fixed lengths at corners and cut points so moved strips are disjoint. Keep all sites, including those moved beyond the old side. Outside lengths $O_P(1+|p|)$ around these endpoints, both members of an affected pair see the corresponding half-plane. Indeed adjacent sides separate linearly, and nonadjacent disjoint sides are at distance of order $T$. For $|p|$ comparable to $T$ the excluded length may cover a whole side. The same summable error estimates give
+\begin{equation}
+ \limsup_N (F_N-Ne_*)/\sqrt N
+ \le P_\varphi(P)-\sum_{e\subset\partial P}|e|g(\nu_e).
+ \tagg{14}
+\end{equation}
+
+\topic{weighted}{8. Weighting the saving by side lengths}
+\noindent Put $\nu_p=\rot p/|p|$. For $R>1$ let $Z_R$ be the sum of the segments in \eqref{eq:5} with $|p|<R$. A segment contributes length $w(p)|p|/b$ to each of the two sides with normals $\pm\nu_p$. Indeed the exposed face of a Minkowski sum is the sum of the exposed faces. Collinear generators simply add lengths. Apply \eqref{eq:14} to $\sqrt{b/|Z_R|}\,Z_R$ and take $R\to\infty$ after the particle limit. The sums converge absolutely by the first moment of $w$ and the uniform bound on \eqref{eq:12}. In particular
+\begin{align}
+ U_{\fr}:=b A_{\fr}
+ &=\sum_{\{\pm p\}}w(p)|p|\varphi(\nu_p), \tagg{15}\\
+ D_*&=\frac{2}{\sqrt{U_{\fr}}}\sum_{\{\pm p\}}w(p)|p|g(\nu_p). \tagg{16}
+\end{align}
+For \eqref{eq:15} use $2|Z_R|=\int_{\partial Z_R} h_{Z_R}(\nu)\dd\HH$ and uniform convergence of supports. Thus \eqref{eq:14} gives the first inequality of \eqref{eq:3} with \eqref{eq:16}. No regularity of $g$ is needed.
+
+If the Wulff intersection $W=\{x:x\cdot\nu\le c(\nu)\ \forall |\nu|=1\}$ is a convex body of positive area, the same polygons satisfy
+\[
+ 2\sqrt{b|W|}\le \int_{\partial P}h_W(\nu)\dd\HH
+ \le P_\varphi(P)-\sum_e|e|g(\nu_e)
+\]
+by the Wulff inequality and \eqref{eq:13}. Consequently $2\sqrt{b|W|}\le\sigma_{\fr}-D_*$. Also its circumradius $M$ about zero satisfies $M\le\sup_\nu c(\nu)$.
+
+\head{Tail and scale conventions.}
+All terminating decimals denote rationals. For $k>2$, disjoint radius-$1/2$ discs and the mean inequality for the subharmonic function $|x|^{-k}$ give
+\[
+ \sum_{|p|\ge R}|p|^{-k}\le T_k(R):=\frac8{k-2}(R-1/2)^{2-k}.
+\]
+Indeed the disc averages are bounded in sum by $4/\pi$ times the integral outside radius $R-1/2$. Use $S_0=10^{24}$ as the integer scale. Enumerate opposite pairs by $j>0$ or $j=0,i>0$ and $0<n(p)<R^2$. The bounds $3i^2,3j^2\le4n(p)$ suffice.
+
+At $R=256$ sum $\lfloor S_0 n^{-k/2}\rfloor$ twice per pair for $k=6,12$. Add one unit per term and the upward rounded full tail for the upper endpoint. Directed division gives
+\[
+ 1.06091164033180<\alpha<1.06091164040991,\qquad Z_6<6.38.
+\]
+The checker carries the full enclosure $[\alpha_-,\alpha_+]$, and $b_-<b<b_+$ by integer square roots. Bound $w(p)=2\alpha n^{-3}-\alpha^2n^{-6}$ at these endpoints, rounding outwards. Monotonicity reverses at $n=1$.
+
+\topic{frozen}{9. A certificate over all slopes}
+\noindent Set $B=32768$ and $I_i=[i/B,(i+1)/B]$ for $0\le i<B$. For $p=(A/2,bj)$ with $A=2i'+j$ in lattice coordinates $(i',j)$,
+\[
+ |p\cdot\nu|=C|A+ju|/2,\qquad
+ \varphi(\nu)=\frac{1}{2\sqrt{3+u^2}}\sum_{\{\pm p\}}w(p)|A+ju|.
+\]
+Use the two rounded weight lists for $|p|<256$. The common absolute tail bound for $\varphi$ is $\alpha_+ T_5(256)/(2b_-)$ using $w(p)\le2\alpha |p|^{-6}$ and pairing. Write $F^\pm(u)$ for the two finite numerators with weights in integer units.
+
+\head{Sign changes and interpolation.}
+Sort the rational zeros $-A/j$ in $(0,1)$ and update the affine coefficients of $F^\pm$ at each zero, simultaneously for ties. A piece $a+du$ has normalized dual norm $\sqrt{(a^2+3d^2)/12}$. The maximum of these norms divided by $S_0$ for the lower list bounds the true frozen radius from below since each signed sum gives a point of the smaller zonotope. For the upper list the norms bound every realized direction from above. Add the tail to the latter result.
+
+For a sharper bound on a single $I_i$, set $Y_i=B F^+(i/B)$, $d=Y_{i+1}-Y_i$, $a=Y_i-i d$. Convexity bounds $F^+$ by its chord $a/B+du$. As $a>0$, the maximum after normalization is at $3Bd/a$ clamped to the interval, by differentiation. Round upwards, add the tail and intersect with the global bound. Denote the resulting rational bound for $\varphi$ by $H_i$.
+
+\head{Affine widths.}
+In \eqref{eq:11} divide all lengths by $C/2$ and put $D_k=2d_k/C$ for $0\le k\le4$. For each of the 1,845 opposite pairs of length below 32, cut $[0,1]$ at every isolated solution of
+\[
+ A+ju=D_r-D_s,\qquad 0\le r,s\le4 .
+\]
+This includes sign changes, both signs of all differences, and every switch of the minimum, maximum or positive part in \eqref{eq:11}. At a rational interior point select the active affine width. Its formula is valid on the closed piece by continuity. At a change of sign of the projection all widths vanish. The increments are constant on a piece because each shift is Cartesian in the fixed lattice frame.
+
+For $\epsilon=\operatorname{sgn}(A+ju)$ and $t_{km}=10^{-4}(a,d/\sqrt3)$, the new squared distance is exactly
+\[
+ m'=n+\epsilon(Aa+jd)/10^4+(3a^2+d^2)/(3\cdot10^8).
+\]
+Bound the increment above by the larger endpoint value of $(\alpha/(m')^3-1)^2-1$ plus the upper weight $w^+(p)$. This is valid by convexity in $\alpha$, even when a bond shortens.
+
+\topic{proof}{10. Completing the interval proof}
+\noindent Multiply the upward rounded increments by their nonnegative affine widths in units of $C/2$. Accumulate the changes of affine coefficients at the rational breakpoints. After division by $b$ the resulting finite bound for each choice is
+\[
+ (a+du)/(S_0\sqrt{3+u^2})
+\]
+for integers $a,d$ on each piece. For $|p|\ge32$ the width sum in physical units is at most two. Along every changed bond the distance is at least $|p|-\eta$, so the force is bounded by $12\alpha_+(|p|-\eta)^{-7}$. The tail after pairing and division by $b$ is at most
+\[
+ \frac{12\alpha_+\eta}{b_-}(1-\eta/32)^{-7}T_7(32)<7.601\cdot10^{-9}.
+\]
+
+\head{Endpoint tests.}
+Refine the 32,768 bins by all width breakpoints. If both endpoint numerators are negative, the larger normalized endpoint value bounds the full piece from above. Indeed a negative constant times $\sqrt{3+u^2}$ is concave, so a line below it at the endpoints stays below it throughout. Round each bound up and add the rounded tail. Take the smallest passing bound among the choices on each refined interval, then the largest over the subintervals of $I_i$. Call it $J_i$. Every interval has a passing choice. Thus $g\ge-J_i$ and $c\le H_i+J_i$ on the whole closed bin. This proves \eqref{eq:2} with the checked bounds below.
+
+\head{Summing side lengths.}
+To locate $\nu_p$ rotate $p$ by multiples of $\pi/3$ until $|A|\le |j|$, using $(A,j)\mapsto((A-3j)/2,(A+j)/2)$. Reflection then gives $u=|A/j|$. For the lower sum in \eqref{eq:16} retain $|p|<256$, using the lower weight, lower length and $-J_i$ in the corresponding bin. For $U_{\fr}$ use the upper weight, upper length and $H_i$, then add $M_{\fr}^+\alpha_+ T_5(256)$ with $M_{\fr}^+$ the frozen radius bound. Positivity permits the omitted numerator terms to be dropped.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Certified quantity & Outward bound\\\midrule
+$\min_i(-J_i)$ & $>0.0013251171$\\
+$\max_i(H_i+J_i)$ & $<1.433804333$\\
+$\sum_{\{\pm p\}}w(p)|p|g(\nu_p)$ & $>0.0053119305$\\
+$U_{\fr}$ & $<4.964842169$\\
+$D_*$ & $>0.0047679276$\\
+$\sigma_{\fr}-D_*$ & $<4.45162$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final rows use \eqref{eq:15}--\eqref{eq:16} with unabridged endpoints. Together with Theorem~A this proves \eqref{eq:3} and completes Theorem~B. \qed
+
+\topic{scope}{11. Consequences and verification}
+\noindent Theorem A treats spacings below the nonpositive-interaction threshold $(\alpha/2)^{1/6}$ of \cite[Appendix E.5]{v4}. In particular the grid containing three unit-spacing translates cannot recover the improvement in \eqref{eq:3}. In the narrower range considered in \cite{v4}, its bounded remainder is sharper. The number $0.57$ is a sufficient cutoff. The case of arbitrarily fine grids would permit approximation of any fixed free sample to arbitrary precision.
+
+The one-layer trial of \cite[Appendix H]{v4} gives $M<1.43435433$ and a coefficient difference above $0.00441930$. The vector trial retains the slope in adding the two terms of \eqref{eq:13}. Using separate extrema here would give only $M<1.43433$. The larger difference in \eqref{eq:3} also uses the side lengths in \eqref{eq:16}.
+
+\head{Conditional orientation corollary.}
+Use the hypotheses and lower bound of \cite[(35)]{v4}, including bounded rescaled support and strong $L^1$ convergence of the sixfold orientation fields to $z$. For $\Omega=\{|z|=1\}$ write $T=|Dz|(\Omega^{(1)})$, counting internal jumps once. The sharp comparison of \cite{sharp} for arbitrary BV fields and the interior coefficient $9/52$ in \cite{v4} then give
+\[
+ \liminf_N\frac{E(X_N)-F_N}{\sqrt N}
+ \ge (9/52-M/12)T\ge0.0535932\,T .
+\]
+The corresponding net lower bound per unit length at a physical angle of $\pi/6$ is $9/26-M(1-b)>0.1540604$. These substitutions use the full radius bound. They do not determine a microscopic grain-boundary tension. The finite-label estimate for 61 orientations and the additive-shift obstruction at 62 in \cite[Appendix N]{v3} precede this note.
+
+\head{Checks.}
+Run \texttt{python -B verify.py} with assertions enabled. The script recomputes the rational bounds and compares the summary to \texttt{certificate.json}. The 205 affine pieces refine the dyadic grid to 32,957 closed intervals. The largest combined bound occurs in bin 3139, numbering from zero. Run \texttt{python -B audit.py} for additional checks of the discrete assignments and strip formulas. The scripts check arithmetic and finite identities. The matching argument, continuum passage and conditional application require mathematical review. No formal proof in Lean is claimed.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\setlength\itemsep{2pt}
+\bibitem{v4} J. Qiu, Y. Li, W. Li and H. Chen.
+\emph{Single-crystal selection and the Wulff shape for the planar Lennard--Jones potential}.
+Version 4, 20 December 2026, \doi{25434874}. Earlier version 2, \doi{25315000}.
+\bibitem{v3} \emph{Single-crystal selection and the Wulff shape for the planar Lennard--Jones potential}. Independent revision, version 3, \doi{25403983}.
+\bibitem{sharp} J. Qiu. \emph{Sharp orientation costs for planar crystals}.
+Preprint, 2026, \doi{25407623}.
+\bibitem{AFP} L. Ambrosio, N. Fusco and D. Pallara.
+\emph{Functions of Bounded Variation and Free Discontinuity Problems}. Oxford University Press, 2000.
+\bibitem{FMP} A. Figalli, F. Maggi and A. Pratelli.
+\href{https://cvgmt.sns.it/paper/521/}{A mass transportation approach to quantitative isoperimetric inequalities}.
+\emph{Invent. Math.} \textbf{182} (2010), 167--211.
+\end{thebibliography}
+\endgroup
+\end{document}

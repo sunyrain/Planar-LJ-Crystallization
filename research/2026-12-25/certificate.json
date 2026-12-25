@@ -1,0 +1,39 @@
+{
+  "capacity_upper_first_single_double": [
+    "0.902089795350772052584021",
+    "0.702601474903644008409251",
+    "0.245482164567827082193871"
+  ],
+  "scale": 1000000000000000000000000,
+  "frozen_radius_cutoff": 256,
+  "trial_radius_cutoff": 32,
+  "frozen_shells": 13455,
+  "frozen_pairs": 118860,
+  "trial_pairs": 1845,
+  "bins": 32768,
+  "affine_intervals": 205,
+  "refined_intervals": 32957,
+  "law_counts": [
+    8398,
+    13722,
+    10837
+  ],
+  "alpha_lower": "1.060911640331809248058369",
+  "alpha_upper": "1.060911640409901033498860",
+  "frozen_radius_lower": "1.435654229936042540970767",
+  "frozen_radius_upper": "1.435654327897624678290755",
+  "frozen_tail_upper": "0.000000097929741032854911",
+  "trial_tail_upper": "0.000000007600588325557517",
+  "uniform_saving_lower": "0.001325117136872895413811",
+  "saving_bin": 32767,
+  "uncorrelated_radius_upper": "1.434329210760751782876944",
+  "relaxed_radius_upper": "1.433804332198554198945315",
+  "radius_bin": 3139,
+  "weighted_saving_lower": "0.005311930503627056344183",
+  "b_frozen_area_upper": "4.964842168288482366521973",
+  "coefficient_gap_lower": "0.004767927650536251140139",
+  "relaxed_coefficient_upper": "4.451617229980470115966129",
+  "linear_margin_lower": "0.053593228727043560344299",
+  "maximum_angle_cost_lower": "0.154060489695422261133594",
+  "bins_sha256": "28260217a506dad975f771a67b512546398e948aafad124cf477568a1dc3a933"
+}

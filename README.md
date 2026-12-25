@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**25 December 2026 · Independent preprint by Jiangjie Qiu** · [Refined triangular grids and surface relaxation](research/2026-12-25/Triangular-Grids.pdf) · [Checks](research/2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628332)
+
+For grid spacings at least $0.57$ in optimal spacing units, the new note recovers the leading frozen surface term even with arbitrary vacancies. A four-depth surface trial gives a lower bound of $0.0047679$ on the asymptotic coefficient gap from the free problem. The supplement awaits independent review. The version 4 paper and its Lean proof retain their original scope.
+
 The free planar model has pair potential $r^{-12}-2r^{-6}$ with all pairs included. The [main theorem](source/main.tex#L176) shows that a single macroscopic orientation determines the rotation of the relaxed Wulff shape. The entire rescaled minimizing point set converges up to rigid motion. The argument allows local shifts and surface relaxation. Independent mathematical review is pending.
 
 **Formal result.** The [real-number target](lean/RealProofs/RealSelection.lean#L67) now has a [proof with no input hypotheses](checks/SignSelection.lean#L41). The [extended theorem](checks/SignTheorem.lean#L38) includes the local energy limit and both defect estimates for exact minimizers. The proof constructs the comparison kernel, assembles the required polygonal competitors and derives compactness, boundary estimates and rigidity in the original model.

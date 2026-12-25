@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
+
+**Jiangjie Qiu · 25 December 2026** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Exact checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628332)
+
+The spacing range includes $1/\sqrt3$, where three translates of the optimal lattice compete. The proof matches missing bonds across classes before projection. A separate directional certificate gives $\sup c<1.43380434$ and a uniform saving above $0.00132511$. Only the final orientation application requires the additional geometric and discrete estimates stated in Section 11.
+
 ## Sharp orientation costs for planar crystals
 
 **Jiangjie Qiu** · 19 December 2026 · [Preprint](sharp/output/pdf/Sharp-Orientations.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25407623) · [中文导读](sharp/README.md) · [Reproduction guide](sharp/REPRODUCE.md)
