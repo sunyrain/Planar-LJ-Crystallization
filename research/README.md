@@ -4,7 +4,9 @@
 
 ## Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 25 December 2026 · v3** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
+**Jiangjie Qiu · 25 December 2026 · v4** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
+
+[Theorems J–L, starting on page 45](2026-12-25/Triangular-Grids.pdf#page=45), extend the full-lattice comparison to 10 percent bond changes and prove a facet for arbitrary occupations within 0.01 of lattice sites. Two estimates test possible improvements in the unrestricted model. [Constants and finite checks](2026-12-25/terraces.py)
 
 Theorems F–I, starting on page 28, give a stronger inradius estimate for the true cell, a positive gap at every finite depth, an inverse-cube displacement law for asymptotically crystalline periodic equilibria and the exact leading truncation error for the shortest period. The small-strain theorem allows all integer periods. [Scalar Lean checks](2026-12-25/SurfaceBounds.lean) · [Interval arithmetic](2026-12-25/surface.py) · [Infinite layer estimate](2026-12-25/layers.py)
 

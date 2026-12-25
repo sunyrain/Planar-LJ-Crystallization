@@ -12,7 +12,7 @@ pdftitle={Refined triangular grids and surface relaxation for planar Lennard-Jon
 pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 December 2026},pdflang={en}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}\itshape Triangular grids and surface relaxation}
-\fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace v3}
+\fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace v4}
 \fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 25 December 2026}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -49,7 +49,7 @@ pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 De
 \pdfbookmark[0]{Refined triangular grids and surface relaxation}{title}
 \noindent{\color{navy}\LARGE\bfseries Refined triangular grids and surface relaxation for planar Lennard--Jones crystals\par}
 \vspace{5pt}
-\noindent{\large Jiangjie Qiu}\hfill{\small\doi{25633557}}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
+\noindent{\large Jiangjie Qiu}\hfill{\small\doi{25635207}}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
 \vspace{6pt}
 \noindent How much can a free surface save by moving particles away from a triangular lattice? The first two parts compare the free problem with crystals constrained to grids. Part III, starting on page 28, estimates the relaxed tension directly. Relaxation confined to any fixed depth leaves a strictly positive cost. We compute the leading displacement at a periodic surface and solve the shortest tangential period.
 
@@ -80,10 +80,10 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Part III.} Sections 26--42 distinguish unrestricted surfaces from prescribed tangential periods. The unrestricted inradius is above $0.521433$. For the shortest period the tension lies between $1.2888727119$ and $1.2888727121$. Theorem I covers all repeats with unit bond changes at most $1\%$ on a full half-lattice. Sections 26--27 and the general periodic tail theorem use results of \cite{v4}. Theorems A and B are independent of that lower bound.
+\head{Parts III and IV.} Sections 26--42 give an unrestricted inradius above $0.521433$ and a shortest-period tension between $1.2888727119$ and $1.2888727121$. Part IV starts on page 45. It permits $10\%$ bond changes on a full half-lattice. With arbitrary occupancy and atoms within $0.01$ of lattice sites we prove a facet length above $0.346$. The free facet question remains open.
 
 \medskip
-\noindent{\footnotesize\color{muted}Independent research note, version 3. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\noindent{\footnotesize\color{muted}Independent research note, version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
 
 \topic{scale}{1. The two relevant length scales}
 \noindent Write $e_1=(1,0)$, $e_2=(1/2,b)$, $b=\sqrt3/2$ and $\Lambda=\Z e_1+\Z e_2$. For $p=i e_1+j e_2$ set $n(p)=i^2+ij+j^2$ and define
@@ -1300,4 +1300,341 @@ The finitely many crossing rows for this $p$ have changes $O_p(R^{-4})$. The Hes
 Sum over ordered displacements with factor $1/4$ for Taylor expansion and double counting. There are $h/b$ sites per unit length per row, $\sum_{i\ge N}d_i^{-8}\sim R^{-7}/(7h)$ and $\sum_p\tau^2\nu\cdot G(p)\nu=2 A_\parallel$. Dominated convergence proves \eqref{eq:splice}. If such a configuration realizes $h(\nu)$, this also gives an upper error of order $R^{-7}$ for the band problem by Section 28, allowing a bounded adjustment of the cutoff to align the reference lattice. The lower bound of Section 29 needs no such hypothesis.
 
 \head{Checks for Part III.} Run \texttt{surface.py} and \texttt{layers.py} with Python assertions enabled. The file \texttt{SurfaceBounds.lean} verifies selected scalar implications in Sections 27 and 38--41. These checks leave the geometric and analytic arguments for independent review.
+\topic{facets}{43. Part IV. How much can a terrace save?}
+
+\noindent A step in the top row changes the set of atoms. To study such a change one needs a comparison that survives deleting or adding sites. We give two different enlargements of the admissible class of Theorem I. Neither contains the other.
+
+\head{Theorem J. Bond changes on a full half-lattice.}
+In Theorem I one can replace $1/100$ in \eqref{eq:strain} by $1/10$ and the factor 2 on the right of \eqref{eq:local} by $5/2$. The estimate is independent of the period and the depth. There is no bound on the accumulated displacement. A straight segment through the reference triangles replaces the two-direction paths of Section 41.
+
+\head{Theorem K. Arbitrary occupancy near lattice sites.}
+Use the square cell in Section 6. Impose just one extra condition, $\dist(x,\Lambda)\le 0.01$ for each atom $x$. Write $h_{\rm near}$ for this liminf and $W_{\rm near}$ for the intersection of its support half-planes. Every atom has a unique site and no two atoms share a site. The occupied subset in the interior is arbitrary. In particular there are no restrictions on the number, heights or widths of terraces, the number of missing sites or the connectivity of the solid. For every unit normal,
+\begin{equation}
+ \boxed{\quad h_{\rm near}(0,1)=H_\infty,\qquad
+ h_{\rm near}(\nu)\ \ge\ H_\infty|\nu_y|+\frac{0.15}{b}|\nu_x| .\quad}
+ \label{eq:facet}
+\end{equation}
+Consequently $W_{\rm near}$ has a horizontal facet of length at least $0.30/b>0.346$. Rotations give six such faces. This assertion about the intersection of half-planes requires no assumption that the liminf itself is convex.
+
+\head{A test for unrestricted competitors.}
+In the original cell let $n_l$ count atoms farther than $0.01$ from the prescribed lattice. For a horizontal cut we obtain
+\[
+ Q_l\ \ge\ l H_\infty-32n_l-O(1).
+\]
+Thus even arbitrary changes of occupation combined with $o(l)$ exceptional atoms cannot improve the leading horizontal tension. An improvement by $\delta$ per length needs at least $(\delta/32-o(1))l$ such atoms. The count refers to a fixed lattice, so a translated layer can contribute many exceptions. This gives a necessary count without classifying the defects.
+
+\head{Scope.} The true tension $h$ remains bounded above by $h_{\rm near}$. We have not established equality of the two horizontal values or a facet of the unrestricted body. Sections 44--45 give Theorem J. Sections 46--52 prove Theorem K by charging all errors to changes of occupation. Section 52 also gives the unrestricted estimate in every direction. Theorem L on page 55 gives a separate test for arbitrary displacements and partial matchings.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Result & What may vary & What enters the bound\\\midrule
+J & Period, accumulated drift & Every unit bond change\\
+K & Occupancy, steps, holes & Distance to a lattice site\\
+L & Both, with arbitrary matching & Unmatched counts and large jumps\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{chords}{44. Long bonds along straight segments}
+
+\noindent At the vertices of the unit triangular mesh prescribe vectors $v$ on an arbitrary occupied subset. Work modulo a period translating the lattice and the occupation. Count each occupied unit edge once, including its translates across a seam with the usual multiplicity per period. Put
+\[
+ A=\sum |D_e v|^2,\qquad B=\sum(e\cdot D_e v)^2 .
+\]
+Here and in Part IV the scalar $B$ denotes this edge sum, and $b=\sqrt3/2$ is the row spacing. Interpolate affinely on each triangle with three occupied vertices.
+
+Orient each longer vector $p$ downward, or to the right on a horizontal row. Write $r=|p|$, $q=p/r$. For a direction along a unit edge keep the chord if every unit step is occupied. In every other direction keep it if each open triangle traversed for positive length has three occupied vertices. The endpoints must be occupied. For these kept chords,
+\begin{equation}
+ \sum r^{-8}(q\cdot D_pv)^2\le z B/3,\qquad
+ \sum r^{-8}|D_pv|^2\le z A/3,\qquad z=(Z_6-6)/2<0.188 .
+ \label{eq:chords}
+\end{equation}
+The last numerical bound is checked in Section 38.
+
+\head{A triangle receives weight at most one half.}
+For a direction off the three axes, $D_pv/r$ is the segment average of $Fq$ for the triangle gradients $F$. Apply Jensen's inequality to each square. If all lattice starts are used, the fractions of time spent in up and down triangles sum separately to $1/2$ on a single segment, by the half-turn around its midpoint. For each time in an up triangle there is precisely one translated start carrying that point to any specified up triangle. The same applies to down triangles, also modulo the period. Dropping starts can only decrease these nonnegative weights.
+
+\head{Angular sums.}
+On a sixfold orbit the average of $(q\cdot Fq)^2$ over directions equals its average over the three unit axes. Indeed the angular polynomial has only frequencies $0,\pm2,\pm4$. This also works for $|Fq|^2$. Thus each nonaxial orbit contributes at most its sum of $r^{-6}$ over opposite pairs times $B/3$ or $A/3$, since an edge occurs in at most two triangles. For a multiple of a unit edge use the average of its unit differences. Each step injects into edges of that direction, and the three directions have the same weight. This proves \eqref{eq:chords}, with no loss from an exposed edge.
+
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=1.04cm]
+ \foreach \j in {0,1,2} {
+   \pgfmathsetmacro{\off}{.5*mod(\j,2)}
+   \draw[muted!55] (\off,{.866*\j})--({5+\off},{.866*\j});
+   \foreach \i in {0,1,...,5} {\fill[navy] ({\i+\off},{.866*\j}) circle (1.25pt);}
+ }
+ \foreach \i in {0,1,...,5} {
+   \draw[muted!55] (\i,0)--({\i+.5},.866)--(\i,1.732);
+ }
+ \foreach \i in {1,...,5} {
+   \draw[muted!55] (\i,0)--({\i-.5},.866)--(\i,1.732);
+ }
+ \draw[sea,line width=1.6pt] (0,1.732)--(5,0);
+ \foreach \x in {0,1,2,3,4,5} {\fill[navy] (\x,0) circle (1.4pt); \fill[navy] (\x,1.732) circle (1.4pt);}
+ \fill[rust] (2.5,.866) circle (2.35pt);
+ \node[anchor=west,align=left,text width=6.4cm,font=\small] at (6,.866)
+ {The chord meets the middle vertex. Its two halves correspond by a half-turn. An isolated vertex crossing contributes zero integration time.};
+\end{tikzpicture}
+\end{center}
+
+\topic{ten}{45. Ten percent changes of nearest bonds}
+
+\head{The reference profile.}
+Let $a_i=\sum_{j\ge i}g_j^*$. We will use $0<a_i\le a_0<0.006$. Indeed the $\ell^1$ residual of the trial in Section 38 is at most
+\[
+ 6\cdot78\cdot1.17\cdot10^{-6}+20/(3\cdot32^3).
+\]
+Use Cauchy--Schwarz on the first 32 entries and the tail there. The contraction estimate of Section 35 bounds the $\ell^1$ error by this residual divided by 78. Adding the twelve trial entries proves the claim. The finite cutoff gaps lie between zero and $g_i^*$ in excess of $b$, by iterating the order-preserving map of Section 35 from the bulk with the tail pinned.
+
+\head{Proof of Theorem J.}
+Use $c=0.42$ in the trace calculation of Section 40. Since $c(c+2)>1$, the lower factor $1/2$ in the integral inequality there becomes $1-c=0.58$. Thus $A\le 8B/0.58<14B$ for $B>0$, and $A=0$ when $B=0$. All chords in the half-plane are kept. Each final length is at least $(1-0.2/\sqrt3)r$, by a unit path. This implies separation.
+
+Subtract the zero first variation as in Section 39. For a unit bond with reference and final changes $a',a''$, set $w=a''-a'$. For $U(t)=V(\sqrt t)$ use
+\[
+ 8\frac{U(t)-U(s)-U'(s)(t-s)}{(t-s)^2}\ge38
+ \quad(1\le s\le1.006^2,\quad 0.9^2\le t\le1.1^2).
+\]
+Use the continuous extension. The integral remainder decreases in both ends since $U'''<0$ there, and increases with $\alpha$ since $U''$ does. Evaluate at the upper ends and $\alpha=1.06091$. Indeed $U'''(t)=120\alpha t^{-6}-336\alpha^2t^{-9}$. As in Section 41, twice the short-bond remainder is at least
+$[38(1-0.053\cdot3.75)^2-0.78\cdot14]B$ since $|a'+a''|/2\le0.053$.
+
+For a long bond let $q_0$ be its reference direction. The reference length is at least $r$ and $|q_0-q|\le0.006$ by normalizing along the outward shift. The final projection on $q_0$ is at least $(1-0.006^2/2-0.2/\sqrt3)r>0.883r$. The potential is increasing above this threshold. Compare using the projection alone. The linear term is unchanged. The radial curvature is bounded below by $-84\alpha r^{-8}(1-0.117t)^{-8}$ at interpolation time $t$. Integrating with weight $2(1-t)$ gives a loss coefficient at most
+\[
+ 4(1.061)(m^{-6}-1+6(m-1))/(1-m)^2<127,\qquad m=0.883.
+\]
+By \eqref{eq:chords} twice the long-bond loss is at most $127(z/3)(1+0.006\cdot3.75)^2 B$. Subtraction leaves more than $5B$ for $B>0$. The summability and stationarity arguments of Section 39 apply unchanged. \qed
+
+\topic{counts}{46. A tilted period with arbitrary holes}
+
+\noindent Number rows by increasing depth. The site in column $j$, row $i$ is
+\[
+ x_{ji}=(j+\delta_i,-bi),\qquad
+ \delta_i=0\ \text{for even }i,\quad\delta_i=1/2\ \text{for odd }i.
+\]
+Consider a period $T=(P,-bK)$, $P\ge1$ an integer and $K$ an even integer of either sign. Let $\chi_{ji}$ be 0 or 1, invariant under $(j,i)\mapsto(j+P,i+K)$, eventually 1 below and 0 above in the $P$ representative columns. Each occupied site moves by a periodic vector $u_x$, with $|u_x|\le0.01$ and $u_x=0$ sufficiently deep. Write $E_T$ for the sum of site excesses in a period as in Section 28, without dividing by length. All these sums converge since only a finite band differs from a flat cut with this tangent.
+
+\head{Three counts per period.}
+Let $M=\sum_{j,i}|\chi_{j+1,i}-\chi_{ji}|$. On the two descending nearest bonds from each site count a loss if the start is occupied and the end empty. Let $N$ count losses in the same column, $N'$ the remaining ones. Thus $N$ counts gaps within columns. Define the rank $n(x)$ as the number of occupied sites strictly above $x$ in its column. Use
+\[
+ v_x=u_x-(a_{n(x)}-0.003)(0,1),\qquad |v_x|\le W=0.013 .
+\]
+This constant centering has no effect on energy differences. Our main strip estimate is
+\begin{equation}
+ E_T\ \ge\ P H_\infty+0.15 M+0.65(N+N')+8 B,\qquad M\ge |K|.
+ \label{eq:terrace}
+\end{equation}
+Here $B$ uses $v$ as in Section 44. If $K=0$, equality in the leading bound forces identical occupation along each row and no gap in a column. This fixes the set up to the height of the top row. A nonzero loss count or a horizontal change has a cost independent of terrace width.
+
+\head{Frozen energy.} For $p=(h,-bk)$ pointing down with $k>0$ the signed count $\sum_x(\chi_{x+p}-\chi_x)$ is $Pk-hK$. Indeed a finite change per period cancels by reindexing. For a half-plane the count is the signed number in the strip crossed by $p$, equal to the signed parallelogram area divided by $b$ (tile a fundamental strip, or use the lattice index of $T,p$). For $p=(1,0)$ this gives $-K$, proving the claim on $M$. Each opposite pair contributes $-V(|p|)/2$ times the absolute-difference count in the frozen energy. That count equals the signed count plus twice the downward losses. Sum the signed terms over $k>0$, cancelling $h$ with $-h$, and retain the horizontal nearest term and the nearest losses. Thus
+\[
+ E_T^{\rm frozen}\ge PH_0+0.498M+0.996(N+N').
+\]
+All longer horizontal terms are nonnegative.
+
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.78cm]
+ \foreach \j/\top in {0/0,1/0,2/0,3/1,4/1,5/1,6/1,7/2,8/2,9/2} {
+   \foreach \i in {0,...,4} {
+     \pgfmathsetmacro{\xx}{\j+.5*mod(\i,2)}
+     \pgfmathsetmacro{\yy}{-.866*\i}
+     \pgfmathtruncatemacro{\vac}{(\i<\top)||((\i==2)&&(\j==4))}
+     \pgfmathtruncatemacro{\rank}{\i-\top-((\j==4)&&(\i>2))}
+     \ifnum\vac=1
+       \draw[muted!45] (\xx,\yy) circle (3pt);
+     \else
+       \ifnum\rank=0\def\col{sea}\else\def\col{navy}\fi
+       \node[circle,fill=\col,text=white,minimum size=11pt,inner sep=0pt,font=\scriptsize] at (\xx,\yy) {\rank};
+     \fi
+   }
+ }
+ \draw[rust,line width=1.1pt] (4,-1.732) circle (4pt);
+ \node[anchor=west,align=left,text width=5.8cm,font=\small] at (10.25,-1.7)
+ {Numbers give occupied ranks. Each green site uses $a_0$, even on a lower terrace. The red vacancy is skipped when assigning ranks further down its column.};
+\end{tikzpicture}
+\end{center}
+
+\topic{profiles}{47. Comparing columns by their occupied ranks}
+
+\noindent At each occupied site put the reference displacement $a_{n(x)}(0,1)$. In a column without gaps this is exactly the optimal half-plane profile measured from its own top. Denote the energy change from the frozen configuration to this reference by $C$, and its first variation on $v$ by $L$. We prove
+\begin{equation}
+ C+L\ge P(H_\infty-H_0)-0.214 M-0.217 N .
+ \label{eq:profile}
+\end{equation}
+The comparison reference is the flat stack of Section 35 repeated $P$ times. Its first variation vanishes separately at every rank. Sums of reference changes converge by summability of $a_i$. For the linear term one may use the actual variation $u_x-a_{n(x)}(0,1)$, summable per period. To center it by a constant in a site-force sum requires zero resultant. We justify this below.
+
+\head{Comparison at a fixed offset.}
+Write $a=0.006$. For each $p=(h,-bk)$ as in Section 44 choose bounds $G_p,J_p$ on the gradient norm and Hessian norm for reference interactions, including interpolation from zero shifts. For unit bonds use $(0.78,100)$, with the gradient bound used only for lengths at least one. Section 48 treats compression. For longer bonds use $(14r^{-7},94r^{-8})$, since all lengths exceed $0.996r$.
+
+First use the column of the start instead of that of the endpoint at row $i+k$. Only $kN$ occupied starts at most have a gap in the next $k$ rows. Otherwise the endpoint exists and has rank $n+k$. In reverse, outside the first $k$ occupied positions after each internal gap, the incoming partner has rank $n-k$ if $n\ge k$, and is absent otherwise. This leaves at most $kN$ exceptions in reverse too.
+
+Next restore the horizontal offset. For two columns differing at $d$ levels, the sum of absolute differences between the profiles, extended by a common value in $[0,a]$ at vacancies, is at most $2ad$. Insert or delete one site at a time. Its own value is at most $a$, and subsequent values telescope by monotonicity. The occupation indicators themselves differ in $\ell^1$ by $d$. Summing along columns, the horizontal costs for the indicator and the profile are therefore bounded by $|h|M$ and $2a|h|M$, respectively, after grouping $h$ and $-h$ at fixed $k$. Indeed the integer horizontal steps for half-integer $h$ have lengths $|h|\pm1/2$ in the two directions on each level. For an integer offset the assertion follows directly by translation. These bounds apply at both ends separately.
+
+\head{What is compared.} At a start of rank $n$ the ideal outgoing bond is $p+(a_n-a_{n+k})(0,-1)$. In the incoming comparison at rank $n$ use the reverse of the ideal bond starting at $n-k$ if $n\ge k$, and zero interaction otherwise. Summing changes relative to $V(r)$ over ideal outgoing bonds gives exactly $P(H_\infty-H_0)$ by \eqref{eq:rows}, since each column supplies each rank once. The comparison through an intermediate column changes the profile value and occupation while keeping the geometric offset $p$ fixed. This is why a vertical column with alternating horizontal coordinates causes no extra shift.
+
+\topic{charges}{48. Force balance at a change of occupancy}
+
+\noindent We record two points that affect the error calculation. First, the total of all site gradients in a period is zero. Sum full site gradients above a cut parallel to $T$ receding into the solid. Internal interactions cancel. In the limit the transmitted vector is, up to sign,
+\[
+ \frac{1}{2b}\sum_{p\ne0} (p\cdot n)|T|\,V'(|p|)\frac{p}{|p|}=0 ,
+\]
+where $n$ is the inward normal to the cut. The signed strip count gives the formula. The tensor is isotropic by symmetry and its trace vanishes by bulk stationarity. The crossing counts are $O_T(1+|p|)$ and the gradient tails are summable with this weight. Absolute summability of site gradients follows by the frozen tail bound and summability of the reference displacements. This permits the constant centering of Section 46. The subtraction is made in the site sum after cancellation of internal pairs, so it costs no boundary term.
+
+\head{Force estimates.} In the energy change count each bond at its start. A missing partner costs at most $aG_p$ against the ideal change. On common partners a one-sided gradient bound multiplies the difference of profiles. For the force comparison use both ends, charging $G_p$ for a missing interaction and $J_p$ times the profile error on common partners. Multiply by $W$ since the ideal site forces sum to zero at each atom. Section 47 therefore bounds the loss for this offset, in the grouped sense, by
+\[
+ aG_p(3|h|M+2kN)+W\big[G_p(2|h|M+3kN)
+                  +aJ_p(4|h|M+2kN)\big].
+\]
+For the downward and upward exceptions within a column we have allowed $kN$ profile discrepancies of size $a$ in each comparison, and at most $3kN$ missing interactions in total.
+
+\head{Compression at a step.}
+In the same-column comparison reference lengths are at least one. For the sideways comparison extend a vacant partner's profile by zero for outgoing bonds and by $a$ for incoming bonds. Its hypothetical length is then at least one. When a partner appears or disappears, charge its indicator at the hypothetical vacant value, and the gradient difference at the Hessian bound times the profile change. For the energy use the same splitting with zero at outgoing vacancies. A comparison from length at least one to length below one can only \emph{raise} the unit potential, since $1.006^6<\alpha$. All unit reference lengths lie in $[0.994,1.006]$ where the Hessian bound 100 holds. Thus no gradient bound of $0.78$ at a compressed length is required.
+
+\head{Summing.} The sixfold averages of $|h|/r$ and $k/r$ are at most $2/3$ and $4/(3\sqrt3)$ for the oriented vectors. This follows by summing absolute projections on three axes. Thus the sums of $G_p$ weighted by $|h|,k$ are below $3.33,3.60$ and those of $J_p$ below $214,209$, respectively. Here the unit contributions use $\sum|h|=\sum k=2$. Substitution gives \eqref{eq:profile}.
+
+\topic{graph}{49. Controlling rotations on a perforated surface}
+
+\noindent We claim the following form of the half-plane estimate for occupied edges,
+\begin{equation}
+ A\le26B+W^2(1518M+408N+60N').
+ \label{eq:rough}
+\end{equation}
+Extending by zero to the entire plane would charge the full length of every flat terrace. We use two different extensions on opposite sides of one graph.
+
+\head{Choosing the graph.}
+Set $H_j=\sum_i(\ind_{\{i\ge0\}}-\chi_{ji})$. Then $H_{j+P}=H_j+K$ and $\sum_{j\bmod P}|H_{j+1}-H_j|\le M$. Mark a column bad if it has an internal gap or if on some finite interval of steps going left or right from it, the average absolute change of $H$ exceeds $1/10$. At most $20M+N$ columns per period are bad. To see the one-sided estimate, if $P\le10M$ it is automatic. Otherwise a witnessing interval can be shortened to at most $P$ steps by discarding whole periods. On a long run of periods take the first marked start in that direction and skip its witnessing interval, then repeat. The skipped lengths total at most ten times the variation on the run with one extra period. Divide by the number of periods. Moreover each run of bad columns, unless all are bad, contains a gap or a height jump. From a witnessing start all columns up to the first jump remain marked, including both endpoints of the jump. Thus at most $2(M+N)$ adjacent pairs change status, and at most $21M+2N$ pairs touch a bad column.
+
+A good column is filled exactly from $H_j$ down. Join successive good top sites by straight lines to obtain a graph of depth $g(x)$ with period drift $bK$. If two good indices differ by $d$, their heights differ by at most $0.1d$ rows and the horizontal separation is at least $0.95d$ (the parity correction vanishes for equal heights). Thus $|g'|\le0.092$.
+
+\head{Integral estimate.}
+On either side of this graph, per period, write $F$ for a vector field's gradient and $Q(F)=2|\operatorname{sym}F|^2+(\operatorname{tr}F)^2$. Flatten the graph by a vertical shear. Its matrix $S$ has least singular value at least $1-0.092/2$ and determinant one. Section 45 and the triangle inequality for the square root of the integrated form give
+\[
+ \|\sqrt{Q(F)}\|_2\ge
+ [0.76(1-0.092/2)-\sqrt3\cdot0.092]\|F\|_2.
+\]
+Indeed the flat gradient is $FS$ and $Q(F(S-I))\le3(0.092)^2|F|^2$ by rank one. The fields below tend to a constant with summable deviations at infinity. Subtract that constant on each side. Reflection gives the same estimate above. By the triangle identities of Section 40 the integrated ratio of the edge sums $A$ to $B$ is at most 13.
+
+\topic{edges}{50. Counting the triangles cut by the graph}
+
+\noindent Use unit triangles, weighting a portion by its fraction of area. Below the graph interpolate $v$ with zeros at unoccupied sites. Above it use the same nodal data except for setting the top value in each good column to zero. No matching of the two traces is needed. Every triangle uses exactly two adjacent columns.
+
+\head{The count.}
+The total number of triangles of mixed occupancy is $M+2P+2N+2N'$. Each such triangle has two edges between different occupations and each such edge occurs twice. The two downward directions together have signed count $2P$. Adjacent good columns have identical top level. Their two mixed triangles are entirely above the graph with all upper values zero. All their full triangles are below. These statements use the horizontal edge between the two tops. On its possible half-step overhang at either end the sloping side of a triangle descends with slope $2b$ or lies at least one row below, whereas the graph slope is at most $0.092$.
+
+There remain at most $J=43M+6N+2N'$ mixed triangles. At most $D=6(M+N)$ full triangles can be affected by changing a good top value on the upper side. Indeed they must belong to a pair changing status, and at most three full triangles of that pair meet its good top. A vertex is incident to two or four triangles of the pair. In the latter case one contains the empty site immediately above it in its own column. If every column is bad, use the zero extension on the entire plane, with the flat whole-plane inequality (or split along any horizontal line). In this case $P\le20M+N$ and the same count $J$ covers every mixed triangle.
+
+\head{Edge accounting.}
+The integrated longitudinal sum is at most $2B+2W^2(J+D)$. Unmodified occupied edges are counted at most twice. An additional edge to a zero value costs at most $W^2$, with at most two such edges on any contributing triangle. The integrated full sum is at least $A-4W^2J-12W^2D$. Indeed an occupied edge in no full triangle must border a remaining mixed triangle, and losing a complete triangle costs at most $12W^2$. The factor 13 in Section 49 therefore gives $A\le26B+W^2(30J+38D)$, proving \eqref{eq:rough}.
+
+\head{Counting portions.}
+To be explicit, if a portion of a triangle has relative area $\theta$, its contributions are $\theta\sum|Fe|^2$ and $\theta\sum(e\cdot Fe)^2$ over its three sides. The two weights of a triangle cut by the graph sum to one. After summing all portions on either side the identities in Section 40 give their ratio after integration as $4\int|F|^2/\int Q(F)$, interpreted as an inequality if both vanish. The fields on opposite sides may assign different values to the same vertex.
+
+\head{Why the top values matter.}
+On an arbitrarily long flat interval these definitions insert no artificial strain above the top row. This removes any charge proportional to the terrace width. The estimate still applies when poor columns contain many disconnected pieces, since each extra occupied interval contributes an exit to $N$. No finite upper bound on the variation of an individual height jump has been used.
+
+\topic{remainder}{51. The quadratic remainder and its margin}
+
+\noindent Write $R_s,R_l$ for the remainders beyond the first variation from the rank profile to the actual positions, for unit and longer bonds respectively. Use the edge sums of $v$. We first show
+\[
+ 2R_s\ge45.9 B-0.832 A-0.001M .
+\]
+Indeed $4U''\ge54$ on $[0.98^2,1.02^2]$. In the calculation of Section 41 the added vector in the longitudinal square has norm at most $(0.006+0.02)/2=W$. Bound $(x+y)^2$ below by $0.85x^2-(17/3)y^2$.
+
+For the coefficient $2U'$ of $|D_ev|^2$ the bound $-0.78$ applies unless the reference bond is compressed. This can happen only on a diagonal. For a downward bond replace the target by the profile in the start column at the same target row, using zero at a vacancy. The resulting length is at least one. The original and replacement lengths differ by at most the profile change. The sum of these changes over both diagonals is at most $2a M$ by Section 47. On $[0.994,1.006]$ the derivative of $V'(r)/r$ has magnitude below 110. Hence the extra loss is at most $110\cdot2a M\cdot4W^2<0.001 M$.
+
+\head{Long bonds.}
+During interpolation a long bond has length at least $0.988r$ and its direction differs from $q$ by at most $0.012$. Its radial Hessian is at least $-100r^{-8}$ and its transverse Hessian is positive. On the kept chords use $(x+y)^2\le1.2x^2+6y^2$ and \eqref{eq:chords}. Their contribution to $2R_l$ is at least $-7.52B-0.006A$.
+
+For each offset the number of rejected chords is at most $6rM+8r^2N$. Indeed take all columns within $\lceil r\rceil+2$ of the starting column and all rows from the start to the end. This contains every needed vertex, since a crossed triangle lies between the endpoint rows and every vertex is within one of the segment. A missing site requires a horizontal change in the starting row or a downward column loss in this box. Counting translated boxes gives $(2r+6)M+(2r+7)kN$, sufficient since $r\ge\sqrt3$. On these chords $|D_pv|\le2W$, so the extra loss in $2R_l$ is at most $400 W^2 z(6M/\sqrt3+8N)$.
+
+\head{Combination.}
+Use \eqref{eq:rough} on the negative term $-0.84 A$. This leaves more than $16B$ in the doubled comparison for $B>0$. Adding the frozen estimate and \eqref{eq:profile}, the coefficient of $M$ is at least
+\[
+ 0.498-0.214-\tfrac12[0.001+W^2(0.84\cdot1518+400 z\cdot 6/\sqrt3)]>0.15.
+\]
+The other coefficients exceed $0.65$. This proves \eqref{eq:terrace}. \qed
+
+\topic{celltransfer}{52. From tilted periods to all directions}
+
+\noindent Fix a unit normal $\nu$ with $\nu_y\ge0$. For a large square cell of side $l$ as in Theorem K take $T=(P,-bK)$ by rounding $(l+10)(\nu_y,-\nu_x)$ to positive integer first coordinate and even row number. The error is at most two. In particular
+\[
+ P=l\nu_y+O(1),\qquad bK=l\nu_x+O(1).
+\]
+Place the cell in the centred half-open strip between the lines $x\cdot T=\pm |T|^2/2$. Its projection fits with room to spare. In that strip take the original cut by $\nu$ and the cell changes, then repeat by $T$. The resulting period satisfies Section 46 even when $\nu_y=0$. The reference sites of moved atoms lie in the same interior because of the prescribed collar and uniqueness of the assignment.
+
+\head{Joining adjacent strips.}
+Before any moves or occupation changes the periodic cost and the frozen square cost both equal $l\varphi(\nu)+O(1)$. For the periodic count use the strip from Section 6 with tangential coordinate along $(\nu_y,-\nu_x)$. For an offset $p$ of length $r$ the two end lines change the count only within end boxes of tangential and normal size $O(1+r)$. Indeed the seam changes the normal cut level by at most two per crossing and any such bond meets at most $1+r/|T|$ seams. Away from the ends the same cut applies. The count error $O((1+r)^2)$ is summable with $|V(r)|$. For the changes in the square, all altered sites are at distance at least $\sqrt l-O(1)$ from the ends and the exterior. The tail per changed site is $O(l^{-2})$ by separation. There are $O(l^2)$ changes, so the interaction with copies and the difference in exterior weights cost $O(1)$ in total. Consequently $E_T=Q_l+O(1)$ uniformly in the cell data.
+
+Apply \eqref{eq:terrace} and reflect for the opposite sign. For the horizontal upper bound use the finite truncations of Section 35 with outward displacement at most $0.006$. Repeat them along a long cell, keeping the collar frozen with an empty join in the finite band as in Section 28. Take the cell limit first, then the truncation limit. This proves \eqref{eq:facet}. Both points $(\pm0.15/b,H_\infty)$ satisfy every defining half-plane, while the upward support plane is exactly at $H_\infty$. This proves the face claim. \qed
+
+\head{Unrestricted test.}
+Remove the $n_l$ exceptional atoms. At separation $s_0$ the annulus $js_0\le r<(j+1)s_0$ contains at most $16j+8$ neighbours by disjoint half-radius discs. A deletion increases $Q_l$ by at most $24+24(2.122)s_0^{-6}\sum_{j\ge2}j^{-5}<32$, since the removed bulk subtraction helps. Thus $Q_l+32n_l\ge l(H_\infty|\nu_y|+0.15|\nu_x|/b)-O(1)$.
+
+\topic{unmatched}{53. A second test for unrestricted reconstructions}
+
+\noindent A small change of each bond can add up to a large displacement. Conversely an arbitrary set of vacancies can be costly to describe by moving the atoms of a full lattice. For a test complementary to Section 52 we allow exceptions to the hypotheses of Theorem J. No upper bound on any displacement or bond change will be imposed.
+
+\head{Theorem L.}
+Let $X$ be \emph{any} horizontal strip from Section 28 of integer period $P$, with separation at least $0.855$. Use any full triangular half-lattice with the same deep lattice, ending at a horizontal row of one's choice. Match a subset of its labels one-to-one with a subset of the actual atoms, periodically, by the identity sufficiently deep. In one period let $m$ count unmatched labels and $n$ unmatched atoms. At matched labels use the actual displacement $u$ and at the other labels assign arbitrary periodic values. Put $v=u-u^\infty$ and count all unit edges of the reference half-lattice in $B$ and in
+\[
+ D=\sum_{e:\ |D_eu|>0.1}|D_eu|^2 .
+\]
+Then for every such assignment
+\begin{equation}
+ \boxed{\quad P\surf(X)\ \ge\ P H_\infty+\tfrac52 B-4m-32n-1250000D .\quad}
+ \label{eq:exceptions}
+\end{equation}
+The coefficient of $D$ is deliberately crude. The assertion is useful at vanishing density. A sequence with $m+n+D=o(P)$ for some assignments cannot improve the tension. This applies even if every surface atom lies far from its reference site. Merely counting the edges exceeding $0.1$ would not control $D$ for unbounded jumps.
+
+\head{Proof strategy.}
+Delete the $n$ extra atoms at cost at most $32n$, using Section 52. Compare the remaining configuration to $u^\infty$ on the full label set, giving a pair value zero whenever an endpoint is missing. The reduced number of bulk subtractions costs $|e_*|m<4m$. All changes from the perfect lattice are summable per period, including the chosen dummy values. Thus one can sum bond differences and subtract the vanishing first variation at $u^\infty$ on the full label set.
+
+The issue is that a long chord can fold back to a distance of order one. A bound on the number of such chords alone would be poor. Instead we locate one endpoint of every severe contraction in a single set whose size is controlled by $D$. Separation then bounds all its attractive interactions at once.
+
+\topic{folds}{54. Locating endpoints of severely shortened chords}
+
+\noindent Write $d_e=|D_eu|\ind_{\{|D_eu|>0.1\}}$ and $L_1=\sum d_e\le10D$. Assign each $d_e$ once to one of its endpoints in a translation-invariant manner. In the integer coordinates for the basis $(1,0),(1/2,-b)$ this gives a nonnegative mass on $\Z^2$, zero above the half-plane and periodic in the first coordinate. Mark a vertex if for some integer $s\ge1$ the closed coordinate square of radius $s$ about it has mass greater than $\eta s^2$, $\eta=0.008$.
+
+\head{Counting the marks.}
+There are at most $25L_1/\eta$ marked vertices per period. For a finite list of centres choose one witnessing square per centre. Take disjoint squares greedily in decreasing radius. Each skipped centre lies within twice the radius of a chosen square, which accounts for at most $(4s+1)^2\le25s^2$ centres. Apply this to a long run of periods and divide by their number. For a fixed configuration witnessing radii are bounded, since mass grows at most linearly in the radius, and marked heights consequently form a bounded set.
+
+\head{Two unmarked endpoints.}
+Suppose $y-x=p$, $r=|p|\ge\sqrt3$. Use a shortest unit path of $N\le1.155r$ steps in the half-plane. At each endpoint compare $u$ to its mean on the forward square of offsets $\{0,\ldots,t-1\}^2$ with $t$ the largest power of two at most $r$. All forward offsets stay in the half-plane.
+
+For a doubling of side $s$ to $2s$, translate the first square by a uniformly selected offset in $\{0,s\}^2$. Use horizontal then descending steps. The expected path length is $s$. Conditional on the selected offset, each fixed step injects the starting sites into edges whose assigned endpoints are in the radius $2s$ square. Thus the mean increment is at most $(0.1+4\eta)s$ in norm. Summing over doublings costs at most $(0.1+4\eta)(t-1)$ per endpoint.
+
+Between the two means translate the original path by the same forward offset. For each fixed step the assigned mass averaged over offsets is at most $\eta(N+t)^2/t^2<11\eta$, since $r<2t$. Hence
+\[
+ |u(y)-u(x)|\le [2(0.1+4\eta)+1.155(0.1+11\eta)]r<0.5r .
+\]
+It follows that any chord shortened below $0.5r$ has a marked endpoint. This statement does not require an injective deformation of the mesh.
+
+\topic{losses}{55. Summing the exceptional interactions}
+
+\head{Unit bonds.}
+In twice the Taylor remainder use the estimate of Section 45 on edges with $|D_eu|\le0.1$. Even if a label is absent this is valid since $V\le0$ on $[0.9,1.1]$. On all other edges retain the expression $38(e\cdot D_ev)^2-0.78|D_ev|^2$ at a cost of at most $300d_e^2$. Indeed $|D_ev|\le1.06d_e$, the final value is at least $-1$, the initial value is negative, and the subtracted linear term has magnitude at most $2(0.78)|D_ev|$. The reverse triangle inequality in Section 45 now applies to all edges with the correction to $e$ set to zero on the exceptional ones. This costs at most $300D$ in total.
+
+\head{Long bonds.}
+Keep the projected bound of Section 45 whenever the final projection is at least $0.883r$. This includes a missing label since the projected potential there is negative. When the projection test fails, the linearized potential is negative, as the reference radial derivative is positive and the projection has decreased. So we may retain the same lower bound by paying at most twice the negative part of the actual potential, zero for an absent pair.
+
+For actual lengths at least $0.5r$ this payment is at most $272r^{-6}$. A failed projection gives
+\[
+ |D_pu|\ge (1-0.006^2/2-0.883)r,\qquad
+ \sum_{\text{path}}d_e\ge0.0014r ,
+\]
+using a translated shortest path with $N\le1.155r$. Sum over starts for this offset. Each step injects into the unit edges per period. The total payment for these failures is at most $272\cdot1.155\,z L_1/0.0014<43000L_1$.
+
+For shorter actual lengths Section 54 and the annulus bound in Section 52 give a payment of at most $64\cdot25 L_1/0.008$. Here only matched atoms are counted. Together the losses in twice the remainder satisfy
+\[
+ 300D+(43000+64\cdot25/0.008)L_1<2500000D
+\]
+for $D>0$, and vanish for $D=0$. Subtract them from the estimate $5B$ in Section 45. This proves \eqref{eq:exceptions}. \qed
+
+\head{What remains.}
+Let $n_{\rm far}$ count atoms farther than $0.01$ from the given lattice per period. Delete these atoms and apply \eqref{eq:terrace} to the rest. For any horizontal strip with $\surf(X)\le H_\infty-\delta$ and $\delta>0$, both tests therefore require
+\[
+ \delta P\le\min\{32 n_{\rm far},\,4m+32n+1250000 D\}.
+\]
+If the unrestricted tension is strictly lower, Section 28 gives such strips. The second test measures weighted changes and allows a few very large jumps. Neither test rules out a strict improvement in general.
+
+\head{Checks.} The checks in \texttt{terraces.py} and \texttt{SurfaceBounds.lean} cover constants and selected implications. The geometry, the comparisons of infinite sums and the passage to cell limits remain paper proofs.
+
 \end{document}

@@ -4,9 +4,11 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
-**25 December 2026 · Independent preprint by Jiangjie Qiu, version 3** · [Refined triangular grids and surface relaxation](research/2026-12-25/Triangular-Grids.pdf) · [Proof guide and checks](research/2026-12-25/README.md) · [Zenodo v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](research/2026-12-25/Surface.zh-CN.md)
+**25 December 2026 · Independent preprint by Jiangjie Qiu, version 4** · [Refined triangular grids and surface relaxation](research/2026-12-25/Triangular-Grids.pdf) · [Proof guide and checks](research/2026-12-25/README.md) · [Zenodo v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](research/2026-12-25/Surface.zh-CN.md)
 
-[Part III](research/2026-12-25/Triangular-Grids.pdf#page=28) raises the unrestricted inradius bound to $m>0.521433$ and proves a strict cost for every finite relaxation depth. The horizontal period-one tension lies between 1.2888727119 and 1.2888727121. This optimum persists over all integer periods on a full half-lattice with unit bond vector changes at most 0.01. The unrestricted horizontal tension may be lower.
+[Part III](research/2026-12-25/Triangular-Grids.pdf#page=28) raises the unrestricted inradius bound to $m>0.521433$ and proves a strict cost for every finite relaxation depth. The horizontal period-one tension lies between 1.2888727119 and 1.2888727121.
+
+[Part IV](research/2026-12-25/Triangular-Grids.pdf#page=45) proves that the same optimum holds for any integer period on a full half-lattice with unit bond vector changes at most 0.10. Separately, when every atom lies within 0.01 of a lattice site, arbitrary vacancies and steps are allowed. That restricted Wulff body has six facets of length greater than 0.346. The paper also gives necessary conditions for a lower unrestricted tension. Whether the true body has facets remains open.
 
 At triangular grid spacings $1/\sqrt3$ and $1/2$ in optimal lattice units, every minimizing finite cluster occupies just one translate of the unit lattice. Mixing translates costs at least $c\sqrt{m}$ when $m$ particles lie outside the largest class. For variable spacing at least $0.48$ the frozen surface expansion has a bounded remainder. The supplement also computes the leading finite-size expansion of the effective spacing. Independent review is pending. The four-author paper and its Lean checks retain their original scope.
 

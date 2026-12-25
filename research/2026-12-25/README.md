@@ -1,8 +1,22 @@
 # Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 25 December 2026 · Independent preprint, version 3** · [Zenodo](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
+**Jiangjie Qiu · 25 December 2026 · Independent preprint, version 4** · [Zenodo](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 44 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 57 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Version 4. Steps, missing sites and large bond changes
+
+[Part IV begins on page 45](Triangular-Grids.pdf#page=45). The optimal triangular spacing is one. The unrestricted horizontal tension still satisfies $h(0,1)\le H_\infty$. The new results identify two distinct settings with equality and give two necessary conditions for a strict improvement.
+
+| Result | Hypotheses | Conclusion |
+|---|---|---|
+| J, pp. 45–47 | Full half-lattice, any integer period, each unit bond vector changes by at most 0.10 | The optimal tension is $H_\infty$ and the finite-cutoff minima are unchanged. The allowed local change is ten times the earlier bound. Accumulated displacements may be large. |
+| K, pp. 48–54 | Each atom lies within 0.01 of a site. Arbitrary occupations, holes and steps are allowed. | The horizontal tension equals $H_\infty$. The Wulff body of this restricted cell has six symmetry-related facets of length greater than 0.346 before area normalization. |
+| L, pp. 55–57 | Any separated horizontal periodic strip, with any partial periodic matching to a perfect half-lattice, fixed at depth | A fixed improvement requires unmatched counts or the sum of squares of bond changes exceeding 0.10 to be of at least linear order in the period. The constants are coarse. |
+
+The two proximity conditions control different quantities. Theorem J controls differences of displacements. Theorem K controls absolute positions and permits missing sites. Its proof numbers atoms separately in each column and charges the errors to changes of occupation. Each horizontal edge whose endpoints have different occupation costs at least 0.15 in the strip estimate. Tilt forces such edges, producing a segment of the supporting line. The segment is proved only for the restricted body.
+
+Deleting atoms outside the 0.01 neighbourhood in a general horizontal cell costs at most 32 each. Hence improving $H_\infty$ by a fixed amount per length requires a positive number of these atoms per length in the limit. Theorem L gives an independent test that also allows large cumulative drift. Whether more general surface reconstructions reduce $h(0,1)$ or remove the facet is open.
 
 ## Version 3. Surface relaxation at arbitrary depth
 
@@ -16,22 +30,25 @@
 | Horizontal surface of period one and minimum separation 0.855 | The optimal tension is between 1.2888727119 and 1.2888727121. Allowing horizontal shifts still gives alternating rows. Freezing all but the first $L$ gaps costs asymptotically $0.00128728036\,L^{-7}$ with the coefficient rounded. | 34–38 |
 | Every horizontal integer period, with full half-lattice indexing and changes of each unit bond vector bounded by 0.01 | The same energies are optimal at each cutoff and in the limit. A quadratic penalty is uniform in the period. | 39–41 |
 
-The value at period one is an **upper bound** on the unrestricted horizontal tension. Surface reconstruction beyond the stated class, the full directional tension and the existence of facets remain open. Theorem F and the periodic response analysis use inputs from [the joint paper](https://doi.org/10.5281/zenodo.25434874). The new arguments await independent review.
+The value at period one is an **upper bound** on the unrestricted horizontal tension. The full directional tension and existence of facets in the unrestricted problem remain open. Theorem F and the periodic response analysis use inputs from [the joint paper](https://doi.org/10.5281/zenodo.25434874). The new arguments await independent review.
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The two programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The three programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
 python -B layers.py
+python -B terraces.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
 [The interval code](surface.py) checks the sign of the kernel upper bound, the geometric constants, the nearest-row derivatives, the phase bound on 1,610 intervals and the comparison constants for arbitrary integer periods. [The energy calculation](layers.py) uses the same interval operations, evaluates the lattice sums and covers the infinite energy by a trial with a residual bound for all gaps. Its trial values are inputs to the proof. No floating-point optimizer is needed.
 
-[SurfaceBounds.lean](SurfaceBounds.lean) checks scalar implications from the exterior tests, the half-plane trace algebra, the path coefficient, the energy comparison and the row residual. With Lean and mathlib v4.24.0 prepared in the repository, run
+[The new checks](terraces.py) verify the rational constants of Part IV and test the bookkeeping on 65,536 ordered pairs of columns and 1,752 strips with zero or signed drift. These examples do not replace the proofs.
+
+[SurfaceBounds.lean](SurfaceBounds.lean) checks the new scalar implications for the strip estimate, the guaranteed facet, the marked endpoints and the exceptional bonds. It also checks scalar implications from the exterior tests, the half-plane trace algebra, the path coefficient, the energy comparison and the row residual. With Lean and mathlib v4.24.0 prepared in the repository, run
 
 ~~~sh
 cd ../../lean
@@ -84,7 +101,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file added in version 3 concerns Part III.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar steps in Parts III and IV.
 
 ## Results retained from version 1
 

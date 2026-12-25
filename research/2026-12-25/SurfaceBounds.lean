@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Part III. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III and IV. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -58,7 +58,54 @@ theorem supercell_gap {E B short long : ℝ} (hb : 0 ≤ B)
 theorem row_error {R V D : ℝ} (h : (70:ℝ)*V^2/2 - R*V ≤ -D) :
     D ≤ R^2/140 := by nlinarith [sq_nonneg (70*V-R)]
 
+/-- Geometric part of the comparison, using the two trace inputs. -/
+theorem terrace_edges {A B M N R J T : ℝ}
+    (j : J ≤ 43*M+6*N+2*R) (t : T ≤ 6*(M+N))
+    (cover : A - 4*0.013^2*J-12*0.013^2*T ≤
+        13*(2*B+2*0.013^2*(J+T))) :
+    A ≤ 26*B + 0.013^2*(1518*M+408*N+60*R) := by
+  linarith
+
+/-- Assembly of the near-site strip estimate. All remainders are doubled
+    in the Taylor bounds, but the reference and frozen changes are not. -/
+theorem tilted_period {E H C F S L A B M N R : ℝ}
+    (m : 0 ≤ M) (n : 0 ≤ N) (r : 0 ≤ R) (b : 0 ≤ B)
+    (decomp : E-H = C+F+S+L)
+    (frozen : 0.498*M+0.996*(N+R) ≤ F)
+    (profile : -(0.214*M+0.217*N) ≤ C)
+    (korn : A ≤ 26*B + 0.013^2*(1518*M+408*N+60*R))
+    (short : 45.9*B - 0.832*A - 0.001*M ≤ 2*S)
+    (long : -(7.52*B+0.006*A+400*0.013^2*0.188*(3.47*M+8*N)) ≤ 2*L) :
+    H + 0.15*M + 0.65*(N+R)+8*B ≤ E := by
+  linarith
+
+theorem endpoint_displacement {d t r : ℝ} (hr : 0 < r) (ht : t ≤ r)
+    (h : d ≤ 2*(0.1+4*0.008)*(t-1)+1.155*r*(0.1+11*0.008)) :
+    d < 0.5*r := by linarith
+
+theorem rare_bonds {E H B m n L D : ℝ}
+    (hl : L ≤ 10*D) (hd : 0 ≤ D)
+    (h : 5*B - 300*D - (43000+64*25/0.008)*L ≤ 2*(E-H+4*m+32*n)) :
+    H + 5/2*B - 4*m - 32*n - 1250000*D ≤ E := by linarith
+
+/-- The two extreme points of the guaranteed horizontal segment obey
+    every support inequality. -/
+theorem segment {x y H t s h : ℝ} (hh : 0 ≤ H)
+    (hs : |s| ≤ t) (hν : H*|y| + t*|x| ≤ h) :
+    s*x+H*y ≤ h := by
+  have hx := mul_le_mul_of_nonneg_right hs (abs_nonneg x)
+  have hy := mul_le_mul_of_nonneg_left (le_abs_self y) hh
+  have hxy := le_abs_self (s*x)
+  rw [abs_mul] at hxy
+  linarith
+
 end SurfaceBounds
+
+#print axioms SurfaceBounds.terrace_edges
+#print axioms SurfaceBounds.tilted_period
+#print axioms SurfaceBounds.endpoint_displacement
+#print axioms SurfaceBounds.rare_bonds
+#print axioms SurfaceBounds.segment
 
 #print axioms SurfaceBounds.projected_gap
 #print axioms SurfaceBounds.kernel_gain
