@@ -11,7 +11,7 @@ pdftitle={Refined triangular grids and surface relaxation for planar Lennard-Jon
 pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 December 2026},pdflang={en}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}\itshape Triangular grids and surface relaxation}
-\fancyhead[R]{\small\color{muted}Independent preprint for review}
+\fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace v2}
 \fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 25 December 2026}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -33,6 +33,7 @@ pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 De
 \newcommand{\A}{\mathcal A}
 \newcommand{\e}{\varepsilon}
 \newcommand{\set}[1]{\{#1\}}
+\newcommand{\bbone}{\mathbf 1}
 \newcommand{\qed}{\hfill$\square$}
 \newcommand{\tagg}[1]{\label{eq:#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/10.5281/zenodo.#1}{10.5281/zenodo.#1}}
@@ -47,11 +48,11 @@ pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 De
 \pdfbookmark[0]{Refined triangular grids and surface relaxation}{title}
 \noindent{\color{navy}\LARGE\bfseries Refined triangular grids and surface relaxation for planar Lennard--Jones crystals\par}
 \vspace{5pt}
-\noindent{\large Jiangjie Qiu}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
+\noindent{\large Jiangjie Qiu}\hfill{\small\doi{25632048}}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
 \vspace{6pt}
-\noindent A triangular grid of spacing $1/\sqrt3$ contains three translates of a unit triangular lattice. Could a cluster lower the cost of its boundary by switching between these translates? We show that the entire leading surface cost survives, even if the spacing can vary with the number of particles. We also give a competing surface motion in the unconstrained plane and quantify its advantage.
+\noindent Does switching among translates of a triangular lattice reduce the surface energy? Sections 12--25 prove that at grid spacings $1/\sqrt3$ and $1/2$, every minimizing cluster of \emph{any} size occupies just one translate of the unit lattice. For variable spacing at least $0.48$, a large minimizing cluster lies on a single uniformly dilated lattice. Its relative expansion is about $0.0131467/\sqrt N$. Moving individual surface particles saves more.
 
-\head{Theorem A. Arbitrary vacancies on a variable grid.}
+\head{Theorem A. The first surface estimate.}
 Measure lengths in units of the optimal triangular spacing. Let $F_N$ be the free infimum of the pair energy and $G_N$ its infimum for $N$ distinct sites of a single triangular grid of any spacing $\lambda\ge 0.57$. Allow rigid motions, arbitrary vacancies and disconnected samples. With the triangular bulk energy $e_*$ and frozen surface coefficient $\sigma_{\fr}$ defined in Section~1,
 \begin{equation}
  Ne_*+\sigma_{\fr}\sqrt N-O(N^{1/4})\ \le\ G_N\
@@ -76,8 +77,10 @@ Furthermore,
 \end{equation}
 Here $D_*$ weights the saving in each direction by the corresponding side lengths of the frozen body. A certificate covers 32,768 closed slope intervals using only integer and rational calculations.
 
+\head{New in version 2.} Theorem C on page 13 gives an energy penalty of at least $c\sqrt m$ when $m$ particles lie outside the largest class. Theorems D and E sharpen the remainder in \eqref{eq:1} to $O(1)$ for the wider grid range and determine the leading change in spacing. The proof uses a common translation for all particles of each class.
+
 \head{Scope.}
-The proofs of \eqref{eq:1}--\eqref{eq:3} use the classical Wulff inequality and elementary lattice estimates. They do not require a lower bound for free configurations, a limit for optimal cell energies or a theorem selecting a single crystal. The final application to orientation fields uses separate results of \cite{v4,sharp}.
+The proofs of \eqref{eq:1}--\eqref{eq:3} use the classical Wulff inequality and elementary lattice estimates. They do not require a lower bound for free configurations, a limit for optimal cell energies or a theorem selecting a single crystal. The application to orientation fields in Section 11 uses separate results of \cite{v4,sharp}.
 
 \medskip
 \noindent{\footnotesize\color{muted}Independent research note. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -469,7 +472,7 @@ $\sigma_{\fr}-D_*$ & $<4.45162$\\
 The final rows use \eqref{eq:15}--\eqref{eq:16} with unabridged endpoints. Together with Theorem~A this proves \eqref{eq:3} and completes Theorem~B. \qed
 
 \topic{scope}{11. Consequences and verification}
-\noindent Theorem A treats spacings below the nonpositive-interaction threshold $(\alpha/2)^{1/6}$ of \cite[Appendix E.5]{v4}. In particular the grid containing three unit-spacing translates cannot recover the improvement in \eqref{eq:3}. In the narrower range considered in \cite{v4}, its bounded remainder is sharper. The number $0.57$ is a sufficient cutoff. The case of arbitrarily fine grids would permit approximation of any fixed free sample to arbitrary precision.
+\noindent Theorem A treats spacings below the nonpositive-interaction threshold $(\alpha/2)^{1/6}$ of \cite[Appendix E.5]{v4}. In particular the grid containing three unit-spacing translates cannot recover the improvement in \eqref{eq:3}. Sections 12--25 below recover the bounded remainder on a wider spacing range and quantify the choice of translate. The case of arbitrarily fine grids would permit approximation of any fixed free sample to arbitrary precision.
 
 The one-layer trial of \cite[Appendix H]{v4} gives $M<1.43435433$ and a coefficient difference above $0.00441930$. The vector trial retains the slope in adding the two terms of \eqref{eq:13}. Using separate extrema here would give only $M<1.43433$. The larger difference in \eqref{eq:3} also uses the side lengths in \eqref{eq:16}.
 
@@ -501,4 +504,338 @@ Preprint, 2026, \doi{25407623}.
 \emph{Invent. Math.} \textbf{182} (2010), 167--211.
 \end{thebibliography}
 \endgroup
+\topic{newclaims}{12. Exact selection of one translate}
+\noindent We now strengthen Theorem A. The following results were added in version 2. Use the units of Section 1, fix $a=\alpha\lambda^{-6}$, and let
+\[
+ H_N(h)=\min_{\substack{T\subset\Lambda\\ |T|=N}} E(hT),\qquad
+ H_0(h)=0,\qquad
+ G_N(l)=\inf_{\lambda\ge l,\ |S|=N,\ S\subset\Lambda} E(\lambda S).
+\]
+We use $H_N$ where all its bond energies are negative. The following two parameter ranges give sublattices $L_k$ of index $k$ and effective spacing $h=\sqrt k\,\lambda$.
+\begin{center}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$k$ & $L_k$ in lattice coordinates & Interval for $a$ & Size range\\
+\midrule
+3 & $i-j=0\bmod 3$ & $[2.8,28.646]$ & $N\ge1$\\
+4 & $2\Lambda$ & $[56,87]$ & $N\ge1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both exact resonances $h=1$ lie strictly inside the indicated intervals.
+
+\head{Theorem C.} For either row and every $N\ge1$, any $N$-site $S\subset\Lambda$ satisfies
+\begin{equation}
+ E(\lambda S)-H_N(h)\ \ge\ 10^{-4}\mathcal D_k(S),\qquad
+ \mathcal D_k(S)=\sum_{\substack{\{x,y\}\subset S\\y-x\notin L_k}} |x-y|^{-8}.
+ \tagg{17}
+\end{equation}
+In particular the minimum on the finer grid equals $H_N(h)$, and every minimizer occupies a single translate of $L_k$. With $m$ the number of particles outside a most populated translate, the same difference is at least $c\sqrt m$ for an absolute $c>0$. This order in $m$ is sharp.
+
+\head{Theorem D.} For all sufficiently large $N$, $G_N(0.48)$ is attained and
+\[
+ G_N(0.48)=Ne_*+\sigma_{\fr}\sqrt N+O(1).
+\]
+Every minimizer is a uniformly scaled subset of a single triangular lattice with effective spacing $h$ close to one. The possible grid descriptions are $\lambda=h$, $h/\sqrt3$ and $h/2$. All three give the same minimum. The comparison with the free infimum \eqref{eq:3} holds with $G_N(0.48)$. Section 25 gives a further extension using a separate estimate of \cite{v4}.
+
+\head{Theorem E.} The effective spacing and energy at this minimum obey
+\[
+ h=1+\frac{t_*}{\sqrt N}+O(N^{-3/4}),\qquad
+ H_N(1)-G_N(0.48)=D_{\rm dil}+O(N^{-1/4}),
+\]
+where $0.01314670<t_*<0.01314679$ and $0.02104388<D_{\rm dil}<0.02104415$. These constants concern uniform dilation. The free surface motion of Theorem B saves order $\sqrt N$.
+
+\topic{rounding}{13. Translating entire classes together}
+\noindent Use the table of Section 12 for the two projection regimes. Denote the \emph{attraction} at squared fine-grid distance $n$ by
+\[
+ w_n=2a/n^3-a^2/n^6\quad(n>0),\qquad w_0=0 .
+\]
+The last convention is temporary bookkeeping for overlaps. Pair energy is $-w_n$. On $L_k$ every nonzero bond has positive attraction. There it decreases strictly with distance since the nearest weight at $n=k$ exceeds that at $n=3k$ and the function decreases from $3k$ onwards. The infinite sum per site is $-2e(h)\le2|e_*|<7$.
+
+\head{Existence and joining.} The single-class minima exist. A sequence with diverging diameter splits along a subsequence into two or more groups, with fixed internal differences and vanishing interactions between groups. Bringing these fixed groups together without overlap gives strictly lower energy. Bounded diameter leaves finitely many possibilities modulo translation. Also any two nonempty finite sets in this lattice can be translated relative to one another to make a nearest contact without overlap. Align maximum and minimum projections on a nearest direction, using chosen extreme sites one step apart in that direction. Thus $H_N$ decreases with $N$ and joining two minimizers improves their sum by at least $w_k$.
+
+\head{Removing unit contacts.} A site with a neighbour at squared fine-grid distance 1 has incident energy at least $a(a-2)-2a(Z_6-6)>0.10$. Delete such sites one at a time until no such pair remains. Each deletion reduces $\mathcal D_k$ by at most $Z_6<6.38$. Cardinality will be restored by comparison with $H_N$, using its monotonicity.
+
+\head{Projection.} Take an anchor class uniformly from $\Lambda/L_k$ and choose a uniform lattice direction $u$ of length one, followed by its $60^\circ$ rotation $v$. Relative to the anchor take the representatives
+\[
+ 0,u,v\quad(k=3),\qquad 0,u,v,u+v\quad(k=4).
+\]
+Subtract from each site the representative of its class, so every image belongs to the anchor class. For an ordered pair of distinct classes the displacement $p$ changes to $p+d$. The law of $d$ is as follows, subject to $p+d\in L_k$.
+\begin{itemize}
+\setlength\itemsep{1pt}\setlength\parskip{0pt}\setlength\topsep{4pt}
+\item For index three there are three unit choices each of probability $1/3$.
+\item For index four there are two unit choices each of probability $5/12$ and two choices of length $\sqrt3$ each of probability $1/12$.
+\end{itemize}
+Indeed the triangle has only unit sides. In the rhombus one of six unordered pairs is the long diagonal. Rotations distribute that diagonal equally over the three nonzero class differences, and translation of the anchor interchanges the two pairs of each difference. Opposite signs have equal probability. The script also enumerates all $6k$ maps. The change of attraction is the original energy minus the projected energy, before any corrections for overlaps.
+
+\topic{gains}{14. Pair gains and the remote tail}
+\noindent Write $n=|p|^2$ and $g(p)=\mathbb E w_{|p+d|^2}-w_n$ for a cross-class pair without a unit contact. All means are over the single common map of Section 13. No independence between pairs is required.
+
+\head{Index three.} For $2.8\le a\le28.38$ every cross-class gain is at least $10^{-4}n^{-4}$. As there are no collisions after unit-contact deletion, taking the mean of the projected energies immediately proves \eqref{eq:17} in this range. For $28.38\le a\le28.646$, put $\delta=a/(200\cdot28.646)$. We have
+\[
+ g(p)\ge10^{-4}n^{-4}+\delta\,b_n,\qquad
+\begin{array}{c|rrrrr}
+ n&4&7&13&16&\text{other}\\ \hline
+ b_n&-1&24&2&19/6&0
+\end{array}
+\]
+Only shell 4 can lose attraction in the mean. For example its three image norms squared are $3,3,9$. Those for shell 16 are $9,21,21$. Handling the small loss at 4 will take a local argument.
+
+\head{Index four.} With overlaps still counted at zero attraction we have
+\[
+                g(p)\ge10^{-4}n^{-4}+\tfrac78\ind_{\{n=3\}} .
+\]
+Here shell 3 maps to squared distances $0,4,12$ with probabilities $1/12,10/12,1/12$. The extra term pays for removing duplicates.
+
+\head{Finite verification.} For $1<n<1024$ reduce by symmetry to $p=(i,j)$ with $0\le j\le i\le32$ in lattice coordinates. The two sublattices and the displacement rules respect all triangular symmetries. This gives 214 and 242 representatives, respectively. The script \texttt{selection.py} checks the endpoints of each indicated interval over the rationals. Divide by $a>0$. On each interval the left side becomes affine and the right side is a constant plus a positive multiple of $1/a$, hence convex. This also covers the negative shell-4 contribution.
+
+\head{Uniform tail.} For $n\ge1024$, set $t=(2p\cdot d+|d|^2)/n$. We have $|t|<1/8$, $\mathbb E t\le4/(3n)$ and $\mathbb E t^2\ge2/n$. Indeed $\mathbb E d=\mathbb E(|d|^2d)=0$, and the covariance is $I/2$ or has eigenvalues $5/6,1/2$ along perpendicular axes. On this interval $(1+t)^{-3}\ge1-3t+4t^2$, since multiplication by $(1+t)^3$ leaves difference $t^2(2-4t-9t^2-4t^3)\ge0$. Consequently
+\[
+ g(p)\ge 8a/n^4-(8/7)^6a^2/n^6\ \ge\ 7a/n^4 .
+\]
+This proves the stated bounds for the entire infinite range.
+
+\topic{fourclasses}{15. Four translates and intermediate spacings}
+\head{Correcting collisions for index four.} Inside the projecting rhombus any three corners contain a unit contact. Thus at most two particles map to the same site. A double site comes from a long diagonal at squared distance 3. If $D$ is the number of double sites and $P_n$ counts unordered original pairs on shell $n$, then $\mathbb E D=P_3/12$.
+
+Keep one copy of each particle. For a bond between two different image sites, multiplicities two and one lose one attraction, and two and two lose three. Charge at most $3/2$ copies of each bond to each incident double site. Since the full row sum is below 7, total lost attraction is at most $21D/2$. Its expectation is at most $7P_3/8$, covered by Section 14. Every corrected image with $s$ sites has energy at least $H_s(h)\ge H_N(h)$. Taking expectations and restoring the estimate for the unit-contact deletions proves \eqref{eq:17} for index four for every $N$.
+
+\head{The interval $31\le a\le56$.} Here a separate local bound excludes bulk optimality. Delete unit contacts as in Section 13. About any remaining occupied centre we claim the sum of attractions is below $6.74<2|e_*|$. Discarding deleted particles with positive incident energy consequently gives $E(\lambda S)\ge-3.37N$ also for the original sample.
+
+For $3\le n<81$ average the binary occupancies about the centre over the twelve lattice symmetries. The resulting variables $x_o$ are constant on the 30 orbits $o$. Name the orbit of $(i,j)$ by the two smallest of $|i|,|j|,|i+j|$ in increasing order. In every elementary unit triangle the sum of occupancies is at most one. Retain only vertices in the annulus. Up to permutation the nonempty rows of orbit names give 57 inequalities $Ax\le\bbone$ with multiplicities, where $\bbone$ denotes a column of ones.
+
+For each $a=31,40,56$ the file \texttt{triangles.json} supplies nonnegative row multipliers $y_a$ in units of $10^{-9}$. With $m_o$ the orbit size, the script checks
+\[
+        (A^\top y_a)_o\ge m_o(2/n_o^3-a/n_o^6).
+\]
+Interpolate the multipliers linearly between consecutive endpoints. The inequality persists since the right side is affine. Including the tail from Section 8 bounds the attraction by
+\[
+             a\left(\sum_j (y_a)_j+4/(9-1/2)^4\right).
+\]
+Checking the two quadratics at their endpoints and internal maxima gives bounds $6.73569$ and $6.69560$, respectively. Only feasibility and these upper bounds are used. Optimality of the multipliers is immaterial.
+
+\topic{deletions}{16. Two local deletions at index three}
+\noindent In Sections 16--19 take $28.38\le a\le28.646$ after removing all unit contacts. Let $d_n(x)$ count neighbours of $x$ on shell $n$. Call a vertex \emph{light} when
+\[
+               d_3(x)=d_7(x)=0,\qquad d_4(x)\le3.
+\]
+Apply either of the following operations while possible, recomputing all neighbours after each operation.
+\begin{enumerate}
+\setlength\itemsep{2pt}\setlength\parskip{0pt}\setlength\topsep{4pt}
+\item Delete a light vertex with $d_4\le2$ and $d_{13}=0$.
+\item Delete both endpoints of a shell-4 edge between light vertices.
+\end{enumerate}
+The energy increase is less than $2.10$ in the first operation and $4.90$ in the second. Throughout $0.690<w_4<0.695$, $0.076<w_9<0.078$, $w_3>0.996$. To check the first bound we include all shells from 9 onwards except the absent shell 13, in particular shell 12.
+
+\head{A finite covering rule.} For any specified region of sites with $n<100$ keep only points consistent with the occupied shell-4 neighbours. Take a point of smallest $n$, breaking ties lexicographically. Of its six elementary triangles choose one maximizing the sum of $58/n^3$ over its other remaining vertices. Break ties using successive directions beginning with $(1,0),(0,1)$ and turning counterclockwise. Remove the triangle from the list, charging $58/n^3$ at the chosen point. This bounds the attraction of the removed vertices since at most one is present. For $n\ge100$ add $116/(10-1/2)^4$ by the lattice tail bound.
+
+For the first operation cover $9\le n<100$ except 13, excluding unit neighbours of the prescribed $d=d_4$ sites. Enumerating their positions gives remote upper bounds $0.824,0.754,0.684$ for $d=0,1,2$, respectively. Adding $0.695d$ gives the claimed $2.10$ bound.
+
+For the second operation retain shell 13 as well. The strict upper bounds including the tail become
+\[
+ \begin{array}{c|rrrr}
+ d&0&1&2&3\\ \hline
+ \text{remote attraction}&0.858&0.804&0.750&0.696
+ \end{array}
+\]
+Each light site therefore has total attraction less than $2.79$. Removing two adjacent light sites costs less than $2(2.79)-0.690<4.90$, since their common edge is counted only once.
+
+\topic{reinsert}{17. Restoring particles on a single translate}
+\noindent Use coordinates of the index-three sublattice, rescaled to spacing one. The first and second distances now give attractions $w_3$ and $w_9$. Write $J_h(T)=E(hT)-|T|e(h)$. We need the following uniform insertion estimates for \emph{minima}, even when the sites that survived Section 16 have no suitable vacancies themselves.
+\begin{equation}
+ H_{s+1}(h)\le H_s(h)-2.14,\qquad H_{s+2}(h)\le H_s(h)-4.98
+ \qquad (s\ge8).
+ \tagg{18}
+\end{equation}
+
+\head{Connectedness.} A single-class minimizer $T$ of size $s>0$ is connected by nearest bonds. Use the reflection argument in Section 20, which needs only strict decrease of attraction on lattice radii. For centroid $c$, step from $x$ to $x-e$ whenever $(x-c)\cdot e>1/2$ for a unit lattice direction $e$. This stays inside $T$ and strictly decreases distance to $c$. Each terminal site is within $1/\sqrt3$ of $c$ by the six projection inequalities. Two distinct terminal sites must be nearest neighbours since $2/\sqrt3<\sqrt3$.
+
+\head{A vacant site with three neighbours.} Fill such a site if one exists. There is still a vacancy with at least two neighbours, since otherwise every elementary triangle sharing an occupied edge would be full, propagating across the entire lattice. Thus one insertion saves at least $3w_3$ and two save at least $5w_3$. The two-neighbour argument also gives a saving of at least $2w_3$ for one and $4w_3$ for two at every $s\ge2$ by starting with an occupied edge.
+
+\head{When no vacancy has three neighbours.} Then $T$ contains all lattice sites between its three pairs of extreme coordinate lines in $i,j,i+j$. To see this, order the sites by connected growth. Start with one site and suppose the lattice hull given by the six bounds for a prefix lies in $T$. Adjoin a new site next to a prefix site. By symmetry take the step $(1,0)$. Only the upper bounds for $i$ and $i+j$ may increase, each by at most one.
+
+If $i$ increases to $I+1$ with $I$ the old maximum, the new row is an interval containing the new site. Except possibly at that site, each $(I+1,j)$ in it has both $(I,j),(I,j+1)$ in the old hull. Indeed its sum does not exceed the old maximum $K\le I+j_{\max}$, and $I+j\ge I+j_{\min}$ is at least the old minimum sum. Starting from the new site, the third-neighbour rule fills the row in both directions. Interchanging the two coordinates $i$ and $i+j$ by reflection gives the same argument for the other new row. If both grow, their intersection is exactly the new site. This proves the induction.
+
+\topic{small}{Restoring the count, including small clusters}
+\head{A side with three sites.} On any side of the filled hull with three consecutive sites, take them as $(0,0),(1,0),(2,0)$ with exterior above. The two new sites $(0,1),(1,1)$ gain five nearest bonds together. For a nondegenerate polygon, the first site also sees $(2,0),(1,-1)$ at squared distance 3. Indeed $(1,-1)$ satisfies all six bounds. For a line of at least four sites place one new atom above an interior pair. The two sites immediately preceding and following that pair supply the same second neighbours. Thus a single insertion saves at least $2w_3+2w_9>2.14$ and two save at least $5w_3>4.98$.
+
+If every side of a nondegenerate hull has just two sites, its boundary uses a subset of the six unit directions, each at most once, with sum zero. The vertices are lattice sites because the defining lines in different directions meet at lattice points. The only possibilities are an elementary triangle, a unit rhombus or the full regular unit hexagon. Indeed five unit directions cannot sum to zero and four must omit an opposite pair. Their filled sizes are $3,4,7$. This proves \eqref{eq:18}. For the seven-site hexagon centred at zero, add $(1,1)$ and $(2,-1)$. They give at least $4w_3+3w_9+4w_{12}>4.340$. Their mutual bond and both bonds to the centre have weight $w_9$. Each new site has two further bonds at squared distance 4 in these coordinates, with $w_{12}>0.032$. The same lower bound for two insertions holds at sizes six and seven in all cases.
+
+\head{Reversing the two operations.} Suppose a deletion in Section 16 leaves $s$ sites. For $s\ge8$ use \eqref{eq:18} and the earlier removal bounds. For smaller $s$, every relevant bond other than shell 4 contributes at most $0.078$ because its squared length is at least 9. With one deleted vertex there are at most two shell-4 bonds and $s$ bonds in all. With two there are at most five shell-4 bonds and $2s+1$ bonds in all. Using $w_4<0.695$ yields the table. Bounds include the deleted pair once.
+\begin{center}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Deleted & Remaining $s$ & Removal cost at most & Insertion saving at least\\
+\midrule
+One & 1 & $0.695$ & $0.996$\\
+One & 2--7 & $1.780$ & $1.992$\\
+Two & 0 & $0.695$ & $0.996$\\
+Two & 1 & $2.085$ & $2.988$\\
+Two & 2--5 & $3.943$ & $3.984$\\
+Two & 6--7 & $4.255$ & $4.340$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $s=1$ the two insertions complete an elementary triangle. A last isolated vertex costs zero and has no pair to count. In every other case the margin is at least $0.01$ per deletion.
+
+\topic{payments}{18. Paying for the exceptional shell}
+\noindent Work on the remaining set after Section 16. We prove $\sum b_n P_n\ge0$ for the cross-class pairs in Section 14. Only shells $4,7,13,16$ enter, all cross-class. Each edge of shell 4 needs one unit. Supplies are 24 per shell-7 pair, one at each endpoint of a shell-13 pair, and $19/6$ at the midpoint of a shell-16 pair. Call the graph of shell-4 edges the graph below. Its six possible directions form a regular hexagon.
+
+\head{Paying entire edges first.} A vertex $x$ with a shell-3 neighbour $z$ pays for every edge $xy$ by using $zy$, of shell 7 or 13 by the unit exclusion. On shell 13 use the supply at $z$. There is at most one such $x$ for fixed ordered $z,y$, by resolving $(3,1)$ into a shell-3 and a shell-4 step. A vertex with a shell-7 neighbour may instead use that pair to pay all its incident edges. A shell-7 pair receives at most twelve requests of each kind, six at each end.
+
+Opposite graph neighbours at a vertex give a shell-16 pair centred there. Two opposite pairs pay all incident edges since $2(19/6)>6$. This covers every degree at least five. A vertex covered by any of these rules pays even on an edge to another covered vertex. We may discard repeated payments. Shell-13 supplies at vertices with no shell-3 neighbour have not yet been used.
+
+\head{The remaining graph.} Classify vertices by their degrees in the original graph on the remaining sites, before payments. Every uncovered vertex is light or has degree four with exactly one opposite pair. Call the latter a centre. Two light vertices cannot be adjacent after Section 16. An uncovered light vertex with a shell-13 neighbour or an opposite pair contributes $1/3$ to each of its still unpaid edges, using at most one unit. Every other uncovered light vertex has degree three and no opposite pair by Section 16.
+
+Split the cost of each centre--centre edge equally. Assign the remaining costs on edges to light vertices to their centres. A centre with any fully paid edge owes at most three units. The same holds with at least two adjacent centres. Four light neighbours are impossible since at most three mutually nonadjacent directions fit on the six-cycle.
+
+\head{The last case.} A centre with three light neighbours and one centre neighbour owes at most $3+1/2$. It suffices to obtain $1/3$ from one light neighbour. The next page checks this configuration, where the difference between $3$ and $19/6$ matters.
+
+\topic{lastcase}{19. The last pattern and the finite bound}
+\noindent Use graph coordinates, dividing fine-grid coordinates by two about the centre. Put the two centres at $O=(0,0)$ and $B=(1,0)$. The three light neighbours of $O$ alternate, so they are $(-1,0)$, $U=(0,1)$ and $V=(1,-1)$. Both $U,V$ also neighbour $B$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm]
+\draw[sea!80,line width=.9pt] (-1,0)--(0,0)--(1,0)--(.5,.866)--(0,0)--(.5,-.866)--(1,0);
+\draw[rust,densely dashed,thick] (.5,.866)--(1.5,.866)--(1,0)--(1.5,-.866)--(.5,-.866);
+\draw[muted,dotted] (-.5,.866)--(0,0)--(-.5,-.866);
+\foreach \x/\y in {-1/0,.5/.866,.5/-.866}{\fill[sea] (\x,\y) circle(2.65pt);}
+\foreach \x in {0,1}{\fill[navy] (\x,0) circle(3pt);}
+\foreach \y in {.866,-.866}{
+ \draw[rust,thick] (1.5,\y) circle(2.4pt);
+ \draw[muted] (-.5,\y) ++(-.06,-.06)--++(.12,.12);
+ \draw[muted] (-.5,\y) ++(-.06,.06)--++(.12,-.12);
+}
+\node[below left] at (0,0) {$O$}; \node[below right] at (1,0) {$B$};
+\node[above] at (.5,.866) {$U$};\node[below] at (.5,-.866) {$V$};
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{.53\linewidth}
+\small\color{muted}\textbf{Two common light neighbours.}
+Navy dots are centres and green dots are light. Crosses would increase the degree of $O$. If neither common neighbour contributes, the two open circles are forced, increasing the degree of $B$ to at least five.
+\end{minipage}
+\end{center}
+
+If neither common neighbour contributes, both have degree three with no opposite pair. At $U$ the two known neighbours leave only $(-1,1)$ and $(1,1)$ as possible third neighbours without an opposite pair. The former would be a fifth neighbour of $O$, forcing $(1,1)$. Reflection gives $(2,-1)$ at $V$. Now $B$ has at least five neighbours, impossible for a centre. The debt is therefore at most $3+1/2-1/3=19/6$. All shell-4 costs are covered.
+
+\head{Restoration.} Let $T$ be the final set and $s=|T|$. Index-three projection is injective after the unit exclusions. Its energy is at least $H_s(h)$, so the mean gain and our bound on $\sum b_n P_n$ give
+\[
+ E(\lambda T)\ge H_s(h)+10^{-4}\mathcal D_3(T).
+\]
+Reverse the list of count changes. If an operation took $T'$ to $T$ and removed $d$ sites, its cost is $E(\lambda T)-E(\lambda T')$. By Section 17 this is at most $H_s(h)-H_{s+d}(h)-0.01d$, except for a last isolated vertex. The missing part of $10^{-4}\mathcal D_3$ costs at most $10^{-4}d Z_6<0.01d$. A last isolated vertex has zero cost and zero missing part. For the original unit-contact deletions use Section 13. Induction proves \eqref{eq:17} for every $N$. \qed
+
+\topic{fixed}{20. A uniform single-class estimate}
+\noindent For $h$ in the compact intervals of Section 12 or sufficiently near one, put $W_h(p)=-V(h|p|)$, replace $w$ by $W_h$ in \eqref{eq:5}, and denote the resulting support, body and coefficient by $\varphi_h,K_h,\sigma(h)$. Uniformly in these spacings,
+\begin{equation}
+                  H_s(h)=s e(h)+\sigma(h)\sqrt s+O(1).
+                  \tagg{19}
+\end{equation}
+Here is the argument of \cite[Appendix E.3]{v4} with the uniformity made explicit. The weights decrease strictly on the lattice radii. They are comparable to $|p|^{-6}$, so second moments are uniformly bounded and $K_h$ lies between two fixed centred discs of positive radii. For the upper bound apply the row argument of Section 5 to the rescaled $K_h$ of area $b$. The tile counting constants are uniform by the disc bounds.
+
+\head{Reflection.} Let $T$ minimize in single-class coordinates, with centroid $c$. For a unit lattice vector $e$ we have
+\[
+ x\in T,\quad (x-c)\cdot e\ge1/2\quad\Longrightarrow\quad x-e\in T .
+\]
+Indeed reflection through the perpendicular bisector of $x,x-e$ preserves the lattice since twice every lattice projection onto $e$ is integral. Gather singly occupied reflection orbits on the side of $x$. Interactions with complete or fixed orbits are unchanged. Singles initially on opposite sides become strictly closer, impossible by minimality. If $x-e$ is vacant, all singles must already lie on the side of $x$, forcing the centroid strictly to that side.
+
+\head{Filling a radial segment.} At every $z\in[c,x]$, lattice sites in the disc of radius $\min(|z-c|,|z-x|)/4$ about $z$ are occupied. For $x\ne c$ bracket $x-c$ by unit directions $e,f$ making angles between $15^\circ$ and $75^\circ$ with it. Use adjacent directions or the two neighbours of a closest direction. They form a lattice basis. For a site $y$ in the disc we have $x-y=i e+j f$ with $i,j\ge0$ and $(y-c)\cdot e,(y-c)\cdot f\ge0$, since $\sin(15^\circ)>1/4$. Decrease a largest positive coefficient one step at a time. If $i\ge j$ and $i>0$, the current projection onto $e$ relative to $c$ is at least $i-j/2\ge1/2$. The other case is symmetric. Reflection proves the assertion.
+
+\topic{minority}{21. The cost of a second translate}
+\head{Completing \eqref{eq:19}.} Write $p=g u$ with $u$ primitive, and $C=\operatorname{co}T$. In the range of row indices $\det(u,\cdot)/b$ on $C$, omit those within $2|u||p|/b$ of either endpoint or the centroid index. For any remaining integer, intersect that row with the segment from $c$ to the extremal site on its side. The intersection is at least $2|p|$ from both ends of the segment. The filled disc supplies a row segment of length $|p|$ and hence all $g$ residue classes. Each has a last point. Consequently
+\[
+ M_p\ge \operatorname{osc}_{C+B_1}\det(p,\cdot)/b-O(|p|^2)
+\]
+where $B_1$ is the unit disc. The omitted rows cost $O(g|u||p|)$ and enlargement costs $O(|p|)$. Centred tiles fit inside $C+B_1$. Multiply by $W_h(p)/2$ and sum over directed $p$. The projection formula of Section 5 and Wulff inequality give $J_h(T)\ge\sigma(h)\sqrt s-O(1)$, proving \eqref{eq:19}.
+
+\head{A size estimate for minority classes.} Write $g=E(\lambda S)-H_N(h)$, $m=N-\max_i N_i$, and let $J$ be the sum of $J_h$ on all classes except a largest, using their individual lattice coordinates. Let $C_+$ be total positive attraction on cross-class pairs. For $m>0$ we claim
+\[
+             g+C_+\ge c_1 J,\qquad J\ge c_2\sqrt m .
+\]
+The second follows from \eqref{eq:19} on each minority class, or just the two coordinate directions and the row and column count. For large $m$, $J\ge\sigma(h)\sqrt m-O(1)$. Hence
+\[
+ g+C_+\ge J-\sigma(h)(\sqrt N-\sqrt{N-m})-O(1).
+\]
+Here $m\le3N/4$ implies $\sqrt N-\sqrt{N-m}\le\sqrt{m/3}$. This proves the first inequality for large $m$. For bounded $m$, $J$ is bounded and joining any two nonempty classes as in Section 13 saves at least $w_k$ compared with their separate minima. Join the others in turn. The constants are uniform.
+
+\head{Far pairs.} For each directed displacement $p$ between different classes and starting in a minority class, an occupied endpoint $y=x+p$ either has a unit neighbour or is identified with a missing site $y+d$ in the starting class if a suitable short correction $d$ is available. The precise count, including index four, is given next.
+
+\topic{spacing}{22. From interaction weights to grid spacings}
+\noindent For index three choose a unit correction $d$ with $p+d\in L_3$. At index four each nonzero parity is also represented by a unit vector, so the same choice is available. If $y+d$ is occupied, $y,y+d$ is a unit pair. Otherwise there is a missing bond of displacement $p+d$ at $x$ in the starting class. For fixed $p$ the number of the former cases is at most twice the number of unit pairs, bounded by $2\mathcal D_k$. The latter count is bounded by $C(1+|p|)J$ by a basis path in the starting class and the positive nearest weight. Count from minority classes to include every cross pair at least once. For $R\ge2$ this yields
+\[
+   C_+\le C R^2\mathcal D_k+C R^{-3}J .
+\]
+Indeed nearby attractions are at most $2a|p|^{-6}$, and the two outer sums use the tails of $|p|^{-6}$ and $|p|^{-5}$. Fix $R$ large enough that the last term is below $c_1J/2$ for $J>0$. Equation \eqref{eq:17} now gives $g\ge c\sqrt m$. Conversely for $1\le m\le N/2$ use two far-separated single-class minimizers of sizes $N-m,m$ in different translates. By \eqref{eq:19} the cost is $O(\sqrt m)$, proving sharpness in order. This completes Theorem C. \qed
+
+\head{Proof of Theorem D.} Consider only energies at most $H_N(1)+1$. For $\lambda\ge0.57$, Theorem A puts $\lambda$ near 1 or $1/\sqrt3$. For $\lambda<0.57$ down to $0.48$ we have $30<a<87$. If $a\le31$ the matching argument in Sections 1--4 uses only $8<a\le31$, giving $h=\sqrt3\lambda\to1$. This is impossible here. Section 15 excludes $31\le a\le56$ by a strict bulk gap. For $56\le a<87$ we have $E\ge H_N(2\lambda)\ge Ne(2\lambda)$, hence $2\lambda\to1$. Thus Theorem C therefore applies for large $N$ in both refined alternatives.
+
+All three descriptions allow every $h$ close enough to one. The minimum reduces exactly to minimizing $H_N(h)$ in a fixed closed neighbourhood of one. It exists since the weights vary uniformly continuously in summable norm, uniformly over competitors for fixed $N$. By \eqref{eq:19}, the Lipschitz estimate $\sigma(h)=\sigma(1)+O(|h-1|)$ from \eqref{eq:20}, and \eqref{eq:4}, we obtain
+\[
+ H_N(h)-H_N(1)\ge cN|h-1|^2-C\sqrt N|h-1|-C .
+\]
+Completing the square gives the bounded remainder and $h=1+O(N^{-1/2})$ whenever the left side is at most one. Equation \eqref{eq:3} follows for the enlarged class by the identical leading coefficient. Moreover excess $o(1)$ above the minimum forces one translate by Theorem C. \qed
+
+\topic{dilation}{23. The scale selected by a finite crystal}
+\noindent The bounded error in \eqref{eq:19} can obscure a bounded energy difference. We compare two spacings on the \emph{same} finite set before minimizing. The two ingredients are uniform differentiability of the weights and the two-sided estimate at nearby spacings.
+
+\head{The surface derivative.} Choose one representative of each pair $\pm p$. Write $[p,q]=\det(p,q)/b$ and order representatives arbitrarily. The area of a planar sum of segments is the sum of absolute determinants of their edge vectors. Indeed adding one segment increases area by its length times the width perpendicular to it. Applying this to \eqref{eq:5} gives
+\begin{equation}
+  B(h)=b|K_h|=\sum_{p<q} W_h(p) W_h(q)|[p,q]|,\qquad
+  \sigma(h)=2\sqrt{B(h)} .
+  \tagg{20}
+\end{equation}
+The first two derivatives of each weight are $O(|p|^{-6})$ near one. The determinant bound $|[p,q]|\le|p||q|/b$ gives $C^2$ convergence. Similarly $|\partial_h^j J_h(T)|\le C J_1(T)$ for $j=1,2$ on that interval.
+
+\head{A difference quotient.} Whenever $|T|=N$ and $J_1(T)\le\sigma(1)\sqrt N+O(1)$,
+\begin{equation}
+             J'_1(T)=\sigma'(1)\sqrt N+O(N^{1/4}).
+             \tagg{21}
+\end{equation}
+Indeed at $1\pm r$, \eqref{eq:19} bounds $J_{1\pm r}(T)$ below by $\sigma(1\pm r)\sqrt N-O(1)$. Subtract at one using the assumed upper bound and Taylor expand. The two error terms after division by $r$ are $O(r\sqrt N+1/r)$. Take $r=N^{-1/4}$. This applies both to a minimizer at one and to an optimal set at the selected $h$, since $|h-1|=O(N^{-1/2})$ and $J_h$ is comparable to $J_1$.
+
+\head{Stationarity.} For a selected set $T$ the derivative of $E(hT)$ vanishes at the selected interior spacing, whether or not the optimal set is unique. Using $e''(1)=72|e_*|$, \eqref{eq:21} gives
+\[
+ 0=72|e_*|N(h-1)+\sigma'(1)\sqrt N+O(N^{1/4}),
+ \qquad t_*=-\frac{\sigma'(1)}{72|e_*|}.
+\]
+Thus $h=1+t_*N^{-1/2}+O(N^{-3/4})$. No differentiability of the discrete minimum is assumed.
+
+\topic{values}{24. A bounded energy gain with a sign}
+\head{Completing Theorem E.} For either set used in \eqref{eq:21}, uniformly on bounded $t$,
+\[
+ E((1+t/\sqrt N)T)-E(T)
+     =36|e_*|t^2+\sigma'(1)t+O(N^{-1/4}).
+\]
+Use the optimal set at spacing one for the upper test with $t=t_*$, and the selected set for the lower test with $E(T)\ge H_N(1)$. Minimizing the displayed quadratic proves
+\[
+                D_{\rm dil}=\frac{\sigma'(1)^2}{144|e_*|}.
+\]
+The same comparison shows that any sequence within $o(1)$ of the optimal grid energy has $\sqrt N(h-1)\to t_*$. Indeed Theorem D puts it in one class at bounded $t$, where \eqref{eq:21} applies. Strict convexity of the limiting quadratic fixes the limit.
+
+\head{An interval calculation.} In \eqref{eq:20}, take the open upper half-plane and the positive horizontal ray. Sort by increasing angle. Then $[p,q]\ge0$ for $p$ before $q$. The sum over earlier $p$ uses the prefix vector $\sum W_1(p)p$ by bilinearity. For $n=|p|^2$ we have
+\[
+        W'_1(p)=12\alpha n^{-3}(\alpha n^{-3}-1).
+\]
+For the derivative, keep separate positive and negative magnitudes in two further prefix vectors. The three pair sums are monotone in their respective nonnegative weights. Run each at both rounded endpoints of every weight, keeping the signed coordinates of the prefix vectors exact.
+
+Truncate at radius 256 as in Section 8. The full sums of $|p|W_1(p)$ and $|p||W'_1(p)|$ over representatives are below $9$ and $54$, using $\alpha Z_5<9$. Let $r=\alpha\,8/[3(256-1/2)^3]$. The two omitted first moments are bounded by $r,6r$. Thus omissions cost at most $9r/b$ for $B(1)$ and $108r/b$ for $B'(1)$. With $\sigma'(1)=B'(1)/\sqrt{B(1)}$ the script \texttt{strain.py} yields
+\[
+\begin{aligned}
+ 3.201392&<-\sigma'(1)<3.201412,\\
+ 0.01314670&<t_*<0.01314679,\\
+ 0.02104388&<D_{\rm dil}<0.02104415 .
+\end{aligned}
+\]
+In particular the effective spacing is eventually \emph{larger} than one. The correction concerns constrained grid minima. It does not assert a common microscopic spacing for a freely relaxed boundary. \qed
+
+\topic{range}{25. A wider range and the next unresolved scale}
+\head{Using the separation and defect estimates of \cite{v4}.} Theorems C--E so far use no lower bound on the free problem. If we additionally use the local estimates of \cite[Section 2, Lemma 3 and (5)]{v4}, then for every \emph{fixed} $l$ with $1/\sqrt7<l\le1$ we obtain for all sufficiently large $N$
+\[
+                        G_N(l)=G_N(0.48).
+\]
+In fact, let $E(\lambda S)\le H_N(1)+1$, $\lambda\ge l$. The local modification procedure uses $O(\sqrt N)$ operations and leaves $N-O(\sqrt N)$ sites, with $O(\sqrt N)$ incomplete stars and a sum of squared errors of near-unit bond lengths of order $O(\sqrt N)$. All but $O(\sqrt N)$ final sites were untouched. By separation, discarding bonds incident to changed sites costs only $O(\sqrt N)$ near-unit bonds. Thus among at least $cN$ untouched bonds one has length $1+O(N^{-1/4})$.
+
+Such a length has form $\lambda\sqrt n$ for a positive lattice norm squared $n$. Because $l\sqrt7>1$, only $n=1,3,4$ remain, giving exactly the three regimes already treated. This proves the lower comparison. For the reverse comparison the optimal effective spacing exceeds one eventually by Theorem E, so it is admissible even for $l=1$. Only descriptions respecting the chosen cutoff are retained. The additional argument uses the cited estimates as hypotheses. It does not extend their formal verification to this paper.
+
+\head{Why the next scale differs.} At $1/\sqrt7$ the shell already contains directions from two different triangular sublattices. For example take $(2,1)$ and $(1,2)$ and generate their respective lattices by adjoining the $60^\circ$ rotations. Both indices are seven. Their mutual determinant is three, so these two generators cannot belong to the same index-seven lattice. A proof using only translates of one fixed lattice therefore faces a new orientation choice. We do not claim a sharp lower cutoff.
+
+\head{Reproducibility.} In addition to Section 11, run \texttt{selection.py} with \texttt{triangles.json}, \texttt{local\_checks.py} and \texttt{strain.py}. The script \texttt{growth.py} checks 21,400 connected sets up to size eight modulo translation and the small insertion bounds. The script \texttt{finite.py} compares mixed sets directly with single-class trials on a $5\times5$ test domain. The local tests include both projection rules on 524 independent sets and 42,048 retained neighbourhoods for the allocation in Sections 18--19. These finite checks supplement the proofs. Version 2 extends the \href{https://doi.org/10.5281/zenodo.25628332}{first release}. OpenAI Codex assisted with the arguments, verification programs and presentation. Independent mathematical assessment is pending. This note is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 \end{document}

@@ -1,12 +1,56 @@
 # Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 25 December 2026 · Independent preprint for review · [doi:10.5281/zenodo.25628332](https://doi.org/10.5281/zenodo.25628332)**
+**Jiangjie Qiu · 25 December 2026 · Independent preprint, version 2** · [Zenodo](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[Paper, 12 pages](Triangular-Grids.pdf) · [LaTeX source](Triangular-Grids.tex) · [Arithmetic checker](verify.py) · [Additional tests](audit.py) · [Reference values](certificate.json)
+[PDF, 27 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
-A triangular grid with spacing $1/\sqrt3$ contains three translates of a unit triangular lattice. Can a cluster use different translates near the boundary to recover the energy saved by moving atoms off the grid? The note proves that the leading surface cost of the unit lattice persists throughout the range $\lambda\ge0.57$, with $\lambda$ measured in units of the optimal triangular spacing.
+## The new results
 
-## Main statements
+A triangular grid can contain several translates of a lattice at the preferred spacing. At grid spacings $1/\sqrt3$ and $1/2$, **every minimizing finite cluster chooses just one translate**. This holds for every particle count, including sets with arbitrary vacancies. Previously the surface energy was identified asymptotically for the first grid.
+
+Lengths are in optimal triangular spacing units. Write $a=\alpha\lambda^{-6}$ with $\alpha=Z_6/Z_{12}$ as in Section 1. Let $H_N(h)$ be the minimum on one triangular lattice of spacing $h$. Sections 12–22 prove the following comparisons for any $N\ge1$.
+
+| Index and lattice in fine-grid coordinates | Interval for $a$ | Effective spacing $h$ |
+|---|---|---|
+| 3, sites with $i-j$ divisible by 3 | $[2.8,28.646]$ | $\sqrt3\lambda$ |
+| 4, sites with $i,j$ even | $[56,87]$ | $2\lambda$ |
+
+If $m$ particles lie outside a most populated class, the excess above $H_N(h)$ is at least $c\sqrt m$ with a positive uniform constant. The order is attained up to constants by two separated clusters. Equation (17) also gives the explicit lower bound $10^{-4}$ times the sum of inverse eighth powers of distances across classes, measured in fine-grid coordinates. The proof translates entire classes together, accounts for any projection collisions and repairs the one shell that can lose attraction.
+
+When the spacing is variable with $\lambda\ge0.48$, the infimum $G_N(0.48)$ satisfies
+
+$$
+ G_N(0.48)=Ne_*+\sigma_{\rm fr}\sqrt N+O(1).
+$$
+
+For large $N$ a minimizing cluster has effective spacing $h=1+t_*/\sqrt N+O(N^{-3/4})$, with $0.01314670<t_*<0.01314679$. The total saving $H_N(1)-G_N(0.48)$ approaches a constant between 0.02104388 and 0.02104415. Allowing local surface motion in the free plane saves at least order $\sqrt N$. These statements concern different constraints.
+
+The results through Section 24 use no lower bound for free configurations. Section 25 invokes the separate separation and defect estimates of the four-author paper to reach every fixed lower cutoff strictly above $1/\sqrt7$ and at most one for sufficiently large $N$. The endpoint $1/\sqrt7$ admits two inequivalent orientations of the unit lattice. Its selection problem is open here.
+
+## Reproduce version 2
+
+Use Python 3.9 or later with assertions enabled. All seven programs use only the standard library. Run from this directory. No network, optimizer or files outside this directory are needed.
+
+~~~sh
+python -B selection.py
+python -B local_checks.py
+python -B growth.py
+python -B finite.py
+python -B strain.py
+python -B verify.py
+python -B audit.py
+~~~
+
+- [selection.py](selection.py) checks the 214 and 242 symmetry representatives below squared distance 1024, verifies the triangle certificate and reconstructs the local removal bounds. The omitted tail is handled in Sections 14 and 16.
+- [triangles.json](triangles.json) contains sparse nonnegative multipliers in units of $10^{-9}$ at parameters 31, 40 and 56. Within a key, each two-digit block encodes the two smallest of the three absolute coordinates in Section 15. The checker rebuilds all 57 admissible rows over 30 orbits and verifies the three weighted inequalities with exact arithmetic. Finding these weights used linear programming. Verification needs only the listed rational numbers.
+- [local_checks.py](local_checks.py) checks 42,048 retained neighbourhoods including 144 that attain the local allocation of $19/6$. It projects all 524 independent subsets of a four-by-four rhombus, computing energies after duplicate removal.
+- [growth.py](growth.py) enumerates all 21,400 connected sets of sizes one through eight modulo translation. It tests the filled-hull property in the absence of a vacancy with three neighbours and checks the small insertion margins. Section 17 gives the argument for arbitrary size.
+- [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
+- [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
+
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. No new Lean certification is claimed.
+
+## Results retained from version 1
 
 Let $F_N$ be the free energy infimum in the plane, and $G_N$ the infimum on one triangular grid of any spacing $\lambda\ge0.57$. Vacancies and disconnected sets are allowed. The grid and its spacing may depend on $N$. The bulk energy per site is $e_*$ and the frozen coefficient is $\sigma_{\rm fr}$, both defined in Section 1.
 
@@ -28,11 +72,11 @@ Sections 2–5 match the attraction between different classes of sites to outgoi
 | Upper limit of $(F_N-Ne_*)/\sqrt N$ | $<4.45162$ |
 | Lower limit of $(G_N-F_N)/\sqrt N$ | $>0.0047679$ |
 
-The proof of these statements uses the classical Wulff inequality and elementary lattice estimates. It does not require a single-crystal selection theorem for the free system. The cutoff $0.57$ is sufficient. Its optimal value is open here.
+The proof of these statements uses the classical Wulff inequality and elementary lattice estimates. It does not require a single-crystal selection theorem for the free system. These statements refer to the original cutoff. Theorem D above strengthens the lower bound and widens the spacing range.
 
-## Reproduction
+### Earlier reproduction details
 
-Keep the six files together. From this directory, use Python 3.9 or later with assertions enabled. Both commands run in one process with the standard library and need no network access or parent repository.
+The next two commands check Sections 1–11. From this directory, use Python 3.9 or later with assertions enabled. Both commands run in one process with the standard library and need no network access or parent repository.
 
 ~~~sh
 python -B verify.py
@@ -59,7 +103,7 @@ pdflatex -halt-on-error Triangular-Grids.tex
 pdflatex -halt-on-error Triangular-Grids.tex
 ~~~
 
-## Relation to earlier work
+### Relation to earlier work
 
 The four-author paper by Jiangjie Qiu, Yijun Li, Wentao Li and Honghao Chen, [version 4](https://doi.org/10.5281/zenodo.25434874), defines the cell in equation (16). Appendix E.5 treats spacings above the threshold for nonpositive interactions and gives a sharper bounded remainder in that range. Appendix H gives a radius bound of $1.43435433$ and a coefficient difference above $0.00441930$. The present note builds on the strip count and polygonal trials in that paper. See also [version 2](https://doi.org/10.5281/zenodo.25315000) and the [independent revision, version 3](https://doi.org/10.5281/zenodo.25403983).
 

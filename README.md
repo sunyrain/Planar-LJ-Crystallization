@@ -4,9 +4,9 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
-**25 December 2026 · Independent preprint by Jiangjie Qiu** · [Refined triangular grids and surface relaxation](research/2026-12-25/Triangular-Grids.pdf) · [Checks](research/2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628332)
+**25 December 2026 · Independent preprint by Jiangjie Qiu, version 2** · [Refined triangular grids and surface relaxation](research/2026-12-25/Triangular-Grids.pdf) · [Proof guide and checks](research/2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25632048)
 
-For grid spacings at least $0.57$ in optimal spacing units, the new note recovers the leading frozen surface term even with arbitrary vacancies. A four-depth surface trial gives a lower bound of $0.0047679$ on the asymptotic coefficient gap from the free problem. The supplement awaits independent review. The version 4 paper and its Lean proof retain their original scope.
+At triangular grid spacings $1/\sqrt3$ and $1/2$ in optimal lattice units, every minimizing finite cluster occupies just one translate of the unit lattice. Mixing translates costs at least $c\sqrt{m}$ when $m$ particles lie outside the largest class. For variable spacing at least $0.48$ the frozen surface expansion has a bounded remainder. The supplement also computes the leading finite-size expansion of the effective spacing. Independent review is pending. The four-author paper and its Lean checks retain their original scope.
 
 The free planar model has pair potential $r^{-12}-2r^{-6}$ with all pairs included. The [main theorem](source/main.tex#L176) shows that a single macroscopic orientation determines the rotation of the relaxed Wulff shape. The entire rescaled minimizing point set converges up to rigid motion. The argument allows local shifts and surface relaxation. Independent mathematical review is pending.
 
