@@ -1,8 +1,23 @@
 # Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 25 December 2026 · Independent preprint, version 4** · [Zenodo](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
+**Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 57 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 71 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Working revision after version 4
+
+[Part V starts on page 58](Triangular-Grids.pdf#page=58). For a substrate of complete horizontal rows of period one, allow any number of extra atoms per integer period up to height 1.50 above its top row. The substrate rows can have arbitrary shifts and gaps. All atoms have separation at least 0.855. After subtracting the bulk energy of the added atoms, the only possible minimizing states are the empty cap and one complete row. The cap has no prescribed site labels.
+
+| Location | Result |
+|---|---|
+| Theorem M, pp. 58–63 | A bound on the energy of each horizontal gap gives the exact empty/full comparison, including the tie cases. |
+| p. 64 | Any fixed improvement over the period-one tension in the free strip forces a positive density of disjoint pairs meeting three geometric tests. Regular multilayer arrangements can also meet these tests. |
+| p. 65 | At fixed partial coverage a single macroscopic empty interval forms as the number of missing atoms grows. The cost above linear interpolation is at least 0.002 per period and stays bounded. |
+| p. 66 | Lifting just the top row of a perfect substrate by $g$ changes the optimal coverage at $0.00264463157<g_c<0.00264463159$. |
+| Theorem N, pp. 67–70 | The optimal cost with $n$ mobile substrate rows and a free cap is $H_{n+1}$ under the stated bond and near-uniformity hypotheses. A slowly varying common deformation is allowed. The finite number of nearly uniform rows required and the tolerance are qualitative. |
+| p. 71 | Holding the fully relaxed period-one substrate fixed gives a cost greater than 0.001012 per added atom in the cap class. |
+
+The fully unrestricted question remains open. The estimates concern the surface after subtracting the triangular bulk energy. A fixed substrate and a substrate reoptimized together with the added atoms give different comparisons. The archived v4 DOI refers only to the earlier 57-page paper.
 
 ## Version 4. Steps, missing sites and large bond changes
 
@@ -34,19 +49,23 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The three programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The five programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
 python -B layers.py
 python -B terraces.py
+python -B cap.py
+python -B layer_switch.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
 [The interval code](surface.py) checks the sign of the kernel upper bound, the geometric constants, the nearest-row derivatives, the phase bound on 1,610 intervals and the comparison constants for arbitrary integer periods. [The energy calculation](layers.py) uses the same interval operations, evaluates the lattice sums and covers the infinite energy by a trial with a residual bound for all gaps. Its trial values are inputs to the proof. No floating-point optimizer is needed.
 
-[The new checks](terraces.py) verify the rational constants of Part IV and test the bookkeeping on 65,536 ordered pairs of columns and 1,752 strips with zero or signed drift. These examples do not replace the proofs.
+[The cap estimates](cap.py) check closed intervals for the nearest row and the gap lower bounds, including the constants for all deeper rows. [The switch calculation](layer_switch.py) encloses the addition cost on both sides of the switch, on the perfect substrate, and on two stacks bracketing the infinitely relaxed substrate. These programs import the interval operations from the earlier sections. The Lean file also checks the clipped phase estimate, summation around a period, the excess for a crowded cap, the pair count and the residual implication.
+
+[The terrace checks](terraces.py) verify the rational constants of Part IV and test the bookkeeping on 65,536 ordered pairs of columns and 1,752 strips with zero or signed drift. These examples do not replace the proofs.
 
 [SurfaceBounds.lean](SurfaceBounds.lean) checks the new scalar implications for the strip estimate, the guaranteed facet, the marked endpoints and the exceptional bonds. It also checks scalar implications from the exterior tests, the half-plane trace algebra, the path coefficient, the energy comparison and the row residual. With Lean and mathlib v4.24.0 prepared in the repository, run
 
@@ -101,7 +120,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar steps in Parts III and IV.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to V.
 
 ## Results retained from version 1
 

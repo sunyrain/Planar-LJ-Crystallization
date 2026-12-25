@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III and IV. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to V. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -99,7 +99,69 @@ theorem segment {x y H t s h : ℝ} (hh : 0 ≤ H)
   rw [abs_mul] at hxy
   linarith
 
+/-- An ordinary phase increment after clipping, Section 61. -/
+theorem cap_clip {b c t q s d f e : ℝ}
+    (hc : 0 ≤ c) (ht : 0 ≤ t)
+    (hcost : 3.2*t+1.14*c ≤ b)
+    (hpair : s*(d-1) - 1.52*t ≤ q)
+    (hs : -0.56 ≤ s) (hs' : s ≤ 0)
+    (he : d-1 = f+e) (herr : e ≤ c) :
+    s*f ≤ q+0.995*b/2 := by
+  have hmul := mul_le_mul_of_nonpos_left herr hs'
+  have hcoef := mul_le_mul_of_nonneg_right hs hc
+  have hbalance := congrArg (fun x : ℝ => s*x) he
+  dsimp only at hbalance
+  linarith
+
+/-- A phase crossing at a gap between 1 and 1.10. -/
+theorem cap_cross {b c t q s d f : ℝ}
+    (hc : 0.60 ≤ c) (ht : 0 ≤ t)
+    (hcost : 3.2*t+1.14*c ≤ b)
+    (hpair : s*(d-1) - 1.52*t ≤ q)
+    (hs : -0.56 ≤ s) (hs' : s ≤ 0)
+    (hd : d ≤ 1.10) (hf : -0.30 ≤ f) :
+    s*f ≤ q+0.995*b/2 := by
+  have hmul := mul_le_mul_of_nonpos_left
+    (show d-1-f ≤ 0.40 by linarith) hs'
+  linarith
+
+/-- Both edge lower bounds sum this way. The cyclic shift preserves the sum. -/
+theorem cap_sum {ι : Type*} (edges : Finset ι) (next : ι → ι)
+    (U Q L : ι → ℝ) {base C : ℝ}
+    (chain : base + ∑ i ∈ edges, (U i + Q i) ≤ C)
+    (localCost : ∀ i ∈ edges, L i ≤ Q i+0.995/2*(U i + U (next i)))
+    (balance : ∑ i ∈ edges, U (next i) = ∑ i ∈ edges, U i) :
+    base + 0.005*(∑ i ∈ edges, U i) + ∑ i ∈ edges, L i ≤ C := by
+  have h := Finset.sum_le_sum localCost
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, balance] at h chain
+  linarith
+
+/-- Even negative insertion energy cannot pay for crowding beyond one row. -/
+theorem cap_dense {m P g s C R : ℝ}
+    (h : P < m) (hg : -0.41 < g) (hs : s < -0.55)
+    (hc : m*g + R + s*(P-m) ≤ C) :
+    P*g + R + 0.14*(m-P) < C := by
+  have hpos := mul_pos (show 0 < g-s-0.14 by linarith) (sub_pos.mpr h)
+  linarith
+
+/-- A lower-cost reconstruction needs many disjoint pairs, Section 62. -/
+theorem cap_matching {P H δ E F q : ℝ}
+    (before : E ≤ P*(H-δ)) (after : P*H ≤ F)
+    (deletions : F ≤ E+32*(2*q)) : δ*P/64 ≤ q := by linarith
+
+/-- The trial cost and vertical residual enclose the one-atom optimum. -/
+theorem cap_residual {D g t η : ℝ}
+    (curvature : D + g*t + 7/2*t^2 ≤ η) :
+    D-g^2/14 ≤ η := by nlinarith [sq_nonneg (7*t+g)]
+
 end SurfaceBounds
+
+#print axioms SurfaceBounds.cap_clip
+#print axioms SurfaceBounds.cap_cross
+#print axioms SurfaceBounds.cap_sum
+#print axioms SurfaceBounds.cap_dense
+#print axioms SurfaceBounds.cap_matching
+#print axioms SurfaceBounds.cap_residual
 
 #print axioms SurfaceBounds.terrace_edges
 #print axioms SurfaceBounds.tilted_period

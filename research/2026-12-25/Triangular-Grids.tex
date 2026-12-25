@@ -9,11 +9,11 @@
 \definecolor{muted}{HTML}{526779}
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
 pdftitle={Refined triangular grids and surface relaxation for planar Lennard-Jones crystals},
-pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 December 2026},pdflang={en}}
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 26 December 2026},pdflang={en}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}\itshape Triangular grids and surface relaxation}
-\fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace v4}
-\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 25 December 2026}
+\fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace working revision}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 26 December 2026}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength\parindent{1.12em}
@@ -49,7 +49,7 @@ pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 De
 \pdfbookmark[0]{Refined triangular grids and surface relaxation}{title}
 \noindent{\color{navy}\LARGE\bfseries Refined triangular grids and surface relaxation for planar Lennard--Jones crystals\par}
 \vspace{5pt}
-\noindent{\large Jiangjie Qiu}\hfill{\small\doi{25635207}}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
+\noindent{\large Jiangjie Qiu}\hfill{\small Archived v4 \enspace\doi{25635207}}\hfill{\small\color{sea}\bfseries 26 December 2026}\par
 \vspace{6pt}
 \noindent How much can a free surface save by moving particles away from a triangular lattice? The first two parts compare the free problem with crystals constrained to grids. Part III, starting on page 28, estimates the relaxed tension directly. Relaxation confined to any fixed depth leaves a strictly positive cost. We compute the leading displacement at a periodic surface and solve the shortest tangential period.
 
@@ -82,8 +82,10 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III and IV.} Sections 26--42 give an unrestricted inradius above $0.521433$ and a shortest-period tension between $1.2888727119$ and $1.2888727121$. Part IV starts on page 45. It permits $10\%$ bond changes on a full half-lattice. With arbitrary occupancy and atoms within $0.01$ of lattice sites we prove a facet length above $0.346$. The free facet question remains open.
 
+\head{Part V, page 58.} For a cap of arbitrary occupancy up to height $1.50$ on a stack of complete unit-period rows, only the empty and full states can minimize. We locate a change of coverage and give a stability result for nonuniform solids.
+
 \medskip
-\noindent{\footnotesize\color{muted}Independent research note, version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
 
 \topic{scale}{1. The two relevant length scales}
 \noindent Write $e_1=(1,0)$, $e_2=(1/2,b)$, $b=\sqrt3/2$ and $\Lambda=\Z e_1+\Z e_2$. For $p=i e_1+j e_2$ set $n(p)=i^2+ij+j^2$ and define
@@ -1636,5 +1638,393 @@ Let $n_{\rm far}$ count atoms farther than $0.01$ from the given lattice per per
 If the unrestricted tension is strictly lower, Section 28 gives such strips. The second test measures weighted changes and allows a few very large jumps. Neither test rules out a strict improvement in general.
 
 \head{Checks.} The checks in \texttt{terraces.py} and \texttt{SurfaceBounds.lean} cover constants and selected implications. The geometry, the comparisons of infinite sums and the passage to cell limits remain paper proofs.
+
+\topic{cover}{56. Part V. When does an outer row form?}
+
+\noindent Theorems J and K impose either a bond condition or proximity to sites. We now leave the entire outer region unlabelled. Its atom count, horizontal period and atomic positions can all vary. First we solve its interaction with a stack of complete rows. Then we allow a nonuniform solid underneath.
+
+\head{Substrate and cap.}
+Take a substrate $Y$ of horizontal rows of period one, with top row $\Z\times\{0\}$, arbitrary shifts and gaps, and separation $s_0=0.855$. Use the term cap for a finite number $m$ of additional atoms per integer period $P$ in $y>0$. The combined set is $s_0$-separated. The cost $C$ per period is the change in pair energy minus $m e_*$, including all substrate interactions and the periodic copies. This difference is defined even for a substrate with no specified behaviour at depth.
+
+\head{Theorem M. Exact choice of coverage.}
+If the cap lies in $0<y\le1.50$, the minimum of $C$ over all caps of period $P$ is
+\begin{equation}
+ \boxed{\qquad P\min(0,\eta),\qquad
+ \eta=\min_{y\ge0.693,\,x\bmod1} F(x,y)+J(1)-e_* .\qquad}
+ \label{eq:capmin}
+\end{equation}
+Here $F$ is the potential of $Y$ at one atom, and $J(d)=\sum_{k\ge1}V(kd)$. If $\eta>0$ the optimum is empty. If $\eta<0$ it is the entire period-one row through the unique minimizer of $F$ modulo one. At $\eta=0$ exactly these two configurations minimize, even among very large finite periods. The upper limit $1.50$ is measured from the top substrate row. Atoms need not be close to any candidate lattice site.
+
+\head{Extension to arbitrary heights.}
+The conclusion holds whenever no pair of added atoms, including copies, satisfies all three tests
+\begin{equation}
+ |x_i-x_j|<0.60,\qquad |y_i-y_j|>0.75,\qquad \max(y_i,y_j)>1.50.
+ \label{eq:stacked}
+\end{equation}
+Section 62 counts the pairs required to improve the unrestricted tension. At fixed coverage the low cap separates into an occupied and an empty region, up to bounded errors (Section 63). Section 64 locates a switch between full and empty for one family of substrates. Sections 65--68 allow nonuniformity in the substrate, with a qualitative neighbourhood. The exact minimum when $n$ substrate rows can move is $H_{n+1}$ under the conditions in Section 67.
+
+\head{Scope.} These results do not assume a cap layer count. They still distinguish an underlying solid. In particular two ideal added rows can already contain pairs of type \eqref{eq:stacked}. The existence of a lower unrestricted energy remains open.
+
+\topic{capwell}{57. The interaction of one atom with all rows}
+
+\noindent All substrate gaps exceed $0.693$ by separation and the half-spacing bound on lateral offset. The same argument puts each cap height above $0.693$. Use $x=1/2+w$ modulo one, $|w|\le1/2$, and split the substrate potential as
+\[
+ F(x,y)=G(y,w)+\Psi(x,y),\qquad G(y,w)=\row(y,1/2+w).
+\]
+On the cylinder $y\ge0.693$ there is a unique minimizer $a=(x_*,y_*)$ of $F$, with
+\[
+ |x_*-1/2|<0.004,\quad 0.85<y_*<0.88,\quad D^2 F(a)\ge7I .
+\]
+Its translates meet the actual separation constraint. For each point set
+\[
+ \begin{aligned}
+ U&=F-F(a),&\quad \omega&=x-x_*\pmod1\ \in[-1/2,1/2),\\
+ \tau&=\min\{|y-y_*|,0.46\},& \chi&=(|\omega|-0.15)_+ .
+ \end{aligned}
+\]
+We shall use two bounds,
+\begin{equation}
+ U\ge 3.2\tau^2+1.14\chi,\qquad \eta>-0.41 .
+ \label{eq:pin}
+\end{equation}
+Some less uniform bounds on $U$ will also be useful for large vertical differences.
+
+\head{The contribution of the deeper rows.}
+The depth of the $j$th deeper row is greater than $0.69j$. By Sections 36--37 and summation,
+\[
+ 0<\Psi_y<3.55 \ (y\ge0.69),\qquad
+ \Psi_y<2.21 \ (y\ge0.80),\qquad
+ \|D^2\Psi\|<8.5\ (y\ge0.84).
+\]
+For the Hessian use the operator norm on each pair before summing. Bound the sums by $13\sum[(y+0.69j)^{-7}+(y+0.69j)^{-6}]$ and $90\sum[(y+0.69j)^{-8}+(y+0.69j)^{-7}]$, respectively, with $j\ge1$. At $y\ge0.85$ the identical calculation with powers 6 and 5 and coefficients $2.122$ and $1.2\cdot2.122$ gives $\Psi>-0.55$.
+
+For lateral forces one needs the cancellation in a complete row. The Fourier majorant $U_1$ of Section 36 gives, for $y\ge0.69$,
+\[
+ |\Psi_x|\le\frac{2\pi U_1(1.38)}{(1-64\cdot0.00018)(1-0.014)}<0.055 .
+\]
+The successive frequency ratio, including the derivative, is at most $2^6 e^{-2\pi\cdot1.38}$. The next row contributes at most a factor $e^{-2\pi\cdot0.69}$ in this bound. All depth powers outside the exponential are nonincreasing. This estimate permits arbitrary row shifts.
+
+\topic{capboxes}{58. A common estimate for every substrate}
+
+\noindent Compare with the trial $(1/2,0.87)$. For every $y\ge0.693$, Section 57 gives $U\ge L(y,|w|)$, where
+\[
+ \begin{aligned}
+ L(y,w)&=G(y,w)-G(0.87,0)-0.055w\\
+ &\quad-3.55(0.80-y)_+-2.21\min(0.07,(0.87-y)_+),\qquad 0\le w\le1/2.
+ \end{aligned}
+\]
+The following interval bounds are included in \texttt{cap.py}. Write $R=[0.84,0.90]\times[0,0.04]$ in coordinates $(y,|w|)$.
+\begin{itemize}
+\item On $R$, $G>-2.18$ and $D^2G\ge16I$. At heights $0.85$ and $0.88$, for $|w|\le0.004$, the vertical derivative of $G$ is respectively below $-3$ and above zero.
+\item If $0.693\le y\le1.32$, $0\le w\le1/2$ and either $y\notin(0.84,0.90)$ or $w\ge0.04$, then $L$ exceeds
+\[
+ 3.2\min(0.46,\max(0.88-y,y-0.85))^2 +1.14(w-0.14)_+ .
+\]
+Use closed rectangles including the indicated endpoints.
+\item Uniform in the phase, the following lower bounds on $L$ hold.
+\end{itemize}
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Height & $\le0.70$ & $\le0.71$ & $\le0.74$ & $\le0.75$ & $\ge1.32$ & $\ge1.43$\\
+\midrule
+Lower bound & 4.5 & 3.7 & 1.9 & 1.4 & 1.53 & 1.73\\\bottomrule
+\end{tabular}
+\end{center}
+For the last two ranges $G$ is increasing in height, so one checks their initial heights only. Thus a minimum of $F$ is attained in the central box and is interior. Strong convexity there gives uniqueness. Since $G_w(y,0)=0$, the horizontal equation gives $|w_*|\le0.055/16<0.004$. The vertical signs now locate the minimizing height. Strong convexity gives \eqref{eq:pin} in the box, where $\chi=0$. Outside it use the displayed bounds and $|\omega|\le |w|+0.004$. Finally $J(1)>-1.04$, $-e_*=\alpha^2 Z_{12}/2>3.36$ and $F(a)>-2.18-0.55$.
+
+\head{Why these constants are uniform.} The interval checks concern only the single top row. The estimates of Section 57 dominate every lower stack by the same sequences, even for a different horizontal shift at each depth.
+
+\head{Reproduction.}
+Keep $-7\le m\le8$ for phase $1/2-|w|$ in the row sum, with tail errors $1/7^5$, $26/(6\cdot7^6)$ and $180/(7\cdot7^7)$ for orders zero through two by the integral test. Only the Hessian determinant after subtracting $16I$ and the first diagonal entry need checking for the eigenvalue bound. Section 57 uses 40 deeper rows in each power majorant followed by the integral.
+\topic{capchain}{59. Reducing long interactions to one horizontal gap}
+
+\noindent We prove estimates also for an auxiliary cap with heights at least $0.693$ and mutual separation $0.8549$, without any further separation from the substrate. Exclude \eqref{eq:stacked}. Order by increasing horizontal coordinate, extending through every period. For $m\ge1$ set
+\[
+ d_i=x_{i+1}-x_i,\qquad t_i=|y_{i+1}-y_i|.
+\]
+Every horizontal gap exceeds $0.28$. Indeed if $d_i<0.60$ the height difference is at most $0.807$, and $0.28^2+0.807^2<0.8549^2$. The same reasoning excludes ties.
+
+\head{A concave lower bound.}
+Take $V_{\rm low}$ equal to $V$ on $[1.13,\infty)$ and continue to the left by the line of slope $2.67$ through the endpoint. The maximum of $V'$ occurs at $r_c=(13\alpha/7)^{1/6}\in(1.119,1.13)$ and equals $504/(169r_c)<2.67$. Thus $V_{\rm low}$ is increasing, concave and everywhere below or equal to $V$. For a chord joining points $k$ positions apart, $k\ge2$, the interaction is at least
+\[
+ V_{\rm low}\left(\sum_{j=i}^{i+k-1}d_j\right)
+ \ \ge\ \frac1k\sum_{j=i}^{i+k-1} V_{\rm low}(kd_j).
+\]
+Each gap occurs $k$ times per period, with multiplicity even when $k>m$. Keep the actual nearest interaction. For $d\ge0.28$ write
+\[
+ R(d)=\sum_{k\ge2}V_{\rm low}(kd),\qquad
+ Q(d,t)=V\big(\sqrt{d^2+t^2}\big)+R(d)-J(1).
+\]
+Counting each unordered interaction in the increasing direction gives the basic bound
+\begin{equation}
+ C-m\eta\ \ge\ \sum_{i=1}^m [U_i+Q(d_i,t_i)].
+ \label{eq:chain}
+\end{equation}
+All rearrangements are absolutely summable since $d_i>0.28$. This step avoids assuming a small strain even when a gap is very short.
+
+\head{The slope at a complete row.}
+Use $s=J'(1)$, so $-0.56<s<-0.55$. A simple tangent comparison summed over all gaps produces $s(P-m)$. It is useful when there are too many atoms. At partial occupation it has the wrong sign. Section 61 replaces this linear correction by one that sums to zero.
+
+\topic{capcost}{60. Paying for differences in height}
+
+\noindent Here are the scalar gap estimates. If $d\ge1.10$, then $Q(d,t)>0.172$. Indeed $J(d)=\alpha^2\zeta(12)d^{-12}-2\alpha\zeta(6)d^{-6}$ is increasing there and the nearest potential increases with height difference. For $d\ge0.994$ the graph of $J$ lies above its tangent at 1 by convexity up to $1.10$ and monotonicity thereafter. Also $V'(r)/(2r)\ge-0.76$ for $r\ge0.994$. Consequently the loss $s(d-1)-Q(d,t)$ on that range is at most $0.76t^2$. For arbitrary $t$ it is also below $0.02$ there by $V\ge-1$, $R(d)\ge R(0.994)$ and $s(d-1)\le0.00336$.
+
+For $0.28\le d\le0.994$ and $d^2+t^2\ge0.8549^2$, the following upper bounds hold for the same loss. The last column bounds $U_i+U_{i+1}$ from below for the indicated cases.
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+$t$ & Further condition & Loss at most & Available cost\\\midrule
+$[0,0.63]$ & all & $0.76t^2$ & $1.6t^2$\\
+$[0.63,0.74]$ & all & $0.73$ & $1.53$\\
+$[0.74,0.75]$ & all & $0.82$ & $1.73$\\
+$[0.75,\infty)$ & $d\ge0.60$ & $0.854$ & $1.73$\\
+$(0.75,0.76]$ & $d<0.60$ & $0.94$ & $1.73+1.4$\\
+$[0.76,0.79]$ & $d<0.60$ & $1.42$ & $1.73+1.9$\\
+$[0.79,0.80]$ & $d<0.60$ & $1.92$ & $1.73+3.7$\\
+$[0.80,0.807]$ & $d<0.60$ & $2.47$ & $1.73+4.5$\\\bottomrule
+\end{tabular}
+\end{center}
+For the first line $\tau_i^2+\tau_{i+1}^2\ge t^2/2$, also if one distance is clipped, since $0.46^2>0.63^2/2$. For $t\ge0.63$ the higher atom is above $1.32$. At $t\ge0.74$ it is above $1.43$. For the last four lines it lies at most at $1.50$, forcing the lower atom into the corresponding range of Section 58.
+
+\head{Checking the losses.}
+The fourth line follows directly using $V\ge-1$ and evaluating $s(d-1)+1-R(d)$ at $d=0.60$. In the other lines bisect closed boxes in $(d,t)$, discarding only boxes strictly outside the separation constraint. Evaluate $s(d-1)-R(d)$ at the lower end of $d$ by monotonicity. Only $k=2,3,4$ require the linear segment. Use 128 terms and an integral bound for each zeta value. The seven checks in \texttt{cap.py} take $244,44,30,22,45,22,14$ accepted boxes. All comparisons use rational endpoints.
+
+\topic{clipping}{61. The term that cancels at partial coverage}
+
+\noindent Define $f(\omega)=\max(-0.15,\min(0.15,\omega))$ on the chosen half-open phase interval, and let $\Delta f=f(\omega_{i+1})-f(\omega_i)$. For every gap the following two inequalities hold at the same time, with $T_i=0.995(U_i+U_{i+1})/2$,
+\begin{equation}
+ \begin{aligned}
+ Q(d_i,t_i)+T_i&\ge s(d_i-1),\\
+ Q(d_i,t_i)+T_i&\ge s\Delta f+0.002\ind_{\{d_i\ge1.10\}} .
+ \end{aligned}
+ \label{eq:cancel}
+\end{equation}
+For the first, use Section 60. The factor $0.995/2$ times the last column covers the third in each line. For $d\ge1.10$ the second follows from $0.172>0.56\cdot0.30+0.002$. For $d\le1$ the first implies the second. Indeed the phase increment is either $d-1$ or $d$ for $d<1$, and clipping cannot decrease a negative increment or reverse a positive one. At $d=1$ it is zero.
+
+For $1<d<1.10$ and $t\ge0.63$, the nearest lower bound $Q\ge-1+R(0.994)-J(1)>-0.02$ suffices since $U_i+U_{i+1}>1.53$. For $t\le0.63$ use
+\[
+ T_i\ge0.76t^2+0.56(\chi_i+\chi_{i+1}).
+\]
+If the phase increment is $d-1$, its difference from $\Delta f$ is bounded by $\chi_i+\chi_{i+1}$. Otherwise the phase increment is $d-2<-0.90$. In this case $\chi_i+\chi_{i+1}\ge0.60$ while $d-1-\Delta f\le0.40$. This also proves the second inequality. No regularity of $f$ at the phase cut is needed.
+
+\head{Proof of Theorem M.}
+Write $n_{1.1}$ for the number of horizontal gaps of length at least $1.10$ per period. Summing \eqref{eq:cancel} in \eqref{eq:chain} yields
+\begin{equation}
+ C\ge m\eta+0.005\sum U_i+\max\{s(P-m),\,0.002 n_{1.1}\}.
+ \label{eq:coverage}
+\end{equation}
+If $m>P$, then $C-P\eta>0.14(m-P)$. For $0<m\le P$ the lower bound $m\eta$ is the linear interpolation between the empty and complete costs. Equality requires all sites at well minima and no gaps of length $1.10$ or more. Distinct occupied wells then force the complete row. The empty cap and that row are both feasible. This proves the dichotomy, including its equality cases. \qed
+
+\noindent In fact, for $m>P$ the same argument retains the term $0.005\sum U_i$ as well. The estimate applies without any ordering assumed in advance.
+
+\topic{capapplication}{62. A geometric test for a lower free tension}
+
+\noindent For a horizontal surface of period $P$ in Section 28 choose any complete period-one lower stack $Y$, below all other atoms, agreeing with the prescribed lattice at depth. The fixed tail ensures at least one such choice. Measure heights from the top row of $Y$. By Theorem H, both this stack and its completion by the row through $a$ have tension at least $H_\infty$. Therefore, whenever the added atoms have no pair of type \eqref{eq:stacked},
+\[
+ \surf(X)=\surf(Y)+C/P\ \ge\ H_\infty.
+\]
+Taking variations of the underlying stack cannot improve this bound. It is sharp since the period-one truncations of Section 35 already approach $H_\infty$.
+
+\head{Counting disjoint pairs.}
+For general $X$ form a graph on added atoms modulo $P$, joining two if some copies satisfy \eqref{eq:stacked}. There are no loops. The endpoints of any maximal matching meet every edge. Delete these endpoints and their periodic copies. The remaining cap has no forbidden pair, so its combined cost is at least $PH_\infty$. By Section 52, deleting $2q$ atoms per period increases energy by at most $64q$. Consequently
+\begin{equation}
+ \surf(X)\le H_\infty-\delta\qquad\Longrightarrow\qquad
+ q\ge\delta P/64 .
+ \label{eq:matched}
+\end{equation}
+The count applies separately to every permissible underlying stack. Placing the cut very deep may count ordinary bulk pairs. Its useful placement is as high as the actual complete rows allow. A pair that meets the test need not itself be energetically favourable.
+
+\begin{center}
+\begin{tikzpicture}[x=.97cm,y=.97cm,font=\small]
+ \fill[sea!7] (-.35,0) rectangle (7.35,1.50);
+ \draw[sea,dashed] (-.35,1.50)--(7.35,1.50);
+ \foreach \j in {0,...,7} {\fill[navy] (\j,0) circle (2.4pt);}
+ \foreach \j in {0,...,6} {\fill[muted] ({\j+.5},-.87) circle (2.3pt);}
+ \foreach \j in {0,1,2,4,5,6} {\fill[sea] ({\j+.5},.87) circle (2.4pt);}
+ \draw[rust,line width=1pt] (4.5,.87)--(5,1.75);
+ \fill[rust] (4.5,.87) circle (2.7pt);
+ \fill[rust] (5,1.75) circle (2.7pt);
+ \node[anchor=west,text=sea] at (7.55,1.5) {Height $1.50$};
+ \node[anchor=west,text=navy] at (7.55,0) {Top substrate row};
+ \node[anchor=west,text=rust] at (7.55,.84) {One pair passing all three tests};
+\end{tikzpicture}
+\end{center}
+\noindent Atoms in the shaded band can move freely subject to separation. The upper point in the example gives a vertical difference of $0.88$ and a horizontal gap of $0.50$. The drawing illustrates why a test on relative positions can be passed by a regular arrangement.
+
+\head{An exact finite-depth application.}
+Let the substrate have its first $n$ gaps and relative shifts free, with the unit lattice anchored from row $n$ down. Allow a cap as in Theorem M. The empty branch has minimum $H_n$ and the completed branch has minimum $H_{n+1}$, by Section 37. The optimal extra gap lies below $0.88$. Moreover $H_{n+1}<H_n$, since the unique optimal profile with $n+1$ free gaps strictly expands its last free gap by Section 35, whereas the $n$-gap class fixes it. Thus the minimum is always $H_{n+1}$, with one complete extra row, when the substrate is optimized too. This includes $n=0$.
+\topic{capisland}{63. At fixed atom count the cap separates}
+
+\noindent Constrain the cap to $y\le1.50$ and fix $0<m<P$. Let $I_P(m)$ be its minimum cost. Existence follows by compactness modulo $P$, using the lower height bound. Uniformly in $P,m$ and the substrate,
+\begin{equation}
+ 0.002\le I_P(m)-m\eta\le \sum_{k\ge1}k[-V(k)]<\infty .
+ \label{eq:island}
+\end{equation}
+For the upper bound place the $m$ atoms at consecutive well minima in one period and repeat. At a forward offset $k$ at most $k$ of these occupied sites lack a partner, by telescoping the indicator of a single block. All interactions at integer offsets are attractive. We prove the uniform lower comparison below. In particular if $m/P\to\rho$ the limiting cost per length is $\rho\eta$.
+
+\head{Counting occupied wells.}
+Assign each atom to its nearest horizontal well index $l_i=x_i-x_*-\omega_i$. The indices are nondecreasing with $l_{i+m}=l_i+P$. By \eqref{eq:coverage} and \eqref{eq:island}, both $\sum U_i$ and $n_{1.1}$ are bounded independently of period. In particular all but a bounded number of atoms are within any prescribed fixed positive distance of the well array. This follows from strict convexity in the central box and the strictly positive lower bounds away from it on a compact set.
+
+The number of repeated indices is bounded. If $l_{i+1}=l_i$ and $d_i\ge0.60$ then $\chi_i+\chi_{i+1}\ge0.30$. For $d_i<0.60$ separation gives $t_i>0.60$ and $\tau_i^2+\tau_{i+1}^2\ge0.18$. Both carry a fixed cost by \eqref{eq:pin}. Likewise $l_{i+1}-l_i\ge2$ with $d_i<1.10$ requires $\chi_i+\chi_{i+1}\ge0.60$.
+
+At least one index jump is two or more, since the sum of the jumps is $P>m$. If there is a gap of size at least $1.10$, \eqref{eq:coverage} pays $0.002$ directly. Otherwise $m\ge2$, and the two endpoints of the indicated jump pay at least $0.005\cdot1.14\cdot0.60>0.002$. This proves \eqref{eq:island}.
+
+\head{There cannot be two long gaps.}
+If two horizontal gaps are at least $2.20$, translate the atoms between them and their periodic copies by either $+1$ or $-1$. Both choices preserve the substrate energy and separation. Every changed pair spans one of the gaps, with horizontal distance at least $1.20$ throughout this translation. At fixed height difference $t\le0.807$ its potential is strictly concave as a function of horizontal distance $d\ge1.20$. Indeed, with $r^2=d^2+t^2$, its second derivative has sign
+\[
+ 1-\alpha/r^6+(14\alpha/r^6-8)d^2/r^2<0 .
+\]
+Thus one choice strictly improves the energy. All but at most one index jump are therefore bounded by three. Summing the $m$ jumps gives $P$. When $P-m$ is large the unique long gap has length $P-m+O(1)$ and only $O(1)$ well indices are skipped or repeated in the complementary block. This distinguishes exact finite-period minimizers from arbitrary mixtures with similar limiting cost.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=.7cm]
+ \foreach \j in {0,...,18} {\fill[navy] (\j,0) circle (1.9pt);}
+ \foreach \j in {0,...,9,17} {\fill[sea] ({\j+.5},.87) circle (2.1pt);}
+ \draw[<->,rust,thick] (9.72,.87)--(17.28,.87);
+ \node[above,text=rust,font=\small] at (13.5,1.02) {$P-m+O(1)$};
+ \node[below,font=\small,text=muted] at (9,-.3) {Schematic at partial coverage. The occupied interval can have end corrections.};
+\end{tikzpicture}
+\end{center}
+
+\topic{capswitch}{64. A change of coverage under a prescribed shift}
+
+\noindent Begin with a perfect triangular half-plane. Hold the lower rows fixed and lift the top substrate row by $g\in[0,0.01]$. Use that row as height zero, so its gap to the next substrate row is $b+g$. The perfect alignment of the other rows implies $x_*=1/2$ by reflection and uniqueness. Increasing $g$ separates the candidate atom farther from every deeper row, where all radial potentials are increasing. Comparing at the minimizer for the larger $g$ gives strict increase of $\eta(g)$. Continuity follows from the compact minimizing box and uniform convergence there.
+
+There is a unique switch. With $g_c$ in optimal spacing units,
+\begin{equation}
+ \boxed{\,0.00264463157<g_c<0.00264463159\,},\qquad
+ -0.00130360667<\eta(0)<-0.00130360664 .
+ \label{eq:switch}
+\end{equation}
+Below $g_c$ the complete outer row is optimal. Above $g_c$ it is optimal to leave the cap empty. At $g_c$ the two states tie. These statements use the cap class of Theorem M and the fixed bulk subtraction $e_*$. They do not describe a temperature-dependent transition.
+
+\head{Checking the signs.}
+For $h=y-b$ put
+\[
+ D_g(h)=\sum_{k\ge1}\big[\row(kb+h+g\ind_{\{k>1\}},k/2)-\row(kb,k/2)\big].
+\]
+The reference row energy exactly cancels the bulk subtraction because $J(1)+\sum_{k\ge1}P_k=e_*$. On the central interval the curvature is at least 7. Thus
+\[
+ D_g(h)-D'_g(h)^2/14\le \eta(g)\le D_g(h).
+\]
+Use $h=0.00467976641$ for both endpoints of \eqref{eq:switch} and $h=0.00464378463$ for zero. The program \texttt{layer\_switch.py} recomputes $\alpha$ as in Section 38 and uses 512 row terms. The omitted derivative is between zero and $70/(5\cdot512^5)$ by the positive derivative bound there, and the omitted cost at these trials is at most $h+g$ times that bound. The resulting endpoint costs, in units of $10^{-12}$, lie respectively in $(-4.70,-4.68)$ and $(5.12,5.14)$. The trial coordinates need no assumption of optimality.
+
+\head{Interpretation.}
+Even at the switch no strictly partial finite-period cap ties the endpoint energies. Nevertheless Section 63 gives the same limiting cost per length at every prescribed fraction. An interface has bounded cost and the period can diverge.
+
+\topic{capperturb}{65. Stability under nonuniform substrate fields}
+
+\noindent For this section fix any period-one substrate potential $F$ of Section 57, with $\eta<0$. A stack with infinitely many arbitrary row shifts and gaps is allowed. Use $F+f$, where $f$ is $P$-periodic in $x$ and small in the uniform $C^2$ norm on $y\ge0.693$. Also allow a symmetric change of the cap pair kernel, invariant under simultaneous period translation. Require its absolute value and derivatives through order two at $p,q$ to be bounded by $\epsilon(1+|p-q|)^{-6}$ for $|p-q|\ge0.8$.
+
+\head{Lemma.}
+Take $\|f\|_{C^2}\le\epsilon$. For all sufficiently small $\epsilon$, independently of $P$, the best cap is a perturbed complete row
+\[
+ a+(j,0)+v_j,\qquad j\in\Z,\quad v_{j+P}=v_j,\qquad
+ \|v\|_\infty\le C_F\epsilon .
+\]
+For the comparison, cap heights are at least $0.693$, separation among cap atoms is at least $0.85495$, and no pair satisfies
+\begin{equation}
+ |x_i-x_j|<0.61,\qquad |y_i-y_j|>0.74,\qquad \max(y_i,y_j)>1.50.
+ \label{eq:robustpair}
+\end{equation}
+As before all atoms at heights at most $1.50$ are allowed subject to separation. The small changes in the two other thresholds give room to move atoms in the proof. Any extra constraint that still admits the perturbed row preserves the conclusion.
+
+\head{Constructing a stationary row.}
+Let $G_k$ be the Hessian of the pair interaction at $(k,0)$. The Hessian of the unperturbed row energy has Fourier matrix
+\[
+ A(\theta)=D^2F(a)+2\sum_{k\ge1}(1-\cos k\theta)G_k .
+\]
+The first unit pair Hessian has least eigenvalue above $-0.78$. For $k\ge2$, $\|G_k\|\le90k^{-8}$. Hence $A\ge(7-4\cdot0.78-360\sum_{k\ge2}k^{-8})I>2I$. Here $\sum_{k\ge2} k^{-8}<0.0041$ by summing through 10 followed by the integral. The series is $C^2$ and its inverse matrix function is $C^2$ as well. Its Fourier coefficients are absolutely summable by two integrations by parts. Convolution with those coefficients inverts the linearization on every periodic sequence with one common supremum norm bound. This follows by multiplying the absolutely convergent series.
+
+In a small supremum ball the difference between the nonlinear derivative and this linearization has norm $O_F(\|v\|_\infty+\epsilon)$, uniformly in $P$, by the summable third derivatives of the original pair kernel and the $C^2$ bounds on the perturbations. The residual at zero is $O(\epsilon)$. Subtracting the inverse linearization applied to the gradient therefore gives a contraction on a ball of radius $C_F\epsilon$ for sufficient $C_F$ and small $\epsilon$. This constructs the row. It remains to exclude other counts and configurations.
+
+\topic{captransfer}{66. Comparing to the stationary row without a factor of period}
+
+\noindent Denote cap costs in the two fields by $C_0$ and $C_f$. For any competitor $X$, call an atom close if within $0.02$ of a well $a_j=a+(j,0)$. Each well has at most one close atom, and each such atom has just one well. Move each close atom back by $v_j$ to form $Z$, leaving the others unchanged. For $\|v\|_\infty<0.00002$ the auxiliary hypotheses of Section 59 hold for $Z$. Indeed separation remains above $0.8549$. No moved atom approaches either height cutoff, and \eqref{eq:robustpair} excludes the appearance of \eqref{eq:stacked}. Let $r$ count atoms left in place and $l$ count wells without a close atom, per period. At each close label write the new position as $a_j+z_j$.
+
+\head{An unperturbed gap.}
+Let $\mathcal D=r+l+\sum |z_j|^2$, summing only over close labels. There is a constant $c_F>0$, independent of period, with
+\[
+ C_0(Z)-P\eta\ge c_F\mathcal D .
+\]
+Indeed $m-P=r-l$. Formula \eqref{eq:coverage} pays at least $\min(-\eta,0.14)|m-P|$ and retains $0.005\sum U_i$. The latter controls $r$ by isolation of the well, compactness on bounded heights and the high-atom estimate in Section 58. It controls $\sum |z_j|^2$ by local strict convexity near the minimum and compactness on the rest of the closed $0.021$ neighbourhood. Use $l\le r+|m-P|$. For the empty cap the estimate follows directly.
+
+\head{A difference of two differences.}
+Write $A_0$ for the complete ideal row, $A_f$ for the stationary row. We claim
+\[
+ \big|[C_f(X)-C_0(Z)]-[C_f(A_f)-C_0(A_0)]\big|
+ \le C_F'\epsilon\mathcal D .
+\]
+In the first bracket discard the $r$ atoms from both costs. Their external field differences are $O(\epsilon)$ each. Pair changes cost $O_F(\epsilon)$ per discarded atom by separation, summable force bounds for shifted partners and the kernel perturbation bound. Next fill the $l$ missing labels in both configurations with their respective row positions, setting the new $z_j$ to zero. These insertions change the bracket by $O_F(\epsilon l)$ for the same reason. The filled rows have uniform separation since all their displacements from unit sites are below $0.021$.
+
+The resulting bracket is $C_f(A_f+z)-C_0(A_0+z)$ with $z_j=0$ at filled labels. Its first derivative vanishes at $z=0$ by the two stationarity equations. Its Hessian has absolute row sums $O_F(\epsilon)$ along the interpolation. Use the two perturbation bounds, smoothness of $F$ near $a$ and the summable third derivative tail in Section 65. Taylor's formula proves the claim. In this step the same vector $z_j$ is added in both rows. This is essential for the small Hessian difference. The symmetric bond terms, including interactions with periodic images, are summable with the stated derivative bounds. For small $\epsilon$ the gap absorbs this error. Equality forces $\mathcal D=0$, proving the lemma. \qed
+
+\topic{capuniform}{67. A finite number of nearly uniform rows suffices}
+
+\head{Theorem N.}
+There exist $L\in\mathbb N$ and $\rho>0$ independent of horizontal period $P$ with the following property. Use a fully indexed triangular half-lattice $Y$ as in Theorem J, fixed at depth and with unit bond vector changes at most $0.10$. Suppose its first $L$ rows are each within $\rho$ of one translation of that row, in the sense of a uniform bound at the labelled sites. Take the translated top row to be $\Z\times\{0\}$. Additional atoms of positive height are arbitrary subject to physical separation and the exclusion of \eqref{eq:robustpair}. Then
+\[
+ \boxed{\qquad \surf(X)\ge H_{n+1}\quad\text{if the substrate is fixed from row }n\text{ down}.\qquad}
+\]
+In particular this covers arbitrary additions at heights up to $1.50$. The constants $L,\rho$ are qualitative, uniform also in $n$. Equality is attained exactly by the period-one optimum with $n+1$ free gaps, up to translation of the reference. Thus the infimum over depths is $H_\infty$, and the sharp truncation law of Section 37 persists with $n+1$ in place of its cutoff.
+
+\head{A stronger formulation.}
+Even a common drift of unbounded amplitude is allowed. In the preceding hypotheses impose the upper-row and cap conditions in coordinates before a map
+\[
+ D(x,y)=(x,y)+w(x),\quad w(x+P)=w(x)\in\R^2,\qquad
+ \|w'\|_\infty+\|w''\|_\infty\le\rho .
+\]
+Here $w$ is $C^2$. Precisely, for the reference sites $p$ of row $i<L$, require
+$|Y_p-D(p+t_i)|\le\rho$ for one vector $t_i$ per row. Use coordinates with $t_0=0$ and top reference sites $(j,0)$ by absorbing any common translation into $w$. Measure cap heights and \eqref{eq:robustpair} in $D^{-1}$ coordinates. Separation, the $0.10$ condition on $Y$ and the energy always use physical positions. Small $\rho$ gives a global inverse by horizontal monotonicity. Taking $w$ constant recovers the original formulation.
+
+\head{Why the field lemma still works.}
+In the new coordinates the cap pair kernel is $V(|D(p)-D(q)|)$. Its difference from $V(|p-q|)$, with derivatives through order two, is bounded by
+$C\rho(1+|p-q|)^{-6}$ for $|p-q|\ge0.8$. Indeed the change of the argument vector is at most $\rho|p-q|$, its derivative change is $O(\rho)$ and its second derivatives are $O(\rho)$. Apply the chain rule and radial decay. The kernel is invariant under simultaneous period translation. These are precisely the additional pair perturbations allowed by Sections 65--66.
+
+\head{Example.}
+The upper rows can follow a vertical sinusoid of amplitude $\sqrt P$ and wavelength $P$ whenever $P$ is sufficiently large, with the drift brought back to zero sufficiently slowly at depth. Thus proximity to one fixed lattice over an entire repeat is unnecessary. The hypothesis still restricts relative motion of the top rows.
+
+\topic{capcompact}{68. Compactness in the moving coordinates}
+
+\noindent Suppose the stronger assertion fails. Take counterexamples (including any nonstandard equality cases) with $L\to\infty$ and $\rho\to0$. On every fixed row the translations $t_i$ have a convergent subsequence, simultaneously by diagonal selection. Indeed the physical unit bonds bound each successive difference, since $D$ is uniformly bi-Lipschitz. The resulting stack in the moving coordinates has period one and separation at least $0.855$. Each cap height is eventually at least $0.693$. In these coordinates a top atom lies within $0.5+2\rho$ horizontally and $2\rho$ vertically of its ideal row, while all separations are at least $0.855/(1+\rho)>0.85495$ eventually.
+
+\head{Uniform convergence of fields.}
+The substrate potential evaluated at $D(x,y)$ converges in the uniform $C^2$ norm on $y\ge0.693$ to the potential $F$ of the limiting stack. For each fixed row truncate to a bounded horizontal distance using summable tails. For such offsets the common drift cancels up to $o(1)$ with its first two derivative errors. For a uniform deep bound, join an index $p=(s,-bi)$ to a top site of abscissa within $1/2$ of $s$ by alternating upward steps. The physical bond bound gives
+\[
+ |D(x,y)-Y_p|
+ \ge |(x-s,y+bi)|-0.10i-\rho(1.5+|x-s|).
+\]
+For small $\rho$ this is at least $0.8|(x-s,y+bi)|$. The pair and derivative tails therefore tend to zero uniformly on deleting sufficiently deep rows from the field sum. This proves the convergence without any upper bound on $\|w\|_\infty$.
+
+\head{Three possible limiting costs.}
+If $\eta<0$, Sections 65--66 replace the cap without increasing energy by one row near the wells. It is feasible in physical coordinates. Its horizontal and two descending bond changes are at most $|x_*-1/2|+|y_*-b|+o(1)<0.10$ since common drift differences over bounded distances tend to zero. The resulting half-plane is fixed from row $n+1$ down, so Theorem J gives $H_{n+1}$ with equality only at its optimum. The replacement is strict unless the cap is already the stationary row. If $\eta>0$, the empty cap is optimal by \eqref{eq:coverage} since field and kernel errors cost $o(1)$ per cap atom by packing. Theorem J gives $H_n>H_{n+1}$.
+
+If $\eta=0$ the cap costs at least $-o(P)$ since $m\le P/0.28$. By Theorem J and the assumed failure, the substrate costs between $PH_n$ and $PH_{n+1}+o(P)$. The strict gap at bounded $n$ forces $n\to\infty$. Its cost per length approaches $H_\infty$. Theorem J and Section 40 give vanishing mean squared bond error relative to the optimal half-plane, summed over depth and divided by $P$. On each fixed row the bond vectors converge uniformly to those of the limiting stack. It must be the optimal one up to translation. But adding the optimum row to that stack costs strictly more than zero. Indeed Theorem H gives nonnegativity, and equality would reproduce its unique summable optimum with a new first gap, impossible since $g_0^*\ne g_1^*$ by Section 39. Section 69 also quantifies this strict cost. This contradicts $\eta=0$. \qed
+\topic{capmargin}{69. What it costs to add atoms after relaxation}
+
+\noindent The same comparison has opposite consequences for a perfect substrate and one whose row gaps have already equilibrated. In each case hold the substrate fixed while adding the cap. Use $Y^*$ for the optimal period-one stack from Section 35, translated to have its top row at height zero. Then
+\begin{equation}
+ \boxed{\qquad 0.001012<\eta(Y^*)<0.001014 .\qquad}
+ \label{eq:insertion}
+\end{equation}
+In particular every nonempty cap allowed in Theorem M costs more than $0.001012$ \emph{per added atom} on $Y^*$. On the perfect substrate the optimum instead saves more than $0.00130360664$ per period of length one, by Section 64. The difference is a consequence of holding two different sets of lower rows fixed. Reoptimizing the lower rows is a different variational problem, as in Section 62.
+
+\head{A direct check of strict positivity.}
+The supplemented stack has first gap $y_*$ and then the old sequence of gaps. The minimizing horizontal phase is $1/2$ by reflection. All gaps lie in the interval of strong convexity in Section 35. The second gap alone gives
+\[
+ \eta(Y^*)\ge 39(g^*_0-g^*_1)^2
+ \ge39(0.004056)^2>0.00064 .
+\]
+Thus the sign used in the compactness argument is already forced by the visible difference between the first two expansions.
+
+\head{A closer enclosure.}
+Write the trial in Section 38 as $\widehat g_i$, extended by zero, and $e=1.17\cdot10^{-6}$. Bound each $g^*_i$ by $\max(0,\widehat g_i-e)$ and $\widehat g_i+e$. For fixed candidate height in the minimizing box, increasing any of these gaps strictly raises the cost, since all rows below the top are on the attractive increasing part of $V$. Thus the two artificial stacks enclose the optimal cost. These are field comparisons and require no summability of the upper gap sequence.
+
+In $D_g(h)$ of Section 64 replace the term $g\ind_{\{k>1\}}$ by the sum of the first $k-1$ comparison increments. Evaluate both at $h=0.00470740611$. With $n=512$, use the same derivative error, and for the upper cost error use
+\[
+ (0.006+h)\frac{70}{5n^5}+\frac{70e}{4n^4}
+\]
+since the accumulated shift is at most $0.006+ke$. Applying the same residual inequality gives \eqref{eq:insertion}. The file \texttt{layer\_switch.py} checks both ends.
+
+\head{Limits of the result.} The comparison leaves open coordinated changes across several irregular layers. The tests in Sections 52, 55 and 62 constrain their geometry and number. None proves that the unrestricted Wulff body has a flat edge. The interval and scalar checks in this working revision are accompanied by paper proofs awaiting independent review.
 
 \end{document}
