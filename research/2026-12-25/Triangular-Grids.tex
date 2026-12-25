@@ -80,9 +80,9 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Parts III--IX.} We compute $1.2888727119<H_\infty<1.2888727121$ at period one (p.~40) and locate the first transition to two free rows (p.~99).
+\head{Parts III--XI.} We compute $1.2888727119<H_\infty<1.2888727121$ at period one, prove existence at all dyadic periods and give a pair test within $4.5$ spacings (pp.~40, 159, 182).
 
-\head{Parts X--XI.} At every horizontal period $2^m$ there is an optimal surface. We prove a sharp seventh-power law for finite films (pp.~159--160). A strict improvement on $H_\infty$ remains open. It requires a positive density of failures in a pair test within $4.5$ spacings (p.~182).
+\head{Part XII.} Doubling the period leaves the tension and all layer transitions unchanged. One translation test suffices at any period (pp.~194--195, 211). The free tension remains open.
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -5251,5 +5251,766 @@ Indeed discard the other components for free by Section 156 after those deletion
 A first horizontal drop would now be realized by a periodic equilibrium with a positive density of disjoint failures within $4.5$ spacings. It must also pass the force and stability conditions of Section 160 and exhibit a failure on the shorter list in Section 179. These are necessary conditions. No such example is known here and its exclusion remains open.
 
 The rational checks and finite path tests are in \texttt{films.py}. They include 5,088 oriented lattice vectors with $1<r\le53$ and 403,467 listed vertices counted with multiplicity. The extra Lean lemmas check selected steps, including the last cost comparison. The passage from configurations to these inequalities, including the chord geometry and infinite sums, is a paper argument pending independent review.
+
+
+\topic{periodtwo}{192. Part XII. No lowering at period two}
+
+\noindent We solve the first unresolved period in Section 166. The competitors can reconstruct to any depth, lose atoms, add atoms, change the horizontal registry or form a different local packing. We first use the separation of Section 28. Section 214 removes even this assumption for distinct sites.
+
+\head{Theorem AE.}
+At horizontal period two,
+\begin{equation}
+              \boxed{\quad c(2)=c(1)=H_\infty .\quad}
+ \label{eq:twoperiod}
+\end{equation}
+The unique realizing surface up to translation is the period-one equilibrium of Section 35. There is also a quantitative neighbourhood of the optimum. Write $E=2\surf(X)$ for the excess \emph{per repeat} of length two. If
+\begin{equation}
+                       E\le 2H_\infty+10^{-4},
+ \label{eq:twonear}
+\end{equation}
+then $X$ has a full half-lattice indexing with all changes of unit bond vectors below $0.10$. For the displacement $u$ in this indexing,
+\begin{equation}
+              E-2H_\infty\ \ge\ \tfrac52
+                \sum_{\rm unit\ edges}(a\cdot D_a(u-u^\infty))^2 .
+ \label{eq:twostable}
+\end{equation}
+Here $a$ is the unit direction of the edge and the sum counts each edge once per period. These assertions apply to finite reconstructions and to summable relaxations as in Section 157. In particular the first possible strict decrease on the dyadic sequence now has least period at least four.
+
+\head{Why two is tractable.}
+Take the two highest atom orbits on the cylinder and turn the whole surface through $180^\circ$ about their midpoint. These two orbits are exactly shared by the surface and its image. We prove that all other atoms from the two copies stay apart. The result is a crystal with two infinite ends. The bulk estimate of the joint paper now leaves less than the cost of a single missing edge. This recovers the triangular mesh. Finally the attraction across the shared row controls the remaining strain.
+
+\head{Order of the argument.}
+We first prove the indexing conclusion assuming $E\le2c(2)+10^{-4}$, without knowing $c(2)$. Theorem J then gives \eqref{eq:twoperiod} and \eqref{eq:twostable}. The proof of the infimum identity uses only finite reconstructions. It is independent of the existence theorem of Part X.
+
+\topic{tworesults}{193. Films, arbitrary periods and the scope of the result}
+
+\head{Theorem AF.}
+On the fixed perfect substrate of Section 71 with horizontal period two, allow arbitrary additions at positive height, with distinct sites. The following two conclusions concern separate constraints.
+\begin{itemize}
+\item For every ceiling $R\ge1$ the minimum per length equals $M(R)$ of Theorem O. Its period-one minimizers are the only ones, including both winners at every transition $T_n$. In particular the complete sequence of layer transitions survives doubling the period.
+\item With at most $N\ge0$ added atoms per repeat and no ceiling, the minimum per length is $H_{\lfloor N/2\rfloor}$. The unique minimizer fills $\lfloor N/2\rfloor$ relaxed rows. An odd budget leaves one place unused.
+\end{itemize}
+More strongly, every finite addition with an odd number per repeat costs strictly more than $H_\infty+0.00005$ per length. This last assertion also allows a ceiling.
+
+\head{Consequences for larger periods.}
+At any integer period $P$ one test suffices for the horizontal lower bound $H_\infty$. Each atom must have a neighbour within a fixed tolerance $\eta>0$ of its translate by two lattice spacings to the right. There is no other test, even on the number of atoms or their separation. In particular the tolerance is independent of period and depth.
+
+Theorem AG on page 211 bounds the saving on any strip by a constant times the number of missed translations. The idea is to transfer energy improvements on the short cylinder to long rectangles, with errors confined to their ends. The constants are qualitative. Section 213 gives the square-cell consequence. Theorem AH on page 220 gives an explicit bound if even small discrepancies are charged in proportion to their size.
+
+\head{Checks.}
+The verification for this part is in \texttt{cylinder.py} with the basic enclosures in \texttt{layers.py} and \texttt{layer\_switch.py}. All decimal constants used as bounds are rational. The geometric and analytical arguments, including the passage to infinite tails and the use of the bulk estimate, require independent review.
+
+\topic{twotop}{194. The two highest orbits}
+
+\noindent Until Section 204, take a separated configuration of period two and
+\[
+                   E\le 2c(2)+\tau,\qquad \tau=10^{-4} .
+\]
+Any finite change per period preserving separation can therefore save at most $\tau$. For a summable relaxation this follows by truncating to the lattice far down and then taking the limit, as in Section 165. Depth increases downwards. Write $e=(1,0)$, $f=(1/2,b)$ and $g=f-e$.
+
+Order the orbits by nondecreasing depth, breaking ties arbitrarily. Translate the first point to zero. Call the next two depths $h,k$, $0\le h\le k$. The height span of \emph{any} three consecutive orbits exceeds $0.635$. Indeed for a span $d\le0.635$ split at $a\in[0,d]$, put $l(t)=\sqrt{0.855^2-t^2}$. The three shorter horizontal arc distances have sum at most two. Separation and concavity give a lower bound
+\[
+                     l(a)+l(d-a)+l(d)\ge0.855+2l(0.635)>2 .
+\]
+
+\head{Large gaps.}
+Every consecutive gap is less than $1.02$. Otherwise lower the entire upper group to reduce the gap to $1.015$. All crossing interactions improve since $\alpha^{1/6}<1.015$. For a pair attaining the gap choose images with horizontal difference at most one. Over the last $0.005$ of motion the saving on this pair alone is at least
+\[
+             0.005\frac{12(1.060911)}{1.43^8}
+                       \left(1-\frac{1.060912}{1.015^6}\right)>\tau .
+\]
+
+\head{Removal at the top.}
+For the signed attraction $\phi(r)=-V(r)$ write
+\[
+ F(y,x)=\sum_{j\in\Z}\phi\big(\sqrt{y^2+(x+2j)^2}\big),\qquad
+ \mu=J(2)-e_*>3.3486,\quad J(2)=\sum_{j\ge1}V(2j).
+\]
+Here the letter $F$ refers to a pair of orbits. An isolated orbit costs $\mu$ per repeat, including all its images. Thus the sum of $F$ from the first orbit to every other orbit must be at least $\mu-\tau$. This will exclude a collision in the half-turn construction.
+
+\topic{twoseparate}{195. Separation after the half-turn}
+
+\noindent We claim
+\begin{equation}
+                              2k-h>0.90.
+ \label{eq:mirrorclearance}
+\end{equation}
+Suppose otherwise. Then $0.37<h\le0.90$, using $k>0.635$. For $h\le0.50$ the sum of the three shorter horizontal arc distances is bounded below by
+\[
+         l(h)+l((0.90+h)/2)+l((0.90-h)/2)>2.
+\]
+The sum is concave and the inequality holds at $0.37,0.50$. This is impossible.
+
+\head{The remaining case.}
+Write $x,z\in[0,1]$ for the shorter horizontal distances from the first orbit to the next two. Since $k-h\le0.20$, their mutual horizontal distance exceeds $0.83$. Hence
+\[
+              x+z<1.17,\qquad
+       0.50\le h\le0.90,\qquad \max(h,0.635)\le k\le(0.90+h)/2 .
+\]
+The following upper bound contradicts Section 194:
+\begin{equation}
+       F(h,x)+F(k,z)+2\sum_{n\ge1}\sup_{0\le u\le1}
+                        F(h+0.635n,u)<3.30 .
+ \label{eq:topdrop}
+\end{equation}
+Indeed the orbits after the first three can be grouped in successive pairs with depths at least $h+0.635n$. All their attractions decrease in depth there.
+
+\head{Verification of \eqref{eq:topdrop}.}
+Use closed intervals of width $0.01$ for $h,x,z$ and the displayed bounds for $k$. For a squared distance in $[a,c]$ bound $\phi$ by
+\[
+         1-\max(0,1-1.060912/a^3,1.060911/c^3-1)^2 .
+\]
+In tail bounds the code uses $2.121824$ for the upper bound $2.122$ on $2\alpha$. For each $F$ apply the interval bound to offsets $u,2-u$. For the next three pairs of offsets $2j+u,2j+2-u$ use $2.122r^{-6}$ at the lower distance. For each of the two remaining tails starting at horizontal distance at least $t$ use $2.122(t^{-6}+t^{-5}/10)$ by integration. For $n=1,2,3$ in the sum use intervals of width $0.05$ for $u$. For $n\ge4$ at depth $y$ use $2.122(y^{-6}+(3\pi/16)y^{-5})$ by counting the points of spacing two in each superlevel interval. Sum by first term plus integral. The function \texttt{mirror} checks 267,160 boxes by taking prefix maxima in $z$ and gives an upper bound of $2.995153$.
+
+\topic{twoturn}{196. Completing the strip to a crystal}
+
+\noindent Let $A$ consist of the two highest orbits and write $X=A\cup B$. Take the half-turn about the midpoint of representatives of $A$. It preserves $A$ and takes $B$ to $B'$. The crystal $Y=B'\cup A\cup B$ is separated. In fact all distances from $B$ to $B'$ are above $0.90$ by \eqref{eq:mirrorclearance}, so every such interaction is attractive.
+
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=1.06cm,every node/.style={font=\small}]
+\foreach \p in {0,8.1}{
+ \begin{scope}[shift={(\p,0)}]
+ \clip (-3.27,-3) rectangle (3.27,3);
+ \foreach \j in {-1,0,1}{
+  \fill[rust] ({2*\j-.51},.10) circle(2pt);
+  \fill[rust] ({2*\j+.51},-.10) circle(2pt);
+ }
+ \foreach \y in {1,2,3}{
+  \foreach \j in {-3,-2,...,3}{
+   \pgfmathsetmacro{\xx}{\j+.5*mod(\y+1,2)+.017*cos(\j*180+\y*32)}
+   \pgfmathsetmacro{\yy}{-.876*\y+.012*sin(\j*180+\y*31)}
+   \fill[navy] (\xx,\yy) circle(1.55pt);
+   \ifdim\p pt>1pt
+    \fill[sea] ({-\xx},{-\yy}) circle(1.55pt);
+   \fi
+  }
+ }
+ \draw[muted,dashed] (-.99,-2.88)--(-.99,2.92) (1.01,-2.88)--(1.01,2.92);
+ \end{scope}
+}
+\node[navy] at (0,-3.21) {$X$};
+\node[navy] at (8.1,-3.21) {$Y$};
+\node[rust] at (-.65,1.49) {$A$};
+\draw[rust,->] (-.65,1.25)--(-.52,.22);
+\node[sea,fill=white,inner sep=1.5pt] at (8.1,2.15) {$B'$};
+\node[navy,fill=white,inner sep=1.5pt] at (8.1,-2.15) {$B$};
+\end{tikzpicture}
+
+{\small\color{muted}Schematic of a tilted pair of top sites and its periodic images. Both copies use the orange orbits. Dashed lines are one period apart.}
+\end{center}
+
+Write $\mathcal C$ for the attraction from $B$ to $B'$ per period. Count one representative of each orbit of $B$ and all of $B'$. With $\Delta_2$ denoting excess per repeat we obtain
+\begin{equation}
+ \Delta_2(Y)=2E-\Delta_2(A)-\mathcal C,\qquad
+ \Delta_2(A)=2\mu-F(h,x).
+ \label{eq:mirrorsum}
+\end{equation}
+The cross sum converges by the half-plane tail bound, and site excesses in the two ends are absolutely summable by the tail hypothesis. Repetition of a period-one strip gives $c(2)\le H_\infty$. Using the enclosure of Theorem H,
+\begin{equation}
+             \Delta_2(Y)+\mathcal C
+                   \le 4H_\infty+2\tau-2\mu+F(h,x)< F(h,x)-1.541 .
+ \label{eq:mirrorbudget}
+\end{equation}
+The cost of the shared pair is essential here. Without subtracting it the bulk estimate would permit many defects.
+
+\topic{twoedges}{197. The available bulk excess}
+
+\noindent On $Y$ join the pairs at distance at most $1.31$ whose closed diameter disk contains no other site. This is the graph $G$ of Section 154. For an edge of length $r$ put
+\[
+  w(r)=
+  \begin{cases}
+    32(r-1)^2/r^8,&r<0.93,\\
+    36(r-1)^2/r^8,&0.93\le r<1.31,\\
+    0.445,&r=1.31 .
+  \end{cases}
+\]
+Write $W$ for the sum of $w$ on $G$ per period. There is a nonnegative integer $d_G$ such that
+\begin{equation}
+                       \Delta_2(Y)\ge 0.445d_G+W .
+ \label{eq:mirrorg}
+\end{equation}
+If $d_G=0$ then $G$ triangulates the plane.
+
+\head{Proof.}
+For exact tails, identify the two distant lattice ends after an appropriate translation, with a growing number of complete lattice rows retained on both sides. The result is a doubly periodic structure, possibly with an oblique second period. Its triangulation has $3n$ edges per double period with $n$ sites, by Euler's identity on the torus. We can use a periodic Delaunay triangulation containing $G$: empty diameter disks force these edges and one can choose diagonals periodically on tied polygons. Take $d_G=3n-\#G$, counting edges per double period. The missing edges are confined to the altered band, since the unit lattice graph already triangulates the exact ends.
+
+Apply the graph estimate in the proof of \cite[Lemma 2]{v4} to large finite arrays and discard the nonnegative kernel form. The boundary error per double period tends to zero by the interaction tail and the bounded range of $G$. This gives \eqref{eq:mirrorg} on the torus. Send the joining distance to infinity as in Section 164. For summable displacements first truncate both tails. The graph far down either tail is still precisely the unit mesh in its labels, by the strict distance margins there. Thus $d_G$ is unchanged by deep truncations. The excess converges and we can retain any finite part of $W$ before passing to the limit. This proves the assertion.
+
+\head{The seam is present.}
+The offsets other than $x,2-x$ in $F(h,x)$ contribute at most $0.035$, or $0.008$ when $x\ge0.75$, or $0.007$ when $x\ge0.90$. Sum the two tails as in Section 195, using that each pair of inverse sixth powers is largest at the left endpoint in $x$. The next section uses these bounds to identify the two shared edges.
+
+\topic{twodeficit}{198. No missing edges in the triangulation}
+
+\noindent By \eqref{eq:mirrorbudget}--\eqref{eq:mirrorg}, $F(h,x)>1.541$. Since each individual attraction is at most one, $x>0.75$. Otherwise the second distance is at least $1.25$, giving $F\le1+\phi(1.25)+0.035<1.541$. Similarly both first distances are less than $1.23$, using the tail $0.008$. In all cases
+\begin{equation}
+                  0.445d_G+W+\mathcal C<0.467 .
+ \label{eq:tworeserve}
+\end{equation}
+
+All distances exceed $0.915$. Otherwise a shortest pair, necessarily in $G$, costs at least $w(0.915)>0.467$. A pair shorter than $1.23$ is therefore unblocked since $1.23<\sqrt2(0.915)$. In particular the two edges of $A$ are in $G$. Their translates form a polygonal graph over the horizontal axis. By height order $B$ and $B'$ are on opposite sides. Even a tie in height cannot put another site on these edges. Thus no edge of $G$ goes from $B$ to $B'$.
+
+\head{Using the attraction across the seam.}
+If $d_G\ge1$ then $F(h,x)>1.986$. This forces $x>0.90$, since otherwise the second distance is at least $1.08$. It also forces $h<0.28$, since otherwise that distance is at least $\sqrt{1+0.28^2}$. Hence $F(h,x)\le2.007$ and $\mathcal C<0.021$.
+
+Take the third and fourth orbits and their images under the half-turn. The third to its own reflected orbit has vertical distance at most $0.28+2(1.02)=2.32$. Each of the two third-to-fourth comparisons across the seam has vertical distance at most $3.34$. With all physical distances above $0.915$, the resulting attraction is at least
+\[
+                         0.017+2(0.0028)>0.021 .
+\]
+For each comparison retain the offsets $u,2-u,2+u,4-u$, $0\le u\le1$. Use twenty intervals of width $0.05$ for $u$. Between $0.915$ and the upper distance in the interval, $\phi$ is at least the smaller endpoint value. These checks in \texttt{graph} prove the contradiction. Therefore $d_G=0$.
+
+\head{Two equal halves.}
+For any edge off the seam its half-turn partner is distinct modulo the period since there is no crossing edge. So its cost is at most $0.467/2$. For either seam edge of length $r$, \eqref{eq:mirrorbudget} gives $w(r)+1-\phi(r)<0.467$. In both cases
+\[
+                          0.936<r<1.135 .
+\]
+Use monotonicity on each side of the indicated interval, accounting for the upward jump at $0.93$.
+
+\topic{twodegree}{199. Every vertex has degree six}
+
+\noindent We now have a triangulation. For a face angle $\theta$ at a vertex let $a,b'$ denote the incident lengths and $c$ the opposite length. The cosine rule gives
+\[
+ \cos\theta\ge1-\frac{c^2}{2ab'},\qquad
+ \theta\le2\arcsin\left(\frac{c}{2\sqrt{ab'}}\right).
+\]
+The derivative of $2\arcsin(t/2)$ is at most $1.26$ for $t\le1.135/0.936$ in the nonnegative range. Bound $1/\sqrt{ab'}$ by the mean of the two reciprocals. It follows that
+\begin{equation}
+ \theta-\pi/3\le 0.35\sqrt{w(c)}
+           +0.12\big(\sqrt{w(a)}+\sqrt{w(b')}\big).
+ \label{eq:twoangle}
+\end{equation}
+Indeed $(c-1)_+\le1.135^4\sqrt{w(c)}/6$, and $(1/a-1)_+\le\sqrt{w(a)}/6$ in this interval.
+
+\head{Counting possible coincidences.}
+Suppose the vertex has $m\le5$ incident edges. The $m$ radial edges give distinct orbits, since each has the chosen centre and no edge joins an orbit to itself. The $m$ opposite edges are in different orbits from the radial ones and have multiplicity at most two. Their endpoints are neighbours of the centre, so three translates of an edge would place corresponding endpoints at least four apart inside a disk of diameter $2(1.135)$.
+
+Now sum \eqref{eq:twoangle} over the full fan. The radial coefficients are counted twice. Cauchy--Schwarz, with the stated multiplicities, gives
+\[
+   (\pi/3)^2\le (2\pi-m\pi/3)^2
+           \le 5(2(0.35)^2+(0.24)^2)W <(\pi/3)^2 .
+\]
+Thus every degree is at least six. All are exactly six since the degree sum on each large closed torus is six times its vertex count and the distant rows have degree six.
+
+\head{Recovering the labels.}
+Develop the triangles into the unit lattice starting from a deep row of the original solid. The six-face rule makes continuation path independent as in Section 164. The same rule extends the inverse from the lattice by following adjacent faces, so this is an isomorphism of meshes. Horizontal translation by $2e$ acts on the labels by $2e$ as it does at depth. The two successive seam edges sum to $2e$ in labels. Both must be $e$. Consequently the original $X$ is indexed by a full half-lattice. The labels agree with the given ones far down.
+
+\topic{twocross}{200. Recovering the attraction lost in the reflection}
+
+\noindent An indexing alone does not yet bound the bond vectors well enough for Theorem J. We sharpen \eqref{eq:tworeserve} using the same half-turn. All edges in the developed mesh are the edges of $G$. A closest pair would be an edge of $G$, so the lower bound $0.936$ holds for all distances. Since $1.31<\sqrt2(0.936)$, every pair at distance at most $1.31$ belongs to $G$. In particular all pairs between $B$ and $B'$ are farther apart.
+
+Subscript zero will denote the undeformed lattice with its horizontal seam. Put $I=-\mathcal C$. Subtract the exact identity \eqref{eq:mirrorsum} for that lattice. Its two-sided excess is zero, and its one-sided excess per repeat is $2H_0$. This gives
+\begin{equation}
+ W \le 4(H_\infty-H_0)+2\tau+F(h,x)-F(0,1)+I-I_0
+                  <0.004+I-I_0 .
+ \label{eq:twolinear}
+\end{equation}
+Indeed $H_0-H_\infty>0.001326$ by Section 38, $F(0,1)>1.998$ from offsets one, three and five, and $F(h,x)<2.007$ by Section 198, also when $x\le0.90$.
+
+\head{One crossing interaction.}
+For a nominal step $p=(s,kb)$ across the seam, $k\ge2$, $s\in\Z+k/2$, write $r=|p|$ and
+\[
+             c_p=6\alpha r^{-8}(1-\alpha r^{-6}) .
+\]
+The function $t\mapsto V(\sqrt t)$ is concave for $t\ge1.31^2$. Thus the change in this pair is bounded above by $c_p$ times its change of squared length.
+
+Map the reference lattice to $Y$ and interpolate affinely. Put $t_a=|a_{\rm final}|^2-1$ for each unit edge with label direction $a=e,f,g$. For a triangle gradient $D$, the identity
+\begin{equation}
+ |Dp|^2-|p|^2=(s^2-k^2/4)t_e
+                  +(k^2/2+sk)t_f+(k^2/2-sk)t_g
+ \label{eq:twotransfer}
+\end{equation}
+is obtained by evaluating $D^\top D-I$ on the three edge directions. The actual change of squared length is at most the segment average of this expression by Jensen's inequality. Along a shared side either triangle gives the same answer. The upper bound discards the entire variance.
+
+\topic{twomass}{201. The coefficients on the two sides}
+
+\noindent For $k\ge2$ put
+\[
+ A_k=\sum_s c_p k^2/2,\qquad B_k=\sum_s c_p(s^2-k^2/4)_+ ,
+\]
+where $s$ runs through $\Z+k/2$. For the slab from row $i$ to $i+1$ on either side, numbering outwards from the seam, put
+\[
+ L_i=\sum_{k\ge i+2}\frac{k-1-i}{k} A_k,\qquad
+ P_i=\sum_{k\ge i+2}\frac{k-1-i}{k} B_k .
+\]
+
+\head{Diagonal edges.}
+Each chord of step $k$ crosses a slab in time $1/k$. There are $(k-1-i)_+$ starting rows crossing both the seam and the specified slab with both endpoints off the seam. For each starting row sum over its two starting sites. At any time inside a triangle the translate of this triangle by one horizontal step covers the other edge of each diagonal direction in that slab modulo two. Thus each such edge has the same coefficient. The terms odd in $s$ cancel between $s$ and $-s$. The coefficient on every diagonal edge is $L_i$.
+
+\head{Horizontal edges.}
+At any fixed time in a slab, the two translates use the two horizontal edges on one of its boundary rows. Their $t_e$ sum is nonnegative, since the actual two vectors sum to $2e$. Discard all negative horizontal coefficients in \eqref{eq:twotransfer}. The contribution to the coefficient of each horizontal edge from a bordering slab is then at most $P_i$. For a chord along a diagonal edge translate the choice of incident face consistently. All these operations are absolutely summable since there are $k-1$ possible starting rows per chord and the weighted sums below converge.
+
+\head{Total squared coefficients.}
+The bounds verified on the next page are
+\[
+        L_0<0.166,\qquad \sum_{i\ge0}L_i<0.192,\qquad
+                        \sum_{i\ge0}P_i<0.019.
+\]
+There are eight diagonal edges per $i$ counting both sides. For horizontal coefficients the sum of squares is bounded by the square of their sum, with at most $4P_i$ added from the two slabs. Hence the total squared coefficient is at most
+\[
+             8(0.166)(0.192)+(4(0.019))^2<0.52^2 .
+\]
+
+\topic{twosmall}{202. From a bulk estimate to small length errors}
+
+\head{Bounds for Section 201.}
+In $L_0$ the factor on $A_k$ is $(k-1)/k$. In the sums of $L_i,P_i$ the corresponding factors are $(k-1)/2$. In \texttt{coefficients} sum over $2\le k\le48$, $|2s|\le84$ with $2s\equiv k\pmod 2$, using $1.060911<\alpha<1.060912$ and rounding each nonnegative term upwards at scale $10^{15}$. The omitted lengths exceed 40. Before these factors the summands of $A_k,B_k$ are bounded respectively by $4\alpha r^{-6},6\alpha r^{-6}$. Use $k\le1.155r$ in the two totals and the oriented tail estimate of Section 149 with $R_0=40$. Including the tail the three upper bounds in millionths are $164234,190867,17959$.
+
+\head{Two substitutions.}
+Let $R_*$ bound all unit edge lengths in $Y$. For the edge lengths in Section 198,
+\[
+    |t_a|\le m\sqrt{w(|a_{\rm final}|)},\qquad
+                          m=(1+R_*)R_*^4/6 .
+\]
+Use Cauchy--Schwarz with the coefficients in Section 201. The result is
+\begin{equation}
+                          W<0.004+0.52m\sqrt W .
+ \label{eq:twoboot}
+\end{equation}
+The following bounds follow in succession. Each entry in the last column implies the radius in the next line by monotonicity of $w$ above one.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$R_*$ & upper bound for $m$ & upper bound for $W$\\\midrule
+1.135 & 0.591 & 0.104\\
+1.072 & 0.457 & 0.066\\
+1.055 & 0.425 & \text{not needed}\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed to prove $W<w_*$ from \eqref{eq:twoboot} it suffices to check $w_*>0.004$ and $(w_*-0.004)^2>(0.52m)^2w_*$. Both tests are rational.
+
+In particular $\sum t_a^2\le0.425^2 W$ on the entire two-sided mesh per repeat. We still have to bound the changes of direction. The next step uses that exactly two sites occur in each reference row.
+
+\topic{twokorn}{203. A two-site rigidity inequality}
+
+\noindent Here we work on either the full mesh or a half-plane of complete rows. For a two-periodic vector field $u$ write
+\[
+    A=\sum |D_a u|^2,\qquad B=\sum(a\cdot D_a u)^2 .
+\]
+The sums run over unit edges once per repeat. Assume square summable differences. For the applied field on $Y$ this holds since the two ends have summable displacements up to separate translations. Indeed the labels there are those of the asymptotic lattices. Continuation from the seam acts on the opposite end by a Euclidean isometry whose rotation fixes the period vector.
+
+\head{Two modes per row.}
+At $if+je$ write $u_{ij}=m_i+(-1)^j s_i/2$, $s_i=(x_i,y_i)$, and $p_i=m_{i+1}-m_i$. Let $d_i$ be the number of adjacent rows. The two horizontal differences are $\pm s_i$. The pairs of diagonal differences in slab $i$ are $p_i\pm(s_{i+1}-s_i)/2$ and $p_i\pm(s_{i+1}+s_i)/2$. Therefore
+\begin{align*}
+ A&=4\sum_i |p_i|^2+\sum_i(2+d_i)|s_i|^2 ,\\
+ B&=\sum_i(p_{i,x}^2+3p_{i,y}^2)+
+       \sum_i\left[(2+d_i/4)x_i^2+(3d_i/4)y_i^2\right]\\
+   &\hspace{27mm}{}-b\sum_i(x_i y_{i+1}+y_i x_{i+1}).
+\end{align*}
+Terms involving $i+1$ occur only on existing slabs. Use $b|xy|\le3x^2/4+y^2/4$. The remaining coefficients of $x_i^2,y_i^2$ are at least $2-d_i/2,d_i/2$ respectively. Consequently
+\[
+                  A\le4B\quad\text{on the full mesh},\qquad
+                  A\le6B\quad\text{on the half mesh}.
+\]
+In the full case we also have $\max|D_a u|^2\le3A/8$. For horizontal edges use $|s_i|^2\le A/4$. For either diagonal apply Cauchy--Schwarz to the three vectors with coefficients $1,1/2,\pm1/2$ and use the coefficient four in $A$. The assertions also hold with supremum in place of maximum.
+
+\topic{tworoot}{204. Choosing the small root and finishing Theorem AE}
+
+\noindent Take $u$ to be the displacement on $Y$ and $\delta=\sup|D_a u|$. Since $t_a=2a\cdot D_a u+|D_a u|^2$, Sections 202--203 imply
+\[
+       \sqrt A\le2\sqrt B\le0.425\sqrt W+\delta\sqrt A .
+\]
+We first rule out the large-rotation alternative.
+
+\head{A coarse bound.}
+Both $|e+s_i|$ and $|e-s_i|$ are at most $1.055$, so $|s_i|<0.34$. Normalizing a horizontal edge changes it by at most $0.064$. In every triangle the cosine of any angle lies in $[0.28,0.78]$ by the cosine rule and the length range $[0.936,1.055]$. Its sine is between $0.62$ and one. Thus the unit vector making this angle with a fixed direction differs by less than $0.38$ from the unit vector making $60$ degrees on the same side. Indeed the differences of the two coordinates have magnitudes at most $0.28,0.25$. Every diagonal shares a face with a horizontal edge. Orientations of faces are preserved by the labelling. It follows that
+\[
+            \delta \le 0.34+0.064+0.38+0.064 <0.90 .
+\]
+By the maximum estimate in Section 203,
+\[
+        \delta(1-\delta)\le0.613(0.425)\sqrt{0.066}<0.09 .
+\]
+Consequently $\delta<0.10$.
+
+\head{Conclusion.}
+On the original half of the mesh apply Theorem J to obtain \eqref{eq:twostable}. The limiting translation at depth is absorbed in the choice of reference phase. Applying this to finite strips with energies decreasing to $2c(2)$ proves $c(2)\ge H_\infty$. The reverse inequality follows by repetition. Hence the initial hypothesis in Section 194 is exactly \eqref{eq:twonear}. Equality in \eqref{eq:twoperiod} for a realizing surface forces $B=0$ for the difference from the primitive profile. The half-plane estimate of Section 203 makes this a translation. Conversely the primitive profile realizes the cost. \qed
+
+The only use of closeness to the triangular lattice in this final comparison comes after the unrestricted geometry has been recovered. In particular a period-two surface with a different topology cannot approach the optimal cost arbitrarily closely.
+
+\topic{twomeans}{205. Replacing a film by its row means}
+
+\noindent Suppose $X$ consists of the fixed perfect substrate and an arbitrary finite addition at positive heights, with period two and \eqref{eq:twonear}. Use the indexing just obtained. The labels on the entire substrate agree with its given lattice: the exact unit triangles there are in $G$ and continuation from depth fixes their labels. The substrate fills all rows of labels through its top horizontal row. The seam is also a complete row by Section 199. The remaining sites therefore fill exactly the $n$ rows of labels strictly above the substrate, with $2n$ atoms per repeat. In particular the seam can be a fixed row only for $n=0$.
+
+Replace each row by the horizontal row at its mean height with the alternating horizontal phase anchored at the substrate. Call this configuration $\bar X$. Its top height is no greater than the original maximum. Its successive gaps are positive. We prove
+\begin{equation}
+            E(X)-E(\bar X)\ge8 B(X-\bar X) ,
+ \label{eq:twoaverage}
+\end{equation}
+where the argument of $B$ denotes the difference of the two labelled positions and $E(\cdot)$ is per repeat. The mean rows need not be at a free equilibrium.
+
+\head{Size of the two deformations.}
+For $u-u^\infty$, \eqref{eq:twostable} gives $B\le0.00004$, whence $A\le0.00024$ on this half-plane. All actual unit vector changes from the lattice are below $0.006+0.016=0.022$. The mean gap differs from the corresponding optimal gap by at most $\sqrt{0.00004/3}<0.004$ by the formula for $B$ in Section 203. Thus each mean gap differs from $b$ by less than $0.010$ and $\bar X$ is separated.
+
+\head{First variation.}
+On $\bar X$ each horizontal force vanishes by reflection symmetry. On each row both vertical forces are equal. Since the vertical changes from $\bar X$ to $X$ sum to zero on each row, the first variation vanishes. The substrate is unchanged. This argument allows contact with the ceiling and does not require a pressure calculation.
+
+\topic{twoceiling}{206. All ceilings and all count budgets at period two}
+
+\head{Remainder in \eqref{eq:twoaverage}.}
+Use Section 45 with $A,B$ for $X-\bar X$ and $A\le6B$. At the reference squared lengths $2U'\ge-2$. Throughout $[0.978^2,1.03^2]$ we have $4U''>40$ for $U(t)=V(\sqrt t)$. The average of the two unit vector changes from the lattice has norm at most $0.016$. Taylor expansion in squared length, as in Section 45, gives at least
+\[
+                       [40(1-0.016\sqrt6)^2-12] B
+\]
+for twice the short-edge remainder. On a longer bond of nominal length $r$ the reference length on $\bar X$ is at least $0.99r$, since each mean gap is at least $b-0.004$. The vertical scale $\lambda$ lies between $1-0.004/b$ and $1+0.010/b$. The angle changes by less than $0.011$ since its derivative in $\lambda$ has magnitude at most $1/(2\lambda)$. The final projection on the reference direction is above $0.96r$ by $1-0.011^2/2-1.155(0.022)>0.96$.
+
+Thus the interpolation of projections stays above $0.99(1-0.04t)r$ for $0\le t\le1$. As in Section 45, projection leaves the linear term unchanged. The loss from the long bonds in doubled units is at most
+\[
+      \frac{101}{0.99^8}\frac{0.188}3(1+0.011\sqrt6)^2 B .
+\]
+Here $4(1.061)(m^{-6}-1+6(m-1))/(1-m)^2<101$ for $m=0.96$. The difference exceeds $16B$ if $B>0$, giving \eqref{eq:twoaverage}. Equality of the energies forces the same configuration by Section 203 and the fixed substrate.
+
+\head{Proof of Theorem AF.}
+For $R\ge1$ the free added single row fits. Sections 38 and 56--71 give $2(H_1-H_\infty)<2(0.001327-0.0013036)<\tau$. Every competitor at least as good therefore admits the comparison \eqref{eq:twoaverage}. Theorem O gives exactly the winners asserted. For $N\ge2$ use the same trial and the fixed-row optima in Section 39, strictly decreasing with row count. Odd counts are impossible in \eqref{eq:twonear}. For $N=1$ a single orbit sees the same substrate field as at period one but pays an additional $J(2)-J(1)>0.99$ per added atom. This exceeds $H_0-H_\infty$ even when we use only the free lower bound at period one. For $N=0$ only the substrate is allowed. \qed
+
+\topic{twostates}{207. A classification without prescribed ends}
+
+\noindent Fix horizontal period two. Compare changes to finitely many orbits by the difference in pair energy minus $e_*$ times the change in count, per repeat. Call a change admissible here if it consists of deletions and insertions with the following properties:
+\begin{itemize}
+\item Each pair involving an inserted point has distance strictly above $0.855$.
+\item For such a pair at distance at most $4.5$, the vector test of Section 180 holds with \emph{strict} inequality.
+\end{itemize}
+A move is a deletion followed by an insertion. Deletions alone are always admissible. There is no test on pairs of retained sites.
+
+\head{Classification.}
+A $0.855$-separated configuration admitting no strictly improving admissible change is one of the following, up to translation and reversal of the vertical coordinate:
+\begin{itemize}
+\item the empty set,
+\item the full unit triangular lattice,
+\item the period-one relaxed half-lattice of Section 35.
+\end{itemize}
+Every pair in these three configurations passes the vector test strictly at any distance. In the half-lattice the error for a vector $p$ of row step $k$ is at most $0.00466|k|\le 0.00466|p|/b<0.0055|p|$.
+
+\head{The ends.}
+For any finite vertical interval take all its atoms with images and consider removing them. Their internal excess per repeat is bounded above by the absolute interaction across the two cuts, uniformly by Section 161. It is nonnegative by taking many repeats. Section 162 gives a finite total of incomplete stars per period and a finite sum of squared good-edge errors over the whole cylinder. A nonempty set of finite count has positive excess by its incomplete top star, contradicting the deletion test.
+
+At each infinite end the gaps are eventually at most $1.02$ by completeness. All local limits there are full unit lattices, with orientation fixed by the period. This gives the rows of Section 162. Sufficiently far out, small changes to any one orbit are admissible by local convergence on balls of radius six. Hence the force vanishes there. The inversion of Section 163 gives convergence to a definite translation with summable displacements. In the two-ended case the removed exterior in that argument can extend to infinity, but its force is still $O((1+i)^{-5})$ at depth $i$ by packing.
+
+\topic{twoends}{208. Comparing the two possible ends}
+
+\head{One end.}
+The configuration has excess at least $2H_\infty$ by Theorem AE. A finite change can attain that value up to an arbitrarily small error. Insert the period-one equilibrium with its limiting lattice aligned to the given end, retaining the old tail past a deep row. The energy error vanishes by summability. All pairs involving an insertion pass both tests of Section 207 since there is strict slack on the equilibrium and a fixed neighbourhood of the join approaches a perfect lattice. Therefore the original configuration realizes the minimum. Apply uniqueness in Theorem AE.
+
+\head{Two ends.}
+The two limiting lattices may differ by a translation $v$. On the exact full lattice take a displacement constant on each row, zero at one end and $v$ at the other, with equal increments over $n$ successive gaps. For a step $p$ advancing $k$ rows the sum of the displacement differences over rows is $kv$ and the sum of their squared norms is at most $k^2|v|^2/n$. Sum the increments and use Cauchy--Schwarz. The linear term vanishes by the zero bulk stress of Section 35,
+\[
+                   \sum_{p\ne0}\frac{V'(|p|)}{|p|}\,p\otimes p=0 .
+\]
+Both the linear sum and the Taylor bound are absolutely convergent. Relative changes are $O(|v|/n)$ and the Hessian is bounded by $C|p|^{-8}$. The excess per repeat is $O(|v|^2/n)$.
+
+For large $n$ this trial passes both tests strictly. Insert it retaining the two old tails beyond sufficiently distant rows. For each $n$ the added error tends to zero and both joins are admissible as above. Hence the original excess is nonpositive. The finite-array argument of Section 197, with the full estimate of \cite[Lemma 4]{v4} before closing the double period, also bounds it below by the incomplete count plus the sum of squared good-edge deviations, divided by 500. Truncate both tails deeply and keep any finite part of these nonnegative sums. Thus the configuration is an exact lattice. This proves the classification. \qed
+
+Conversely, the three configurations are stable even for arbitrary changes of positive separation. For the empty set use nonnegativity of finite excess. For the full lattice close a finite change in a long double period and apply \cite[Lemma 3]{v4} to large arrays. For the relaxed half-lattice use Section 165.
+
+\topic{twomisses}{209. One translation test for every horizontal period}
+
+\noindent Let $P$ be any positive integer. For a finite reconstruction or a summable relaxation of horizontal period $P$ put
+\[
+ d_2(x)=\dist(x+2e,X),\qquad
+ B_\eta(X)=\#\{x\bmod P:d_2(x)>\eta\}.
+\]
+Let $F_X$ count \emph{all} unordered pairs failing the vector test of Section 180 within $4.5$ spacings, modulo simultaneous translation by $Pe$. These counts are finite since the deep tail approaches the given lattice. Write $D_X=E_T(X)-P H_\infty$.
+
+\head{Theorem AG.}
+There are absolute constants $\gamma>0$, $\eta>0$, $C<\infty$ such that
+\begin{equation}
+                \boxed{\quad D_X\ \ge\ \gamma F_X-C B_\eta(X).\quad}
+ \label{eq:twomisses}
+\end{equation}
+Thus a saving of $\epsilon$ per length requires at least $\epsilon P/C$ failed translations, with a fixed tolerance independent of the period and reconstruction depth. If every atom has the indicated neighbour, the unique minimizer up to translation is the period-one equilibrium. The test requires no accuracy for other vectors, no absolute registration and no optimality hypothesis. The constants are qualitative. In particular a tolerance $\eta/2$ for translation by one also suffices, by two successive matches.
+
+We prove this first with separation $0.855$. Sections 214--217 extend the result to distinct sites with no prescribed separation. Section 213 gives the corresponding horizontal square-cell result.
+
+\head{A misregistered row.}
+Shift the top row of the perfect lattice horizontally by $0.15+0.04\sin(2\pi j/P)$ at site $j$, leaving all deeper sites fixed. Separation exceeds $0.855$. Every top atom violates the site tolerance of Theorem K and has a failed diagonal pair with the next row. Yet $d_2\le0.16\pi/P$ everywhere. Thus for sufficiently large $P$, \eqref{eq:twomisses} gives $D_X\ge\gamma P$. Conversely a single vacancy repeated far apart passes the site test but creates a missed translation.
+
+\head{Strategy of proof.}
+Start with any inequality valid for all strips of the class under consideration,
+\begin{equation}
+            D_X\ge a F_X-C_0 B_\theta(X),\qquad -K\le a\le0 .
+ \label{eq:twoinduct}
+\end{equation}
+With separation we can take $K=12$, $a=-12$, $C_0=0$ by Theorem AD. For summable tails, truncate deep where all nearby pairs pass strictly, including at the join. This preserves the failed pairs and the missing unit steps of Section 180 for all sufficiently deep truncations. Fix $K$ throughout the iteration. We will increase $a$ by a fixed positive amount, allowing a smaller $\theta$ and a larger $C_0$. The increment will be independent of both of these constants.
+
+Near a failed pair with good translations we find an improving change on a long rectangle. Its saving grows with the length. All new failures, of either kind, are confined to the two ends. This permits a positive increment even when $C_0$ is very large.
+
+\topic{twocompact}{210. Choosing a change on the cylinder}
+
+\noindent Mark one endpoint of each failed pair as its centre by lexicographic order. First consider the compact family of configurations in the plane with period two, separation $0.855$, a point at zero and a second point $y$ with
+\[
+      0.855\le |y|\le4.5,\qquad |y-p|\ge0.0055|p|\quad(p\in\Lambda).
+\]
+Use local convergence of point sets, retaining the mark. This includes the limit of a failed pair even if it approaches the exact tolerance. By Sections 207--208 there is an admissible change at period two saving a strictly positive amount on each configuration.
+
+\head{Uniform choices.}
+For a fixed change take representatives of the deleted and inserted orbits in a width-two interval containing zero, avoiding either boundary. Nearby periodic configurations can use the same insertions, tracking the deletions by local convergence. The strict tests persist, since only finitely many sites in a bounded neighbourhood need to be checked and equality at distance $4.5$ was included. The energy change is continuous by packing and summable tails. By a finite cover there are numbers $H,n,\lambda>0$ such that on each member of the family a change at heights in $[-H,H]$ affects at most $n$ positions per repeat and saves at least $4\lambda$. Count removed and inserted positions separately.
+
+\head{Keeping only $L$ repeats.}
+Use $L$ consecutive horizontal copies of the change, centred to within two units of zero, leaving the rest of the plane unchanged. At either end remove any additional old sites at distance at most $0.855$ from an insertion. These are among a bounded number of sites in two fixed-width end bands. There is now a strict separation margin for every insertion. All new failed pairs have an inserted endpoint within a bounded distance of an end. Thus their number is bounded independently of $L$.
+
+The saving for this finite change is at least $4\lambda L-O(1)$. To see this, compare the deletion energies and then the insertion energies separately with their full periodic values. Across either end the missed interactions between changed sites are bounded by a constant times
+\[
+                  \sum_{j\ge1} j(1+j)^{-6}<\infty .
+\]
+Use separation for bounded distances. Equivalently in this comparison one may cap $V$ below radius $0.855$, since both final and original sets are separated. The bounded number of extra deletions has bounded cost. All bounds are uniform over the family.
+
+\topic{twoblocks}{211. Transporting a long change to an actual strip}
+
+\noindent In \eqref{eq:twoinduct} take $0<\theta<0.1$, decreasing it if needed. The following constants are independent of $a,C_0,\theta$. For every sufficiently large integer $L$ there are $R<\infty$ and $0<\eta\le\theta$, now allowed to depend on $L,\theta$, with the following property. At the centre of a failure, either some atom within $R$ lacks its translate by $2e$ or $-2e$ to tolerance $\eta$, or there is a finite change in the full planar extension with the following bounds:
+\begin{itemize}
+\item The saving is at least $2\lambda L$. The new set is separated.
+\item The support lies in a rectangle of width $2L+O(1)$ and bounded height about the centre. The number of changed sites per unit square is bounded.
+\item At most $J$ new failed pairs and at most $J$ new missed forward translations to tolerance $\theta$ are created, for a fixed $J$.
+\end{itemize}
+For the forward count, charge every retained source losing its match and every unmatched insertion.
+
+\head{Proof.}
+Otherwise, for a fixed $L$ take counterexamples with centres at zero, $R\to\infty$ and $\eta\downarrow0$. A local limit has both translations exactly and belongs to the compact family of Section 210. Transfer its finite change to the approximants. Track the old sites and insert exactly the proposed positions. Every pair with an insertion away from the two ends still passes strictly in range, and all insertions keep strict separation. Energy changes converge by packing and the summable tails. This gives the first two bounds and the pair count for sufficiently large $L$.
+
+\head{Why missed translations are confined to the ends.}
+Every inserted orbit segment has an exact forward neighbour except at its last copy. Every deleted target after the first copy has its predecessor also deleted. Indeed the tracked predecessor is within $\theta$ of the expected position for all late indices, and no other old atom can be that close. Only the first target of each segment and the extra deletions at the ends can cause a retained source to lose its match. This proves the last bound.
+
+The use of two tolerances is important. We need only preserve matches at the old tolerance $\theta$. The new, smaller tolerance $\eta$ is used to locate places where this is possible.
+
+
+\begin{center}
+\begin{tikzpicture}[x=1.27cm,y=.98cm,every node/.style={font=\small}]
+ \fill[sea!6] (.5,-.44) rectangle (7.5,1.59);
+ \draw[muted,dashed] (.5,-.44)--(.5,1.59) (7.5,-.44)--(7.5,1.59);
+ \node[navy,anchor=east] at (-.42,1.12) {Deleted};
+ \node[navy,anchor=east] at (-.42,0) {Inserted};
+ \foreach \j in {1,...,7} {
+  \draw[muted,line width=.8pt] ({\j-.066},1.035)--({\j+.066},1.205) ({\j-.066},1.205)--({\j+.066},1.035);
+  \fill[sea] (\j,0) circle(2.05pt);
+ }
+ \foreach \j in {1,...,6} {
+  \draw[sea,->] ({\j+.11},0)--({\j+.9},0);
+  \draw[muted,->] ({\j+.11},1.12)--({\j+.9},1.12);
+ }
+ \fill[navy] (0,1.12) circle(2.05pt);
+ \draw[rust,line width=1pt,->] (.11,1.12)--(.9,1.12);
+ \draw[rust,line width=1pt,->] (7.11,0)--(7.9,0);
+ \draw[rust] (8,0) circle(2.2pt);
+ \node[muted] at (4,.56) {Each arrow represents a step by $2e$.};
+\end{tikzpicture}
+
+{\small\color{muted}One orbit segment in each operation. Only the two orange arrows can give new misses. Extra deletions at the ends have a separate bounded cost.}
+\end{center}
+
+\topic{twopacking}{212. Simultaneous changes with bounded end costs}
+
+\noindent We may work at an arbitrarily large multiple of $P$. All three quantities $D_X,F_X,B_\eta(X)$ scale exactly by this multiple. In particular there is no need for disjointness of the failed pairs in the definition of $F_X$.
+
+\head{Counting centres.}
+The number of backward misses equals the number of forward misses. Indeed the matches form a partial bijection, and cutting far down gives zero net flux because the matches there stay on their labelled rows. Thus the first alternative of Section 211 accounts for at most $K_R B_\eta(X)$ centres, by packing. Each site is the centre of only a bounded number of pairs.
+
+Choose rectangles from the second alternative greedily, leaving a fixed distance $d>10$ between supports, including images across the period. More precisely use congruent bounding rectangles centred on the selected points and discard all candidates at rectangle distance at most $d$. The discarded centres lie in a rectangle of width $4L+O_d(1)$ and bounded height depending on $d$. If $q$ rectangles are selected,
+\[
+                  A L q\ge \tfrac12 F_X-K_R B_\eta(X)
+\]
+for a constant $A$ independent of $L$ and the two tolerances. We have allowed a factor of two for later use. The period can be enlarged before this selection so each rectangle has the required clearance from its own images.
+
+\head{Changes in energy and counts.}
+Make all selected changes together, periodically. The difference from adding their separate savings consists of interactions between signed changes in different rectangles, including different images. There are $O(L)$ changed sites per rectangle and boundedly many per unit square over all rectangles. By the $r^{-6}$ tail this difference is at most $O(Ld^{-4})$ per rectangle. Fix $d$ sufficiently large to leave a saving of at least $\lambda L$ on each. This fixes $A$ before using $C_0$.
+
+New failures of either kind cannot couple distinct rectangles by the clearance. Thus for the resulting strip $Y$,
+\[
+ D_Y\le D_X-\lambda L q,\qquad
+ F_Y\le F_X+Jq,\qquad B_\theta(Y)\le B_\theta(X)+Jq .
+\]
+All these estimates are per enlarged repeat. The tail of the strip is unchanged below some finite depth. The same comparisons therefore hold for summable relaxations.
+
+\topic{twoimprove}{213. Increasing the coefficient to a positive value}
+
+\noindent Apply \eqref{eq:twoinduct} to $Y$. As $a\le0$ and $\eta\le\theta$, Section 212 gives
+\[
+ D_X\ge a F_X-C_0 B_\eta(X)
+                   +\big[\lambda L-(K+C_0)J\big]q .
+\]
+Choose $L$ sufficiently large that the bracket is at least $\lambda L/2$, and then take $R,\eta$ from Section 211. Consequently
+\begin{equation}
+ D_X\ge\left(a+\frac{\lambda}{4A}\right) F_X
+       -\left(C_0+\frac{\lambda K_R}{2A}\right) B_\eta(X).
+ \label{eq:twostep}
+\end{equation}
+Divide by the repetition factor. The increment $\lambda/(4A)$ is independent of the old constants. Finitely many repetitions give \eqref{eq:twomisses}. We may decrease $\lambda$ to ensure that the final coefficient is at most one. Decreasing it does not change the packing bound $A$.
+
+\head{Equality with no missed translations.}
+If $B_\eta=0$ and $D_X=0$, then $F_X=0$. Section 180 gives $M=N=N'=0$ in the notation of Section 133. Both horizontal steps and both downward steps exist everywhere. Every atom reaches the deep rows by downward steps. The commutation and continuation of Section 178 recover a complete half-lattice with vector errors at most $0.0055$. Indeed adjacent horizontal neighbours have adjacent downward images by separation and the short test. A predecessor on one site of a row therefore gives predecessors across it. Apply Theorem J and Section 40 for uniqueness. The primitive profile has zero discrepancies. \qed
+
+\head{Horizontal square cells.}
+In Section 6 let $B_\eta$ count atoms of the square missing the forward translate in the entire configuration. Repetition with rounded horizontal period as in Section 28 gives
+\[
+                     Q_l\ge lH_\infty-C B_\eta-O(1).
+\]
+The prescribed collar ensures there are no misses across the seams. The same limiting cost $H_\infty$ is achieved even requiring zero misses. At fixed truncation depth multiply the primitive displacements by a horizontal cutoff equal to zero in the collar, rising linearly to one over an additional $\sqrt l$ at each end. The maximum displacement is below $0.006$, so separation holds and the error after translation is at most $0.012/\sqrt l$. The changed end regions cost $O(\sqrt l)$ at fixed depth. Send the cell size and then the depth to infinity.
+
+\topic{twoedit}{214. Removing the separation threshold}
+
+\noindent We improve the gain per operation in \cite[Lemma 3]{v4}. This also explains why the energy window of Theorem AE can be used without imposing any lower bound on distances. Assume distinct sites, with finitely many sites per bounded set.
+
+\head{A uniform gain.}
+In a finite planar set or a strip of period length at least one with one or two summable lattice ends and otherwise vacuum at infinity, suppose the closest distance $s$ is at most $0.855$. One deletion or one move of length at most $10^{-4}$ decreases the excess by \emph{more} than $10^{-4}$. In a strip change a whole orbit and measure the gain per repeat. All sites are free for this comparison. A closest pair in the stated range exists whenever the separation fails, by the lattice tail.
+
+\head{Proof.}
+Choose a closest pair $x,y$, set $\beta=\alpha/s^6>2.7157$ and use the row energy $U(x)$ of Section 159. Let $\dot U$ denote the derivative for $x+t(x-y)$. Self images give zero net derivative. The closest-pair estimate in the proof of \cite[Lemma 3]{v4} gives
+\[
+              U(x)\ge\beta(1.72\beta-5.8656)+0.06\dot U .
+\]
+The bound passes to infinite rows by absolute convergence. Put $\tau=10^{-4}$. If $U(x)-e_*>\tau$, delete the site. The periodic saving is even larger because it subtracts $J(|T|)<0$ from this difference.
+
+Otherwise use the indicated move at $t=\tau$. For a distance $sr$ from $x$ the interpolated distance is at least $(1-t)sr$. The second derivative of the energy along the move is bounded above by
+\[
+           (1-\tau)^{-14}(156\beta^2+84\beta)\frac{59}{5}
+                 <12(156\beta^2+84\beta).
+\]
+Indeed sum $r^{-6}$ by the same packing bound as in Section 159. The orbit's self interactions are constant. Since $e_*<-3.36$, the saving exceeds $\tau$ by Taylor's formula and
+\[
+ \beta(1.72\beta-5.8656)+3.36-\tau
+             >0.06\big[1+6\tau(156\beta^2+84\beta)\big].
+\]
+The margin exceeds $0.006$ at $2.7157$ and is increasing thereafter. \qed
+
+\head{Consequence for Theorems AE and AF.}
+Every finite reconstruction or summable relaxation costs at least $Pc(P)$ per repeat even with no prescribed separation, by Section 159 and deep truncation. Thus a configuration within $\tau$ of this infimum already has separation above $0.855$. Apply this before Section 194. The film competitors in the same window inherit the separation by comparison with the free infimum, even though a move might violate a film constraint. For a single added orbit the period-one comparison in Section 206 still holds with $H_\infty$ as lower bound by Section 159.
+
+
+\topic{twoclearance}{215. Finding centres with controlled local density}
+
+\noindent We extend Theorem AG to arbitrarily small spacings. The first task is to recover compactness near a fixed proportion of the failed pairs, independently of the tolerance to be used in the next iteration.
+
+\head{An initial bound.}
+Repeatedly delete an endpoint $x_i$ of a closest pair of distance $s_i\le0.1$ until there is no such pair. Each deletion saves at least $s_i^{-12}$ by the bound $\beta^2-(118/5)\beta$ in Section 159. There are only finitely many such pairs modulo the period. In the remaining set each deletion costs at most an absolute constant by packing at separation $0.1$ and summing the attractive tail. Delete both endpoints of all remaining failed pairs. The result passes Section 180 and has separation at least $1-0.0055$. Deletion creates no failed pair. Thus for a fixed $K\ge12$
+\[
+               D_X\ge -K F_X+\sum_i s_i^{-12}.
+\]
+We only need the step \eqref{eq:twostep} when $D_X\le F_X$, since we keep the new coefficient at most one. Hence $\sum_i s_i^{-12}\le(K+1)F_X$.
+
+\head{Selecting centres.}
+Choose a fixed small $u\in(0,0.1)$. Ignore pairs losing an endpoint in the deletions with $s_i\le u$. At deletion $i$ the number of such surviving incidences is at most $(1+9/s_i)^2\le100s_i^{-2}$. Thus we ignore at most $100 u^{10}(K+1)F_X$, at most $F_X/8$ with $u$ small. The remaining centres lie on a $u$-separated set with bounded multiplicity.
+
+Choose $0<\delta<u$ still smaller. Discard remaining centres within distance $\delta/s_i$ of any $x_i$ with $s_i\le\delta$, using all images. At most
+\[
+             C_u\sum_{s_i\le\delta}(\delta/s_i)^2
+                  \le C_u\delta^{12}(K+1)F_X
+\]
+are discarded, at most $F_X/8$. Around each retained centre the \emph{original} set then has separation at least $\delta/(1+r)$ inside every ball of radius $r$ about that centre. Otherwise the earlier deletion of an endpoint of the offending pair has $s_i<\delta/(1+r)$, which would have discarded the centre. In particular the count inside such a ball is $O_\delta((1+r)^4)$.
+
+\topic{twogrowth}{216. Cylinder limits with only local separation}
+
+\noindent Use the compact family of Section 210 with the separation in balls from Section 215 in place of $0.855$, and lower bound $\delta/(1+4.5)$ on $|y|$. We need the same conclusion, an improving change obeying the two strict tests of Section 207 on all inserted sites. No condition on pairs of retained sites is added. Suppose no such change exists.
+
+\head{Uniform separation from deletion.}
+For any $z$ minimize
+\[
+                     |x-y|(1+|x-z|)^{3/2}
+\]
+over distinct ordered sites. A minimum exists because the separation in balls forces the expression to diverge as $x$ tends to infinity. Write $s=|x-y|$ for a minimizing pair. Inside a ball of radius $r$ about $x$ the separation is at least $s/(1+r)^{3/2}$ by minimality. For $s<0.1$ the number of sites in this ball for $r\ge1$ is $O(s^{-2}r^5)$. Thus the negative interaction at $x$ is bounded in magnitude by $O(s^{-2})$ by dyadic summation. The repulsion from $y$ grows as $s^{-12}$, so deletion would improve the energy for sufficiently small $s$. Taking $z$ to be either endpoint of any proposed short pair proves a uniform positive separation.
+
+\head{Recovering both tails.}
+Internal excess per repeat on every finite vertical interval is now bounded by the two cut interactions as in Section 207. Only finitely many orbits can participate in distances at most $0.855$. Indeed on each interval apply Section 214 repeatedly until all such pairs disappear. The number of operations is bounded independently of the interval by nonnegativity for the resulting finite population. At least one endpoint of every original close pair must have been changed, and the initial degree is uniformly bounded by packing. Increase the intervals to cover the cylinder.
+
+Apply the argument of Section 207 to intervals far out on each end, where separation now holds. A nonempty finite population per repeat has positive excess, using Section 214 first if necessary. For one end use the comparison of Section 208 and Theorem AE with Section 214. For two ends the same trial gives nonpositive excess. Yet every such excess is nonnegative even for arbitrarily small spacings by closing the two identical lattice tails up to translation and using \cite[Lemma 3]{v4} on finite arrays. A distance at most $0.855$ would allow a strict improvement by Section 214, applied to the two-ended strip with its unchanged tails. Thus Section 208 applies in full. All three outcomes contradict the marked pair.
+
+\topic{tworaw}{217. The coefficient argument with no global packing bound}
+
+\head{Uniform changes.}
+The count $O_\delta((1+r)^4)$ gives a uniform $O_\delta(r^{-2})$ bound on interaction tails from a fixed bounded region, sufficient for the continuity used in Sections 210--211. Obtain $H,n,\lambda$ by the same finite cover. Each cylinder limit is periodic, so in the entire band of heights $[-H-10,H+10]$ it has separation bounded below by a common $\sigma>0$. Translate one of any two close sites to within one horizontal unit of the centre to use the separation in balls.
+
+Keep $L$ copies and remove any extra old sites at the ends as in Section 210. The number of such removals and their cost are uniformly bounded by the band separation, periodicity and the tail estimate. In comparing with the periodic changes one may now cap the interaction of changed sites below $\min(\sigma,0.855)$, since all relevant original and final pairs have this separation. The end estimates remain independent of $L$.
+
+Reduce $\theta$ in \eqref{eq:twoinduct} below $\sigma/4$. For each fixed $L$, local convergence gives separation above $\sigma/2$ near all the deleted targets, so the predecessor argument of Section 211 still holds. Far from a centre we need only the tail estimate, with constants allowed to depend on this fixed $L$ for the convergence step. The bound on changed sites per unit square is uniform in $L$. All new insertions have separation above $0.855$ and retained pairs need no test. Thus the transferred changes are valid in the enlarged class.
+
+\head{Backward misses.}
+Take $2\eta<0.1$. Use as sources the sites surviving the deletions in Section 215 through $s_i\le2\eta$. Match their forward translates within $\eta$ to any available site of the original configuration whenever possible. The targets are distinct by source separation. There are at most
+\[
+                  B_\eta(X)+(2\eta)^{12}(K+1)F_X
+\]
+unmatched sources in the original set, counting the discarded sources as unmatched. The same bound holds for unmatched targets by the cut at depth. It therefore bounds backward misses.
+
+Of the at least $3F_X/4$ centres retained by Section 215, at most $K_R B_\eta(X)+K_R(2\eta)^{12}(K+1)F_X$ are near a miss in either direction. Here $K_R$ uses only the fixed $u$ and $R$. After choosing $R$ reduce $\eta$ again to make the second term at most $F_X/4$. This preserves the local alternative. The remaining centres have the packing bound used in Section 212. Its rectangle count and the iteration of Section 213 follow unchanged. This proves the extension. \qed
+
+\topic{twoaveragecost}{218. A direct comparison by repeating a window}
+
+\noindent The next estimate applies to arbitrary energies and has an explicit constant. The order of the sums matters since the substrate has infinitely many rows.
+
+\head{Theorem AH.}
+For any $0.855$-separated finite horizontal reconstruction of integer period $P$, with $d_2$ as in Section 209,
+\begin{equation}
+         E_T(X)\ \ge\ P H_\infty
+                     -2\cdot10^7\sum_{y\bmod P}\min(1,d_2(y)).
+ \label{eq:twodiscrepancy}
+\end{equation}
+The same holds for a summable relaxation. In particular the total discrepancies cannot be $o(P)$ in a sequence achieving a fixed strict saving. The estimate has no factor depending on the height, the local particle count or the length of the chosen period.
+
+\head{Overlaps at a join.}
+For $s\in\R$ keep the atoms in $[s,s+2)$ at all depths and repeat them horizontally with period two. Write $E_s$ for the energy per repeat computed with the bounded Lipschitz potential
+\[
+                       v(z)=V(\max(0.60,|z|))
+\]
+and the same bulk subtraction. On the original configuration this replacement makes no change. On every repeated window
+\[
+                               E_s\ge2H_\infty .
+\]
+To see this, first remove one orbit of any pair closer than $0.60$. It saves energy. The repulsive interaction exceeds 470 and the total negative interaction at that atom has magnitude below 140. Indeed a radius $r$ disk meets at most $r+2$ window copies, each contributing at most $(1+2r/0.855)^2$ sites in the disk by packing. Count distances up to two directly and for the rest integrate against $6(2.122)r^{-7}$ using the count $18r^3$ for $r\ge2$. The bulk subtraction helps in a deletion.
+
+After finitely many such removals the original potential applies. All close pairs were confined to a finite band since the deep lattice repeats exactly. Use the infimum with no separation constraint, which equals $c(2)$ by Section 159 after moving the first fixed row sufficiently deep. Theorem AE proves the claim. This argument controls windows with arbitrary changes in their atom count.
+
+\topic{twokernel}{219. A difference of two translated kernels}
+
+\noindent Write $z=(z_1,z_2)$ and set
+\[
+ w(t)=(1-|t|/2)_+,\qquad
+ v_2(z)=\sum_{j\in\Z}v(z+2je),\qquad D(z)=w(z_1)v_2(z)-v(z).
+\]
+An integration over the position of the left end of the window gives
+\begin{equation}
+       \frac12\int_0^P E_s\dd s-E_T(X)
+             =\tfrac12\sum_{x\bmod P}\sum_{y\in X}D(y-x).
+ \label{eq:foldid}
+\end{equation}
+Indeed the length of the set of left ends admitting both atoms is $2w(y_1-x_1)$. Sum over all translates of the first atom when integrating over one period. The inner sum includes $y=x$. The diagonal $v(0)$ subtracted in each energy cancels and $D(0)$ retains the self images of the repeated orbit. Bulk terms cancel as well. One can first restrict the outer site sum to a finite depth. Beyond it the site excesses in both problems are bounded uniformly in $s$ by $C_X(1+d)^{-4}$ at depth $d$, since all windows coincide with the prescribed lattice there. This justifies the stated order.
+
+\head{An antiderivative along a row.}
+Since the translates of $w$ by even integers sum to one,
+\[
+       \sum_{j\in\Z}D(z+2je)=0,\qquad
+       G(z)=\sum_{j\ge0}D(z+2je)=-\sum_{j<0}D(z+2je).
+\]
+Consequently $D(z)=G(z)-G(z+2e)$. The two representations use tails on opposite sides. Section 220 verifies the following bounds, where $\operatorname{lip}$ denotes the local Lipschitz bound:
+\[
+\begin{array}{c|cc}
+     & |G(z)| &\operatorname{lip}G(z)\\\hline
+ \text{all }z & 3000 & 60000\\
+ |z|\ge4 & 10^4|z|^{-5} & 10^4|z|^{-5}.
+\end{array}
+\]
+The power five is summable over any separated set in the plane. The formula for $G$ makes it possible to compare the two infinite sets in the inner sum of \eqref{eq:foldid} by matching their nearby points.
+
+\topic{twototal}{220. Charging only the error of a translation}
+
+\head{Kernel estimates.}
+We have $|v|\le500$ and $\operatorname{lip}v\le11000$. Beyond radius one the corresponding bounds are $3r^{-6}$ and $27r^{-7}$. In a horizontal sum with spacing two at most two terms have horizontal distance at most one. Bounding the rest in unit intervals on each side gives sums below 1100 and 25000 respectively. In the one-sided sum for $G$ the tent weights sum to at most one and their absolute slopes sum locally to at most one. These facts give the first row of the table.
+
+For $r=|z|\ge4$ choose the one-sided sum moving away from the vertical axis. Each ordinary potential term then has distance at least $r$ and the distances are bounded below by $\sqrt{r^2+4j^2}$ at the corresponding indices. If a tent term occurs then $|z_2|\ge\sqrt{r^2-4}>0.85r$. For either exponent $a=6,7$ the full sum of inverse powers along a horizontal line at distance $t>0$ with spacing two is at most $t^{-a}+t^{1-a}$. This follows by integrating the superlevel counts. Apply it also to the preceding bound with $t=r$. The product rule gives the second row of the table.
+
+\head{Matching.}
+Match $y+2e$ to an atom within $0.1$ if possible, for all $y\in X$. This is one-to-one on its domain. The numbers of unused points in the two sets per repeat are equal, by cutting at a deep row. For each fixed $x$ first sum the difference of $G$ over these matched and unused points. For one unused point the sum of absolute values over all $x$ is below $10^6$. For a matched pair the sum of absolute differences is at most $11\cdot10^6 d_2(y)$. Indeed there are fewer than 162 sites within five. Farther out the local Lipschitz bound along the segment is at most $2\cdot10^4 r^{-5}$ and the sum of $r^{-5}$ there is below one by packing.
+
+Translate each contribution so its point or pair is counted modulo $P$ and $x$ runs over all images. These sums are absolutely convergent after matching. Each unused translate has $d_2(y)>0.1$. Equation \eqref{eq:foldid} and $E_s\ge2H_\infty$ prove \eqref{eq:twodiscrepancy}. Summable displacements follow by truncation: both energy and discrepancy sums converge, since in the deep tail the intended translated sites are the nearest ones. \qed
+
+\topic{twounbound}{221. An explicit bound for distinct sites}
+
+\head{A sum estimate without any separation hypothesis.}
+For distinct sites \eqref{eq:twodiscrepancy} holds with $3\cdot10^{10}$ in place of $2\cdot10^7$. First delete one orbit of a closest pair while $s\le0.1$. Each deletion saves more than $10^{12}$ by $U(x)\ge\beta^2-(118/5)\beta$ in Section 159. Thus only finitely many deletions are possible. Write $q$ for their number and $Y$ for the survivors.
+
+Repeat Sections 218--220 on $Y$ with cap radius $0.45$ and matching radius $0.04$. Here are the changed bounds. A repeated window has at most $(r+2)(1+20r)^2$ atoms in a disk of radius $r$, at most $841r^3$ for $r\ge2$. The total negative part is below $7200$ and the capped repulsion exceeds $15000$. For the absolute value and local Lipschitz bound use respectively $17000,450000$ on $v$, $70000,2\cdot10^6$ on $G$. The far estimates on $G$ are unchanged. Within five there are at most $10201$ sites and beyond five the sum of $r^{-5}$ is below ten. Thus an unused point costs at most $10^9$ and a match at distance $d$ costs at most $2.2\cdot10^{10}d$ before the factor $1/2$.
+
+Keep all matches from $Y+2e$ into $X$ within $0.04$ that survive in $Y$. They are injective by separation of the sources. Each deleted target loses at most one match. Unmatched sources originally farther than $0.04$ are charged to the original discrepancy sum. The remaining loss is at most $10^9 q$, covered by the deletion savings. This proves the assertion.
+
+\head{Checks and scope.}
+The finite inequalities are checked in \texttt{cylinder.py} and selected algebraic steps in \texttt{SurfaceBounds.lean}. The program includes 40,410 tests of consecutive orbit segments, 2,048 examples of the backward count and 24 finite-kernel checks of \eqref{eq:foldid}. These finite examples do not prove the compactness or infinite-sum arguments.
+
+
+\head{What remains open.}
+At the first possible decrease along the dyadic periods, the period is at least four. A minimizing equilibrium would have a positive density both of disjoint short pair failures and of missed translations by two. The half-turn of Section 196 always preserves two orbits. With four top orbits it need not preserve the entire set. Controlling this loss of symmetry, or constructing a cheaper reconstruction, remains open. Theorem AG determines the horizontal value under its test but makes no assertion of a facet for the unrestricted body.
 
 \end{document}

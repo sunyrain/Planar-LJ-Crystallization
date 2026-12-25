@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XI. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -718,6 +718,134 @@ theorem arc_failure {E H ε P m : ℝ}
 theorem arc_gap_count {δ m g : ℝ}
     (failed : δ/12 ≤ m) (transport : m ≤ 324*g) : δ/3888 ≤ g := by linarith
 
+/-- The three-height obstruction when a half-turn could put other
+    orbits too close. Here h and k are the depths of sites two and three. -/
+theorem cyl_heights {h k : ℝ} (order : h ≤ k) (span : 0.635 < k)
+    (overlap : 2*k-h ≤ 0.90) : 0.37 < h ∧ h ≤ 0.90 ∧ k ≤ (0.90+h)/2 := by
+  constructor
+  · linarith
+  constructor <;> linarith
+
+theorem cyl_delete {U μ : ℝ} (cost : 3.3486 < μ) (upper : U < 3.30) :
+    0.0001 < μ-U := by linarith
+
+/-- Two copies of the surface share the seam and gain the cross attraction. -/
+theorem cyl_mirror {E F C Y μ : ℝ} (near : E ≤ 2*1.2888727121+0.0001)
+    (seam : 3.3486 < μ) (identity : Y = 2*E-(2*μ-F)-C) :
+    Y + C < F - 1.541 := by linarith
+
+theorem cyl_deficit {Y F C : ℝ} (budget : Y+C < F-1.541)
+    (bound : F ≤ 2.007) (cross : 0.017+2*0.0028 ≤ C) :
+    Y < 0.445 := by linarith
+
+theorem cyl_angles :
+    (5:ℝ)*0.467*(2*0.35^2+0.24^2) < (3.1415/3)^2 := by norm_num
+
+theorem cyl_flat {E H μ F F₀ I I₀ W : ℝ}
+    (surf : E ≤ 2*(H-0.001326)+0.0001)
+    (upper : W ≤ 2*E-2*μ+F+I) (flat : 0 = 4*H-2*μ+F₀+I₀)
+    (h : F ≤ 2.007) (h₀ : 1.998 < F₀) : W < 0.004+I-I₀ := by linarith
+
+/-- Diagonal and horizontal coefficients of the pulled-back metric. -/
+theorem cyl_chord (b s k x y z : ℝ) :
+    (s^2-k^2/4)*x + (k^2/2+s*k)*(x/4+b*y+b^2*z) +
+    (k^2/2-s*k)*(x/4-b*y+b^2*z) =
+    s^2*x+2*s*k*b*y+k^2*b^2*z := by ring
+
+theorem cyl_weights :
+    (8:ℝ)*0.166*0.192+(4*0.019)^2 < 0.52^2 := by norm_num
+
+theorem cyl_first_boot {x : ℝ} (h : x^2 < 0.004+0.52*0.591*x) :
+    x^2 < 0.104 := by
+  linarith only [h, sq_nonneg (x-0.32)]
+
+theorem cyl_second_boot {x : ℝ} (h : x^2 < 0.004+0.52*0.457*x) :
+    x^2 < 0.066 := by
+  linarith only [h, sq_nonneg (x-0.254)]
+
+/-- Scalar components of the two diagonal modes in a single slab. -/
+theorem cyl_modes {b : ℝ} (hb : b^2 = 3/4) (x y u v : ℝ) :
+    ((u-x)/2+b*(v-y))^2/2 + (-(u+x)/2+b*(v+y))^2/2 =
+    (x^2+u^2)/4+3*(y^2+v^2)/4-b*(x*v+y*u) := by
+  rw [show 3*(y^2+v^2)/4 = b^2*(y^2+v^2) by rw [hb]; ring]
+  ring
+
+theorem cyl_neighbors {b : ℝ} (hb : b^2 = 3/4) (x y : ℝ) :
+    b*x*y ≤ 3*x^2/4+y^2/4 := by
+  linarith only [sq_nonneg (b*x-y/2), congrArg (fun z : ℝ => z*x^2) hb]
+
+theorem cyl_row {x y : ℝ} (d : ℝ) (hd : d = 1 ∨ d = 2) :
+    (2+d)*(x^2+y^2) ≤ 6*((2-d/2)*x^2+d/2*y^2) := by
+  rcases hd with rfl|rfl <;> linarith only [sq_nonneg x, sq_nonneg y]
+
+theorem cyl_full (x y : ℝ) :
+    4*(x^2+y^2) = 4*((2-2/2)*x^2+2/2*y^2) := by ring
+
+theorem cyl_peak (p x y : ℝ) :
+    (p+x/2+y/2)^2 ≤ 3/8*(4*p^2+4*x^2+4*y^2) := by
+  linarith only [sq_nonneg (p/2-x), sq_nonneg (p/2-y), sq_nonneg (x-y)]
+
+theorem cyl_small_root {d : ℝ} (coarse : d < 0.9) (h : d*(1-d) < 0.09) :
+    d < 0.10 := by
+  by_contra! hd
+  linarith only [h, mul_nonneg (sub_nonneg.mpr hd) (sub_nonneg.mpr coarse.le)]
+
+theorem cyl_mean {A B : ℝ} (korn : A ≤ 6*B) (near : 5/2*B ≤ 0.0001) :
+    A < 0.016^2 ∧ B < 3*0.004^2 := by constructor <;> linarith
+
+theorem cyl_flatten :
+    (16:ℝ) < 40*(1-0.016*2.45)^2-12-101/0.99^8*0.188/3*(1+0.011*2.45)^2 := by
+  norm_num
+
+theorem cyl_window {E T H b m : ℝ} (hb : 0 ≤ b) (hm : 0 ≤ m)
+    (trial : H ≤ T) (matching : T-E ≤ (11000000*b+2*1000000*m)/2) :
+    H-20000000*(b+0.1*m) ≤ E := by linarith
+
+/-- A simultaneous orbit move from the closest pair.
+    The curvature is a bound in the scaled direction x-y. -/
+theorem cyl_move {b U slope change : ℝ} (hb : 2.7157 ≤ b)
+    (bound : b*(1.72*b-5.8656)+0.06*slope ≤ U)
+    (stay : U ≤ -3.36+0.0001)
+    (upper : change ≤ 0.0001*slope + 6*0.0001^2*(156*b^2+84*b)) :
+    change < -0.0001 := by
+  linarith only [hb, bound, stay, upper, sq_nonneg (b-2.7157)]
+
+
+/-- The saving per length forces missed translations, regardless of
+    proximity to a minimizing strip. -/
+theorem cyl_incidence {a F B C gap D : ℝ} (ha : 0 ≤ a) (hf : 0 ≤ F)
+    (h : a*F-C*B ≤ D) (low : D ≤ -gap) : gap ≤ C*B := by
+  linarith only [h, low, mul_nonneg ha hf]
+
+/-- After discarding two eighths and allowing a quarter of the remaining
+    estimate for reverse translation failures, at least half is left. -/
+theorem cyl_centres {m i j k b r : ℝ} (p : i ≤ m/8) (q : j ≤ m/8)
+    (s : k ≤ m/4 + b) (cover : m ≤ i+j+k+r) : m/2-b ≤ r := by
+  linarith
+
+/-- Updating the lower bound using changes in disjoint rectangles. -/
+theorem cyl_rectangles {X Y F G B M a K C q J w : ℝ}
+    (ha : a ≤ 0) (hk : -K ≤ a) (hc : 0 ≤ C) (hcost : 0 ≤ J*q)
+    (after : a*G-C*M ≤ Y) (saving : Y ≤ X-w*q)
+    (pairs : G ≤ F+J*q) (miss : M ≤ B+J*q) :
+    a*F-C*B+(w-(K+C)*J)*q ≤ X := by
+  linarith only [after, saving, mul_le_mul_of_nonpos_left pairs ha,
+    mul_le_mul_of_nonneg_left miss hc, mul_le_mul_of_nonneg_right hk hcost]
+
+theorem cyl_reserve {X W G w q : ℝ}
+    (h : W+(w-G)*q ≤ X) (enough : G ≤ w/2) (count : 0 ≤ q) :
+    W+w*q/2 ≤ X := by
+  linarith only [h, mul_le_mul_of_nonneg_right enough count]
+
+theorem cyl_increment {X F B a C r A v L q : ℝ}
+    (ha : 0 < A) (hv : 0 ≤ v)
+    (h : a*F-C*B+v*L*q/2 ≤ X) (count : F/2-r*B ≤ A*L*q) :
+    (a+v/(4*A))*F-(C+v*r/(2*A))*B ≤ X := by
+  have hp := mul_le_mul_of_nonneg_left count hv
+  have hb := mul_le_mul_of_nonneg_left h ha.le
+  field_simp
+  linarith only [hp, hb]
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -828,3 +956,29 @@ end SurfaceBounds
 #print axioms SurfaceBounds.arc_removal
 #print axioms SurfaceBounds.arc_failure
 #print axioms SurfaceBounds.arc_gap_count
+
+#print axioms SurfaceBounds.cyl_heights
+#print axioms SurfaceBounds.cyl_delete
+#print axioms SurfaceBounds.cyl_mirror
+#print axioms SurfaceBounds.cyl_deficit
+#print axioms SurfaceBounds.cyl_angles
+#print axioms SurfaceBounds.cyl_flat
+#print axioms SurfaceBounds.cyl_chord
+#print axioms SurfaceBounds.cyl_weights
+#print axioms SurfaceBounds.cyl_first_boot
+#print axioms SurfaceBounds.cyl_second_boot
+#print axioms SurfaceBounds.cyl_modes
+#print axioms SurfaceBounds.cyl_neighbors
+#print axioms SurfaceBounds.cyl_row
+#print axioms SurfaceBounds.cyl_full
+#print axioms SurfaceBounds.cyl_peak
+#print axioms SurfaceBounds.cyl_small_root
+#print axioms SurfaceBounds.cyl_mean
+#print axioms SurfaceBounds.cyl_flatten
+#print axioms SurfaceBounds.cyl_window
+#print axioms SurfaceBounds.cyl_move
+#print axioms SurfaceBounds.cyl_incidence
+#print axioms SurfaceBounds.cyl_centres
+#print axioms SurfaceBounds.cyl_rectangles
+#print axioms SurfaceBounds.cyl_reserve
+#print axioms SurfaceBounds.cyl_increment

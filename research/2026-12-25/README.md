@@ -2,7 +2,21 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 193 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 223 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Can doubling the period lower the tension?
+
+**No.** [Theorem AE, p. 194](Triangular-Grids.pdf#page=194) gives $c(2)=c(1)=H_\infty$ for arbitrary reconstructions at horizontal period two. The only equilibrium attaining this value is the relaxed period-one profile up to translation. The comparison allows any number of displaced, missing or added atoms in a finite band and summable displacement tails. Even the minimum separation follows from the energy bound. A first strict decrease along $1,2,4,8,\ldots$ would have to occur at **four or later**.
+
+The [half-turn construction](Triangular-Grids.pdf#page=198) shares the two highest atom orbits between a surface and its rotated copy. The bulk estimate leaves too little excess for even one missing edge. The [attraction across the common row](Triangular-Grids.pdf#page=202) and a [two-site rigidity estimate](Triangular-Grids.pdf#page=205) then control every bond vector. The conclusion holds within $10^{-4}$ of the optimum per repeat. The [closest-pair estimate](Triangular-Grids.pdf#page=216) also applies to finite planar sets.
+
+* [Theorem AF, p. 195](Triangular-Grids.pdf#page=195) fixes the perfect substrate. At period two, every ceiling $R\ge1$ has exactly the period-one winners, including ties. With at most $N$ added atoms per repeat and no ceiling the optimum fills $\lfloor N/2\rfloor$ rows. Every odd count costs more than $H_\infty+0.00005$ per length.
+* [Theorem AG, p. 211](Triangular-Grids.pdf#page=211) gives a single test for all horizontal periods. Translate each atom two spacings to the right and look for an atom within a fixed tolerance $\eta>0$. If all pass, the period-one equilibrium uniquely minimizes up to translation. A saving of $\epsilon$ per length requires at least $\epsilon P/C$ misses, with $\eta,C$ independent of period and depth. The proof [repeats a local improvement](Triangular-Grids.pdf#page=213) on long rectangles, controls both ends and [increases the coefficient](Triangular-Grids.pdf#page=215) of the total number of failed pairs until it is positive. The constants are qualitative. [Arbitrarily small spacings](Triangular-Grids.pdf#page=217) require separate density estimates.
+  For example, shift just the top row horizontally by $0.15+0.04\sin(2\pi j/P)$ in column $j$. Every column fails the site and short-vector tests. The translation errors are at most $0.16\pi/P$. For sufficiently large periods Theorem AG forces a fixed positive cost per length.
+
+* [Theorem AH, p. 220](Triangular-Grids.pdf#page=220) bounds the saving per repeat by $2\cdot10^7$ times the sum of the same distances truncated at one, for separation at least 0.855. For arbitrary distinct sites [p. 223](Triangular-Grids.pdf#page=223) gives $3\cdot10^{10}$. This explicit test charges even very small errors.
+
+The unrestricted horizontal tension at larger periods and the unrestricted facet remain open. All new arguments await independent review. The joint paper and the archived version of this independent paper are unchanged.
 
 ## What would a cheaper surface look like?
 
@@ -112,7 +126,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The fourteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The fifteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -129,11 +143,14 @@ python -B lift_bounds.py
 python -B lift.py
 python -B metric.py
 python -B films.py
+python -B cylinder.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-Parts X and XI add [films.py](films.py). It checks scalar bounds for the film law, the 24 row-end cases, force and insertion margins, and the two angular estimates using 216 terminal rectangles. It also checks the lists for 5,088 oriented lattice vectors up to length 53, with 403,467 vertices counted with multiplicity. The 33 new [Lean lemmas](SurfaceBounds.lean) include the parity argument, the finite row-end classification, scalar variational identities and the final cost bounds. All 100 lemmas carry explicit axiom checks. These checks do not formalize the compactness, geometry, infinite sums or reduction to finite estimates.
+Part XII adds [cylinder.py](cylinder.py). It checks 267,160 boxes for deletion at the top, the attraction and angle estimates, 3,972 chord contributions with analytic tail bounds, the rigidity constants and the closest-pair gain. The 40,410 orbit segment tests, 2,048 small-spacing patterns and 24 window identities for a finite kernel are examples. The 25 additional [Lean lemmas](SurfaceBounds.lean) include the energy calculation at the shared row, the two-mode identities, the small root and the increase of the coefficient on failed pairs. All 125 lemmas have explicit axiom checks. The geometric and analytic reductions, including compactness, are outside the formal verification.
+
+Parts X and XI add [films.py](films.py). It checks scalar bounds for the film law, the 24 row-end cases, force and insertion margins, and the two angular estimates using 216 terminal rectangles. It also checks the lists for 5,088 oriented lattice vectors up to length 53, with 403,467 vertices counted with multiplicity. The 33 new [Lean lemmas](SurfaceBounds.lean) include the parity argument, the finite row-end classification, scalar variational identities and the final cost bounds. These checks do not formalize the compactness, geometry, infinite sums or reduction to finite estimates.
 
 Part IX adds [metric.py](metric.py). It bounds the first moment of the relaxed gaps, the horizontal stress, chord variances, missing steps, the cost of unpaired interactions, and the interaction across a gap of five. It also checks 13,960 horizontal and tilted strip examples with holes. These finite examples test the proof on special inputs. Fourteen additional Lean lemmas cover parts of the chord, trace, displacement, lattice distance and deletion arguments. The full analysis and the Python certificates are outside this formalization.
 
@@ -209,7 +226,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XI.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XII.
 
 ## Results retained from version 1
 
