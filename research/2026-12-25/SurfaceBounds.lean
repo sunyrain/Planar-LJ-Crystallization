@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to IX. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XI. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -559,6 +559,165 @@ theorem detached_budget {Δ I sides isolated : ℝ}
 theorem detached_cut {E X H s Y : ℝ} (detached : 0 ≤ Y)
     (cut : X+Y/5 ≤ E+32*s) (tested : H ≤ X) : H-32*s ≤ E := by linarith
 
+/-- Self images occur twice in U and once in the removal cost. -/
+theorem film_delete {U J e : ℝ} (comparison : U-J-e ≤ 0) (images : J < 0) :
+    U ≤ e+J ∧ U < e := by constructor <;> linarith
+
+theorem film_wall {U β : ℝ} (scale : 25 < β)
+    (packing : β^2-118/5*β ≤ U) : 1 < U := by
+  linarith [sq_nonneg (β-25)]
+
+/-- For q = r^(-2), radial plus tangential second derivatives. -/
+theorem film_trace (a q : ℝ) :
+    (156*a^2*q^7-84*a*q^4) + 12*a*q^4*(1-a*q^3) =
+    72*a*q^4*(2*a*q^3-1) := by ring
+
+/-- A cut with exact lower and upper half crystals of zero combined excess. -/
+theorem film_cut {u v a b i j k l : ℝ} (bulk : a+b+l = 0) :
+    (u+v+i) - (u+b+j) - (a+v+k) = i-j-k+l := by linarith
+
+theorem film_endpoint {ci cj g E : ℝ} (glue : ci ≤ cj+g)
+    (split : E+g ≤ ci) (tail : cj ≤ E) : ci = cj+g ∧ E = cj := by
+  constructor <;> linarith
+
+theorem film_orientation {ci cj g d : ℝ} (split : ci = cj+g)
+    (gap : d ≤ g) (hd : 0 < d) : cj < ci := by linarith
+
+/-- The norm on a triangular lattice is even only on the even sublattice. -/
+theorem film_parity {j k : ℤ} (even : (j^2+j*k+k^2)%2 = 0) :
+    j%2 = 0 ∧ k%2 = 0 := by
+  let a := j/2
+  let b := k/2
+  have hj : j = 2*a ∨ j = 2*a+1 := by unfold a; omega
+  have hk : k = 2*b ∨ k = 2*b+1 := by unfold b; omega
+  rcases hj with h|h <;> rcases hk with q|q <;> rw [h,q] at even ⊢ <;>
+    simp [pow_two, Int.add_emod, Int.mul_emod] at even ⊢
+
+/-- The area comparison only needs a lower triangle count. -/
+theorem film_area {q n D b R A : ℝ} (hb : 0 ≤ b) (faces : 2*(n-500*D) ≤ q)
+    (area : b/2*q-R ≤ A) : b*n ≤ A+500*b*D+R := by
+  linarith only [area, mul_le_mul_of_nonneg_left faces hb]
+
+/-- The film and bare force kernels differ by the far endpoint. -/
+theorem film_work (f x y : ℝ) : -f*x+5*f*((x-y)/5) = -f*y := by ring
+
+/-- Square completion for the optimal derivative in physical units. -/
+theorem film_derivative {f A C : ℝ} (h : f = 12*A*C) (x v : ℝ) :
+    f/4*x*v-A/2*v^2 = 9/2*A*C^2*x^2-A/2*(v-3*C*x)^2 := by rw [h]; ring
+
+theorem film_integral (A C : ℝ) :
+    12*A*C^2*(1/4-1/7)-9*A*C^2/14 = 9*A*C^2/14 := by ring
+
+theorem film_saturation {K J q c : ℝ} (h : J+c*q ≤ K) (hc : 0 < c) :
+    q ≤ (K-J)/c := by
+  apply (le_div_iff₀ hc).2
+  linarith
+
+/-- After scaling by x^7 the excess over the optimal budget has this factor. -/
+theorem film_penalty (x : ℝ) :
+    1+7*x^8-8*x^7 = (x-1)^2*(7*x^6+6*x^5+5*x^4+4*x^3+3*x^2+2*x+1) := by ring
+
+theorem film_penalty_strict {x : ℝ} (hx : 0 < x) (hne : x ≠ 1) :
+    8*x^7 < 1+7*x^8 := by
+  apply sub_pos.mp
+  rw [film_penalty]
+  exact mul_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hne)) (by positivity)
+
+theorem end_force {r a b : ℝ} (unit : 1.058 < r)
+    (near : a < 0.845) (far : b < 0.201) : 1.155*0.01 < r-a-b := by linarith
+
+/-- Directions e, f, g, -e, -f, -g in cyclic order.
+    A high end with at least three neighbours yields either a force pair
+    after reflection, or the neighbouring directions needed for insertion. -/
+theorem end_cases (e f g l d r : Bool)
+    (missing : !(e && l) = true) (upper : f = g)
+    (many : 3 ≤ e.toNat + f.toNat + g.toNat + l.toNat + d.toNat + r.toNat) :
+    (e && f && !l && !d) = true ∨ (e && r && !l && !g) = true ∨
+    (l && g && !e && !r) = true ∨ (l && d && !e && !f) = true ∨
+    (f && g && ((!l && d) || (!e && r))) = true := by
+  cases e <;> cases f <;> cases g <;> cases l <;> cases d <;> cases r <;>
+    simp_all [Bool.toNat]
+
+theorem end_move :
+    (3:ℝ)*10^(-9:ℤ) < 0.01*10^(-6:ℤ)-4500*10^(-12:ℤ) := by norm_num
+
+theorem end_count {n d f a E : ℝ} (split : n = d+f+a)
+    (deletion : 0.18*d ≤ E) (force : 0.0000000055*f ≤ E)
+    (insertion : 0.5*a/30 ≤ E) (h : 0 ≤ E) : 0.000000001*n ≤ E := by linarith
+
+theorem end_cut : (0.000000001 : ℝ) < 1/(400*5^8) := by norm_num
+
+/-- Number of steps on a shortest path in a sector of angle 60 degrees. -/
+theorem tube_steps (m n : ℝ) :
+    3*(m+n)^2 ≤ 4*(m^2+m*n+n^2) := by
+  linarith only [sq_nonneg (m-n)]
+
+theorem tube_transport (j k : ℝ) :
+    (|j|+k)^2 ≤ 4*(j^2+j*k+k^2) := by
+  rcases le_total 0 j with h|h
+  · rw [abs_of_nonneg h]
+    linarith only [sq_nonneg (j-k), sq_nonneg (j+k)]
+  · rw [abs_of_nonpos h]
+    linarith only [sq_nonneg (j+k)]
+
+/-- Comparison of two lifted endpoints with an extra last edge. -/
+theorem tube_labels {r : ℝ} (hr : r ≤ 53) :
+    (2*0.0055+0.0064)*r+0.0055 < 1-0.0055 := by linarith
+
+/-- In the clamped prefix construction the only active constraints apart
+    from 0 and h are the two endpoint counts. -/
+theorem tube_clamp {i m n x h : ℝ} (lo : 0 ≤ i) (hi : i ≤ h)
+    (hlo : h-n-2/3 ≤ x) (hhi : x ≤ m+2/3)
+    (rounding : |i-x| ≤ 1/2) (hn : 0 ≤ n) (hm : 0 ≤ m) (total : h ≤ m+n) :
+    |max (max 0 (h-n)) (min (min h m) i) - x| ≤ 2/3 := by
+  rw [abs_le] at rounding ⊢
+  simp only [max_def, min_def]
+  split_ifs <;> constructor <;> linarith
+
+theorem tube_width {r d : ℝ} (hr : 0 ≤ r) (fit : (1-1.155*0.0055)*r ≤ d) :
+    1+2*1.155*0.0055*r ≤ 1+0.0128*d := by linarith
+
+theorem tube_disk {s : ℝ} :
+    1+0.0128*(s+0.9945)+0.9945/2 < 1.52+0.0128*s := by linarith
+
+theorem tube_area (u v s p : ℝ) :
+    2*s*(u+v*s)+p*(u+v*s)^2 =
+      (2*v+p*v^2)*s^2 + (2*u+2*p*u*v)*s + p*u^2 := by ring
+
+theorem tube_short {E H M N B : ℝ} (hm : 0 ≤ M) (hn : 0 ≤ N) (hb : 0 ≤ B)
+    (cost : 2*(E-H-0.498*M-0.996*N+0.020*(M+N)) ≥
+      (75-112*0.191-14.3*2.07-54*0.285)*B -
+      (0.4844795+0.0524)*(M+N)-0.399*M-0.676*N) :
+    E ≥ H+0.010*M+0.36*N+3.5*B := by linarith
+
+theorem tube_facet {E H M N B : ℝ} (hm : 0 ≤ M) (hn : 0 ≤ N) (hb : 0 ≤ B)
+    (cost : 2*(E-H-0.498*M-0.996*N+0.020*(M+N)) ≥
+      (75-112*0.191-14.3*2.07-54*0.285)*B -
+      (0.4844795+0.0524)*(M+N)-0.0361*M-0.065*N) :
+    E ≥ H+0.19*M+0.67*N+3.5*B := by linarith
+
+theorem tube_terminal : (2:ℝ)*(1+10.02/0.855)^2 < 324 := by norm_num
+
+/-- The polynomial used to bound the squared chord across two arcs. -/
+theorem arc_mono {q t : ℝ} (h : 0 ≤ q) (ht : q ≤ t) (top : t ≤ 1) :
+    q^2-q^4/12+q^6/360 ≤ t^2-t^4/12+t^6/360 := by
+  have hr := pow_le_pow_left₀ h ht 2
+  have hx : t^2 + q^2 ≤ 2 := by
+    linarith [pow_le_pow_left₀ (h.trans ht) top 2]
+  linarith only [hr, pow_le_pow_left₀ h ht 6,
+    mul_nonneg (sub_nonneg.mpr hr) (sub_nonneg.mpr hx)]
+
+theorem arc_removal {p q r b : ℝ}
+    (inner : p ≤ 7.30) (outer : q ≤ 1.45) (tail : r < 0.59)
+    (bulk : 3.36 < b) : p+q+r-b < 6 := by linarith
+
+theorem arc_failure {E H ε P m : ℝ}
+    (deletion : H-12*m ≤ E) (gain : E ≤ H-ε*P) :
+    ε*P/12 ≤ m := by linarith
+
+theorem arc_gap_count {δ m g : ℝ}
+    (failed : δ/12 ≤ m) (transport : m ≤ 324*g) : δ/3888 ≤ g := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -635,3 +794,37 @@ end SurfaceBounds
 #print axioms SurfaceBounds.metric_failure
 #print axioms SurfaceBounds.detached_budget
 #print axioms SurfaceBounds.detached_cut
+
+#print axioms SurfaceBounds.film_delete
+#print axioms SurfaceBounds.film_wall
+#print axioms SurfaceBounds.film_trace
+#print axioms SurfaceBounds.film_cut
+#print axioms SurfaceBounds.film_endpoint
+#print axioms SurfaceBounds.film_orientation
+#print axioms SurfaceBounds.film_parity
+#print axioms SurfaceBounds.film_area
+#print axioms SurfaceBounds.film_work
+#print axioms SurfaceBounds.film_derivative
+#print axioms SurfaceBounds.film_integral
+#print axioms SurfaceBounds.film_saturation
+#print axioms SurfaceBounds.film_penalty
+#print axioms SurfaceBounds.film_penalty_strict
+#print axioms SurfaceBounds.end_force
+#print axioms SurfaceBounds.end_cases
+#print axioms SurfaceBounds.end_move
+#print axioms SurfaceBounds.end_count
+#print axioms SurfaceBounds.end_cut
+#print axioms SurfaceBounds.tube_steps
+#print axioms SurfaceBounds.tube_transport
+#print axioms SurfaceBounds.tube_labels
+#print axioms SurfaceBounds.tube_clamp
+#print axioms SurfaceBounds.tube_width
+#print axioms SurfaceBounds.tube_disk
+#print axioms SurfaceBounds.tube_area
+#print axioms SurfaceBounds.tube_short
+#print axioms SurfaceBounds.tube_facet
+#print axioms SurfaceBounds.tube_terminal
+#print axioms SurfaceBounds.arc_mono
+#print axioms SurfaceBounds.arc_removal
+#print axioms SurfaceBounds.arc_failure
+#print axioms SurfaceBounds.arc_gap_count

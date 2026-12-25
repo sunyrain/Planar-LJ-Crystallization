@@ -2,7 +2,22 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 158 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 193 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## What would a cheaper surface look like?
+
+[Theorem AA, p. 159](Triangular-Grids.pdf#page=159) starts with arbitrary reconstructions of a fixed lattice period. At horizontal periods $P=1,2,4,8,\ldots$ there is a minimizing equilibrium with infinitely many relaxed rows. One can recover the lattice at depth without assuming a bound on displacements. At periods compatible with more than one orientation there is a possible extra grain boundary cost. [The splitting argument](Triangular-Grids.pdf#page=167) accounts for that cost explicitly.
+
+The attained values decrease to the free horizontal tension. If the latter is below the period-one value $H_\infty$, the [first strict decrease](Triangular-Grids.pdf#page=168) occurs at a finite power of two. Its minimizing surface has that least period and is connected to the deep crystal by steps shorter than 1.134. **Whether a strict decrease occurs remains open.**
+
+* [Theorem AD, pp. 182–193](Triangular-Grids.pdf#page=182) requires a saving of $\epsilon$ per unit length to produce at least $\epsilon P/12$ disjoint failing pairs within **4.5** lattice spacings. Each such vector differs from every lattice vector $p$ by more than $0.0055|p|$. If all pairs in range pass, the horizontal tension equals $H_\infty$. The restricted facet length exceeds 0.023 at range 4.5 and 0.438 at range 8.1. These claims use the same tolerance as Theorem Z. The [directional count](Triangular-Grids.pdf#page=189) limits the loss from long interactions. [Two angular bounds](Triangular-Grids.pdf#page=192) lower the removal cost per atom to six.
+* [Theorem AC, pp. 176–181](Triangular-Grids.pdf#page=176) gives a different obstruction using optimization. In a minimizing strip, a highest row end must fail the local vector check out to 2.625 or an adjacent length sum must exceed 2.0055. With no row ends, errors up to 0.10 from unit directions for all pairs within 1.20 suffice to recover the rows. There is no density assertion for these shorter tests.
+
+## Finite films
+
+[Theorem AB, p. 160](Triangular-Grids.pdf#page=160) gives the leading excess over the optimum at a fixed period whenever the equilibrium exists. For an added height at most $L$ or a budget of at most $N$ atoms per repeat with $L=bN/|T|$, it is asymptotic to $\kappa L^{-7}$, where $b=\sqrt3/2$ and $0.00047031362<\kappa<0.00047031364$. No lattice assignment is required for these atoms. The lower estimate is uniform in period and orientation. For a strip of allowed changes on both sides of the cut use the full width $2R$ in the square cell lower bound. The matching upper estimate uses a fixed realizing period. [Density at equality](Triangular-Grids.pdf#page=174) · [Price per mobile atom](Triangular-Grids.pdf#page=175).
+
+These arguments in the independent paper await mathematical review. The joint paper and its Lean development retain their original scope.
 
 ## Local displacements and connected reconstructions
 
@@ -97,7 +112,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The fourteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -113,11 +128,14 @@ python -B zigzag.py
 python -B lift_bounds.py
 python -B lift.py
 python -B metric.py
+python -B films.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-Part IX adds [metric.py](metric.py). It bounds the first moment of the relaxed gaps, the horizontal stress, chord variances, missing steps, the cost of unpaired interactions, and the interaction across a gap of five. It also checks 13,960 horizontal and tilted strip examples with holes. These finite examples test the proof on special inputs. Fourteen additional Lean lemmas cover parts of the chord, trace, displacement, lattice distance and deletion arguments. All 67 lemmas now have explicit axiom checks, including the earlier inradius and half-plane estimates. The full analysis and the Python certificates are outside this formalization.
+Parts X and XI add [films.py](films.py). It checks scalar bounds for the film law, the 24 row-end cases, force and insertion margins, and the two angular estimates using 216 terminal rectangles. It also checks the lists for 5,088 oriented lattice vectors up to length 53, with 403,467 vertices counted with multiplicity. The 33 new [Lean lemmas](SurfaceBounds.lean) include the parity argument, the finite row-end classification, scalar variational identities and the final cost bounds. All 100 lemmas carry explicit axiom checks. These checks do not formalize the compactness, geometry, infinite sums or reduction to finite estimates.
+
+Part IX adds [metric.py](metric.py). It bounds the first moment of the relaxed gaps, the horizontal stress, chord variances, missing steps, the cost of unpaired interactions, and the interaction across a gap of five. It also checks 13,960 horizontal and tilted strip examples with holes. These finite examples test the proof on special inputs. Fourteen additional Lean lemmas cover parts of the chord, trace, displacement, lattice distance and deletion arguments. The full analysis and the Python certificates are outside this formalization.
 
 Part VIII uses two additional checks.
 
@@ -191,7 +209,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to IX.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XI.
 
 ## Results retained from version 1
 

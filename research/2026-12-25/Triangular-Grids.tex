@@ -80,9 +80,9 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Parts III--VIII.} The shortest-period tension is $1.2888727119<H_\infty<1.2888727121$ (p.~40). We treat arbitrary occupancy near lattice sites (p.~45), the first transition to two free rows (p.~99) and a moving substrate (p.~128).
+\head{Parts III--IX.} We compute $1.2888727119<H_\infty<1.2888727121$ at period one (p.~40) and locate the first transition to two free rows (p.~99).
 
-\head{Part IX.} A relative displacement test on pairs within 64 spacings gives horizontal tension $H_\infty$ and a facet longer than $0.438$ (p.~134). Only the part connected to depth needs testing in a strip (p.~158). The unrestricted case is open.
+\head{Parts X--XI.} At every horizontal period $2^m$ there is an optimal surface. We prove a sharp seventh-power law for finite films (pp.~159--160). A strict improvement on $H_\infty$ remains open. It requires a positive density of failures in a pair test within $4.5$ spacings (p.~182).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -4331,5 +4331,925 @@ One may first delete any $s_1$ atom orbits, recompute the part connected to dept
 There is no charge for discarding the other components. In particular a fixed saving $\epsilon$ per length requires $s_1\ge\epsilon P/32$ for every deletion that makes this test pass. This also covers configurations in which many failures lie on pieces attached by very few atoms.
 
 By Section 28, for the unrestricted horizontal infimum it suffices to consider strips connected to depth by steps shorter than five. The unresolved competitors can therefore be sought among connected strips that still have a positive density of the failures of Section 152. Neither connectedness alone nor the preceding cost comparisons exclude such a reconstruction.
+
+\topic{periodlimit}{157. Part X. An optimal surface at a prescribed period}
+
+\noindent Does an optimal periodic surface exist if the reconstruction can go arbitrarily deep? Sections 28--29 show that stopping at any finite depth costs energy. We now construct an equilibrium with infinitely many relaxed rows, starting with no assignment of the surface atoms to sites.
+
+Use coordinates $(s,y)$ with $y$ pointing out of the solid and a period vector $T$ in the $s$ direction, $t=|T|$. Assume $T$ is a period of some rotated copy of $\Lambda$. Let $\Gamma_i$ range over the distinct rotations of $\Lambda$ containing $T$ as a vector. The list is finite, by enumerating lattice vectors of length $t$. A phase translation does not change the index $i$.
+
+Write $c_i$ for the infimum of $\surf$ at this period with the exact lattice $\Gamma_i$ sufficiently far below, vacuum sufficiently far above and separation $s_0=0.855$, as in Section 28. The index includes the choice of $T$. An infinite relaxation \emph{realizes} $c_i$ if it has energy per length $c_i$ and below a finite band is a summable displacement, per period, of some translate of $\Gamma_i$. All atoms, including the ones arbitrarily far below, are free to move.
+
+\head{Theorem AA.}
+If the list contains just one orientation, $c_i$ is realized. More generally, for each $i$ there is an orientation $j$ and an infinite relaxation realizing $c_j$ such that
+\begin{equation}
+             c_i=c_j+\gamma_{ji},\qquad
+        \gamma_{ii}=0,\qquad \gamma_{ji}\ge\frac{1}{500t}\quad(j\ne i).
+ \label{eq:splitfilm}
+\end{equation}
+Here $\gamma_{ji}$ is the infimum per length for a strip joining two exact crystals, $\Gamma_j$ above and $\Gamma_i$ below, with arbitrary translations on the two sides. In particular any orientation minimizing $c_i$ on the list has an optimal surface. Every surface constructed in this way is stable under all finite changes per period. At large reference depth $d$ its displacement is
+\[
+             u=C_* d^{-3}\nu+O_t(d^{-4})
+\]
+as in Theorem G. The lattice and the smallness of these tail displacements are conclusions of the compactness argument.
+
+For $T=2^m e_1$ there is only one possible orientation. Consequently the unrestricted horizontal tension is the decreasing limit of a sequence of \emph{attained} values. Section 166 explains what a strict decrease would imply.
+
+\topic{filmrate}{158. How much does a finite film miss?}
+
+\noindent Put the top row of the prescribed substrate at height zero. The entire lower half-lattice, including that row, is fixed. Above it allow any separated set of atoms. The two film problems use separate constraints.
+\[
+ \begin{array}{lll}
+ c_i^{\,\mathrm{ht}}(L) & \text{all added heights at most }L,
+                   &\text{any number per period},\\[2pt]
+ c_i^{\,\mathrm{num}}(N)& \text{at most } N\text{ added atoms per period},
+                   &\text{any height}.
+ \end{array}
+\]
+These are infima of the full strip energy per length, including the bulk subtraction. Both tend to $c_i$ since the substrate can begin at any sufficiently deep lattice row after a translation.
+
+\head{Theorem AB.}
+Set $A_\parallel=\nu\cdot\dir(\nu)\nu$ as in Section 30 and
+\begin{equation}
+ \kappa=\frac{9C_*^2 A_\parallel}{14b},\qquad
+                 0.00047031362<\kappa<0.00047031364 .
+ \label{eq:filmconstant}
+\end{equation}
+Whenever $c_i$ is realized, at fixed period,
+\begin{equation}
+ \boxed{\quad
+ c_i^{\,\mathrm{ht}}(L)-c_i\sim\kappa L^{-7},\qquad
+ c_i^{\,\mathrm{num}}(N)-c_i\sim\kappa(bN/t)^{-7} .
+ \quad}
+ \label{eq:filmrate}
+\end{equation}
+In particular this holds at every horizontal period $2^m$. The second assertion concerns a budget, with no requirement to use every atom. In both formulas the lower limit after multiplication by the seventh power of the indicated thickness is at least $\kappa$ even without attainment, uniformly in the lattice orientation and period.
+
+For the square cells of Section 26 there is also an unrestricted estimate
+\begin{equation}
+ \liminf_{R\to\infty}(2R)^7
+     \inf_{|\nu|=1}\big(h_R(\nu)-h(\nu)\big)\ \ge\ \kappa .
+ \label{eq:bandrate}
+\end{equation}
+The factor two uses the full width available on the two sides of the original cut. If a fixed periodic surface realizes $h(\nu)$ then equality holds in the limit for that direction. Uniformity in the upper estimates as the period grows is left open.
+
+\head{Proof plan.}
+Sections 159--166 prove Theorem AA. Sections 167--171 prove Theorem AB by testing displacements in the fixed crystal below any competing film. This also accounts for highly nonuniform particle densities above it.
+
+\topic{filmexistence}{159. Finite populations without a hard separation wall}
+
+\noindent We use a slightly enlarged class to construct a minimizing sequence for $c_i$. Keep the substrate of Section 158. Allow at most $n$ additional orbits, at heights $y\ge-1$. A mobile atom can enter the top of the prescribed solid. For now impose no separation threshold, assigning infinite energy to collisions.
+
+\head{Compactness at fixed count.}
+A minimum exists. The unaltered substrate is a competitor. The negative parts of all interactions involving the mobile atoms are bounded in total for fixed $n,t$, by summing their tails against the substrate and the periodic images. Thus a minimizing sequence avoids collisions uniformly. Take its count constant and pass to a subsequence on which all differences of mobile heights have limits in the extended real line, as do the heights themselves. Use compactness of horizontal phases. Any groups escaping to infinity can be placed back at finite heights, with their limiting internal positions, so far apart and so far above the bounded group and substrate that every restored interaction is strictly negative. This would improve on the limiting energy. Here interactions across diverging gaps vanish by the summable row and half-plane bounds. Hence no group escapes.
+
+\head{Removing the artificial wall.}
+Write $U(x)$ for the sum of pair potentials of a mobile atom with all other atoms including its own images, and set $J(t)=\sum_{m\ge1}V(mt)<0$. Removing its orbit gives
+\begin{equation}
+                         U(x)\le e_*+J(t)<e_* .
+ \label{eq:filmdelete}
+\end{equation}
+Indeed only one half of the self-image sum disappears per period. If a closest distance $s$ is at most $0.59$, take a mobile endpoint. With $\beta=\alpha/s^6>25$, the packing bound in the proof of \cite[Lemma 3]{v4} gives $U(x)\ge\beta^2-(118/5)\beta>1$. In particular the wall cannot be reached since at height $-1$ a nearest lattice site within $1/\sqrt3$ belongs to the fixed substrate.
+
+All mobile forces therefore vanish. If $s\le0.855$, the same closest-pair estimate of \cite{v4} gives $U(x)-e_*>0.137+0.06\dot U(x)$, using the directional derivative away from the closest neighbour. It applies to the infinite set by exhausting it with finite subsets containing this pair. One can use the non-strict limit. The derivative is zero, since self-image forces cancel. This contradicts \eqref{eq:filmdelete}. Thus all distances exceed $s_0$. These minima decrease to $c_i$ after division by $t$, since every finite reconstruction can be placed above a sufficiently deep substrate row.
+
+\topic{cutstress}{160. What force balance requires at every cut}
+
+\noindent Put
+\[
+          \ell=\alpha^{1/6}<1.010,\qquad
+          r_c=(2\alpha)^{1/6}<1.134 .
+\]
+The following statements apply to the finite minima of Section 159 and, with all sites mobile, to the limiting surfaces constructed below.
+
+\head{Vertical pressure.}
+At any horizontal cut with a nonempty upper group consisting entirely of mobile atoms, sum their vertical equations of equilibrium. Internal terms cancel, leaving
+\begin{equation}
+             \sum_{x\ {\rm above},\ z\ {\rm below}}
+                  V'(|x-z|)\frac{y_x-y_z}{|x-z|}=0 .
+ \label{eq:zeropressure}
+\end{equation}
+Count the upper points modulo $T$ and retain all lower images. Take cuts between heights. There are strictly positive contributions from large distances, so at least one crossing pair has length strictly below $\ell$. This rules out vertical gaps of size $\ell$ or larger above the substrate.
+
+\head{Stability against translation.}
+For real weights $a_x$ repeated periodically, zero on the fixed atoms and supported on finitely many orbits, vary the sites by $a_x v$ for each of two orthogonal unit vectors $v$. Add the second variations. With unordered pairs counted per period this gives
+\begin{equation}
+ \sum_{\{x,z\}}\frac{72\alpha}{r^8}
+                \left(\frac{2\alpha}{r^6}-1\right)(a_x-a_z)^2\ge0,
+                   \qquad r=|x-z| .
+ \label{eq:cuttrace}
+\end{equation}
+Indeed the coefficient is the two-dimensional Laplacian of $V$. Differentiation under the sum follows by separation. In particular every nonempty finite set of mobile orbits has a crossing bond of length strictly below $r_c$. Otherwise its indicator would give a negative sum.
+
+The substrate is connected by unit steps. Indeed two sites can first be moved inwards along the same descending unit direction until a translated connecting lattice path fits inside. For the infinite relaxation the same is true sufficiently far down, by the tail description, using lattice rows with a fixed buffer of neighbours. Taking the orbits not connected to depth in \eqref{eq:cuttrace} shows that the entire solid is connected by steps shorter than $1.134$. This sharpens the distance five of Section 156 for these optimized configurations. It does not require separation from a candidate grain or any indexing of the surface atoms.
+
+\topic{surflimit}{161. Taking a limit from the highest atom}
+
+\noindent The heights of the finite minima tend to infinity. Otherwise by separation a subsequence of bounded height would give a minimum in a finite band. In such a band every sufficiently deep lattice atom has nonzero normal gradient by Section 29. Moving its orbit slightly is admissible after lowering the fixed substrate by finitely many rows. This strictly decreases the energy.
+
+Translate a highest atom to zero, with all the solid now in $y\le0$. By local compactness of separated sets pass to a locally converging subsequence with limit $Z$. Equivalently use vague convergence of counting measures, which here matches individual atoms on compact sets away from their boundaries. The period is preserved. Every fixed height interval of length above $\ell$ below zero meets the limit by Section 160.
+
+\head{Finite changes.}
+Any change of finitely many orbits in $Z$, including additions and removals, costs nonnegative energy, even if it violates the separation threshold. For a collision-free change transfer the finitely many altered positions to the approximating films. The changed energy converges by local convergence and the uniform packing tail. Each new finite configuration is bounded below by $c_i$ per length by Section 159, regardless of its new count. This proves the claim. In particular all forces vanish, \eqref{eq:filmdelete} holds everywhere and contact at exactly $s_0$ is excluded by the same closest-pair argument. The pressure and second-variation tests apply.
+
+\head{Control of a whole upper portion.}
+For any horizontal cut in an approximating film, split it into $Y$ above and $X$ below. For $Y$ of finite count per period let $\Delta_T(Y)$ be the periodic internal energy minus $e_*$ times that count. Then
+\[
+            0\le\Delta_T(Y)\le Ct .
+\]
+For the lower bound take consecutive copies as in Section 156 and use nonnegativity of the finite excess. For the upper bound $\surf(X)\ge h(\nu)>0$ in the corresponding lattice frame by Sections 26 and 28. The cost of the original strip is at most the frozen one, bounded by an absolute constant per length. Cross interactions have absolute sum at most $Ct$ by separation. Indeed at distance $r$ from the cut the other side contributes at most $C(1+r)^{-4}$ per atom and every unit band has $O(t)$ atoms per period. This estimate passes to each fixed upper portion of $Z$ cut between atom heights.
+
+\topic{starorientation}{162. The lattice at depth is a conclusion}
+
+\noindent Use the good triangles and complete stars of \cite[Lemma 4]{v4}. A good triangle has all sides in $[0.98,1.02]$. It is a face in every Delaunay triangulation by separation. A complete atom has a full fan of six such faces. For a finite set the number of incomplete atoms plus the sum over good edges of their squared length deviations from one is at most 500 times the excess.
+
+Apply this to consecutive copies of each upper portion from Section 161 and divide by the number of copies. Incompleteness persists under deletion at retained sites, and the good edges in an interior copy persist. Thus in all of $Z$ there are $O(t)$ incomplete atoms per period and
+\[
+        \sum_{\text{good edges per period}}(|e|-1)^2=O(t).
+\]
+Indeed take the cuts downwards after counting any fixed finite part. This argument uses no assignment at the surface.
+
+\head{Every limit deep in the solid.}
+Translate $Z$ vertically upwards by distances tending to infinity. Every local limit is nonempty by the pressure test and periodicity. Each of its atoms has a full star with unit sides. Propagating these stars gives a full triangular lattice and its covering radius excludes any other atoms. Its period $T$ selects one of the $\Gamma_j$ of Section 157.
+
+Only one orientation can occur for $Z$ at depth. In the local topology the set of all these limits is the intersection of the nested compact closures of the continuous translation paths with translation distance at least $D$, for $D\to\infty$. It is connected. The different orientations give disjoint compact sets of translates, finitely many in all. This proves the assertion, allowing a phase that might still drift.
+
+\head{Rows.}
+Use a primitive tangent $a$ of this $\Gamma_j$, $T=Pa$, and an inward basis step $v$ with row spacing $h_0=b/|a|$. Around every sufficiently deep atom the configuration on any fixed ball is arbitrarily close to the lattice based at that atom. Otherwise a translated subsequence, adjusting the horizontal position modulo $T$, contradicts the limit description. In particular the steps $a,v$ can be followed with errors tending uniformly to zero, commute by separation and close after $P$ tangential steps at the exact translate by $T$. Starting sufficiently deep and continuing inwards gives all the remaining rows. To see coverage use a ball containing a full period of two successive rows with a fixed margin. No extra atom between them can survive convergence to the full lattice in that ball.
+
+\topic{tailautomatic}{163. Excluding slow drift of the phase}
+
+\noindent In these rows define $u_{i,j}$ as displacement from the reference site $x_0+iv+ja$ with the natural labels of Section 162. In the notation of Section 31 we know only
+\[
+      X_i=(\xi_i,w_{i,\cdot})\longrightarrow0,\qquad
+      \xi_i=U_{i+1}-U_i,\qquad w_{i,j}=u_{i,j}-U_i .
+\]
+The means $U_i$ could a priori drift without bound. We show why the row inversion still applies.
+
+Choose a sufficiently deep starting row, take its mean displacement as zero and extend by zero above that row. The field has small differences. Indeed $|D_pu|\le C_t |p|\sup_i |X_i|$ by summing row gaps and adding the two end deviations. Move the starting row deeper until the right side is below $|p|/10$. The modified full lattice and all straight interpolations are separated.
+
+\head{Forcing on the extension.}
+At row $i$ far inside, the full gradient is $O_t((1+i)^{-5})$. The physical gradient is zero. The inserted half-lattice and the removed atoms in the bounded outer band are a distance at least $c_t i$ away since the gap errors are small. The bound follows from summing the $r^{-7}$ tail. On the negative side the same estimate follows by comparison with the undeformed lattice, as only atoms across the starting row have changed. This argument does not use convergence of $U_i$.
+
+The full row stress $J_i$ of Section 31 tends to zero at both ends. Each fixed step sees vanishing differences, and the absolute sum for a row step $k$ including multiplicity is $O_t(k^{-5})$. Telescoping the mean gradient from either end now gives $J_i=O_t((1+|i|)^{-4})$. Consequently the source $(J,F^\circ)$ has the bound needed at the start of the inversion in Section 33.
+
+\head{Recovery of the translation.}
+The Taylor remainder there uses only differences and $|D_pu|<|p|/10$. Sections 32--33 yield $X_i=O_t((1+|i|)^{-4})$. Thus the means converge and after subtracting their limit we have $u=O_t(i^{-3})$, summable per period. Theorem G applies, including the coefficient in Section 157. From here onwards the energy of $Z$ is absolutely convergent by Section 42. Constants for this tail may depend on the limiting surface.
+
+\topic{twosided}{164. The cost of a change of orientation at infinity}
+
+\noindent For a $T$-periodic configuration equal to translates of $\Gamma_j$ sufficiently far above and $\Gamma_i$ sufficiently far below, use the sum of site excesses over one period divided by $t$. This converges absolutely by the two $O(d^{-4})$ tails. Take its infimum over these strips with separation $s_0$ to define $\gamma_{ji}$. A wide empty band gives a finite upper bound.
+
+\head{Closing two interfaces.}
+The excess is nonnegative. In fact it is at least the number of incomplete atoms per period divided by $500t$. Pair the interface with its image under a half-turn. Each lattice is preserved up to translation and the two ends are exchanged. Put long exact lattice regions between the two interfaces and repeat the pair in a second, possibly oblique, direction. At each join translate the next block to align the identical lattices exactly. Their lattice vectors permit arbitrarily large normal offsets. Cut and join in the middle of the common lattice, retaining each site once. This makes a doubly periodic separated configuration.
+
+In a double period the excess is at least the incomplete count divided by 500 by taking large finite arrays in \cite[Lemma 4]{v4}. Boundary effects per copy tend to zero by the summable interaction tail. Send the distances between interfaces to infinity. The excess tends to twice the original excess per period, since tails beyond distance $D$ from both interfaces cost $O_t(D^{-3})$ and every fixed band converges. Incomplete stars in the original band persist unchanged on both copies. This proves the bound.
+
+\head{Why a different orientation costs at least one star.}
+If every atom were complete, the good triangles would tile the plane. Their locally finite union is closed and also open, by the full stars. Develop the triangles as unit equilateral triangles starting with the identity on the upper crystal. Extend affinely across common edges, placing each new triangle on the opposite side. This is path independent. Traversing the six faces at a vertex returns to the same placement, and the dual cellulation of the plane fills each finite closed walk by these vertex circuits and backtracks.
+
+The resulting map $F$ satisfies $F(x+T)=F(x)+T$, by uniqueness of continuation from the upper crystal. On the lower crystal $F$ agrees with a single orientation-preserving Euclidean isometry into the upper lattice. Its rotation fixes $T$, hence is the identity. This forces $i=j$. Conversely for equal orientations the entire lattice has zero excess. The bounds on $\gamma$ in \eqref{eq:splitfilm} follow.
+
+\topic{filmsplit}{165. No unaccounted energy below the observed surface}
+
+\noindent First $c_i\le c_j+\gamma_{ji}$. Put a finite surface reconstruction with lattice $\Gamma_j$ above a two-sided strip with upper lattice $\Gamma_j$ and lower lattice $\Gamma_i$. Translate one piece to join across an arbitrarily long exact region of $\Gamma_j$. The costs add in the limit by the tail argument of Section 164. Take both infima.
+
+For the reverse inequality let $Z$ be the limit in Section 161, with deep orientation $j$ and phase given by Section 163. Cut between two consecutive deep reference rows in that phase. For a member of the translated minimizing sequence write $U,V$ for the actual upper and lower pieces and $U_0,V_0$ for the two parts of the complete reference lattice. For a sufficiently deep cut and then sufficiently late in the sequence, both mixed configurations are separated. Indeed in any fixed band near the cut the limit tends to the reference lattice as the cut recedes, with no extra atoms.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.2495cm,every node/.style={font=\small}]
+\foreach \dx/\partA/\partB in {0/U/V,4.8/U/V_0,9.6/U_0/V}{
+ \begin{scope}[shift={(\dx,0)}]
+ \fill[sea!7] (0,-1.56) rectangle (3.8,1.04);
+ \foreach \j in {0,1,2,3,4,5,6}{
+  \foreach \h in {.18,.88,-.52,-1.22}{
+   \fill[sea] (.26+.505*\j,\h) circle (1.35pt);
+  }
+  \foreach \h in {.53,-.17,-.87,-1.57}{
+   \fill[sea] (.51+.505*\j,\h) circle (1.35pt);
+  }
+ }
+ \ifnum\pdfstrcmp{\partA}{U}=0\relax
+   \foreach \x/\y in {.4/1.27,.88/1.31,1.36/1.25,2.43/1.17,2.9/1.31,3.42/1.25,.64/1.68,1.14/1.69}{
+    \fill[rust] (\x,\y) circle (1.6pt);
+   }
+ \else
+   \foreach \j in {0,1,2,3,4,5,6}{
+    \fill[sea] (.51+.505*\j,1.23) circle (1.35pt);
+    \fill[sea] (.26+.505*\j,1.58) circle (1.35pt);
+   }
+ \fi
+ \ifnum\pdfstrcmp{\partB}{V}=0\relax
+   \fill[white] (0,-1.7) rectangle (3.81,-.65);
+   \foreach \x/\y in {.33/-.96,.92/-.83,1.65/-.9,2.16/-.81,2.75/-.97,3.4/-.87,.62/-1.34,1.1/-1.4,1.66/-1.41,2.2/-1.39,2.78/-1.48,3.3/-1.43}{
+    \fill[navy] (\x,\y) circle (1.35pt);
+   }
+ \fi
+ \draw[muted,dashed] (-.05,0)--(3.85,0);
+ \node[navy] at (1.90,-2.04) {$S(\partA,\partB)$};
+ \end{scope}
+}
+\end{tikzpicture}
+
+{\small\color{muted}In this diagram a cut in the deep crystal separates the observed surface from a possible change of orientation below. In the two comparisons the green lattice replaces one side completely.}
+\end{center}
+
+\head{A four-term identity.}
+Use $S(A,B)$ for the energy per length of the two pieces together and $I_T(A,B)$ for their cross interaction per period. Then
+\[
+ \begin{aligned}
+ t\big[S(U,V)-S(U,V_0)-S(U_0,V)\big]
+    &= I_T(U,V)-I_T(U,V_0)\\
+    &\quad -I_T(U_0,V)+I_T(U_0,V_0).
+ \end{aligned}
+\]
+Use internal site excesses on each half separately, which converge absolutely as in Section 164. They cancel since $S(U_0,V_0)=0$. The right side tends to zero in the indicated successive limits. Cross interactions involving points farther than $D$ from the cut are $O_t(D^{-3})$ by Section 161. In the remaining finite band use local convergence followed by vanishing tail displacements.
+
+We have $S(U_0,V)\ge\gamma_{ji}$. At a fixed cut $S(U,V_0)$ tends to the corresponding truncation of $Z$. Its energy tends to $\surf(Z)$ as the cut recedes by summability of the removed displacements. In particular $\surf(Z)\ge c_j$. Thus
+\[
+           c_i\ge \surf(Z)+\gamma_{ji}\ge c_j+\gamma_{ji}.
+\]
+Both inequalities are equalities, proving \eqref{eq:splitfilm}. The same truncation shows that \emph{any} realization is stable under changes of finitely many atom orbits at the prescribed $T$. Use Section 159 on each modified truncation. Thus stationarity needed in Section 42 is automatic. \qed
+
+\topic{dyadicfilm}{166. A first period at which symmetry would have to break}
+
+\noindent Take $a=e_1$ or $a=e_1+e_2$ and $T=2^m a$, $m\ge0$. There is just one orientation of $\Lambda$ with this period. Indeed
+\[
+       j^2+jk+k^2=4^m |a|^2
+\]
+forces both integers even as long as $m>0$. After division the six vectors of squared length one, or the six of squared length three, form a single orbit under rotations by multiples of $60$ degrees. More generally the same conclusion holds when the length shell of $T$ has just six points.
+
+Write $c(P)$ for the cost at period $Pa$ with the original lattice at depth. By Theorem AA we have a sequence of equilibria realizing
+\begin{equation}
+                  c(1)\ge c(2)\ge c(4)\ge\cdots
+                         \longrightarrow h(\nu),\qquad \nu\perp a .
+ \label{eq:dyadicfilm}
+\end{equation}
+Repetition gives monotonicity. For convergence take any fixed finite reconstruction of period $Pa$. In a long dyadic repeat use as many copies as fit, reserving bounded space at the join. In the mobile band use empty end gaps of width two and the frozen pattern in the remaining space, as in Section 28. The substrate agrees throughout. The cost of joining is bounded independently of the new length by the summable interaction tails. This proves the limit by taking the infimum over all $P$. The approximation by dyadic lengths works for any primitive lattice tangent, whether or not the orientations are unique.
+
+\head{Horizontal consequence.}
+Here $c(1)=H_\infty$. If $h(0,1)<H_\infty$, a first strict drop occurs at a finite $P=2^m$. An equilibrium realizing this drop has least horizontal period exactly $P$. Any horizontal period preserves its limiting lattice, hence is an integer. A smaller period would give a divisor of $P/2$ by taking the greatest common divisor. Truncating the equilibrium as in Section 42 would contradict the choice of $m$.
+
+With $\epsilon=H_\infty-c(P)>0$, the realizing configuration has at least $\epsilon P/64$ disjoint failures of Section 132, counted on orbits. Indeed sufficiently deep pairs of range 64 pass with slack. Truncate much farther down, keeping the upper part unchanged. No failure is added, and the energy converges. Sections 151--153 apply to these truncations. These conditions hold on an actual ground state at fixed period. Section 180 strengthens the count to $\epsilon P/12$ and reduces the test radius to $4.5$.
+
+\topic{heightdensity}{167. How many atoms can a low-cost film contain?}
+
+\noindent We turn to Theorem AB. Only a one-sided density estimate will be required. Use the same height $y$ in the film problems. In a square of side $l$ for $h_R(\nu)$ measure $y$ from the lower boundary of the allowed band, so its width is $L=2R$. The reference solid lies below, and the side collar sees the original cut at $y=R$. Rows exactly at zero can be included in the film in the square case. This convention costs only a boundary count.
+
+For the strip use the length $W=t$ and for the square $W=l$. Assume energy at most $C_0 W$, enough for competitors approaching each infimum by the uniform frozen upper bound. For the square take $l$ large at fixed $R$. Let $n(z)$ count film atoms up to height $z\ge0$, in one repeat or in the square. Then
+\begin{equation}
+                    \frac{n(z)}W\le\frac{z}{b}+C\sqrt{1+z} .
+ \label{eq:surfdensity}
+\end{equation}
+The constant is independent of direction, period and allowed height. For the square it suffices to consider $z\le L$.
+
+\head{Proof.}
+The excess of the selected atoms with only their internal interactions is $O(W)$ from above. For a strip, the two horizontal cuts have cross interactions of magnitude $O(t)$ as in Section 161. The lower substrate costs a nonnegative amount, as does the isolated finite population above $z$ by periodic repetition. For a square, passing to the internal excess of all its atoms costs $O(l)$ since the exterior terms occur at half weight and are bounded by packing in unit boundary layers. Isolating the selected rectangle costs another $O(l)$ since $z\le L\le l$. The complementary set has nonnegative excess.
+
+Now take a finite rectangle with these atoms, using many copies for a periodic strip. Let $n$ be their count, $D$ their excess and $q$ their number of good triangles. Complete stars and angle summation give $q\ge2(n-500D)$. The total triangle area is at least
+\[
+                        (b/2)q-C\sqrt{nD}.
+\]
+Indeed area is Lipschitz in the side lengths near one. Apply Cauchy--Schwarz to the squared deviations in \cite[Lemma 4]{v4}, counting each edge at most twice. Compare with the rectangle area, use the packing bound $n=O(W(1+z))$ per copy, and take the copy limit where needed. This proves \eqref{eq:surfdensity}.
+
+\topic{scaledfilm}{168. Testing the previously fixed crystal}
+
+\noindent Use $L$ for the allowed height in the first film problem, $L=bN/t$ in the count problem and $L=2R$ in the square. Let $\mu_L$ put mass $1/(WL)$ at $y/L$ for each film atom counted in Section 167. For $L\ge1$,
+\[
+ \mu_L([0,z])\le
+         \frac{\min(z,1)}b+O(L^{-1/2}),\qquad z\ge0 .
+\]
+Use \eqref{eq:surfdensity} up to one. Beyond one, use either the height restriction or the count budget. In particular for any smooth nonnegative decreasing $g$ tending to zero,
+\begin{equation}
+        \int g\,\dd\mu_L\le b^{-1}\int_0^1 g(z)\dd z+
+                                  O(L^{-1/2})g(0)
+ \label{eq:filmprofile}
+\end{equation}
+by integration against $-g'$. Very tall narrow protrusions are allowed in the count problem.
+
+\begin{center}
+\begin{tikzpicture}[x=2.35cm,y=2.05cm,every node/.style={font=\small}]
+\draw[muted,->] (0,0)--(2.52,0) node[right] {$z$};
+\draw[muted,->] (0,0)--(0,1.46) node[above] {$b\,\mu([0,z])$};
+\draw[muted,densely dashed] (1,0)--(1,1)--(0,1);
+\draw[sea,very thick] (0,0)--(1,1)--(2.35,1);
+\draw[rust,thick] (0,0)--(.55,.42)--(1.1,.5)--(1.9,.82)--(2.35,.85);
+\draw[navy,<->] (1.28,.575)--(1.28,.997) node[midway,right] {$bQ(z)$};
+\node[left] at (0,1) {$1$};
+\node[below] at (1,0) {$1$};
+\node[anchor=west,text width=7.2cm,align=left,text=muted] at (2.91,.81) {In the limit, the cumulative count cannot exceed the green curve. A film with a deficit at small heights exerts less opposing force. Section 172 shows why a film with the optimal leading cost must fill the entire interval.};
+\end{tikzpicture}
+\end{center}
+
+\head{The variation.}
+Take $w\ge0$ smooth with compact support in $(0,\infty)$. For depth $d=-y$ into the previously fixed substrate, impose
+\[
+                   v(x)=-L^{-3} w(d/L)\nu .
+\]
+Make no other changes. This preserves separation for large $L$ since the moved band is a distance of order $L$ below the film and the field has Lipschitz constant $O_w(L^{-4})$. The new cost per length is at least $c_i$ in the periodic case. In the square it competes for the unrestricted cost at the same $l$, after turning off the displacement near the ends.
+
+\head{End effects.}
+For the square take $l\to\infty$ first. Omit the displacement within $2\sqrt l$ of either tangential end. At fixed $L$ the omission and its two joins change the variation per length by $o(1)$ because only a band of fixed width moves and the derivative tails are summable. On the retained atoms the effect of exterior half weights is $o(1)$ per length by distance. In computing forces there one can continue the lower lattice indefinitely and omit film atoms outside the square with the same error. For an upper bound on the opposing film forces, their sum against the nonnegative $w$ can be extended over the entire lower lattice. None of these estimates assumes periodicity of the square data.
+
+\topic{filmwork}{169. The most a dense film can oppose the variation}
+
+\noindent All estimates here are per unit length. In the square take the limit in the side first, allowing a vanishing error at fixed $L$. Separate the first variation into the contribution of the bare substrate and that of the added atoms.
+
+\head{Bare substrate.}
+At the moved sites its normal gradient is $f d^{-5}+O(d^{-6})$ by Section 29, with $f=3\pi\alpha/(4b)$. Thus the substrate contributes
+\[
+              -L^{-7}\frac{f}{b}\int_0^\infty w(s)s^{-5}\dd s
+                       +O_w(L^{-8}).
+\]
+For the lattice average, a strip of depths in $[a,a+l']$ contains $l'/b+O(1)$ sites per unit tangential length. This follows by tiling with bounded lattice cells in a long rectangle and taking the length limit. The constant is independent of direction. In a periodic calculation take arbitrarily many repeats before passing to the limit. Integration by parts gives the same averaging estimate for weights of bounded variation.
+
+\head{One atom at height $y\ge0$.}
+Writing $r$ for the distance to a moved site, the opposing contribution is bounded above by summing
+\[
+                 L^{-3}w(d/L)12\alpha(d+y)r^{-8}
+\]
+over the entire substrate. The dropped repulsive term decreases the opposition. Uniformly in the horizontal position, the resulting upper bound is
+\[
+       L^{-8}\,5f\, g_w(y/L)+O_w(L^{-9}),\qquad
+              g_w(z)=\int_0^\infty\frac{w(s)}{(s+z)^6}\dd s .
+\]
+Indeed after scaling by $L$, lattice-cell integration costs a relative-scale error $O_w(L^{-1})$ in the integral, since the support stays away from depth zero. The scaled integrand and first derivatives there are bounded by $C_w(1+|s_{\rm tan}|)^{-7}$ in the tangential variable centred at the atom. Use $\int_\R(1+u^2)^{-4}\dd u=5\pi/16$. For periodic sums one may count the film atom in a single repeat and all images of the substrate.
+
+Sum and apply \eqref{eq:filmprofile} to $g_w$. Since $5\int_0^1(s+z)^{-6}\dd z=s^{-5}-(1+s)^{-5}$, the entire first variation is at most
+\begin{equation}
+             -L^{-7}\frac{f}{b}\int_0^\infty w(s)(1+s)^{-5}\dd s
+                       +O_w(L^{-15/2}) .
+ \label{eq:filmwork}
+\end{equation}
+
+\topic{filmcurvature}{170. The sharp lower coefficient}
+
+\noindent The remainder after the first variation, per unit length, equals
+\begin{equation}
+       L^{-7}\frac{A_\parallel}{2b}
+                      \int_0^\infty w'(s)^2\dd s + o_w(L^{-7}) .
+ \label{eq:filmquadratic}
+\end{equation}
+Indeed use the integral second-order Taylor formula. For a fixed lattice displacement $p$ both ends of each affected bond are in the perfect substrate for large $L$. Its change is
+\[
+        L^{-4}w'(d/L)(p\cdot\nu)\nu+O_{p,w}(L^{-5}).
+\]
+The Hessian tends to $G(p)$ uniformly. Use the strip average of Section 169 and sum the ordered pairs with Taylor and counting factor $1/4$. This gives \eqref{eq:filmquadratic} by Section 30. For domination there are $O_w(L)$ moved atoms per length. The change on any bond of length $r$ is at most $C_w L^{-4}r$, and the Hessian is $O(r^{-8})$. Thus the tail beyond distance $D$ contributes at most $C_w L^{-7}D^{-4}$ by packing, also for film atoms. This proves uniformity in the direction and period.
+
+\head{Optimization.}
+The scaled improvement is at least
+\[
+ \mathcal J(w)=\frac1b\int_0^\infty
+        \left(\frac f4(1+s)^{-4}w'(s)-\frac{A_\parallel}2 w'(s)^2\right)\dd s
+\]
+in the lower limit, by integrating \eqref{eq:filmwork} by parts. Complete the square. The optimal derivative is $3C_*(1+s)^{-4}$, with primitive
+\[
+                         w_*(s)=C_*(1-(1+s)^{-3}).
+\]
+Cut off near zero and at infinity on $[\epsilon,2\epsilon]$ and $[M,2M]$ respectively. Smooth nonnegative cutoffs of derivative bounded by a constant divided by the transition width give squared derivative errors $O(\epsilon+1/M)$. Thus the supremum of $\mathcal J$ is exactly $\kappa$.
+
+Every varied strip is admissible for the finite-reconstruction infimum after lowering the fixed row. In each square compare with the free infimum in that same square before taking the lower limit. This proves both uniform lower bounds in Theorem AB, including \eqref{eq:bandrate}. The trial functions are fixed before the thickness limit and only then optimized.
+
+\topic{filmupper}{171. Matching the coefficient with an equilibrated tail}
+
+\noindent Suppose an infinite relaxation realizes $c_i$. Section 165 supplies stationarity. Write $h_0$ for the spacing of the rows normal to the depth coordinate as in Section 162, so a row has $t h_0/b$ atoms per repeat. Use the construction in Section 42 at a reference row of depth $D$, translating the whole upper portion by the negative mean displacement on the joining row. The cost per length above $c_i$ is
+\[
+                          \kappa D^{-7}+o(D^{-7}).
+\]
+The height above the first fixed row is $D+O(1)$, and the count of mobile atoms is $tD/b+O_t(1)$ per repeat. Both statements allow an arbitrary but fixed surface reconstruction. The last mobile row lies strictly above the fixed row for large $D$.
+
+For a height budget take $D=L-O_t(1)$, chosen just low enough in depth to fit. For a count budget take $D=bN/t-O_t(1)$ in the same way, rounding down to an available row. Overall translation restores the prescribed substrate. Together with Section 170 this proves \eqref{eq:filmrate}. In row units $\kappa/b^7$ is the coefficient in Section 37. That identity and the bounds in \texttt{layers.py} give \eqref{eq:filmconstant}.
+
+\head{A two-sided band.}
+If the surface realizes $h(\nu)$ itself at some fixed period, take the highest prescribed row on the lower side of the band as the first fixed row of the truncation. Its distance below the upper edge is $2R+O_t(1)$. Place the trial with a bounded margin inside the upper edge. The reference phases match after a lattice translation. Use the end joins of Section 28. This proves the asserted matching upper bound for \eqref{eq:bandrate}. \qed
+
+For instance, at each fixed dyadic period parallel to $e_1$ the error for a ceiling of height $L$ is asymptotic to $0.00047031363\,L^{-7}$ with the coefficient rounded. The limiting cost can depend on that period. This result alone cannot exchange the large-period and large-thickness limits.
+
+\topic{filmequality}{172. What saturation says about the density}
+
+\noindent The proof of the lower bound has another consequence. Take any sequence of the two film problems in Section 158 with effective thickness $L\to\infty$. Allow the periods and lattice orientations to vary. Suppose the actual energies per length $E_L$ satisfy
+\[
+                    L^7(E_L-c_i)\longrightarrow\kappa ,
+\]
+where $i$ refers to the corresponding substrate and period. Then in the notation of Section 168,
+\begin{equation}
+              \mu_L\ \rightharpoonup\
+                    b^{-1}\ind_{[0,1]}(z)\dd z .
+ \label{eq:saturation}
+\end{equation}
+Thus in the count problem only a vanishing fraction of the budget can go unused or lie above $(1+\epsilon)L$ for any fixed $\epsilon>0$. In the height problem the total count per length is asymptotic to $L/b$.
+
+\head{Proof.}
+Compactify the height half-line by adding infinity. Along any subsequence take a further weak limit $\mu$ there. Its mass is at most $1/b$ and its cumulative mass at finite $z$ is bounded by $\min(z,1)/b$, by Section 168, using slightly larger open intervals. Put
+\[
+           Q(z)=\min(z,1)/b-\mu([0,z])\ge0 .
+\]
+Before discarding the slack in \eqref{eq:filmprofile}, Sections 169--170 give for each admissible $w$
+\[
+          \kappa\ \ge\ \mathcal J(w)+
+                          5f\int_0^\infty (-g'_w(z))Q(z)\dd z .
+\]
+Indeed $g_w$ extends continuously by zero at infinity and integration against its negative derivative gives the difference of cumulative masses.
+
+Take the optimizing cutoffs of Section 170. On $1\le s\le2$ these agree with $w_*$ eventually, so $-g'_w(z)$ is bounded below by a positive constant on every fixed compact interval of heights $z$. As $\mathcal J(w)\to\kappa$ this forces $Q=0$ almost everywhere and hence everywhere by right continuity. There is no mass left for infinity. This proves \eqref{eq:saturation}. The conclusion is macroscopic. Local changes within a bounded surface band can still affect the unscaled optimum.
+
+\topic{chemicalfilm}{173. A price per mobile atom}
+
+\noindent Suppose $c_i$ is realized at the prescribed period. Now add a cost $\lambda>0$ for each mobile atom, after the bulk subtraction, without imposing a ceiling. Let $G_i(\lambda)$ be the resulting infimum per length. Then
+\begin{equation}
+ \begin{aligned}
+          G_i(\lambda)-c_i
+            &\sim 8\kappa^{1/8}\left(\frac{\lambda}{7b}\right)^{7/8},\\
+       \frac{bN_\lambda}{t}
+            &\sim \left(\frac{7b\kappa}{\lambda}\right)^{1/8}
+                      \qquad(\lambda\downarrow0),
+ \end{aligned}
+ \label{eq:filmpenalty}
+\end{equation}
+where $N_\lambda$ is any minimizing integer in the budget formula below.
+
+\head{Reduction to one variable.}
+By the definition with \emph{at most} $N$ atoms,
+\[
+             G_i(\lambda)=\min_{N\ge0}
+                   \left(c_i^{\,\mathrm{num}}(N)+\lambda N/t\right).
+\]
+One direction follows by using the actual count. In the other direction a budget competitor pays for at most that count. The minimum on the right exists since $c_i^{\,\mathrm{num}}(N)\ge c_i$.
+
+Every fixed budget has a strictly positive gap. Otherwise the enlarged finite minimum of Section 159 for the same budget would realize $c_i$ at finite depth, contradicting Section 161. Thus $N_\lambda\to\infty$. With $L=bN/t$ and $L_*=(7b\kappa/\lambda)^{1/8}$, divide the difference from $c_i$ by $\kappa L_*^{-7}$. At diverging budgets the result is
+\[
+                    (1+o(1))(L/L_*)^{-7}+7L/L_* .
+\]
+Rounding $tL_*/b$ to an integer gives $8+o(1)$. Hence minimizing ratios stay bounded away from zero and infinity. The limiting expression has its unique minimum at one, proving \eqref{eq:filmpenalty}.
+
+\head{Checks and scope.}
+The rational estimates in \texttt{films.py} use the bulk and row bounds of \texttt{layers.py}. Sections 174--179 below give a shorter test at a possible drop of period symmetry. The new lemmas of \texttt{SurfaceBounds.lean} check selected implications in Part X. Compactness, defect counting, the passage to infinite strips and the analytical estimates require independent review. Equality between the unrestricted horizontal tension and $H_\infty$, and a horizontal facet of the unrestricted body, are still open.
+
+\topic{endtest}{174. A local obstruction at a row end}
+
+\noindent Return to horizontal period $P\in\mathbb N$. Can a surface cheaper than $H_\infty$ be detected by looking only a few spacings away? The equilibrium of Section 166 makes this possible. Write
+\[
+            e=(1,0),\qquad f=(1/2,b),\qquad g=f-e .
+\]
+Here height is positive upwards. A unit direction $a$ is present at $x$ if some atom is within $0.10$ of $x+a$. This atom is unique. A \emph{row end} is a site missing either horizontal direction. Call it an upper end if there is no strictly higher row end within distance $1.01$.
+
+\head{Two checks at an upper end.}
+Use $R_*=21/8=2.625$ and $\delta=0.0055$. Require both of the following.
+\begin{enumerate}
+\item For every other atom within $R_*$ of $x$, its vector from $x$ differs from a lattice vector $p$ by at most $\delta|p|$.
+\item If a horizontal direction and an adjacent diagonal direction are both present, the sum of the lengths of those two bonds from $x$ is at most $2+\delta$. Adjacent means an angle of $60$ degrees between the nominal directions.
+\end{enumerate}
+
+\head{Theorem AC.}
+In any finite reconstruction as in Section 28 let $K$ be the number per period of upper ends passing both checks. Then
+\begin{equation}
+                        E_T\ \ge\ P c(P)+10^{-9}K .
+ \label{eq:rowend}
+\end{equation}
+Here $E_T=P\surf$ and $c(P)$ is the unrestricted cost at this period. No upper end passes both checks on a surface realizing $c(P)$. In particular every highest row end must fail at least one check.
+
+If there are no row ends, it suffices that every vector between distinct atoms at distance at most $1.20$ be within $0.10$ of a unit lattice vector. Under this condition a realizing surface must have $c(P)=H_\infty$. It also gives $E_T\ge P H_\infty$ for a finite reconstruction without row ends if $E_T-Pc(P)<10^{-9}$.
+
+The sharper range uses optimization. The local hypotheses here differ from Theorem Z, in particular in the length-sum condition at ends. We prove \eqref{eq:rowend} by three local changes and prove the last assertion by recovering the full half-lattice.
+
+\topic{endforces}{175. Two adjacent bonds with no opposing bonds}
+
+\noindent Work at a site passing the first check. Within $R_*$ the only nominal lengths possible are $1,\sqrt3,2$, since $(1-\delta)\sqrt7>R_*$. Distinct neighbours there have distinct vectors $p$ by separation. Each unit bond length lies in $[1-\delta,1+\delta]$ and is shorter than the pair minimum. The sum of the absolute attractions from all nonunit neighbours is below $0.943$. Indeed with $\rho=0.855/2$ it is at most
+\[
+ \frac{6(2.122)}{(1-\delta)^6}\left(\frac1{27}+\frac1{64}\right)
+       +\frac{2.122}{2\rho^2(R_*-\rho)^4}.
+\]
+For the second term average $r^{-6}$ over the disjoint $\rho$-disks as in Section 155. Thus with only two or fewer unit bonds the sum $U(x)$ is greater than $-3$, whereas $-3.4<e_*<-3.18$.
+
+\head{A direction in which to move.}
+Suppose $e,f$ are present, $-e,-f$ absent, and the second check holds. Put $n=(1,1/\sqrt3)$, so $n\cdot e=n\cdot f=1$ and $n\cdot g=0$. Write the mechanical force as
+\[
+                  \mathcal F_x=\sum_{z\ne x} V'(r)(z-x)/r,
+                         \qquad r=|z-x|.
+\]
+We claim $|\mathcal F_x|>0.01$. For the unit bonds use $k(r)=-V'(r)$. In this interval $k$ is positive, decreasing, convex and less than $1.28$, with $2k(1+\delta/2)>1.088$. By convexity the $e,f$ bonds have combined repulsion at least this large. The two other possible unit bonds point nearly perpendicular to $n$. Since $|n|<1.155$, the contribution of all unit bonds to $-n\cdot\mathcal F_x$ exceeds
+\[
+             1.088\frac{1-1.155\delta}{1+\delta}
+                   -2(1.28)\frac{1.155\delta}{1-\delta}>1.058 .
+\]
+The force estimates also hold after either horizontal or vertical reflection of the local directions. They depend on the rest of the configuration only through the bounds below.
+
+\topic{endgeometry}{176. Attraction and the missing site}
+
+\head{Attraction in the opposite direction.}
+For $p=ie+jf$ put $s=|p|^2$. Since $n\cdot p=i+j$, the contribution to $n\cdot\mathcal F_x$ from nonunit neighbours within $R_*$ is bounded above by
+\[
+ \sum_{s\in\{3,4\}}\ \sum_{i^2+ij+j^2=s}
+ \frac{12(1.061)}{(1-\delta)^8 s^4}
+ \left(1-\frac{1.06091}{(1+\delta)^6 s^3}\right)
+                 (i+j+1.155\delta\sqrt s)_+ <0.845 .
+\]
+For the rest average $(n\cdot z)_+|z|^{-8}$, measured from $x$, over the disjoint disks. It is subharmonic off the origin. On the positive side the Laplacian is $48(n\cdot z)|z|^{-10}$, with a nonnegative normal derivative jump across the dividing line. In polar coordinates the integral of the positive cosine over a full turn is two. Thus this part costs at most
+\[
+              \frac{2(1.155)(12.74)}
+                   {5\pi\rho^2(R_*-\rho)^5}<0.201 .
+\]
+Consequently $-n\cdot\mathcal F_x>0.012$, proving the claim.
+
+\head{The geometry at an upper end.}
+Suppose both checks hold and neither low coordination nor the force estimate applies. There are at least three unit directions. If neither upward direction is present, one horizontal and both downward directions must occur. Reflecting if needed, these include two adjacent bonds with their opposites absent, already treated.
+
+If either upward neighbour occurs then both occur. Indeed the higher atom is not a row end. Take its horizontal step towards the other upper site. This gives a vector within $0.10+\delta$ of the intended one, hence the first check at $x$ forces that very label. Both upper atoms are within $1.01$ and above $x$. Taking their outward horizontal steps gives both sites labelled $g-e$ and $f+e$ at $x$, by the same reasoning.
+
+Reflect to put a missing horizontal direction on the left. If the right one is present, the two directions $e,f$ force $-f$ to be present, since otherwise the force estimate applies. If both horizontals are missing, some downward direction is present. Choose the reflection so it is $-f$. In either case the empty position $x-e$ has four nearby contacts.
+
+\topic{endchanges}{177. Deletion, insertion and a force step}
+
+\noindent The four neighbours of $x-e$ just found have labels $0,g,g-e,-f$ relative to $x$. Their distances from $x-e$ lie in $[0.99,1.01]$. There is no atom within $0.90$ of $x-e$, since its label in the first check would have to be $-e$. Each of the four interactions is below $-0.98$, and all other interactions are nonpositive.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.46,every node/.style={font=\small}]
+\fill[sea!8] (-1,0)--(-1.5,.866)--(-.5,.866)--(0,0)--(-.5,-.866)--cycle;
+\draw[muted] (-1.5,.866)--(-.5,.866)--(0,0)--(-.5,-.866);
+\foreach \x/\y in {-1.5/.866,-.5/.866,0/0,-.5/-.866}{
+ \draw[sea,densely dashed] (-1,0)--(\x,\y);
+ \fill[navy] (\x,\y) circle (1.9pt);
+}
+\draw[rust,thick,fill=white] (-1,0) circle (2.3pt);
+\node[rust,left] at (-1.03,0) {$x-e$};
+\node[right] at (0,0) {$x$};
+\node[above] at (-1.5,.866) {$g-e$};
+\node[above] at (-.5,.866) {$g$};
+\node[below] at (-.5,-.866) {$-f$};
+\node[anchor=west,text width=8cm,align=left,text=muted] at (.9,0) {Positions are drawn at their nominal offsets. The two upper neighbours have horizontal steps. Unless the force is large, the lower left neighbour is present as well.};
+\end{tikzpicture}
+\end{center}
+
+\head{Simultaneous changes of one type.}
+Partition the $K$ orbits of Section 174 according to the three alternatives, assigning each to just one.
+
+\emph{Delete} the orbits with $U(x)>-3$. Each saves more than $0.18$ by itself. The sum of individual savings is a lower bound for simultaneous savings because interactions between deleted atoms are negative, by the first check.
+
+\emph{Insert} at the proposed positions in a maximal subcollection separated by at least $0.90$, including images. Each insertion saves more than $4(0.98)-3.4>1/2$. Cross and image terms help. Each retained proposal covers fewer than 30 proposals since their original centres can be lifted to a disk of radius $1.90$ about it and $(1+3.80/0.855)^2<30$.
+
+\emph{Move} each large-force orbit by $10^{-6}$ in its force direction. For an affected pair of initial length $r$, throughout the motion its Hessian norm is below $300r^{-8}$, since $r\ge0.9945$. At each moved site $\sum r^{-8}<15$ by integrating $(1+2s/0.855)^2$ against $8s^{-9}$ from $0.9945$. The second-order error is at most $4500\cdot10^{-12}$ per moved site, using $|v_x-v_y|^2\le2(|v_x|^2+|v_y|^2)$. The linear saving exceeds $10^{-8}$.
+
+Choose the most numerous type. All changes preserve separation and are finite per period. The saving exceeds $10^{-9}K$ for $K>0$. This proves \eqref{eq:rowend} and the exclusion on an optimal infinite surface by Section 165.
+
+\topic{endrows}{178. Recovering the rows from short steps alone}
+
+\noindent Suppose there are no row ends and every vector of length at most $1.20$ between distinct atoms is within $0.10$ of a unit lattice direction. Every site then has both horizontal neighbours. All present steps are partial bijections and a vector already within $0.20$ of a unit direction is a step in that direction, by the check and uniqueness.
+
+\head{Propagation.}
+If $x_f$ exists, the vector from $x_e$ to $x_f$ differs from $g$ by at most $0.20$. So this is a $g$ step with error at most $0.10$. From $x_e$ to $(x_f)_e$ we now have an $f$ step by the same argument. Propagate to the left by first taking the horizontal predecessor of $x_f$. A $g$ step alone gives an $f$ step by taking the horizontal successor of the target. These arguments also apply with height reversed. Thus one diagonal joins two entire horizontal chains with both kinds of diagonals present. Only the two successive errors $0.10+0.10$ enter the test.
+
+Begin with a complete row far inside the lattice tail. It has $P$ distinct orbits and closes at the translate by $Pe$. Each new row above it inherits these properties by commutation and injectivity. Distinct rows cannot meet, since intersecting horizontal chains coincide and the mean height increases by at least $b-0.10$ at each step. Bounded height terminates the construction in a complete top row.
+
+\head{No extra components.}
+On a realizing surface every atom is connected to depth by the steps of Section 160. These are covered by the $1.20$ check. Section 179 gives the needed connection for a finite reconstruction close to its infimum. Every edge in that graph is a unit step in the recovered rows. Thus there can be no further atoms.
+
+The connected stack, with all unit vector changes bounded by $0.10$, has energy at least $P H_\infty$ by Theorem J. For an infinite tail translate away its limiting phase. The deviation is summable below the finite surface band and one may use the infinite case of that theorem. For a finite reconstruction with this connection the finite case applies after choosing a sufficiently deep fixed row.
+
+\topic{contactcut}{179. A quantitative test for separated pieces}
+
+\noindent The distance $1.20$ can also be used in a finite reconstruction close to its period infimum. Suppose $X$ contains the bulk, $Y$ is a nonempty union of finitely many orbits and all cross distances are at least $1.20$. Write $r$ for an original cross distance. Then
+\begin{equation}
+ E_T(X\cup Y)-Pc(P)\ \ge\
+               \frac1{400}\sum_{y\in Y\bmod P,\ x\in X}|x-y|^{-8}.
+ \label{eq:finitecut}
+\end{equation}
+Translate all of $Y$ by a common vector on the circle of radius $0.05$. For translations in the closed disk the new distance $r'$ is at least $1.15$ and at most $(1+0.05/1.20)r$. The Laplacian with respect to the translation satisfies
+\[
+       \frac{72\alpha}{(r')^8}
+                \left(\frac{2\alpha}{(r')^6}-1\right)<-4 r^{-8}.
+\]
+Thus adding $r^{-8}$ times the squared translation length to that interaction gives a superharmonic function. Its circular average is at most its central value. Summing gives a translation that saves at least the right side of \eqref{eq:finitecut}. This change preserves separation. No condition on internal positions was used.
+
+If some cross distance is at most five, the gain is at least $1/(400\cdot5^8)>10^{-9}$. Otherwise deletion by Section 156 saves at least $0.089$ per period, using the same proof for any such $Y$. Hence a finite reconstruction with $E_T-Pc(P)<10^{-9}$ has no component separated from depth at the cutoff $1.20$. This finishes Theorem AC. \qed
+
+\head{A short list of necessary failures.}
+If $h(0,1)<H_\infty$, consider the first strict drop of Section 166. A realizing surface at that period has one of the following properties.
+\begin{itemize}
+\item It has row ends. At each highest end a relative position out to $2.625$ fails the first check of Section 174, or two adjacent bonds exceed the stated length sum.
+\item It has no row end. Some pair within $1.20$ fails the unit-vector check of Section 178.
+\end{itemize}
+The same alternatives hold at that period for every sufficiently accurate finite approximation with cost below $P H_\infty$. These tests locate an obstruction. Unlike Section 151 they do not give a positive density of failures on this shorter list. Whether either obstruction can lower the optimum remains open.
+
+
+\topic{tubeprice}{180. Part XI. A pair test within four and a half spacings}
+
+\noindent We return to the question of density in Section 179. The argument here needs neither equilibrium nor a bound on the gap to the optimum. We shorten the radius in Theorem Z from 64 to $4.5$, keeping its relative tolerance. The proof uses the directions of missing bonds to control the attractions that cross a hole.
+
+\head{Theorem AD.}
+For each pair at physical distance $0<|y-x|\le L$ require some lattice vector $p$ such that
+\begin{equation}
+                       |y-x-p|\le0.0055|p|.
+ \label{eq:tubecheck}
+\end{equation}
+Write $h_L^{\rm pair}$ for the corresponding cell tension as in Section 132. For either row of the table,
+\begin{equation}
+ h_L^{\rm pair}(0,1)=H_\infty,\qquad
+ h_L^{\rm pair}(\nu)\ge H_\infty|\nu_y|+\frac{a_L}b|\nu_x| .
+ \label{eq:tubebody}
+\end{equation}
+In the strip notation of Sections 133 and 138 we have
+\[
+ E_T\ge P H_\infty+a_L M+c_L(N+N')+3.5\mathcal B .
+\]
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Range $L$ & $a_L$ & $c_L$ & Guaranteed horizontal facet length\\\midrule
+$4.5$ & $0.010$ & $0.36$ & $2a_L/b>0.023$\\
+$8.1$ & $0.19$  & $0.67$ & $2a_L/b>0.438$\\\bottomrule
+\end{tabular}
+\end{center}
+Here the facet belongs to the restricted body. The longer range retains the facet estimate of Theorem Z.
+
+In an unrestricted horizontal strip of period $P$, saving $\epsilon>0$ per length below $H_\infty$ requires at least
+\[
+                          \epsilon P/12
+\]
+disjoint failures of \eqref{eq:tubecheck} already at $L=4.5$, on periodic orbits. This applies in particular to the first possible drop in Section 166. The denominator 12 comes from two removals at cost at most six each. Sections 190--191 prove this stronger deletion bound by allocating an angular interval to each neighbour.
+
+\head{Plan.}
+Use the vertical coordinate pointing into the solid as in Section 133. Match a pair of intermediate length when the triangles along its segment are available. If the pair is unused we will find a missing step close to the segment, with a direction depending on the angle of that segment. Both facts matter in the integral estimate.
+
+\topic{tubelist}{181. The triangles needed for one chord}
+
+\noindent Write $\delta=0.0055$ and $\eta_0=0.0064$. Apply Section 133 to the unit steps only. Separation is at least $1-\delta$. The six unit directions are unambiguous. A vector within $0.70$ of a unit direction is within $\delta$ of that direction by \eqref{eq:tubecheck}. Thus all the rank and nearest-step rules still hold.
+
+For $p=je+kf$ retain the orientation $k>0$ or $k=0,\ j>0$. Write $r=|p|$. We specify the list of triangles for $1<r\le53$. Only the triangles needed in Sections 138--149 enter the estimates. Their union over starting ranks fits the following list.
+
+\head{An interior direction.}
+In one of the three consecutive sectors between $e,f,g,-e$, write $p=mA+nB$ for the two bounding steps $A,B$, with $m,n>0$. In these coordinates follow the flat segment through the unit coordinate squares from $(0,0)$ to $(m,n)$. Include both triangular halves of each traversed square. At a corner include an intervening square for either choice of order. All vertices have coordinates in $[0,m]\times[0,n]$. The diameter is at most $r$ since $A\cdot B=1/2$.
+
+The two coordinates are signed members of $j,k,j+k$ in the original basis. The curved path obtained by pulling back the straight reference chord in Section 138 crosses their integer lines in the same order as the flat one, allowing ties to separate. Indeed the proof of Section 148 uses $0.007(d+d')<1$, still valid up to 53 as both denominators are at most $1.155r$. Each coordinate is strictly increasing, by the derivative estimate there. All required triangles, including intermediate ones at a vertex, are therefore present on the list.
+
+\head{A bounding ray.}
+For $p=rA$ choose $(A,B)=(e,f),(f,e)$ or $(g,-e)$ respectively. Include the row $iA$, $0\le i\le r$, and its neighbours $iA+B$, $0\le i<r$, with the triangles between. The pulled-back chord stays on this side within $0.007$ of the ray. For the diagonals this follows from $s(t)\le kt$ in Section 141 and the fixed horizontal coordinate. It stays between the end edges since both slanted coordinates that vary by $r$ change monotonically. For a horizontal chord take the lower side. The diameter is again at most $r$.
+
+In either case every vertex on the list is within one spacing of the flat segment. The next section proves this and gives paths to all these vertices.
+
+\topic{tubepaths}{182. Following the segment by unit steps}
+
+\noindent In an interior sector denote the angles from the segment to $A$ and $B$ by $\theta$ and $\pi/3-\theta$. The perpendicular width of a coordinate rhombus is
+\[
+             \sin\theta+\sin(\pi/3-\theta)\le1 .
+\]
+Its projection lies between the endpoints by nonnegative coordinates and the bounds of Section 181. This proves the asserted distance for the whole rhombus. The ray case is immediate.
+
+Visit the successive rhombi in increasing order. From the lower left vertex in $(A,B)$ coordinates use $A$ and $B$ to reach both neighbours, then one more step to the upper right. The next lower left vertex is already reached. Include both choices at a tie. On a ray follow $A$ and take one $B$ step wherever required. Thus each listed vertex $z$ can be reached along the list in at most $1.155|z|$ steps. All these paths use only the two indicated directions.
+
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.96cm,every node/.style={font=\small}]
+\foreach \i/\j in {0/0,1/0,1/1,2/1,3/1,3/2,4/2}{
+ \begin{scope}[shift={(\i+.5*\j,-.8660254*\j)}]
+ \fill[sea!9] (0,0)--(1,0)--(1.5,-.866)--(.5,-.866)--cycle;
+ \draw[muted!70] (0,0)--(1,0)--(1.5,-.866)--(.5,-.866)--cycle (1,0)--(.5,-.866);
+ \foreach \x/\y in {0/0,1/0,.5/-.866,1.5/-.866}{\fill[navy] (\x,\y) circle(1.4pt);}
+ \end{scope}
+}
+\draw[sea,very thick] (0,0)--(6.5,-2.598);
+\draw[rust,->,thick] (0,.12)--(.95,.12) node[midway,above] {$A$};
+\draw[rust,->,thick] (-.12,0)--(.35,-.82) node[midway,left] {$B$};
+\node[anchor=east] at (-.15,.14) {$0$};
+\node[anchor=west] at (6.5,-2.598) {$p$};
+\node[anchor=west,text width=6.2cm,align=left,text=muted] at (7.4,-1.17) {For $p=5A+3B$ the segment crosses seven rhombi. A missing step of a different direction cannot stop these paths. The diagram is in frozen coordinates.};
+\end{tikzpicture}
+\end{center}
+
+\head{Accuracy of a lift.}
+Start these paths at an atom $x$. If the steps exist, every endpoint of label $z$ is within $1.155\delta|z|<\eta_0 |z|$ of $x+z$ for $z\ne0$. Two paths to the same label agree, since $2\eta_0(53)<1-\delta$. Distinct labels give distinct atoms. Adjacent vertices have the required step since their discrepancy from the nominal edge is at most $2\eta_0(53)<0.70$. These conclusions also hold if the labelled atoms were found by a different method with the same error bound.
+
+\topic{tubematch}{183. Three rules for matching}
+
+\noindent For $L=4.5$ take $R=\sqrt{19}$. For $L=8.1$ take $R=8$. Both choices satisfy $1.011R<L$. Use the following matches from $x$.
+
+\head{Short, $r\le R$.}
+Use Section 133 with tolerance $\delta r$. On the list of Section 181 take every vertex $z$ with an actual atom within $\delta |z|$ of $x+z$. Their pairwise errors are bounded by $\delta$ times the corresponding nominal lengths. Indeed all pair distances are at most $(1+2\delta)R$ and the test selects the same difference of labels by uniqueness. Use the extension in Section 136 on the remaining vertices. This includes short chords with a missing end.
+
+\head{Intermediate, $R<r\le53$.}
+Match exactly when every vertex $z$ of the list has an atom within $\eta_0|z|$ of $x+z$. Section 182 gives the needed triangles. At a missing match use the omitted-start rule of Section 142, which applies to any $r>1$. In particular it covers the transported linear term out of the unused step allowance. No quadratic term is needed there.
+
+\head{Long, $r>53$.}
+Use the unmarked half disk of Section 134 without change. Its construction uses only unit links and the rule for errors up to $3\delta$. Its affine displacement from translation is $\eta_0$-Lipschitz. In the present proof the last paragraph on coincidence in Section 134 is replaced as follows.
+
+\head{Uniqueness and flux.}
+Every intermediate match is a partial bijection, since $2\eta_0(53)<1-\delta$, and all rules agree with the lattice sufficiently deep. Two labels of length at most 53 for a single physical pair coincide up to sign, by the same bound on errors and lattice spacing one. A long match coinciding with a shorter one would have length at most $53(1+\eta_0)/(1-\eta_0)<54$. Again the errors sum to less than one. Two long matches are treated in Section 134. Thus no pair is counted twice. Section 133 gives the same signed flux for all three rules.
+
+This gives the frozen comparison of Section 136. As before, absolute convergence follows from agreement at depth with bounded displacement for each step, using the half disk for all steps longer than 53.
+
+\topic{tubetransfer}{184. Keeping the same elastic comparison}
+
+\noindent The rules of Section 183 change which chords are used. We check that the deformation estimates of Part IX survive this change.
+
+\head{Transport.}
+The word in Section 140 is still $e^{j'}f^\ell$ for offset $z=j'e+\ell f$. This word can leave the list. If it succeeds, its endpoint is within $2\delta |z|$ of $x+z$, since
+\[
+                  (|j'|+\ell)^2\le4|z|^2 .
+\]
+For a short chord this endpoint is within the test radius from $x$. Unless $z=0$, the selected label must be $z$ by the error bound and the test. Hence the actual endpoint was used before extending the list. For an intermediate match the two candidate positions differ by at most
+\[
+              (2\delta+\eta_0)53<1-\delta ,
+\]
+so again the lifted atom agrees. The same comparison works at the far endpoint of the transported edge, appending one step to the word. For short chords the bound with the extra step is $1.011R+\delta<L$ in both cases. For intermediate chords the error increases by at most $\delta$. On long matches use the half disk as before.
+
+Consequently the losses in \eqref{eq:transport} and \eqref{eq:sqtransfer} have the original bounds. On omitted starts define the edge values directly by the transport rule, with zero if unavailable. Missing steps still have their allowance $-V(r)$ and the estimate of Section 142 pays for the rank comparison and the linear term. This argument needs no extension of the physical configuration beyond the short list.
+
+\head{Quadratic terms.}
+Every used triangle has the same unit edge bounds as before. The comparison gaps, ranks and triangle coefficients are unchanged. For $r\le42$ the crossing order of Section 148 is the same, including intermediate triangles occupied for zero time at a vertex. For $r>42$ one uses only triangles from the original inventory in Section 149. Extra triangles on a list incur no charge. A missing intermediate chord, like a missing long one, merely restricts the subset of starts in the square estimates.
+
+Thus in doubled units the total error per $D$ in Section 150, \emph{excluding} unused physical pairs, is at most
+\[
+           0.00075(112(0.413)+14.3(13.5))+0.248+0.057
+                                      =0.4844795 .
+\]
+The coefficient of $\mathcal B$ before halving is still larger than seven.
+
+\topic{tubeangle}{185. Which missing directions can interrupt a pair?}
+
+\noindent Let $x,y$ be an unused pair, $d=|y-x|$. Necessarily $d>L$. Otherwise the test gives $r\le L/(1-\delta)$ and the possible squared lengths give $r\le R$. Indeed there is no lattice squared length 20, 65 or 66, and the next lengths $\sqrt{21},\sqrt{67}$ respectively exceed the corresponding limit.
+
+For $L<d\le52.4$ there is an atom $z$ lacking one of $e,f,g,-e$, with
+\begin{equation}
+              \dist(z,[x,y])\le 1+0.0128d .
+ \label{eq:neartube}
+\end{equation}
+Moreover the angle of the segment, taken modulo $\pi$, is within $0.0065$ radians of one of the sectors containing that missing direction.
+\[
+\begin{array}{c|c}
+ \text{missing step}&\text{permitted angles before enlargement}\\\hline
+  e &[0,\pi/3]\\
+  f &[0,2\pi/3]\\
+  g &[\pi/3,\pi]\\
+ -e &[2\pi/3,\pi].
+\end{array}
+\]
+
+\head{Finding the endpoint.}
+Assume there is no such missing step. Order $x,y$ so that $v=y-x$ points into the lower half-plane, and write $v=aA+cB$ in a sector of Section 181. Take a lattice point $p=mA+nB$ in that sector with $|v-p|\le1/\sqrt3$. The closed sector is tiled by the unit triangles. We have $r\le52.4+1/\sqrt3<53$.
+
+Here is a path to $p$ using $A,B$ whose proper prefixes are within $2/3$ of $[0,v]$. At step $h$ from zero to $m+n$ take the $A$ count nearest to $ha/(a+c)$, clamped to $[\max(0,h-n),\min(h,m)]$. These counts increase by zero or one. The error before clamping is at most $1/2$. After clamping it is at most $2/3$ since
+\[
+       |m-a|,\ |n-c|,\ |m+n-a-c|\le\frac{|v-p|}{b}\le2/3 .
+\]
+Indeed $ha/(a+c)$ lies between zero and $a$ for every proper prefix, and similarly for the other count. Since $|A-B|=1$, compare with $hv/(a+c)$.
+
+\topic{tubewitness}{186. Recovering the chord or locating a missing step}
+
+\noindent Lift the path of Section 185 starting at $x$. Its error is at most $1.155\delta r$ since $m+n\le1.155r$. Every proper prefix therefore remains in the tube \eqref{eq:neartube}, as $r\le d+1/\sqrt3$ and $d>4.5$. Both directions are permitted by the angle test. The endpoint is within
+\[
+                1/\sqrt3+1.155\delta(53)<1-\delta
+\]
+of $y$ and so equals $y$ by separation. In particular $|v-p|\le1.155\delta r$. Since $(1+1.155\delta)R<L$, this forces $r>R$.
+
+\head{Filling the triangles.}
+Orient the nominal vector as in Section 181, exchanging the endpoints for a negative horizontal label. Its angle differs from that of the actual segment modulo $\pi$ by at most $\arcsin(1.155\delta)<0.0065$. Thus each step needed by Section 182 is permitted, including the extra direction at a ray. In following those paths each lifted vertex has distance from the physical segment at most
+\[
+                    1+2(1.155)\delta r \le 1+0.0128d .
+\]
+One error accounts for the lifted vertex, the other for changing the endpoint of the segment, using $d\ge(1-1.155\delta)r$. All required steps are available. This gives the intermediate match of Section 183, a contradiction. Thus \eqref{eq:neartube} and the angle restriction hold.
+
+\head{Pairs beyond $52.4$.}
+For $d>52.4$ we only need one endpoint within $1.36d$ of an atom with a missing step. Indeed otherwise the two half disks and the common vertex of Section 135 give the nominal step with its lift. For $r>53$ this gives the long match as there. For $r\le53$ it gives the whole intermediate list. To check this, $r\le1.014d$, the list has radius at most $r$ and lies on the lower side of its starting row. Thus it fits the chart of radius $1.055(1.03)d$. The chart gives errors at most $\eta_0|z|$ at offset $z$, and the step is longer than $R$ since $d>52.4$. Again the pair would be used.
+
+We count each missing directed step separately. In particular a missing left neighbour has only one sector available, just as a missing right neighbour does.
+
+\topic{tubecount}{187. Integrating over a segment and its directions}
+
+\noindent Put $\rho=(1-\delta)/2$. At each missing directed step bound the charge for every possible unused pair witnessed there. Work in the full plane with the witness fixed, then sum over witnesses modulo the period. For an intermediate pair count both orders and divide by two. Replace $d^{-6}$ by its average over the product of the $\rho$-disks about the endpoints, an upper bound by subharmonicity in each variable. The products for ordered pairs are disjoint.
+
+\head{The region of integration.}
+Write $u,u+v$ for the disk points and $s=|v|$. Now $s\ge B=L-2\rho$. For fixed $v$ the allowed $u$ lie within distance
+\[
+           1+0.0128(s+2\rho)+\rho \le U+Vs,\qquad
+                       U=1.52,\quad V=0.0128
+\]
+of the segment $z-[0,v]$. This follows by interpolation between the two disk offsets in \eqref{eq:neartube}. The area is bounded by $2s(U+Vs)+\pi(U+Vs)^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.97,every node/.style={font=\small}]
+\filldraw[draw=sea,fill=sea!8] (0,.84)--(4.7,.84) arc (90:-90:.84)--(0,-.84) arc (-90:-270:.84);
+\draw[navy,thick,->] (4.7,0)--(0,0) node[midway,above] {$-v$};
+\fill[navy] (4.7,0) circle(1.9pt) node[below] {$z$};
+\draw[rust,thick,<->] (.86,0)--(.86,.84);
+\node[rust,above] at (.86,.84) {$U+Vs$};
+\begin{scope}[shift={(9.5,0)}]
+\fill[rust!15] (0,0)--(-12:1.55) arc (-12:72:1.55)--cycle;
+\fill[sea!24] (0,0)--(0:1.55) arc (0:60:1.55)--cycle;
+\draw[muted,->] (-.2,0)--(1.92,0) node[right] {$e$};
+\draw[navy,->] (0,0)--(60:1.73) node[above] {$f$};
+\draw[rust,dashed] (-12:1.55)--(0,0)--(72:1.55);
+\node[sea] at (28:1) {$\pi/3$};
+\end{scope}
+\end{tikzpicture}
+
+{\small\color{muted}Possible first disk point $u$ at fixed $v$ (left). For a missing $e$ step the directions of $v$ modulo $\pi$ occupy one sector plus the two angular errors (right).}
+\end{center}
+
+The change in angle is at most $\arcsin(2\rho/L)$. With $\theta=0.231,0.131$ respectively we have $0.0065+\arcsin(2\rho/L)<\theta$. By Section 185 the fractions of all directions are bounded by $1/3+2\theta/\pi$ for each horizontal omission and $2/3+2\theta/\pi$ for each diagonal one.
+
+\topic{tubeintegral}{188. Cost per missing directed step}
+
+\noindent We continue in doubled units. The attraction is at most $4.244d^{-6}$. Integrating in polar coordinates and allowing all directions for the moment gives
+\begin{align*}
+ C_L
+ &=\frac{4.244}{2(\pi\rho^2)^2}\int_B^\infty
+       2\pi s^{-5}\big(2s(U+Vs)+\pi(U+Vs)^2\big)\dd s\\
+ &=\frac{4.244}{\rho^4}
+ \left(\frac{2V/\pi+V^2}{2 B^2}
+ +\frac{2U/\pi+2UV}{3 B^3}+\frac{U^2}{4 B^4}\right).
+\end{align*}
+Multiplying by the corresponding fractions of Section 187 gives these upper bounds.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ & $C_L$ & per missing horizontal & per missing diagonal \\\midrule
+4.5 & 0.830 & 0.399 & 0.676\\
+8.1 & 0.087 & 0.0361 & 0.065\\\bottomrule
+\end{tabular}
+\end{center}
+Use the formula before rounding the second column.
+
+\head{Far pairs.}
+Now order each pair with the near endpoint first, with no factor $1/2$. The same product average for $d>52.4$ gives $s>51$ and
+\[
+                |u-z|\le1.36(s+2\rho)+\rho\le1.40s.
+\]
+Thus per missing step these pairs cost less than
+\[
+ \frac{4.244}{(\pi\rho^2)^2}\int_{51}^\infty
+       2\pi s^{-5}\pi(1.40s)^2\dd s
+       =\frac{4.244(1.40)^2}{\rho^4(51)^2}<0.0524 .
+\]
+The disjoint products used in both calculations are only required separately for each fixed witness. In a periodic sum a witness can be translated into the chosen repeat together with its endpoints. Counting all eligible pairs there can only overestimate the charge.
+
+\head{Combining the estimates.}
+Deduct from $0.498$ for a horizontal omission, or $0.996$ for a diagonal one, the rank cost $0.020$ and half of $0.4844795+0.0524$ plus half the corresponding table entry. The remainders exceed the coefficients in Section 180. This proves the strip estimate by Section 184.
+
+\topic{tubeconclusion}{189. Consequences for a possible symmetry change}
+
+\noindent The square argument and the upper construction in Section 150 are unchanged with the shorter tests. This gives \eqref{eq:tubebody} and the facet estimates. In an unrestricted square let $m_L$ count a maximum disjoint family failing \eqref{eq:tubecheck}. Removing their endpoints costs at most $12m_L$ by Sections 190--191, giving
+\[
+       Q_l\ge l\left(H_\infty|\nu_y|+(a_L/b)|\nu_x|\right)-12m_L-O(1).
+\]
+In horizontal strips one has $E_T\ge P H_\infty-12m_L$ by the same removal argument. On an infinite surface realizing $c(P)$ all sufficiently deep pairs pass with slack. Truncating there introduces no new failures and the cost converges. This reduces the final assertion of Theorem AD to the deletion bound below.
+
+\head{Fewer pairs at a different tolerance.}
+There is a second count at $L=4.5$. Use the step tolerance $0.0047 n(p)$ of Section 152. Check all pairs up to two and from there to $4.5$ only the pairs facing two empty disks as defined there. If $m_{\rm gap}$ counts a maximum disjoint family of these failures, then
+\begin{equation}
+                   m_{4.5}\le324m_{\rm gap} .
+ \label{eq:tubegap}
+\end{equation}
+Indeed each successful step in Sections 152--153 reduces distance by more than $0.75$, so there can be at most four such steps. Their combined length is below $4.02$. A last failed short check against a point in one of the disks is possible after at most three successful steps. It puts the new endpoint within $3(1.0047)+1.99<5.01$ of an original endpoint. Thus each terminal endpoint is within $5.01$ of some original endpoint. Use the covering by the endpoints of a maximum disjoint family and $2(1+10.02/0.855)^2<324$. The upper construction is the same as in Section 153.
+
+
+\topic{delcost}{190. Two angular bounds for the cost of deletion}
+
+\noindent We give the estimate used in Section 189. It is independent of the pair tests. In any set with separation $0.855$, removing one atom increases the excess by less than six. This holds for a finite set, a square cell when the atom is inside, or the removal of one whole orbit per period. For a cell estimate remove only atoms whose deletion is allowed by the boundary data.
+
+\head{Angular allocation.}
+Fix the centre to be removed and put $w(r)=\max(0,-V(r))$. Use the following annuli separately.
+\[
+ \begin{array}{c|c|c}
+ \text{range of radii}& C &\text{half angle per neighbour}\\\hline
+ [0.855,1.60]&7.30 & \pi w(r)/C\\
+ {[1.60,2.20]}&1.45 & \pi w(r)/C .
+ \end{array}
+\]
+Count a shared endpoint only once. In each annulus the arcs of positive length about the directions to the neighbours are disjoint. Indeed for any two radii $r,t$ there, with $q=\pi(w(r)+w(t))/C$, one has
+\begin{equation}
+ q<1,\qquad (r-t)^2+rt(q^2-q^4/12+q^6/360)<0.855^2 .
+ \label{eq:angularcost}
+\end{equation}
+An angular difference at most $q$ would contradict separation by the cosine rule and $2(1-\cos q)\le q^2-q^4/12+q^6/360$. Thus the sum of weights in each annulus is at most $C$.
+
+\head{The rational check.}
+On $[a,b']$ the weight is at most
+\[
+ \max\left(0,1-\max(0,1-1.061/a^6,1.06091/(b')^6-1)^2\right).
+\]
+For a product of two intervals use these upper bounds, $\pi<3.143$, and the largest possible $|r-t|$ and $rt$ separately. The polynomial in $q$ is increasing on $[0,1]$. If the bound does not close, bisect the wider interval, the first in a tie. The function \texttt{arc\_bound} in \texttt{films.py} verifies \eqref{eq:angularcost} with 196 and 20 terminal rectangles respectively. All inequalities use rational numbers including at shared boundaries.
+
+\topic{delresult}{191. A stronger count for unrestricted configurations}
+
+\head{Finishing the deletion bound.}
+Beyond $2.20$ use the disk average of $r^{-6}$ with radius $\rho_0=0.855/2$. The remaining attraction is less than
+\[
+            \frac{1.061}{\rho_0^2(2.20-\rho_0)^4}<0.59 .
+\]
+The shells of squared lengths $1,3,4,7$ in $Z_6$ give
+\[
+              |e_*|>3(1.06091)(1+1/27+1/64+2/343)>3.36 .
+\]
+Thus the deletion cost is at most $7.30+1.45+0.59-3.36=5.98<6$. Half weighting exterior interactions in the square or self images in a period can only reduce the upper bound using positive attractions. Repeating the estimate works for arbitrary deletions because separation is preserved. This finishes the count in Theorem AD. \qed
+
+\head{Further consequences.}
+The same improvement from 32 to six applies to deletion in Sections 52, 151 and 156. For example, if deleting $s$ orbits makes the component connected to depth pass the test within $4.5$, the full strip has cost at least
+\[
+                         P H_\infty-6s .
+\]
+Indeed discard the other components for free by Section 156 after those deletions. This conclusion needs no bound on their size. With the facing-gap test in Section 189, a saving of $\epsilon$ per length requires at least $\epsilon P/3888$ mutually disjoint failures on that smaller list.
+
+\head{What remains.}
+A first horizontal drop would now be realized by a periodic equilibrium with a positive density of disjoint failures within $4.5$ spacings. It must also pass the force and stability conditions of Section 160 and exhibit a failure on the shorter list in Section 179. These are necessary conditions. No such example is known here and its exclusion remains open.
+
+The rational checks and finite path tests are in \texttt{films.py}. They include 5,088 oriented lattice vectors with $1<r\le53$ and 403,467 listed vertices counted with multiplicity. The extra Lean lemmas check selected steps, including the last cost comparison. The passage from configurations to these inequalities, including the chord geometry and infinite sums, is a paper argument pending independent review.
 
 \end{document}
