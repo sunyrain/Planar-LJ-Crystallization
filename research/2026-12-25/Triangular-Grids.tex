@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III and IV.} Sections 26--42 give an unrestricted inradius above $0.521433$ and a shortest-period tension between $1.2888727119$ and $1.2888727121$. Part IV starts on page 45. It permits $10\%$ bond changes on a full half-lattice. With arbitrary occupancy and atoms within $0.01$ of lattice sites we prove a facet length above $0.346$. The free facet question remains open.
 
-\head{Parts V--VII.} The first change from one row to two occurs at the same height for every integer period above a perfect substrate, with no site or density restriction (Theorem T, page 99).
+\head{Parts V--VIII.} The first two-row transition is exact at every integer period (p.~99). The free double row persists through height $1.80$ (p.~119). Two unlabelled outer layers over a moving solid are treated on p.~128.
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -3205,7 +3205,7 @@ There exist constants $\varepsilon,\kappa>0$ independent of the period such that
  C(X)-P\rho_2\ \ge\ \kappa\sum_{j\bmod P}D_j(X).
  \label{eq:overhead}
 \end{equation}
-In particular, the free double row remains the unique minimizing addition for $L_2\le R\le L_2+\varepsilon$. The proof gives no numerical value for the extra height.
+In particular, the free double row remains the unique minimizing addition for $L_2\le R\le L_2+\varepsilon$. This proof is qualitative. Section 117 gives explicit constants by a different argument.
 
 \head{First ingredient. A cost per exceptional cell.}
 At height at most $L_2$, even for the auxiliary class of Section 98, we claim
@@ -3284,5 +3284,379 @@ This also covers the case $N=0$. \qed
 
 \head{Scope.}
 Applying a height cutoff everywhere would incur a cost proportional to the full period, too large when there are very few defects. Here the fine tolerance pays for the number of cells on which we apply the cutoff, while the coarse tolerance pays for interactions across the cuts. This gives stability at the free double row without any translation hypothesis. The argument does not locate the next transition for arbitrary periods, nor does it bound the horizontal tension from below by $H_\infty$ when arbitrarily many lower layers can move.
+
+\topic{lifts}{117. Part VIII. A double row with room to move}
+
+\noindent Section 106 used an upper row that could move only down. Here an individual atom can also move up. The key is a difference on oriented steps that transfers part of the cost between a triple with a shared low atom and a triple with a shared high one. The resulting estimate does not use the cutting argument of Theorem V. It will let us treat a mobile solid beneath two unlabelled surface layers in Section 126.
+
+\head{Theorem W.}
+In Theorem T take $L_2\le R\le1.80$. Among all separated additions, of any count and any integer period, the unique minimizer is the free double row. In the notation of Section 113,
+\begin{equation}
+ \boxed{\quad C(X)-P\rho_2\ \ge\ 10^{-6}\sum_{j\bmod P}D_j(X).\quad}
+ \label{eq:lift}
+\end{equation}
+This permits over $0.06270$ of extra height above the optimum. Corollary U holds through $1.80$, with the free double row used beyond $L_2$. Thus for $m>2P$ the cost still rises by at least $0.001(m-2P)$ over $P\rho_2$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.24cm,y=1.26cm,font=\small]
+ \foreach \x in {0,...,8}{
+   \fill[muted] (\x,0) circle(2pt);
+   \fill[rust] (\x,1.73729) circle(2.2pt);
+ }
+ \foreach \x in {0,...,7} \fill[sea] (\x+.5,.86662) circle(2.2pt);
+ \draw[muted,dashed] (-.3,1.8)--(8.3,1.8);
+ \draw[muted] (-.3,-.23)--(8.3,-.23);
+ \draw[navy,thick] (0,1.73729)--(.5,.86662)--(1,1.73729);
+ \draw[navy,thick] (4.5,.86662)--(5,1.73729)--(5.5,.86662);
+ \node[navy,anchor=west] at (1.2,1.28) {shared low};
+ \node[navy,anchor=west] at (5.7,1.28) {shared high};
+ \node[muted] at (4,2.12) {ceiling $1.80$};
+ \node[muted] at (4,-.50) {top of the fixed substrate};
+\end{tikzpicture}
+\end{center}
+
+\head{Expanded substrates.}
+Keep alternating horizontal phases, starting at zero on the substrate top. Allow the vertical gaps below that row to be $b+\gamma_j$, $j\ge1$, with
+\[
+                0\le\gamma_j\le d_0=0.00014 .
+\]
+Use the actual field $F_\gamma$, the optimal single-row cost $\eta_\gamma$ and the cost $\rho_\gamma$ of the free alternating double row of Section 118. Only energy differences due to additions are needed, even for nonsummable expansions. Write $Z_\gamma$ for that double row, of upper height $H_\gamma$. Use its sites to define $D_j^\gamma$.
+
+Then \eqref{eq:lift} and Corollary U hold also for $H_\gamma\le R\le1.80$ with these replacements. The lower bounds apply even at mutual separation $0.8549$ and heights in $[0.693,R]$ without testing separation from the substrate. The results for lower ceilings in Theorem T concern the perfect substrate only.
+
+\head{Reading the proof.}
+Sections 118--124 give a single comparison that also recovers Theorems T and V, using the definitions and estimates in Part VII but independent of its exterior enumeration and its cutoff argument. Section 125 passes to cells. Sections 126--131 apply the estimate at varying depths, including a necessary test for arbitrary strips.
+
+\topic{expandedgaps}{118. Uniform control of the two reference gaps}
+
+\noindent Apply the contraction of Section 35 to just the two added gaps, fixing all others. This gives the unique stationary pair in the reduced box and minimizes over alternating pairs there. Write $\ell$ for the lower height, $H=\ell+t_*$ for the upper height. Increasing any fixed gaps increases the output of the iteration, by the negative second derivatives of the longer row interactions. Compared with the perfect substrate each free gap therefore increases by at most
+\[
+ r=17d_0/78<0.000031 .
+\]
+Indeed if the maximum change is $r'$, then $95r'\le17(r'+d_0)$ by the row derivative bounds of Section 35. For the top gap there is just one interval of each length $k$. Apart from that gap the total change in it is at most $r+(k-2)d_0$. Using $1/k^2\le1/4$ and $(k-2)/k^2\le1/8$, the top increase is at most $17(r/4+d_0/8)/78<0.000006$. Section 105 gives
+\[
+ 0.8665<\ell<0.8667,\quad 0.87023<t_*<0.87069,\quad
+ 1.737292<L_2\le H<1.738 .
+\]
+
+\head{Cost differences.}
+Put $D=F_\gamma-F_0\ge0$ for heights at least $0.693$. All affected distances are on the increasing part of the potential. At the low phase and heights at least $0.8665$ we have $D\le0.576d_0$. At the high phase above $1.73729$ we have $D\le0.074d_0$. Indeed sum $j\row_y(h+jb,(j+p)/2)$ for $1\le j\le8$ at the stated lower endpoint, with $p=1,0$ respectively, using monotonicity. Bound the remaining sum by $13\sum_{k=6,7}0.866^{-k}8^{2-k}/(k-2)$. Along the low phase $|D_y|\le17d_0/4$ there by $j/(j+1)^2\le1/4$.
+
+By symmetry and Sections 57--58 the single well is at low phase. Its height belongs to $[0.8665,0.8708]$ by the derivative signs of Section 122. Testing the old optima gives
+\[
+ \eta\le\eta_\gamma<-0.00122,\qquad
+ \rho_2\le\rho_\gamma\le\rho_2+D(1/2,\ell_0)+0.074d_0 ,
+\]
+where $\ell_0$ is the perfect free lower height. In the other direction $\eta_\gamma$ is at least $\eta$ plus $D$ at its own well. Hence
+\[
+ \eta_\gamma-\rho_\gamma\ge
+ \eta-\rho_2-d_0\big(0.074+0.0043\cdot17/4\big)>0.000008 .
+\]
+The small difference of field increments matters. Estimating both low sites separately would lose the strict gap. For instance the upper bound $0.576d_0$ on a single low increment is more than three times the perfect-substrate saving from completing the double row.
+
+Here and below $\eta,\rho_2$ without a subscript for expansion refer to the perfect substrate. All field bounds used for the expanded stacks are uniform over infinitely many choices of gaps. They do not rely on adding a finite list of row energies to $H_0$.
+
+\topic{thirdguard}{119. A sharper comparison for the third chord}
+
+\noindent Use \eqref{eq:threelines} and \eqref{eq:stepcost}--\eqref{eq:stepchord} with the appropriate field, $\eta_\gamma,\rho_\gamma$ and reference. This proof works also for the earlier range $1\le R\le L_2$ on the perfect substrate with $H=\max(R,T_2)$ and $\rho=M(R)-H_0$ as in Section 98. In that case the estimates involving the free height below are used only for the transfer, which vanishes. In both cases $-0.003326<\lambda\le0$ and $-0.60<\sigma<-0.57$ by Section 105.
+
+The maximum span of the heights is $1.107$, so $D=x+y\ge0.651$ by Section 98. A step is narrow if $x\le0.275$, ordinary if $t\le0.10$, eligible if $x>0.275$ and $t>0.56$. A narrow step has $t>0.80$ and an ordinary one has $x>0.848$. Two consecutive eligible steps alternate. Use Sections 99--100 with the same $\mathcal M$, the same charge $0.048$ and the following middle-step directions for the third chord.
+\begin{center}
+\begin{tabular}{@{}lc@{}}\toprule
+Condition & $(c,q)$\\\midrule
+$x\le0.15$ or ordinary & $(1,0)$\\
+$0.15<x\le0.275$ & $(0.9539,0.30)$\\
+$0.10<t\le0.23$ & $(0.9927,0.12)$\\
+$0.23<t\le0.56$ & $(0.893,0.45)$\\
+Eligible & $(c_3,q_3)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Using the true minimum.}
+For an ordinary middle step only, the two horizontal arguments $z,z'$ in the decomposition of a single third chord are at least $s_0'=0.848$. Their mean is its horizontal length. Replace $v(z)$ on each side by
+\[
+ g_3(z)=\max\{-1,\min\{v(z),1+2v((z+s_0')/2)\}\}.
+\]
+If neither term increases, use Jensen as before. Otherwise the increased term is $-1$. If the other term equals $-1$, use $V\ge-1$. If it is larger, their sum is at most $2v((z'+s_0')/2)$, taking $z'$ on the other side. This suffices by monotonicity. Thus \eqref{eq:stepchord} still holds, although the new function need not be concave. For $z\ge3s_0'$ we have $g_3(z)=v(z)$ since $v(2s_0')>-1/2$. In particular two ordinary steps still use the bounds of Section 101.
+
+\topic{liftprice}{120. A transfer for upward motion}
+
+\noindent Keep the phase conventions of Section 101. On ordinary steps clip both phases at $0.04$ instead of $0.07$. The proof there works by \texttt{cap.py} at this clipping level. At a wrap with $1<x<1.10$ the phase excesses sum to at least $0.82$ and $x-1-\Delta f\le0.18$. Use the same retained slack. On narrow steps use minus the vertical sign times the price in the table. Intervals end at the listed right endpoints and the first includes zero.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Width through & $0.04$ & $0.075$ & $0.10$ & $0.15$ & $0.20$ & $0.24$ & $0.275$\\
+Price & $0.561$ & $0.460$ & $0.394$ & $0.370$ & $0.255$ & $0.260$ & $0.191$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Eligible steps.}
+For a step of width $x=1/2+a$ with upper endpoint at height $H+z$ set
+\[
+ \psi(a)=\operatorname{sgn}(a)\min\{|a|,(0.326-|a|)_+\},
+ \qquad
+ G_i=\sigma(f_l+f_h)\ind_{\{x<0.79\}}
+       +16\,\operatorname{sgn}(\Delta y_i)\psi(a)z_+ .
+\]
+Here the two phases are still clipped at $0.07$ and $\Delta y_i$ is the signed vertical increment. Use $G_i=0$ on all remaining steps. The new term has opposite roles at the two possible shared vertices. With two eligible steps it contributes to $G_{i+1}-G_i$ the amount
+\[
+ \begin{cases}
+ 16(\psi(a)z_++\psi(a')z'_+) &\text{shared low},\\
+ -16(\psi(a)+\psi(a'))z_+ &\text{shared high}.
+ \end{cases}
+\]
+In the first case a short horizontal step can compensate by raising its far end. The second case sums the two horizontal changes against the same vertical displacement.
+
+\head{The other terms.}
+Bound the ordinary contribution by $0.045$, and the eligible phase part by $0.084$, even for two eligible steps by cancellation or vanishing. Keep the signed narrow price as in Section 102 and charge $0.048$ at each change of eligibility. When both steps are eligible and $0.94\le D\le1.06$, call this the window. Both widths are below $0.79$. Here the target apart from upward motion is at most $0.60(-\delta)_+$, except at a positive wrap, where it is at most $0.084$.
+
+The shape of $\psi$ makes this correction exact and linear in the central region. It vanishes at long steps and vertical pairs. In particular the signs of its two outer branches must be treated symmetrically when a width interval crosses a turning point.
+
+\topic{liftmesh}{121. A common height in the exterior comparison}
+
+\noindent Outside two ordinary steps and $\mathcal K$ we get $e_i\ge0.004$. Use the perfect field as a lower bound even for an expanded substrate. Thus in $L_i$ the sum of field and insertion terms uses $U_0,\eta$ while $\mu,\lambda$ still come from the actual support. For $D\ge0.651$ the constant $-2J+2(\eta-\mu)-\lambda D$ exceeds $2.06310$, and for $D\ge0.94$ it exceeds $2.0640$. Use $\eta_\gamma<-0.00122$ and $\rho_\gamma>-0.001326$. In particular $2\eta_\gamma-\rho_\gamma<-0.00111$, and $\rho_\gamma-0.002<-0.00322$. The same bounds hold for the earlier range.
+
+\head{Height bounds.}
+Extend the minorant $g$ in Section 103 through $1.80$ and use Section 104 with the new narrow threshold. At a positive wrap in the window, both outer phases have magnitude at least $0.44$. If they are high, the shared low phase has magnitude at least $0.215$ since $0.275<x,y<0.785$. Thus on \emph{each} step the low site gains $0.30$ over the basic pair estimate $m_k$ for the field sum. Up to height $0.87$ the Fourier coefficient bound in Section 106 exceeds $0.40$ and $0.40(1-0.07\pi)>0.30$. From $0.87$ through $1.24$, the top-row difference from $(1/2,0.87)$ minus $0.055|\theta|$ exceeds $0.30$ by 13 rectangles as in Section 58. Deeper rows increase with height. Replace that low height by $0.87$ in the mesh comparison since $g(0.87)\le0$ and separation in height increases. At this wrap use only the two basic bounds with the gain.
+
+\head{Keeping a common atom.}
+Bound a signed coefficient of $z_+$ from above on the width box by $p$, combining coefficients first for a common upper atom. For $\psi(x-1/2)$ use both interval endpoints and the peak $0.163$ at $x=0.663$ if present. For its negative reflect by $x\mapsto1-x$. A coarse price is $p_+\cdot0.062708$. For opposite increments we can instead subtract the price from the field minorant before minimizing. At upper height $h$ use
+\[
+ p(h-H)_+\le p(h-h_p)_+,\qquad
+ h_p=1.737292\ (p\ge0),\quad h_p=1.738\ (p<0)
+\]
+for a free reference. For a constrained reference the actual term vanishes and the bound is still valid on the allowed heights.
+
+Round both ends of the vertical difference intervals outwards to thousandths, allowing the full height mesh even in the constrained case. On each mesh cube the resulting lower bound is concave, since a negative coefficient has its kink on the mesh. Every vertex cut out by these difference constraints is integral in mesh units. Indeed each component of the active difference equalities must touch a cube face in one of its coordinates, else it can translate. Enumerate the shared height. For each other height use the minimum field and maximum signed price on its interval, taking the lower endpoint for a negative price.
+
+\topic{liftfield}{122. Checking the exterior and extending the field estimate}
+
+\head{Exterior certificate.}
+Use \texttt{lift.py} with the mesh of Section 121, the narrow table, the four remaining step types of Section 119 and both vertical orders. Reverse the sequence and reflect horizontally to order widths, using only bounds on the phase terms. The upward differences and signed narrow contributions are invariant under this reversal. Capping widths at $1.4$ as in Section 104 does not affect the upward price, which vanishes there. Use the all-purpose phase bounds if a box crosses the window boundary.
+
+For a pair with an ineligible step keep the even estimate $-0.073605D^{-6}$ of Section 104. For odd $k\ge5$ use per parity
+\[
+ -2.122\big[(2D+x)^{-6}+(3D+x)^{-6}\big]-0.00076D^{-6}
+\]
+and its reflection. The last constant bounds $2.122\sum_{n\ge4}n^{-6}$. For two eligible steps the bounds of Sections 104 and 110 still apply. Outside $\mathcal M$ use $1.107+0.547n$ for the absolute vertical combination. The projected lower bounds at $n=2,3$ still exceed $1.13$ and for $n\ge4$ exceed $0.82nD$. Keep the same rounding allowances. Bisect as in Section 110. With integer lengths in millionths and costs in units of $10^{-8}$ the program evaluates 472,607 lower bounds including parents. Every accepted exterior box retains at least 400,000 cost units.
+
+\head{Inside $\mathcal K$.}
+Low heights now extend to $1.00$, high ones to $1.80$. Section 106 applies through $0.938$ and to all high sites. For the angular bounds, increased depths only decrease the deeper majorants. For vertical second derivatives allow the $j$th depth to range over $j[b,b+d_0]$ and keep the last high bound through $1.80$. The file \texttt{lift\_bounds.py} also checks $-0.56<F_{\gamma,l}'<-0.48$ on $[0.8662,0.8667]$ by the two endpoints and convexity, and positive derivative at $0.8708$.
+
+At any reference here $F_{\gamma,l}(\ell)-\min F_0<0.002$. Compare at $b+0.00059010624$ using Section 64, adding $0.56(0.0005)+0.576d_0$. For $0.938\le h\le1$, $w=h-\ell$, check
+\[
+             g(h)-0.002+0.48w-24w^2>0.02
+\]
+on mesh intervals. The angular gain over the low phase remains nonnegative. Adding $1.76$ times the Fourier bound of Section 106 raises the estimate above $0.21$ when $|\theta|\ge0.39$. Hence throughout, besides the vertical remainder, retain $4 f_l^2$, or $0.21$ at such large low phases.
+
+\topic{liftinner}{123. Two estimates for the same nearest step}
+
+\noindent In $\mathcal K$ keep the notation $a,d,\zeta,S,Q,\Phi$ from Sections 105--108. Write the heights as $\ell+w,H+z$, so $d=z-w$. The pressure term $-pz/2$ is nonnegative, since positive $z$ occurs only at zero pressure. The vertical remainder on each edge and the nearest interaction after the longer-chord loss give respectively
+\[
+ B=30w_-^2+12w_+^2-0.8z^2,\qquad
+ N=Q(S+\zeta+h)-Q(S)-Q'(S)\zeta-0.60\zeta^2,\quad h=a^2+d^2 .
+\]
+Reserve $0.01(h+w^2+z^2)$, writing $\bar N=N-0.01h$, $\bar B=B-0.01(w^2+z^2)$. In this region $\psi(a)=a$. The two inequalities we need are
+\begin{align}
+ \bar N+\bar B-2.45d^2-16az_+ &\ge\Phi(a), \label{eq:lowshared}\\
+ \bar N+\bar B-3.5d^2 &\ge a^2+8az+3z^2 .\label{eq:highshared}
+\end{align}
+
+\head{Low vertex shared.}
+For $z\le0$, Section 106 with the reserve gives $\bar B\ge29.99d^2$ if $d\ge0$, and $\bar B\ge-0.87d^2$ otherwise. For $z>0$ substitute $z=w+d$ and minimize over $w$ of either sign. A sufficient lower estimate for the left side of \eqref{eq:lowshared} is
+\[
+ \bar N-3.26d^2-16ad-\frac{p_-^2}{29.18}-\frac{p_+^2}{11.18},
+            \qquad p=8a+0.81d .
+\]
+This calculation explains the coefficient in the transfer. It gives a gain for compressed widths when the high atom rises.
+
+\head{High vertex shared.}
+Here use $\bar B\ge11.99(z-d)^2-0.81z^2$. Move $8az+3z^2$ to the left and minimize over $z$. It suffices to prove
+\[
+ \bar N+8.49d^2-\frac{(11.99d+4a)^2}{8.18}\ \ge\ a^2 .
+\]
+All three scalar tests use the same normalized square faces as Section 108. On an interval crossing zero in $p$ use the smaller denominator $11.18$ for the whole square. The eight face counts are $6,2,134,4,85,4,16,5$, including the same vertical exclusions. The proof includes arbitrarily small displacements. At zero the inequalities follow directly by the vertical squares.
+
+\topic{liftclip}{124. Recovering the transfer at the shared vertex}
+
+\noindent As in Section 105 all first variations except the horizontal $\sigma\delta$ and any pressure term cancel. This uses stationarity in both free gaps, also for the expanded stack. Keep a further $0.01f_l^2$ on each step out of its half phase gain. We show that after these reserves $e_i$ still covers $\delta^2$ in $\mathcal K$.
+
+\head{Low vertex shared.}
+Use Section 107 and \eqref{eq:lowshared}. The transfer has already been paid. We recover the last display of Section 108 with $3.98 f_l^2$ at the common atom. For $\delta\le0$ the argument of Section 109 applies unchanged. For $\delta>0$ without a wrap and with a clipped outer phase, use the same $A=\max(|a|,|a'|)$ and $w_0=|f_l|$. The form after retaining $\delta^2$ is at least
+\[
+ 49\delta^2+3.6(A-\delta)^2-2A^2+3.98w_0^2
+        \ \ge\ (60/7)\delta(A+w_0)\ge0.60\delta.
+\]
+Complete squares as before. This also proves positivity without the last inequality when neither endpoint clips.
+
+\head{High vertex shared.}
+Use $(X+Y)^2\ge0.68X^2-(0.68/0.32)Y^2$ in Section 107. Since $|d-d'|\le0.13$, the second chord retains $41\delta^2-1.40(d-d')^2$. With the longer chords this leaves $34\delta^2$ at a cost of at most $3.5d^2$ per step besides the loss already in $N$. Now \eqref{eq:highshared} and subtraction of the transfer leave
+\[
+ a^2+a'^2+34\delta^2+6z^2+(8z+16z_+)\delta
+ \ \ge\ a^2+a'^2+
+ \begin{cases}10\delta^2 &\delta\le0,\\31\delta^2 &\delta>0.\end{cases}
+\]
+For $\delta>0$ without a wrap, one clipped low endpoint suffices since $30\delta^2+1.99(0.07)^2>0.60\delta$.
+
+\head{Wraps and counts.}
+At a positive wrap each low phase has magnitude at least $0.47-0.08$. Its gain handles $0.084+0.60(0.03)$ even with the reserves. Thus all three lines hold. In particular for the earlier perfect-substrate range the equality argument of Section 109 applies again, now by the strictly positive reserves on all nonzero displacements. For Section 112 a low phase of magnitude at least $0.4$ has a next low neighbour of magnitude at least $0.37$. Their two half gains exceed $0.084+0.60(0.03)+0.004$. The ordinary argument and the trials of Section 111 still apply, proving the stated fixed-count conclusions.
+
+\topic{liftcells}{125. An explicit cost per cell}
+
+\noindent Return to the free double row on either substrate. For $m>0$ combine the last two supports as in Section 113 to remove the count. Their local remainders give $E_i\ge0$ with $\sum E_i\le2(C-P\rho_\gamma)$. Two ordinary steps pay $2(\eta_\gamma-\rho_\gamma)>10^{-5}$. Every other pair outside $\mathcal K$ pays $0.004$. In $\mathcal K$, by the reserves in Sections 123--124,
+\[
+ E_i\ge\delta^2+0.01\sum_{\text{two steps}}
+             \left(a^2+d^2+w^2+z^2+f_l^2\right).
+\]
+
+\head{Wide pairs.}
+For $D\ge3$ even ordinary pairs pay $0.001$ by the long gap in Section 101. For $D\ge5$ we have $E_i\ge0.001D$. Indeed retain $-\rho_\gamma D$. Besides it the constant exceeds $2.06$. One step is at least $2.5$ wide. The two third projections are also at least $2.5$ since $0.8648D-3(0.51)(1.107)>2.5$. These three terms cost at most $0.009$ each, the other nearest term at most one. The second and all chords from the fourth cost less than $0.01$ together by Section 122, using at least $D$ for the fifth and seventh projections. The transfer and boundary together cost at most
+\[
+ 0.561+0.084+16(0.163)(0.063)+0.048 .
+\]
+Here the wide step has no upward term and no eligible phase term. This leaves a positive constant.
+
+\head{Counting.}
+As in Section 114 take the step over $j+1/4$. If both adjacent triples have $E_i<10^{-5}$, then each step has $|a|,|w|,|z|,|f_l|<0.04$. Thus low sites are horizontally within $0.04$ and high sites within $0.08$ of their labels. The four sites have to follow the alternating pattern at $j-1/2,j,j+1/2,j+1$. Indeed no perturbed site can pass the centre or either cell boundary, and a step of width within $0.04$ of $1/2$ cannot skip a label. Only the central two lie in the cell. Charge $D_j^\gamma$ to either triple, using $D_j^\gamma\le300E_i$ by $(|f_l|+|a|)^2\le2(f_l^2+a^2)$. Otherwise charge at most one to a triple with $E_i\ge10^{-5}$.
+
+Each triple covers at most $D+1$ candidate centres. For $D<3$ the total charge is at most $4\cdot10^5 E_i$, for $3\le D<5$ at most $6000 E_i$, and thereafter at most $1200 E_i$. Summation gives \eqref{eq:lift}. For zero atoms use $\rho_\gamma<-0.00122$ directly. This proves Theorem W. \qed
+
+\topic{mobiletwo}{126. Two free outer layers over a moving solid}
+
+\noindent We can now let the lower half-plane move. Use the fully indexed solid of Theorem J, fixed from row $n$ down, $n\ge0$. Write $Y_{i,j}$ for the position of the site $(j+i/2,-ib)$, $i\ge0$, $j\in\Z$. Its displacements are $P$-periodic and their differences on unit bonds have norm at most $0.10$.
+
+\head{Theorem X.}
+There are $L\in\mathbb N$ and $\epsilon,c>0$, independent of $P$ and $n$, for which the following holds. On rows $0$ through $L$ require
+\begin{align*}
+ |Y_{i,j+1}-Y_{i,j}-(1,0)|&\le\epsilon,\\
+ \dist\big(Y_{i+1,j}-Y_{i,j},\ \{(1/2,-b-s):0\le s\le d_0\}\big)
+       &\le\epsilon\qquad (i<L).
+\end{align*}
+Interpolate $w(j)=Y_{0,j}-(j,0)$ linearly and set $D(x,y)=(x,y)+w(x)$. Add arbitrary $P$-periodic atoms $X$ in $D(\R\times(0,1.80])$, with physical separation $0.855$ throughout. Let $N_0$ count cells per period in which $D^{-1}X$ has $\sqrt{D_j^0}\ge0.02$ relative to the free double row on the perfect substrate. Then
+\begin{equation}
+ \boxed{\qquad \surf(Y\cup X)\ge H_{n+2}+c\,N_0/P .\qquad}
+ \label{eq:mobiletwo}
+\end{equation}
+The minimum is $H_{n+2}$, attained only by its period-one equilibrium. Consequently the infimum over all depths in this class is $H_\infty$.
+
+\head{Scope and attainment.}
+The cap has no assigned sites, prescribed atom count or translation test. The substrate tests compare neighbours only. They allow large accumulated displacements, as well as vertical expansions that vary along a row. The top two substrate gaps need not equal the two free gaps above them.
+
+At the optimal full stack, remove the two highest rows to specify $Y$. The remaining gap increases are between zero and $0.00014$ by Sections 35, 38--39. Indeed the finite-depth solution is bounded above by the infinite one by monotone iteration, and the largest trial increment from index two on is below $0.000137$ with error below $0.00000117$. Both removed rows fit the cap. This proves attainment once the inequality is established. The local tolerances in this theorem are qualitative. The proof gives $c=2.5\cdot10^{-11}$.
+
+\topic{freezeplane}{127. Freezing only a bounded horizontal interval}
+
+\noindent Work on sequences with $L\to\infty$ and $\epsilon\to0$. It suffices to prove the asserted conclusion eventually with a fixed $c>0$ on every such sequence. Below, energy comparisons prior to division by $P$ are per period. Write $\widetilde X=D^{-1}X$. The map is bi-Lipschitz with distortion tending to one since $w$ has Lipschitz constant at most $\epsilon$. Thus separation in the moving coordinates exceeds $0.8549$ and heights are at least $0.693$ eventually, by comparison to the nearest top site.
+
+\head{A reference in each cell.}
+At integer $j$ project the vertical excesses of the $L$ descending steps in Section 126 onto $[0,d_0]$ and extend the resulting sequence by zeros. Call it $\gamma(j)$. In cell $j$ take the two sites of $Z_{\gamma(j)}$. Call their union $Z$ and let $r_j$ be the square root of the cell error relative to these two sites. Thus $r_j=1$ for wrong occupancy. The following approximations hold uniformly on any fixed number of consecutive cells, freezing at an index $j$ of that interval.
+\begin{itemize}
+\item The two-site references in the interval differ from those of $Z_{\gamma(j)}$ by $o(1)$. Indeed each fixed gap coordinate changes by at most $2\epsilon$ per step. The stationary pair is continuous for coordinatewise convergence by summable tails and uniqueness in Section 118. Compactness gives uniformity.
+\item The physical substrate field in the moving coordinates is $F_{\gamma(j)}+o(1)$ there, uniformly from $0.693$ through $1.80$. Truncate first in depth and horizontal offset. At fixed depth and offset telescope the two local tests. For the tail use the bound of Section 68. Following alternating upward edges from row $i$ to the top gives distance at least
+\[
+ |(x-s,y+ib)|-0.10i-\epsilon(1+|x-s|)
+\]
+from $D(x,y)$ to the atom labelled by $(s,-ib)$. This is at least $0.8|(x-s,y+ib)|$ eventually.
+\item Pair costs at bounded offsets change by $o(1)$ on returning from physical to moving coordinates wherever distances stay bounded below. Interactions of two cells at offset $k\ge2$ are bounded by $K k^{-6}$ in absolute value. Occupancies are uniformly bounded by packing.
+\end{itemize}
+Here and below $K$ is an absolute constant, enlarged as needed. Uniformity also follows by recentering any offending intervals and taking a diagonal limit. There is no convergence requirement on the absolute displacements of the top row.
+
+\topic{isolateddefects}{128. The cost of a finite modification}
+
+\noindent For a fixed expanded substrate replace the two-site reference in a finite interval of cells $I$ by an arbitrary addition satisfying the auxiliary height and separation bounds of Theorem W, including separation from the unchanged added atoms outside $I$. Let $\mathcal E_I$ be the energy difference counting every affected pair once and subtracting bulk cost for the difference in counts. Then
+\[
+                 \mathcal E_I\ge 10^{-6}\sum_{j\in I}D_j^\gamma .
+\]
+Indeed repeat the replacement with increasing periods, filling the rest by $Z_\gamma$. The interactions with other copies tend to zero in the difference by the summable bound of Section 127. This uses the lower bound in Theorem W at height $1.80$.
+
+\head{Two scales for the cuts.}
+Fix $\tau=0.01$, let $N$ count $r_j\ge\tau$, and choose $0<\theta<\tau$ and an even $M\ge4$. Form $A,B,F$ exactly as in Section 115 with errors $r_j$. Thus $A$ contains all $N$ coarse errors, $F$ counts its errors at least $\theta$, $|A|\le2MF$ and there are at most $2N$ cuts. The nearest $M/2$ cells on each side of a cut have $r_j<\theta$. If $N=0$ take $A$ empty. We may repeat the period throughout. Write $X'$ for the addition obtained by replacing $\widetilde X$ in $A$ by $Z$, then applying $D$.
+
+All cells of $D^{-1}X'$ are within $\tau$ of their local references. Thus $Y\cup X'$ meets Theorem J with $n+2$ free rows. Indeed the new bond changes are bounded by $0.006+2\tau+o(1)$, including the bonds to the top substrate row. Use Section 127 for adjacent cells. The two added rows extend the labelling upwards and do not move the fixed tail. Therefore
+\[
+                       \surf(Y\cup X')\ge H_{n+2}.
+\]
+Also $N_0\le N$ since Section 118 moves the two reference heights by less than $0.00004$ each.
+
+\head{Breaking up long intervals.}
+Take a fixed integer $W>2M$. If needed repeat the period to be divisible by both $M$ and $W$. Split each run of $A$ into pieces of length at most $W$, using at most $|A|/W$ additional cuts, also for an all-marked circle. At each such artificial cut empty the two incident cells of the original addition for the finite modification test. This allows comparison to the reference outside each piece even when the original atoms at the cut have no matching sites.
+
+\topic{patchcost}{129. Comparing the pieces and choosing the scales}
+
+\noindent For each piece $I$ freeze at one of its cells as in Section 127. Use the original moving-coordinate atoms in $I$, except for the emptied cells, and the frozen double row everywhere else. At a natural cut the original end cells are within $\theta+o(1)$ of the frozen pattern. At an artificial cut an empty cell ensures horizontal separation at least one. Hence Section 128 applies. Denote the resulting differences by $\mathcal E_I$. As the local references change by $o(1)$ on each piece, uniformly for fixed $W$,
+\[
+ \sum_I\mathcal E_I \ge \frac{10^{-6}}2(\tau^2 N+\theta^2 F)
+                         -K|A|/W-o(1)|A| .
+\]
+Here the two counts use half the available squares each. Emptying cells costs at most a bounded amount per cut.
+
+\head{Comparison to the physical change.}
+With $\Delta=P(\surf(Y\cup X)-\surf(Y\cup X'))$,
+\[
+ \Delta\ \ge\ \sum_I\mathcal E_I
+    -K\big[(\theta+M^{-4})N+|A|/W\big]-o(1)|A| .
+\]
+For the fields and pairs inside each piece use Section 127. Removing the incident atoms at artificial cuts and changing all crossing terms there cost at most $K$ per cut. Indeed at offset $k$ there are at most $k$ cell pairs per cut and the tail is $O(k^{-6})$. At a natural cut and $k\le M/2$ all cells involved are within $\theta$ of their respective references. Each crossing difference, physical or frozen, costs at most $K(\theta+o(1))(1+k)^{-7}$ by the mean value theorem. Terms affected by an artificial cut can be included in its bounded allowance. For $k>M/2$ summation gives $O(M^{-4})$ per natural cut. Count on the periodic extension, including interactions crossing several cuts. This bounds discrepancies even when both sides are modified in separate tests.
+
+\head{Absorption.}
+Choose $\theta$ small and $M$ large to make the natural cut loss below $10^{-6}\tau^2 N/4$ when $N>0$. Next take $W$ large, then the sequence index large. Since $|A|\le2MF$, all remaining losses fit within $10^{-6}\theta^2 F/4$. Thus $\Delta\ge10^{-6}\tau^2 N/4$. When $N=0$ use Theorem J directly. Its equality case proves uniqueness. This proves Theorem X. \qed
+
+\head{Open problem.}
+We have used the local tests on the lower solid throughout. The next two sections allow them to fail and count the resulting losses. A deeper region with a positive density of defects remains a possible source of a lower energy. Equality of the fully unrestricted horizontal tension with $H_\infty$ is open.
+
+\topic{mobilebad}{130. Allowing exceptional columns in the lower solid}
+
+\noindent We keep the complete indexing and the $0.10$ bound of Theorem J. A column $j$ fails if any of the tests of Section 126 at that index fails, and $B_*$ is the number of such columns per period. The cap is still defined by the actual piecewise linear $D$, which remains bi-Lipschitz by the horizontal bond bound.
+
+\head{Corollary Y.}
+With uniform choices of $L,\epsilon$ and constants $c>0$, $K_*<\infty$ we have
+\begin{equation}
+ \boxed{\qquad P\big(\surf(Y\cup X)-H_{n+2}\big)
+                       \ge c N_0-K_* B_* .\qquad}
+ \label{eq:mobilefaults}
+\end{equation}
+In particular $o(P)$ failed columns, even at varying depths, do not improve the limiting cost below $H_\infty$. A saving of $\delta>0$ per length below that value requires at least $\delta P/K_*$ failed columns. The constants in this test can be very conservative.
+
+\head{Proof.}
+Take the same sequences of tests as in Section 127. Put in $S$ every cell whose index is within $L+4$ of a failure on the periodic extension. Thus $|S|\le(2L+9)B_*$. In these cells set $r_j=1$ for the selection rule and take the perfect free reference $Z_0$. They all belong to $A$. Outside $S$, all the local convergence statements needed in Sections 127--129 still hold on each fixed window that avoids $S$. For the substrate field, truncate first to finitely many rows and offsets. Their tests hold eventually around every index outside $S$. In the far estimate of Section 127 use $0.10$ in place of $\epsilon$, retaining a positive multiple of the reference distance.
+
+The completion $X'$ still obeys Theorem J. Near a failed horizontal bond in the top row, both added rows follow the same linear interpolation of the drift at their respective phases, with constant reference heights. Horizontal bond errors are then at most $0.10$, and descending errors at most $0.05+0.006$. At the ends of $S$ the drift has small local slope and the two possible reference heights differ by less than $0.00004$.
+
+Omit every piece meeting $S$ from the finite modification tests. At most $W|S|$ cells are lost. The two counts and the physical change involving these cells cost at most $K W|S|$ in total by separation, bounded occupancy and summable tails. Apply the other estimates unchanged. This gives \eqref{eq:mobilefaults} with $K_*=KW(2L+9)$ for a sufficiently large fixed test index. Indeed otherwise choose a violating configuration for each index with that allowance and repeat the sequence argument. \qed
+
+The test measures local bond errors. It does not detect a large common translation. The next section applies this test to arbitrary strips by charging the cost of completing the lower solid.
+
+\topic{opencap}{131. A necessary condition on an arbitrary strip}
+
+\noindent Take any strip $\Omega$ of Section 28 with separation $0.855$. Compare to any indexed $Y$ of Theorem J of the same period, agreeing with the same lattice at depth. It may end at any chosen reference row. Compute $D,B_*$ from $Y$. Per period count
+\[
+ m=\#(Y\setminus\Omega),\qquad
+ U=(\Omega\setminus Y)\cap D(\R\times(0,1.80]),\qquad
+ a=\#\big((\Omega\setminus Y)\setminus U\big).
+\]
+All common atoms are kept. The entire cap $U$ has no assigned sites. Let $r$ count its atoms within distance $0.90$ of a missing site of $Y$, including images. Then
+\begin{equation}
+ \begin{aligned}
+ P(\surf(\Omega)-H_{n+2})
+ &\ge cN_0(U)-K_* B_*-4m-32a-(32+c)r\\
+ &\ge cN_0(U)-K_* B_*-165m-32a .
+ \end{aligned}
+ \label{eq:opencap}
+\end{equation}
+Here $n$ is the depth from which $Y$ is fixed. Take $0<c\le0.1$ as in Section 126.
+
+\head{Repair.}
+Delete the $a+r$ atoms at cost at most $32(a+r)$ by Section 52. Insert the $m$ sites. All new interactions are nonpositive since $2(0.90)^6>\alpha$. Indeed unit edges of $Y$ have length at least $0.90$ and all other distances are at least $(1-0.20/\sqrt3)\sqrt3$ by the path bound of Section 39. This costs only the bulk subtraction, below $4m$ when $m>0$. Apply \eqref{eq:mobilefaults} to the repaired strip. Removing the $r$ cap atoms changes the exceptional cell count by at most $r$.
+
+\head{Why $r\le5m$.}
+From a missing site, every cap vector $v$ of length at most $0.90$ has $v_y\ge-|v_x|/9$. For a top site use the $0.10$ Lipschitz bound on $w$. For row $i\ge1$ join to the top by $i$ upward edges with net reference horizontal offset at most $1/2$. If that top index is $k$ and the cap atom is $D(x,y)$, then
+\[
+ 0.90|x-k|\le |v_x|+1/2+0.10i,\qquad
+ v_y\ge (b-0.10)i-0.10|x-k|>0 .
+\]
+The sector has angle at most $\pi+2/9<3.4$. At most one atom is inside radius $0.855/2$. In the remaining annulus two radii at angle at most $0.85$ give distance below $0.855$, using $\cos(0.85)\ge1-0.85^2/2$ and checking the corners of the two radius intervals by convexity. Thus there are at most four in the annulus. \qed
+
+Consequently a fixed gain below $H_\infty$ needs a positive density of failures, missing sites or extra atoms outside the cap for \emph{every} comparison solid. Constructing one with sublinear errors from an energy bound alone remains open.
+
+\head{Verification.} For Part VIII run \texttt{lift\_bounds.py} and \texttt{lift.py} after the checks for Parts III--VII. The twelve additional lemmas in \texttt{SurfaceBounds.lean} verify selected implications. The geometry, analytic reductions and coverage of the interval computations still require independent review.
 
 \end{document}

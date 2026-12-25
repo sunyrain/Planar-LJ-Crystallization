@@ -9,7 +9,8 @@ E = 10**8
 H = 1738
 
 
-def fields():
+def fields(limit=H):
+    assert H <= limit <= 1800
     a = alpha()
     assert a.inside("1.06091164", "1.06091165")
     # The upper bound needs no remainder: omitted interactions are negative.
@@ -28,9 +29,9 @@ def fields():
     tail = sum(2*m*(1/F("1.5")**k+1/((k-1)*F("1.5")**(k-1)))
                for m, k in ((180, 14), (13, 8)))
     assert 156*F("1.061")**2 < 180 and 12*F("1.061") < 13
-    for y, limit in ((".693", 4000), (".8", 1000)):
+    for y, curvature in ((".693", 4000), (".8", 1000)):
         x = F(y)**2+F(".25")
-        assert 360/x**7+26/x**4+tail+20 < limit
+        assert 360/x**7+26/x**4+tail+20 < curvature
     assert F("1.011")**6 > F("1.061") and 90*(1+1)+20 < 1000
     assert sum(90*(1/F("1.55")**k+1/(F(".86")*(k-1)*F("1.55")**(k-1)))
                for k in (7, 8)) < 20
@@ -57,7 +58,7 @@ def fields():
         return z-F(5, 5*31**5)
 
     values = []
-    for i in range(693, H+1):
+    for i in range(693, limit+1):
         y = iv(F(i, 1000))
         value = (top(y) if i < 1011 else lower(y))+lower(y+B)
         value += sum(constant(y+j*B) for j in range(2, 25))
@@ -65,8 +66,9 @@ def fields():
         # Give each endpoint the larger of the interpolation errors.
         value -= F(4000 if i <= 800 else 1000, 8*1000**2)
         values.append(value.l*E//Q)
+    assert len(values) == limit-692
     # At a low endpoint above .938 we can instead use the grid site .870.
-    assert min(values[938-693:1049-693]) > values[870-693]+17*E//100
+    assert min(values[938-693:1241-693]) > values[870-693]+17*E//100
     return values
 
 

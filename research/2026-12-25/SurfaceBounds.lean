@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to VII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to VIII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -350,6 +350,136 @@ theorem two_tolerances {E EA EB Eclamp C N F s t M κ c d : ℝ}
       _ ≤ d/4*F := mul_le_mul_of_nonneg_right kfirst fcount
   linarith [mul_le_mul_of_nonneg_right ksecond rest]
 
+/-- Replacing a very low projected value by the true minimum of the
+    potential is safe if the opposite term is guarded as in Section 119. -/
+theorem guarded_third {u v p q E : ℝ}
+    (base : -1 ≤ E) (jensen : u+v ≤ 2*E) (lp : p ≤ E) (lq : q ≤ E) :
+    max (-1) (min u (1+2*p)) + max (-1) (min v (1+2*q)) ≤ 2*E := by
+  rcases le_total (-1) (min u (1+2*p)) with hu | hu <;>
+    rcases le_total (-1) (min v (1+2*q)) with hv | hv
+  · rw [max_eq_right hu, max_eq_right hv]
+    linarith [min_le_left u (1+2*p), min_le_left v (1+2*q)]
+  · rw [max_eq_right hu, max_eq_left hv]
+    linarith [min_le_right u (1+2*p)]
+  · rw [max_eq_left hu, max_eq_right hv]
+    linarith [min_le_right v (1+2*q)]
+  · rw [max_eq_left hu, max_eq_left hv]
+    linarith
+
+/-- A signed height coefficient requires opposite bounds on the kink. -/
+theorem lift_kink {h p H s t : ℝ} (lo : s ≤ H) (hi : H ≤ t) :
+    p * max 0 (h-H) ≤ p * max 0 (h-(if 0 ≤ p then s else t)) := by
+  split_ifs with hp
+  · exact mul_le_mul_of_nonneg_left (max_le_max le_rfl (by linarith)) hp
+  · exact mul_le_mul_of_nonpos_left (max_le_max le_rfl (by linarith)) (le_of_not_ge hp)
+
+/-- Uniform upper bound on the contraction response of the two gaps. -/
+theorem lift_shifts {x y : ℝ}
+    (first : 95*x ≤ 17*(x+0.00014))
+    (last : 78*y ≤ 17*(x/4+0.00014/8)) :
+    x < 0.000031 ∧ y < 0.000006 := by
+  constructor <;> linarith
+
+/-- The difference of the two low field increments is needed here. -/
+theorem lift_margin {η ρ η' ρ' u v : ℝ}
+    (old : 0.00002175037650 ≤ η-ρ) (single : η+u ≤ η')
+    (double : ρ' ≤ ρ+v+0.074*0.00014)
+    (drift : v-u ≤ 0.0043*0.00014*17/4) :
+    0.000008 < η'-ρ' := by linarith
+
+/-- All three supports on an expanded stack, with the exterior field
+    still bounded by the perfect field. Includes both width thresholds. -/
+theorem expanded_supports {J η u v D : ℝ} (hJ : J ≤ -1.032811706)
+    (field : -0.001304 ≤ η) (single : u ≤ -0.00122)
+    (double : -0.001326 ≤ v) (order : v ≤ u) (width : 0.651 ≤ D) :
+    let C := if 0.94 ≤ D then (2.0640 : ℝ) else 2.06310
+    C ≤ -2*J+2*(η-u) ∧
+    C ≤ -2*J+2*(η-(v-u))-(2*u-v)*D ∧
+    C ≤ -2*J+2*(η-0.001)-(v-0.002)*D := by
+  have hD : 0 ≤ D := by linarith
+  have line₂ := mul_le_mul_of_nonneg_right
+    (show 2*u-v ≤ -0.00111 by linarith) hD
+  have line₃ := mul_le_mul_of_nonneg_right
+    (show v-0.002 ≤ -0.00322 by linarith) hD
+  dsimp only
+  split_ifs <;> constructor <;> first | linarith | constructor <;> linarith
+
+/-- The upward transfer at a common low site, after reserving one
+    hundredth of each squared displacement. -/
+theorem lifted_low {a w d z B : ℝ} (hz : z = d+w)
+    (low : w ≤ 0 → 29.99*w^2-0.81*z^2 ≤ B)
+    (high : 0 ≤ w → 11.99*w^2-0.81*z^2 ≤ B) :
+    let p := 8*a+0.81*d;
+    -3.26*d^2-16*a*d-(max 0 (-p))^2*50/1459-(max 0 p)^2*50/559 ≤
+      B-2.45*d^2-16*a*z := by
+  subst z
+  dsimp only
+  rcases le_total w 0 with hw | hw
+  · specialize low hw
+    rcases le_total (8*a+0.81*d) 0 with hp | hp
+    · rw [max_eq_right (neg_nonneg.mpr hp), max_eq_left hp]
+      linarith [sq_nonneg (29.18*w-(8*a+0.81*d))]
+    · rw [max_eq_left (neg_nonpos.mpr hp), max_eq_right hp]
+      linarith [sq_nonneg (29.18*w-(8*a+0.81*d)), sq_nonneg (8*a+0.81*d)]
+  · specialize high hw
+    rcases le_total (8*a+0.81*d) 0 with hp | hp
+    · rw [max_eq_right (neg_nonneg.mpr hp), max_eq_left hp]
+      linarith [mul_nonpos_of_nonpos_of_nonneg hp hw, sq_nonneg w, sq_nonneg (8*a+0.81*d)]
+    · rw [max_eq_left (neg_nonpos.mpr hp), max_eq_right hp]
+      linarith [sq_nonneg (11.18*w-(8*a+0.81*d))]
+
+/-- The second normalized test controls the cost at a common high site. -/
+theorem lifted_high {a d z B N : ℝ}
+    (field : 11.99*(z-d)^2-0.81*z^2 ≤ B)
+    (normalized : a^2 ≤ N+8.49*d^2-(11.99*d+4*a)^2*50/409) :
+    a^2+8*a*z+3*z^2 ≤ N+B-3.5*d^2 := by
+  linarith [sq_nonneg (8.18*z-11.99*d-4*a)]
+
+/-- The two transfers at one high atom use the same displacement. -/
+theorem common_high (d z : ℝ) :
+    (if d ≤ 0 then (10:ℝ) else 31)*d^2 ≤
+      34*d^2+6*z^2+(8*z+16*max 0 z)*d := by
+  split_ifs with hd
+  · rcases le_total 0 z with hz | hz
+    · rw [max_eq_right hz]
+      linarith [sq_nonneg (z+2*d)]
+    · rw [max_eq_left hz]
+      linarith [sq_nonneg (3*z+2*d), sq_nonneg d]
+  · rcases le_total 0 z with hz | hz
+    · rw [max_eq_right hz]
+      linarith [sq_nonneg z, sq_nonneg d, mul_nonneg hz (le_of_not_ge hd)]
+    · rw [max_eq_left hz]
+      linarith [sq_nonneg (3*z+2*d), sq_nonneg d]
+
+/-- The phase retained on a common low atom is enough at clipping. -/
+theorem lift_clip {d A w : ℝ} (hd : 0 ≤ d) (hw : 0.07 ≤ A+w) :
+    0.60*d ≤ 49*d^2+3.6*(A-d)^2-2*A^2+3.98*w^2 := by
+  have cross := mul_le_mul_of_nonneg_left hw hd
+  linarith [sq_nonneg (A-(69/14)*d), sq_nonneg (w-(1500/1393)*d), sq_nonneg d]
+
+/-- From the bounded multiplicity of the charges to Theorem W. -/
+theorem lift_cells {E S A : ℝ} (cost : A ≤ 2*E)
+    (nonneg : 0 ≤ A) (charge : S ≤ 400000*A) :
+    (1/1000000)*S ≤ E := by linarith
+
+/-- The two tolerances still pay for cutting after freezing in finite
+    windows. B is a possible separately charged error at failed tests. -/
+theorem mobile_patch {Δ E C D B N F : ℝ}
+    (frozen : (N+F)/2-D ≤ E) (change : E-C-B ≤ Δ)
+    (natural : C ≤ N/4) (artificial : D ≤ F/4) (fine : 0 ≤ F) :
+    N/4-B ≤ Δ := by linarith
+
+/-- Comparing a strip with holes to the completed solid. Distances
+    from the repaired sites restrict the deleted cap count. -/
+theorem open_cap_cost {E R N N' m a r c B : ℝ}
+    (hc : 0 ≤ c) (small : c ≤ 0.1)
+    (positive : 0 ≤ r) (pack : r ≤ 5*m)
+    (loss : R ≤ E+32*(a+r)+4*m)
+    (change : N ≤ N'+r) (solid : c*N'-B ≤ R) :
+    c*N-B-165*m-32*a ≤ E := by
+  linarith [mul_le_mul_of_nonneg_left change hc,
+    mul_le_mul_of_nonneg_right small positive]
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -396,3 +526,16 @@ end SurfaceBounds
 
 #print axioms SurfaceBounds.double_anchor
 #print axioms SurfaceBounds.two_tolerances
+
+#print axioms SurfaceBounds.guarded_third
+#print axioms SurfaceBounds.lift_kink
+#print axioms SurfaceBounds.lift_shifts
+#print axioms SurfaceBounds.lift_margin
+#print axioms SurfaceBounds.expanded_supports
+#print axioms SurfaceBounds.lifted_low
+#print axioms SurfaceBounds.lifted_high
+#print axioms SurfaceBounds.common_high
+#print axioms SurfaceBounds.lift_clip
+#print axioms SurfaceBounds.lift_cells
+#print axioms SurfaceBounds.mobile_patch
+#print axioms SurfaceBounds.open_cap_cost

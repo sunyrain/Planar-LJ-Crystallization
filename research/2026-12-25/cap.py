@@ -80,7 +80,7 @@ def cover(x0, x1, y0, y1, predicate):
 
 
 def substrate(pressure=F(0), clip=F(".14")):
-    assert F(".07") <= clip <= F(".14")
+    assert F(".04") <= clip <= F(".14")
     assert 0 <= pressure <= F(".10")
     trial = front(iv(".87"), iv(0))
 

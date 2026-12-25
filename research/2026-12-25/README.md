@@ -2,7 +2,17 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 118 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 133 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Two free outer layers
+
+[Part VIII, pp. 119–133](Triangular-Grids.pdf#page=119) gives a uniform stability estimate and applies it to a moving lower solid. The outer atoms have no assigned sites. Throughout, the period $P$ is any positive integer, physical separation is at least $0.855$ and the energy change deducts the bulk energy per atom.
+
+* [Theorem W, p. 119](Triangular-Grids.pdf#page=119) fixes the perfect substrate. From the free double-row height $L_2\approx1.73729$ through **1.80** the free double row is uniquely optimal. The excess per period is at least $10^{-6}\sum D_j$ with the cell errors of [p. 115](Triangular-Grids.pdf#page=115). This result and the fixed-count estimates also hold above alternating substrates with each vertical gap in $[b,b+0.00014]$, starting at their own free double-row height.
+* [Theorem X, p. 128](Triangular-Grids.pdf#page=128) allows $n$ mobile rows of an indexed solid below the unlabelled region. The minimum is $H_{n+2}$ and the infimum over depths is $H_\infty$. All substrate unit bonds must satisfy Theorem J. On finitely many upper substrate rows, horizontal bonds and one family of descending bonds must meet local tests. Their tolerances are qualitative and independent of period and depth. Accumulated displacements can be large.
+* [Corollary Y and the strip test, pp. 132–133](Triangular-Grids.pdf#page=132) charge failed columns, missing substrate sites and extra atoms outside the free region. A fixed saving below $H_\infty$ requires a positive density of these errors for every candidate lower solid. It remains open whether this can happen. The argument does not resolve the fully unrestricted horizontal tension.
+
+The proof transfers a signed cost between triples sharing a high or a low atom. The transfer sums to zero over a period, allowing individual atoms to rise above the reference double row. Freezing bounded portions of the lower solid then gives the moving-substrate comparison. [Scalar bounds](lift_bounds.py) · [Two-step interval check](lift.py) · [Selected Lean proofs](SurfaceBounds.lean). The mathematical proof and its correspondence to the programs await independent review.
 
 ## First transition at arbitrary integer periods
 
@@ -13,7 +23,7 @@
 * At horizontal period one, successive layers become favorable one at a time. The first crossing satisfies $1.736440266347<T_2<1.736440266348$. Allowing two fully relaxed rows saves between 0.00002175037650 and 0.00002175037652 per unit length compared with one.
 * [Theorem T](Triangular-Grids.pdf#page=99) gives $T_{\rm free}=T_2$. The only minimizer is the single row below the crossing. Exactly at the crossing both the single row and the alternating double row minimize. Above it through the free double-row height $L_2$ (about 1.73729), only the height-constrained double row minimizes.
 * [Corollary U](Triangular-Grids.pdf#page=113) fixes the number $m$ in a period $P$. For $T_2\le R\le L_2$ the limiting cost per length is piecewise linear in $m/P$ from zero to two. At intermediate densities the excess above interpolation is at least $0.002$ and less than 12 **per period**. For $m>2P$ the cost exceeds the full double-row cost by at least $0.001(m-2P)$.
-* [Theorem V](Triangular-Grids.pdf#page=115) gives a uniform stability interval **above** $L_2$. There are $\varepsilon,\kappa>0$ independent of period such that through height $L_2+\varepsilon$ the excess over the free double row controls $\kappa$ times a sum of local squared position errors. A cell with the wrong atom count contributes one to the sum. The extra height is qualitative.
+* [Theorem V](Triangular-Grids.pdf#page=115) gives a uniform stability interval **above** $L_2$. There are $\varepsilon,\kappa>0$ independent of period such that through height $L_2+\varepsilon$ the excess over the free double row controls $\kappa$ times a sum of local squared position errors. A cell with the wrong atom count contributes one to the sum. Theorem W gives an explicit height by a separate proof.
 * Up to height 1.74, the exact period-one transition still holds for arbitrary periods if only atoms at height at most one have nearby partners after translation one unit both left and right. The tolerance is qualitative. Higher atoms have no such test.
 
 | Location | Result |
@@ -75,7 +85,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The ten programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The twelve programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -88,11 +98,18 @@ python -B paired_gaps.py
 python -B core.py
 python -B zig_field.py
 python -B zigzag.py
+python -B lift_bounds.py
+python -B lift.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-The new proof has three separate checks.
+Part VIII uses two additional checks.
+
+* [lift_bounds.py](lift_bounds.py) encloses the expanded reference gaps, field variations, cell charges and angular packing in the repair estimate. The three central inequalities use a common cover of 256 boxes in scaled variables.
+* [lift.py](lift.py) uses a height grid of 1,108 nodes and evaluates 472,607 exterior bounds, including parents. Each accepted exterior box retains at least $0.004$. Positive phase wraps are tested separately. Twelve more Lean lemmas cover selected implications, including the signed height bound, completing the vertical squares, cancellation at a shared high site, cell charges and repair. These are partial checks. The 51 Lean lemmas do not formalize the full paper or the Python certificates.
+
+Part VII uses three separate checks.
 
 * [core.py](core.py) encloses the reference for all three supporting lines, the cost of changing direction, the two vertical field remainders and the Taylor losses. Scaling the nearest interaction by the largest displacement gives 127 interval boxes across eight half-faces. This covers arbitrarily small errors at the double row.
 * [zig_field.py](zig_field.py) bounds the substrate by affine interpolation on 1,046 mesh points, including a second derivative allowance. Minima on pairs of heights respect the vertical separation.
@@ -159,7 +176,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to VII.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to VIII.
 
 ## Results retained from version 1
 
