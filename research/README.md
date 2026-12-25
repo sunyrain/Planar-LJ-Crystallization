@@ -4,7 +4,9 @@
 
 ## Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 25 December 2026 · v2** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25632048) · [v1](https://doi.org/10.5281/zenodo.25628332)
+**Jiangjie Qiu · 25 December 2026 · v3** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
+
+Theorems F–I, starting on page 28, give a stronger inradius estimate for the true cell, a positive gap at every finite depth, an inverse-cube displacement law for asymptotically crystalline periodic equilibria and the exact leading truncation error for the shortest period. The small-strain theorem allows all integer periods. [Scalar Lean checks](2026-12-25/SurfaceBounds.lean) · [Interval arithmetic](2026-12-25/surface.py) · [Infinite layer estimate](2026-12-25/layers.py)
 
 Theorems C–E on page 13 give exact selection of a single translate for every size at two lattice refinements, a quantitative penalty for mixing and a bounded remainder for the variable grid minimum with spacing at least $0.48$. Sections 23–24 identify the first spacing correction and the total saving from uniform dilation. Section 25 separately uses the local estimates in the four-author paper to admit every fixed lower cutoff in $(1/\sqrt7,1]$ for large samples. The free surface trial and its gap above $0.0047679$ remain in Sections 6–10. These independent preprint results await review.
 

@@ -1,10 +1,46 @@
 # Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 25 December 2026 · Independent preprint, version 2** · [Zenodo](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
+**Jiangjie Qiu · 25 December 2026 · Independent preprint, version 3** · [Zenodo](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[PDF, 27 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 44 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
-## The new results
+## Version 3. Surface relaxation at arbitrary depth
+
+[Part III starts on page 28](Triangular-Grids.pdf#page=28). All lengths are in optimal lattice spacing units. The free planar problem, a prescribed repeat and a small-strain comparison have different admissible sets.
+
+| Setting | Claim | Sections |
+|---|---|---|
+| Unrestricted planar cell | Inradius $m>0.521433$ and surface coefficient $\sigma>1.72015$. Confining all changes to depth $R$ on either side costs at least $c_0(1+R)^{-7}$ per length, uniformly in direction. | 26–29 |
+| A surface parallel to a lattice vector | The true tension is the infimum over all lattice periods and all finite reconstruction depths. No finite-depth strip attains it. | 28–29 |
+| Periodic surface in equilibrium at depth, with displacements tending to zero after translation | The displacement at depth $d$ equals $\pi\nu/(216 b Z_6 d^3)+O(d^{-4})$ for outer normal $\nu$. Section 42 computes the energy of a translated truncation. | 30–33, 42 |
+| Horizontal surface of period one and minimum separation 0.855 | The optimal tension is between 1.2888727119 and 1.2888727121. Allowing horizontal shifts still gives alternating rows. Freezing all but the first $L$ gaps costs asymptotically $0.00128728036\,L^{-7}$ with the coefficient rounded. | 34–38 |
+| Every horizontal integer period, with full half-lattice indexing and changes of each unit bond vector bounded by 0.01 | The same energies are optimal at each cutoff and in the limit. A quadratic penalty is uniform in the period. | 39–41 |
+
+The value at period one is an **upper bound** on the unrestricted horizontal tension. Surface reconstruction beyond the stated class, the full directional tension and the existence of facets remain open. Theorem F and the periodic response analysis use inputs from [the joint paper](https://doi.org/10.5281/zenodo.25434874). The new arguments await independent review.
+
+### Reproduce the new checks
+
+Run from this directory with Python 3.12 and assertions enabled. The two programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+
+~~~sh
+python -B surface.py
+python -B layers.py
+pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
+pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
+~~~
+
+[The interval code](surface.py) checks the sign of the kernel upper bound, the geometric constants, the nearest-row derivatives, the phase bound on 1,610 intervals and the comparison constants for arbitrary integer periods. [The energy calculation](layers.py) uses the same interval operations, evaluates the lattice sums and covers the infinite energy by a trial with a residual bound for all gaps. Its trial values are inputs to the proof. No floating-point optimizer is needed.
+
+[SurfaceBounds.lean](SurfaceBounds.lean) checks scalar implications from the exterior tests, the half-plane trace algebra, the path coefficient, the energy comparison and the row residual. With Lean and mathlib v4.24.0 prepared in the repository, run
+
+~~~sh
+cd ../../lean
+lake env lean --trust=0 -DwarningAsError=true ../research/2026-12-25/SurfaceBounds.lean
+~~~
+
+With the standalone archive, run the second command in a project using the same mathlib version with the extracted path. The expected dependencies are propext, Classical.choice and Quot.sound. The geometric, infinite-dimensional and analytic arguments are not formalized by this file.
+
+## Results from version 2
 
 A triangular grid can contain several translates of a lattice at the preferred spacing. At grid spacings $1/\sqrt3$ and $1/2$, **every minimizing finite cluster chooses just one translate**. This holds for every particle count, including sets with arbitrary vacancies. Previously the surface energy was identified asymptotically for the first grid.
 
@@ -29,7 +65,7 @@ The results through Section 24 use no lower bound for free configurations. Secti
 
 ## Reproduce version 2
 
-Use Python 3.9 or later with assertions enabled. All seven programs use only the standard library. Run from this directory. No network, optimizer or files outside this directory are needed.
+Use Python 3.9 or later with assertions enabled. The seven programs for Parts I and II use only the standard library. Run from this directory. No network, optimizer or files outside this directory are needed.
 
 ~~~sh
 python -B selection.py
@@ -48,7 +84,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. No new Lean certification is claimed.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file added in version 3 concerns Part III.
 
 ## Results retained from version 1
 

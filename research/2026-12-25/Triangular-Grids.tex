@@ -1,3 +1,4 @@
+\newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
@@ -11,7 +12,7 @@ pdftitle={Refined triangular grids and surface relaxation for planar Lennard-Jon
 pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 December 2026},pdflang={en}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}\itshape Triangular grids and surface relaxation}
-\fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace v2}
+\fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace v3}
 \fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 25 December 2026}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -48,9 +49,9 @@ pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 25 De
 \pdfbookmark[0]{Refined triangular grids and surface relaxation}{title}
 \noindent{\color{navy}\LARGE\bfseries Refined triangular grids and surface relaxation for planar Lennard--Jones crystals\par}
 \vspace{5pt}
-\noindent{\large Jiangjie Qiu}\hfill{\small\doi{25632048}}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
+\noindent{\large Jiangjie Qiu}\hfill{\small\doi{25633557}}\hfill{\small\color{sea}\bfseries 25 December 2026}\par
 \vspace{6pt}
-\noindent Does switching among translates of a triangular lattice reduce the surface energy? Sections 12--25 prove that at grid spacings $1/\sqrt3$ and $1/2$, every minimizing cluster of \emph{any} size occupies just one translate of the unit lattice. For variable spacing at least $0.48$, a large minimizing cluster lies on a single uniformly dilated lattice. Its relative expansion is about $0.0131467/\sqrt N$. Moving individual surface particles saves more.
+\noindent How much can a free surface save by moving particles away from a triangular lattice? The first two parts compare the free problem with crystals constrained to grids. Part III, starting on page 28, estimates the relaxed tension directly. Relaxation confined to any fixed depth leaves a strictly positive cost. We compute the leading displacement at a periodic surface and solve the shortest tangential period.
 
 \head{Theorem A. The first surface estimate.}
 Measure lengths in units of the optimal triangular spacing. Let $F_N$ be the free infimum of the pair energy and $G_N$ its infimum for $N$ distinct sites of a single triangular grid of any spacing $\lambda\ge 0.57$. Allow rigid motions, arbitrary vacancies and disconnected samples. With the triangular bulk energy $e_*$ and frozen surface coefficient $\sigma_{\fr}$ defined in Section~1,
@@ -77,13 +78,12 @@ Furthermore,
 \end{equation}
 Here $D_*$ weights the saving in each direction by the corresponding side lengths of the frozen body. A certificate covers 32,768 closed slope intervals using only integer and rational calculations.
 
-\head{New in version 2.} Theorem C on page 13 gives an energy penalty of at least $c\sqrt m$ when $m$ particles lie outside the largest class. Theorems D and E sharpen the remainder in \eqref{eq:1} to $O(1)$ for the wider grid range and determine the leading change in spacing. The proof uses a common translation for all particles of each class.
+\head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Scope.}
-The proofs of \eqref{eq:1}--\eqref{eq:3} use the classical Wulff inequality and elementary lattice estimates. They do not require a lower bound for free configurations, a limit for optimal cell energies or a theorem selecting a single crystal. The application to orientation fields in Section 11 uses separate results of \cite{v4,sharp}.
+\head{Part III.} Sections 26--42 distinguish unrestricted surfaces from prescribed tangential periods. The unrestricted inradius is above $0.521433$. For the shortest period the tension lies between $1.2888727119$ and $1.2888727121$. Theorem I covers all repeats with unit bond changes at most $1\%$ on a full half-lattice. Sections 26--27 and the general periodic tail theorem use results of \cite{v4}. Theorems A and B are independent of that lower bound.
 
 \medskip
-\noindent{\footnotesize\color{muted}Independent research note. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+\noindent{\footnotesize\color{muted}Independent research note, version 3. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
 
 \topic{scale}{1. The two relevant length scales}
 \noindent Write $e_1=(1,0)$, $e_2=(1/2,b)$, $b=\sqrt3/2$ and $\Lambda=\Z e_1+\Z e_2$. For $p=i e_1+j e_2$ set $n(p)=i^2+ij+j^2$ and define
@@ -837,5 +837,467 @@ Such a length has form $\lambda\sqrt n$ for a positive lattice norm squared $n$.
 
 \head{Why the next scale differs.} At $1/\sqrt7$ the shell already contains directions from two different triangular sublattices. For example take $(2,1)$ and $(1,2)$ and generate their respective lattices by adjoining the $60^\circ$ rotations. Both indices are seven. Their mutual determinant is three, so these two generators cannot belong to the same index-seven lattice. A proof using only translates of one fixed lattice therefore faces a new orientation choice. We do not claim a sharp lower cutoff.
 
-\head{Reproducibility.} In addition to Section 11, run \texttt{selection.py} with \texttt{triangles.json}, \texttt{local\_checks.py} and \texttt{strain.py}. The script \texttt{growth.py} checks 21,400 connected sets up to size eight modulo translation and the small insertion bounds. The script \texttt{finite.py} compares mixed sets directly with single-class trials on a $5\times5$ test domain. The local tests include both projection rules on 524 independent sets and 42,048 retained neighbourhoods for the allocation in Sections 18--19. These finite checks supplement the proofs. Version 2 extends the \href{https://doi.org/10.5281/zenodo.25628332}{first release}. OpenAI Codex assisted with the arguments, verification programs and presentation. Independent mathematical assessment is pending. This note is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\head{Reproducibility.} In addition to Section 11, run \texttt{selection.py} with \texttt{triangles.json}, \texttt{local\_checks.py} and \texttt{strain.py}. The script \texttt{growth.py} checks 21,400 connected sets up to size eight modulo translation and the small insertion bounds. The script \texttt{finite.py} compares mixed sets directly with single-class trials on a $5\times5$ test domain. The local tests include both projection rules on 524 independent sets and 42,048 retained neighbourhoods for the allocation in Sections 18--19. These finite checks supplement the proofs. Version 3 extends \href{https://doi.org/10.5281/zenodo.25632048}{version 2} and the \href{https://doi.org/10.5281/zenodo.25628332}{first release}. OpenAI Codex assisted with the arguments, verification programs and presentation. Independent mathematical assessment is pending. This note is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\newcommand{\nn}{\nu}
+\newcommand{\halfspace}{\mathcal H}
+\newcommand{\row}{\Phi}
+\newcommand{\fracd}{\mathcal D}
+\newcommand{\dir}{\mathcal A}
+\newcommand{\surf}{\mathcal S}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\providecommand{\diag}{\operatorname{diag}}
+\newcommand{\thirdpart}{\vspace{3pt}}
+\linespread{1.068}\selectfont
+\topic{surfaces}{26. Part III. How deep does a surface relax?}
+
+\noindent Use the length unit, $V,\Lambda,\alpha,b,Z_j,e_*$ of Section 1. The unit normal $\nu$ points out of the crystal, depth is $d=-x\cdot\nu$ and $s=x\cdot\rot\nu$ is the tangential coordinate. Let $h(\nu)=c(\nu)$ be the relaxed tension of Section 6. We use the uniform cell limit, including uniformity in the lattice translation, and the support-function identification in \cite[Proposition E.1]{v4}. Set $W=\{w:w\cdot\nu\le h(\nu)\text{ for every }\nu\}$, $m=\min h$, $M=\max h$ and $\sigma=2\sqrt{b|W|}$.
+
+\head{Theorem F. Unrestricted surfaces.} The arbitrary-particle cell satisfies
+\[
+ \boxed{\quad m>0.521433,\qquad \sigma>1.72015.\quad}
+\]
+For $R\ge1$ let $h_R$ use the same cell problem with changes confined to $|d|\le R$. At $d>R$ the full lattice is fixed, and $d<-R$ is vacant. We prove
+\begin{equation}
+ h_R\downarrow h\ \text{uniformly},\qquad
+ h_R(\nu)-h(\nu)\ge c_0(1+R)^{-7}
+ \label{eq:depth}
+\end{equation}
+with an absolute $c_0>0$. If $\rot\nu$ is parallel to a lattice vector, $h$ is exactly the infimum over all its lattice periods and all finite reconstruction depths, with no side collars in the periodic problems. No such finite-depth reconstruction attains the infimum.
+
+\head{Theorem G. The displacement deep in the solid.} Consider a tangentially periodic configuration with bounded surface height, bounded particle count per period in every bounded depth interval and a perfect lattice at large depth up to displacements $u=o(1)$ after translation. Assume force balance on all sufficiently deep atoms. Uniformly in the sites of reference depth $d\to\infty$,
+\begin{equation}
+ u=\frac{C_*}{d^3}\nu+O(d^{-4}),\qquad
+ C_*=\frac{\pi}{216 b Z_6}\in(0.00263405,0.00263406).
+ \label{eq:tail}
+\end{equation}
+The direction is outward relative to the far-field translation. Periodic minimizers for the unrestricted problem are not assumed to exist. Section 30 gives an obstruction without periodicity.
+
+\head{Theorem H. The shortest period.} For $\nu=(0,1)$ impose period $(1,0)$ and separation at least $s_0=0.855$. Take the infimum $H_\infty$ over arbitrary finite reconstruction depths. Then
+\[
+ h(0,1)\le H_\infty,\qquad 1.2888727119<H_\infty<1.2888727121 .
+\]
+The limiting optimum has alternating row shifts and strictly expanded gaps. It is unique in the class specified in Sections 34--35 and realizes \eqref{eq:tail}. If only the first $L$ gaps can change, the excess over $H_\infty$ is asymptotic to $D_*^{\rm row}L^{-7}$ with $0.00128728035<D_*^{\rm row}<0.00128728036$. This shows why a finite layer cutoff matters even after optimizing the layers above it.
+
+\head{Theorem I, Sections 39--41.} Allow \emph{every} integer period. For full half-lattice indexing with each unit bond vector changing by at most $1/100$, the infimum is still $H_\infty$. Section 42 gives an explicit truncation formula for general equilibrated tails. Whether larger reconstructions can do better, and whether the relaxed Wulff body has facets, remain open.
+
+\topic{kernel}{27. Retaining the positive kernel on the exterior}
+
+\noindent Use the rectangular recovery configurations of \cite[Section 5.3 and Appendix H.1]{v4} with long side $L$ and width one, dilated by $T\to\infty$. The intact core contains a rectangle of projected length $a=LT-o(T)$ and width tending to infinity. Write $X$ for a recovery configuration. The proof of (H1) there, keeping the kernel term in (4), gives
+\[
+ \Delta(X)\ge2(0.44356)a+\tfrac12\sum_{x,y\in X}H(x-y).
+\]
+Indeed the outer walk of the short-edge component containing the core has length at least $2a$. Each of its edges gets one missing-bond charge plus its strain cost. We estimate the remaining quadratic form by testing on points outside the sample.
+
+\head{A sign and a contact interval.} In the normalization of (3) of \cite{v4}, $H(0)=-2e_*-6(0.445)<4.095$. The positive definite kernel satisfies
+\[
+ H(r)\le0\quad(r\ge s_0),\qquad H(r)\le-0.572\quad(1.05\le r\le1.055).
+\]
+For $r\ge1.31$ use $H\le V$. For $s_0\le r\le1.31$ use the upper bound
+$V(r)+0.445-36(r-1)^2/r^8$. The script \texttt{surface.py} checks the latter on closed intervals of width $10^{-4}$.
+
+\head{Two paths of test points.} Take closed discs about $X$ of a common generic radius $\rho\in(1.05,1.055)$ avoiding tangencies and triple boundary intersections. The disc union covers the core after a fixed trim. On the exterior boundary of its core component there are upper and lower paths across the trimmed projection interval, above and below the covered rectangle. To see this, take the simple outer loop, made of circular arcs. Its portions in the open vertical strip meet neither the covered rectangle nor each other. Pick generic vertical end lines slightly inside the interval. A vertical ray from the midline at an intermediate generic abscissa crosses the loop an odd number of times in either direction. Arcs returning to the same end line cross evenly, so there is a crossing on each side. Use the length $a$ after these bounded trims. Every boundary point is at distance at least $\rho$ from all sites, with equality for one site on each open arc and two at an arc junction. Any subinterval of projected length greater than $2\rho$ contains a projected junction. Otherwise a path crossing that subinterval inside it lies on a single circle.
+
+\head{Packing the projections.} On each path greedily take the leftmost junction, then the leftmost at least $s_0$ farther in projection, continuing to exhaustion. End losses are bounded and successive distances $d'$ lie in $[s_0,s_0+2\rho]$. Subdivide each gap into $\lfloor d'/s_0\rfloor$ equal intervals, choosing a path point at each new abscissa. Give selected junctions weight $2$ and inserted points weight $1$. The sum of squared weights, counting the left endpoint of each gap, is $3+\lfloor d'/s_0\rfloor\ge5d'/(3s_0)$ by the three possible integer parts. All test points on both paths are mutually $s_0$-separated since the core width diverges.
+
+Insert a positive mass $0.572\,w/4.095$ at each test point of weight $w$ alongside unit masses on $X$. Nonnegativity of the resulting quadratic form, the contact bound and nonpositive interactions among distinct test points give
+\[
+ \tfrac12\sum_{x,y\in X}H(x-y)\ge\frac{0.572^2}{2(4.095)}\sum w^2
+ \ge\frac{0.572^2}{2(4.095)}\frac{10a}{3s_0}-O(1).
+\]
+Use the recovery upper bound $(2L h(\nu)+2h(\rot\nu))T+o(T)$, then let $L\to\infty$. This yields $m\ge0.44356+5(0.572)^2/(6s_0\cdot4.095)>0.521433$. Use $\sigma\ge 2m\sqrt{\pi b}$ with this precision.
+
+\topic{periods}{28. Finite bands and all tangential periods}
+
+\head{The band limit.} In the definition of $h_R$ in Section 26 use the same centred cut lattice as in Section 6, including the exterior, the inner collar and the liminf convention. Fix a large $l$ and take a much larger cell of side $D$. Tile its midline by disjoint $l$-squares that avoid the prescribed collar, leaving only $O(l+\sqrt D)$ length. Each small square sees a translation of the reference lattice and the same cutting line.
+
+\noindent For unrestricted $l$-squares one can make the changes in every translated square with its actual reference lattice and no shifts, by the uniform limit of \cite[Proposition E.1]{v4}. For $l\le 2R$ the changes are then in the allowed band. Relative to the unperturbed lattice half-plane the energy change differs from the sum of the individual changes in $Q_l$ by at most $O(1)$ per square, uniformly in $l$. All changed sites lie at distance $\sqrt l$ or more from their square boundaries. There are $O(l^2)$ such sites per square and the tail per site is $O((\sqrt l)^{-4})$ by packing. This estimate accounts for both the difference of cross interactions and the half weights in $Q_l$. The collars ensure separation. The frozen costs in the small and large squares equal their respective side lengths times $\varphi(\nu)$ up to $O(1)$ by Section 6.
+
+Thus for $R=l$ the upper limit as $D\to\infty$ of the restricted cell cost per length is bounded by
+\[
+ h(\nu)+\sup_{\nu',p}|\gamma_l^{s_0}(\nu',p)-h(\nu')|+O(l^{-1}),
+\]
+where $\gamma_l^{s_0}$ is the unrestricted normalized cell infimum for lattice translation $p$. This proves the asserted uniform convergence by monotonicity in $R$ and the lower bound $h$. The proof needs no rate for the unrestricted cell limit.
+
+\head{Periodic strips.} Suppose that $T_0\rot\nu$ is a primitive lattice vector. For $T$ a positive integer multiple of $T_0$, use $T$-periodic configurations in $s$ with the prescribed separated lattice and vacuum outside $|d|\le R$. Define
+\[
+ \surf(X)=T^{-1}\sum_{x\in X,\ 0\le s(x)<T}
+ \left(\tfrac12\sum_{y\in X\setminus\{x\}}V(|x-y|)-e_*\right).
+\]
+The sum converges absolutely by the $O(d^{-4})$ bound at large depth. The reference costs $\varphi(\nu)$ by the strip count applied to many periods. Rigid translations of the entire construction do not affect $\surf$.
+
+Cutting a long run of a periodic strip into the cell gives $h_R\le\surf(X)$. Keep the prescribed lattice in the collar, and insert empty end gaps of width two in the band only. Both patterns already agree off the band. The change in cost at the two joins is $O_{T,R}(1)$ by summing the interaction tail with distance to the joins over the fixed band. The frozen end lengths are $O(\sqrt D+T)$, negligible after division by $D$. Conversely, repeat changes in a single $l$-cell with period $T=T_0\lceil l/T_0\rceil$, filling the unused part with the reference. The collar estimate above gives $T\surf(X)=Q_l+(T-l)\varphi(\nu)+O(1)$. Thus the infimum over periods at fixed $R$ equals $h_R$. Taking the infimum over $R$ gives $h$.
+
+\topic{strictband}{29. No fixed band gives the true tension}
+
+\noindent Fix $R\ge1$. The crystal is prescribed on the entire side $d>R$. At a site of depth $d\ge 4(R+1)$ in that crystal, write $F(x)$ for the gradient of the full interaction energy with respect to $x$. This is the negative of the mechanical force. Uniformly in the orientation and the configuration in the band,
+\begin{equation}
+ F(x)= f d^{-5}\nu+O((1+R)d^{-6}),\qquad f=\frac{3\pi\alpha}{4b}.
+ \label{eq:force}
+\end{equation}
+
+\head{Missing half-plane.} The gradient on the full lattice is zero. Omitting the upper half-plane removes the gradient of the missing pairs. With $p$ pointing from $x$ to the missing site, the leading contribution to the remaining gradient is $12\alpha p|p|^{-8}$. The repulsive part summed over the missing region is $O(d^{-11})$. Replace the leading sum by its integral divided by $b$. On lattice cells of bounded diameter the derivative error sums to $O(d^{-6})$, since the integrand has derivative $O(|p|^{-8})$. Boundary cells cost $O(d^{-6})$ by the integral of $(d^2+s^2)^{-7/2}$ along the cutting line. The normal integral is
+\[
+ \frac{12\alpha}{b}\int_d^\infty t\int_\R(t^2+s^2)^{-4}\dd s\dd t
+ =\frac{12\alpha}{b}\frac{5\pi}{16}\int_d^\infty t^{-6}\dd t=f d^{-5}.
+\]
+The tangential integral vanishes. By separation, arbitrary changes in a band of width $2R$ contribute $O((1+R)d^{-6})$ by the same line estimate. This proves \eqref{eq:force}.
+
+\head{A collective displacement.} Put $L=C_0(1+R)$, with $C_0$ a sufficiently large absolute constant. In a cell of side $D\gg L$ the normal component of the gradient is at least $c L^{-5}$ for $L\le d\le 2L$, $|s|\le D/4$, also for $Q_D$ since the half-weight tail changes the gradient by $O(D^{-5})$. Use a cut-off $\psi\in[0,1]$ supported in this rectangle, equal to one on its concentric half-size rectangle, with Lipschitz constant at most $C/L$. Move the atoms by $-t\psi\nu$. They remain separated for $0<t\le 1/20$, and the collar is untouched. Lattice cell counting gives at least $cDL$ sites in the inner rectangle and at most $CDL$ in the outer one.
+
+The Hessian of a pair along this path has norm bounded by $C|x-y|^{-8}$. Each relative displacement has size at most $Ct|x-y|/L$. Summing the square-error bound from the moved sites, using separation, gives
+\[
+ Q_D(\text{new})-Q_D(\text{old})\le -cDt L^{-4}+CDt^2/L .
+\]
+Take $t=c_1 L^{-3}$ with a sufficiently small fixed $c_1>0$. Divide by $D$ and take the cell limit at fixed $R$. This proves \eqref{eq:depth}, including strict nonattainment in Section 28. The test moves an isolated deep band inward. At equilibrium the increasing outward displacements toward the free surface in \eqref{eq:tail} exert an opposing elastic force.
+
+\topic{elastic}{30. Elastic response and a test without periodicity}
+
+\noindent Let $G(p)=D^2[V(|p|)]$ be the pair Hessian. Extend the far-field displacement $u$ by zero on the rest of the full lattice, choosing the cutoff so deep that $\|u\|_\infty<1/10$. Assume the sample agrees, at all sufficiently large depths, with the sites $x+u(x)$ of that lattice, with $u=o(1)$ uniformly. The rest lies in a fixed band with uniformly bounded counts per unit square. If all deep atoms are in equilibrium then the gradient on the fictitious full lattice with this extension satisfies
+\begin{equation}
+ F^{\rm full}(u)(x)=-f d^{-5}\nu+O(d^{-6}).
+ \label{eq:full}
+\end{equation}
+Indeed the added half-plane contributes the opposite sign in \eqref{eq:force}. The deleted band costs $O(d^{-6})$ and using reference depth changes the leading term by $O(d^{-6})$.
+
+The linearized full gradient and its long-wave coefficient are
+\[
+ (\mathcal L u)(x)=\sum_{p\ne0}G(p)(u(x)-u(x+p)),\qquad
+ \dir(\nu)=\tfrac12\sum_{p\ne0}G(p)(p\cdot\nu)^2
+ =\tfrac92\alpha Z_6(I+2\nu\otimes\nu).
+\]
+Indeed for $r=|p|$ the Hessian divided by $12\alpha$ is
+\[
+ (r^{-8}-\alpha r^{-14})I+(-8r^{-10}+14\alpha r^{-16})p\otimes p .
+\]
+The first term cancels by $Z_6=\alpha Z_{12}$. On each six-point orbit the average of $(p\cdot\nu)^2p\otimes p$ is $r^4(I+2\nu\otimes\nu)/8$, by cancellation of the second and fourth angular harmonics. Write $A_\parallel=27\alpha Z_6/2$. Then $f/(12 A_\parallel)=C_*$.
+
+\head{An averaged law.} Without any period, assume in addition that $|u(x)|\le C d^{-3}$ at depth. For each smooth compactly supported test $\psi$ on $\R\times(0,\infty)$,
+\[
+ \frac b{L^3}\sum_x L^3 u(x)\,\psi(s/L^2,d/L)
+ \ \longrightarrow\ C_*\nu\int_\R\int_0^\infty t^{-3}\psi(a,t)\dd t\dd a .
+\]
+In particular uniform $o(d^{-3})$ decay is impossible. To verify the limit take a subsequential weak limit $U$ of the vector measures on the left. Lattice cell counting gives local compactness and a density bounded in norm by $Ct^{-3}$.
+
+Test \eqref{eq:full} with the displayed weights $b/L^3$ and multiply the gradient by $L^5$. For $|p|\le cL$ with $c$ small relative to the minimum test depth, the nonlinear remainder per tested site is $O(L^{-6})$ by the summable third derivatives and the assumed decay. For longer bonds the change from the undeformed gradient is $O(L^{-6})$ by the Hessian tail and bounded $u$. Move the short-range linear operator onto the test by symmetry. On its enlarged support it equals $-L^{-2}\dir(\nu)\psi_{tt}+O(L^{-3})$ by Taylor expansion, since the third moment of $|G|$ is finite and tangential derivatives cost $L^{-2}$. Thus $\dir(\nu)\partial_{tt}U=f t^{-5}\nu$. The bound at $t\to\infty$ excludes both affine integration terms, as is seen by testing first in $a$. This identifies every limit.
+
+\topic{rowsymbol}{31. A periodic surface with arbitrary repeat length}
+
+\noindent We now prove \eqref{eq:tail} from the sole far-field condition $u=o(1)$, assuming tangential periodicity and deep equilibrium. Fix a primitive tangent vector $a$, a period $P a$ with positive integer $P$, and a lattice basis $(a,v)$ with inward step $h=-v\cdot\nu=b/|a|>0$. In Sections 31--33 the scalar $h$ denotes this row spacing. Index the extended lattice by $x_{i,j}=x_0+iv+ja$, $i\in\Z$, $j\in\Z/P\Z$ for displacement values. Depth is $d_i=d_0+ih$. Take the extension in Section 30 periodic. Write
+\[
+ U_i=P^{-1}\sum_j u_{i,j},\qquad w_{i,j}=u_{i,j}-U_i,\qquad
+ \xi_i=U_{i+1}-U_i,\qquad X_i=(\xi_i,w_{i,\cdot}).
+\]
+On each row the second part of $X_i$ has zero mean. Constants in the estimates may depend on this period and basis.
+
+\head{Stress across a row cut.} Let $g(p)=\nabla[V(|p|)]$. For $p=kv+ra$, $k>0$, put $D_pu_{j,l}=u_{j+k,l+r}-u_{j,l}$ and define
+\[
+ J_i=\sum_{k\ge1,r\in\Z}\sum_{j=i-k+1}^i
+   \frac1P\sum_{l\bmod P}\big[g(p+D_pu_{j,l})-g(p)\big].
+\]
+The full mean gradient on row $i$ is $J_{i-1}-J_i$, by cancellation across cuts. Same-row pairs cancel. All sums converge absolutely since $\sum_r|kv+ra|^{-s}\le C_s k^{1-s}$ for $s>1$, by comparison with an integral at distance $kh$. Dominated convergence gives $J_i\to0$ at positive infinity. Summing \eqref{eq:full} from row $i+1$ onward gives
+\[
+ J_i=-\frac{f}{4h}d_i^{-4}\nu+O(d_i^{-5}).
+\]
+Let $F^\circ_i$ be the full gradient on the row minus its mean. It is $O(d_i^{-6})$. To the left of the extension both $J_i$ and $F^\circ_i$ are $O((1+|i|)^{-5})$ as $i\to-\infty$, since only crossings to the nonzero tail contribute, bounded by $C\sum_{k\ge |i|-O(1)}k\,k^{-7}$.
+
+\head{Two linear operators.} Linearization of $(J,F^\circ)$ is block diagonal, by the cyclic row average. The first block on $\xi$ has convolution coefficients
+\[
+ B_m=\sum_{k>|m|}(k-|m|)\sum_{r\in\Z}G(kv+ra),\qquad
+ \sum_m B_m=\dir(\nu)/h^2 .
+\]
+The multiplicity counts intervals of $k$ gaps containing both cut indices. The second block is $\mathcal L$ on row-mean-zero displacements. Thus the block kernel $\mathcal B_m$ is $O((1+|m|)^{-5})$. Section 32 shows that inversion preserves this power.
+
+\topic{inverse}{32. Inverting the linearized stress}
+
+\head{Positivity at every frequency.} On any doubly periodic lattice perturbation the quadratic energy of $\mathcal L$ controls the sum of squared longitudinal differences on the three unit directions. Here averages are per site. Indeed multiply a fixed periodic displacement by a small scalar and cut out large boxes of full repeat cells. In the proof of \cite[Lemma 2]{v4} take just the perturbed first-neighbour edges. These include every unblocked pair in range since the next distance starts at $\sqrt3$. The positive kernel and $D(3\#X-\#E)$ may be dropped. Divide by the particle count and pass to the periodic limit by summable tails. The unperturbed energy per site is $e_*$. Taking the quadratic coefficient gives
+\[
+ \tfrac12\langle u,\mathcal L u\rangle
+ \ge 36\sum_{p\in\{e_1,e_2,e_2-e_1\}}
+ \langle |p\cdot(u(\cdot+p)-u)|^2\rangle .
+\]
+Period averages are used on both sides. Taylor expansion is allowed by summability of derivatives on these small perturbations.
+
+For a nontrivial character of the lattice at least two of the three unit directions have nontrivial phase, and they are independent. Applying the inequality to real and imaginary parts of a character times a vector gives a strictly positive definite symbol there. First use finite-period phases and then continuity of both sides. This proves positivity on the second block, whose tangential characters are nontrivial. On row-constant modes the symbol of $\mathcal L$ is $4\sin^2(\theta/2)\widehat B(\theta)$ at row frequency $\theta$, by the cut identity. At zero $\widehat B(0)=\dir(\nu)/h^2>0$. Compactness therefore puts the spectrum of $\widehat{\mathcal B}$ in a fixed positive interval.
+
+\head{An elementary inverse estimate.} For a self-adjoint matrix convolution on $\Z$ with these spectral bounds and kernel $O((1+|m|)^{-5})$, truncate at $|m|\le R$. The truncation has uniform positive spectral bounds for large $R$ by the $\ell^1$ tail. Its inverse $D_R$ has coefficients bounded by $C\rho^{|m|/R}$ with fixed $0<\rho<1$. Indeed for a sufficiently small fixed $\tau>0$, expand via $\tau\sum_{j\ge0}(I-\tau\mathcal B_{\le R})^j$. Each power vanishes beyond $jR$ and has $\ell^2$ operator norm at most $\rho^j$ by the Fourier symbol. A matrix coefficient is bounded by the operator norm.
+
+Thus $\|D_R\|_1=O(R)$ and $K=D_R*\mathcal B_{>R}$ has $\|K\|_1<1$ for one sufficiently large fixed $R$. Its coefficients are $O_R((1+|m|)^{-5})$ by splitting the convolution at half the distance. In a $j$-fold product contributing at $m$, at least one index has modulus at least $|m|/j$. Bounding that coefficient and summing all the others gives
+\[
+ |K^{*j}_m|\le C_R j^6(1+|m|)^{-5}\|K\|_1^{j-1}\qquad(j\ge1).
+\]
+The alternating series followed by convolution with $D_R$ yields an inverse $\mathcal D$ with the stated decay. The two inverse identities apply also to bounded sequences by absolute convergence.
+
+\topic{nonlinear}{33. Nonlinear error and the universal coefficient}
+
+\noindent Write $a_j(m)=(1+|m|)^{-j}$ and $Y=(J,F^\circ)$. We claim
+\[
+ Y=\mathcal B*X+\mathcal R,\qquad
+ |\mathcal R_i|\le C(a_5*|X|^2)_i .
+\]
+For each forward difference of row step $k\ge1$,
+\[
+ |D_p u_{j,l}|^2\le Ck\sum_{m=j}^{j+k}|X_m|^2 .
+\]
+Use the sum of the mean gaps and the two end deviations. In the Taylor remainder of $g$, the factor from third derivatives is $C|p|^{-9}$ even along the interpolation by the small extension. Its sum over $r$ is $O(k^{-8})$. For $J_i$ there are at most $k$ choices of the starting row at each $k$. For a fixed $m$ only $k\ge|i-m|$ contribute. The bound thus follows by summing $Ck^{-6}$ for $k\ge\max(1,|i-m|)$. For the row forces there are just forward and backward starts, and within a row the contribution is $O(|X_i|^2)$. This proves the claim.
+
+\head{From convergence to a rate.} Section 31 gives $|Y|\le C a_4$. Applying the inverse and using $a_5*a_j\le C a_j$ for $j=4,5$ by splitting at half the distance gives
+\[
+ |X|\le C a_4 + C a_5*|X|^2 .
+\]
+Since $X$ tends to zero at both ends one may keep its square on a finite interval in the first term and bound the rest by an arbitrarily small multiple of $|X|$. Thus $|X|\le C_\epsilon a_4+\epsilon a_5*|X|$. Iterate with $\epsilon$ so small that $\epsilon a_5*a_4\le a_4/2$ and $\epsilon\|a_5\|_1<1$. The remainder vanishes in supremum norm, proving $X=O(a_4)$. The nonlinear remainder is now $O(a_5)$.
+
+\head{Leading term.} The zero-mean block gives $w_{i,j}=O(d_i^{-5})$. In the first block use $\sum_m \mathcal D^{(1)}_m=h^2\dir(\nu)^{-1}$. Applying this block to $J$ at large positive $i$ replaces the leading coefficient by its product with the sum of the inverse coefficients, with error $O(d_i^{-5})$. Indeed on $|m|\le i/2$ use the finite first moment and the derivative of $d^{-4}$. On the rest the kernel is $O(i^{-5})$ and $J$ is summable, while the omitted kernel mass is $O(i^{-4})$. Consequently
+\[
+ \xi_i=-\frac{fh}{4A_\parallel}d_i^{-4}\nu+O(d_i^{-5}),\qquad
+ U_i=-\sum_{j\ge i}\xi_j
+ =\frac{f}{12 A_\parallel}d_i^{-3}\nu+O(d_i^{-4}).
+\]
+This proves Theorem G. Its leading coefficient is independent of the number of sites in one repeat, the registry of the rows and the reconstruction at bounded depth. The estimates on the errors are for a fixed crystal, with no uniformity claimed as the period increases. \qed
+
+\topic{oneperiod}{34. The shortest period allows arbitrary row shifts}
+
+\noindent Fix $\nu=(0,1)$ and period $(1,0)$. Each occupied height is a whole horizontal row. At most one row can have that height, since any two translates differ modulo one by at most $1/2$. Number the rows from the top, starting at zero. Let $y_i$ be successive vertical gaps and $z_i$ the horizontal shifts modulo one. Then
+\[
+ y_i\ge\sqrt{0.855^2-1/4}>0.69,\qquad
+ \row(y,z)=\sum_{m\in\Z}V\big(\sqrt{y^2+(m+z)^2}\big)
+\]
+is the pair cost per period of rows at separation $y$ and shift $z$. Use $y_{j,k}=\sum_{i=j}^{j+k-1}y_i$ and similarly $z_{j,k}$. Write $P_k=\row(kb,k/2)$. The energy per period is
+\begin{equation}
+ H(y,z)=H_0+\sum_{j\ge0,k\ge1}\big[\row(y_{j,k},z_{j,k})-P_k\big],
+ \qquad H_0=-\tfrac12\sum_{k\ge1} kP_k .
+ \label{eq:rows}
+\end{equation}
+The within-row term cancels against its bulk counterpart. For each $k$ the missing rows beyond the top cost $-kP_k/2$. This proves the formula by summing site energies. Any finite list of changed gaps and shifts followed by the bulk sequence is realized by anchoring the deep lattice and placing the upper rows successively. The formula extends by absolute convergence and continuity to $\sum_i(|y_i-b|+\dist(z_i,1/2+\Z))<\infty$. Indeed each change enters at most $k$ pairs of step $k$ with derivatives $O(k^{-6})$ at large $k$. Truncation to the bulk preserves separation since nonadjacent rows are always separated. This is the infinite class in Theorem H, up to overall translation.
+
+\head{Reducing the gaps.} Section 36 proves the derivative bounds used here. Any gap above $1.011$ can be lowered to that value since all crossing distances remain above the pair minimum. Increase all gaps below $0.82$ to $0.82$, then those below $0.85$ to $0.85$. At the first step the nearest row derivative is below $-8$, and at the second below $-3$, uniformly in shift. The sum of all further crossing derivatives is respectively below $8$ and $3$. Each actual change strictly lowers the energy.
+
+\head{Reducing the shifts.} Write $z_i=1/2+\omega_i$ modulo one, $|\omega_i|\le1/2$. For $0.85\le y\le1.011$, Section 36 gives
+\[
+ \row(y,1/2+\omega)-\row(y,1/2)\ge0.32\,\omega^2,\qquad
+ \sum_{k\ge2}k^2\sup_{y\ge0.85k,z}|\row_{zz}(y,z)|<0.09 .
+\]
+The first derivative at $k/2$ is zero. Taylor's inequality and $\sum_j(\sum_{i=j}^{j+k-1}\omega_i)^2\le k^2\sum_i\omega_i^2$ therefore show that setting all shifts to $1/2$ saves at least $0.275\sum_i\omega_i^2$. The new nearest distance exceeds $0.855$. Finally lower gaps above $0.88$ to $0.88$, since the nearest derivative is now positive there and all further derivatives are positive. Hence the minimizing problem reduces to $0.85\le y_i\le0.88$ with alternating rows.
+
+\topic{roweq}{35. The unique equilibrium in the reduced class}
+
+\noindent Denote the energy at alternating shifts by $H(y)$. Write $g_i=y_i-b$. For $k\ge2$ and $y\ge0.85 k$, the derivative $\row_y(y,k/2)$ is positive and strictly decreasing, and
+\[
+ \sum_{k\ge2} k^2\sup_{y\ge0.85k,z}|\row_{yy}(y,z)|<17.
+\]
+For the nearest row $\row_{yy}(y,1/2)>95$ on the reduced interval. These estimates are verified in Section 36. Thus the energy has second variation at least $78\sum_i (\delta y_i)^2$, by the same sum-of-squares estimate as for the shifts. The row stresses are
+\[
+ \partial_i H=\row_y(y_i,1/2)+T_i(y),\qquad
+ T_i(y)=\sum_{k\ge2}\sum_{j\ge0,\ j\le i<j+k}\row_y(y_{j,k},k/2).
+\]
+For the infinite bulk,
+$\sum_{k\ge1}k\row_y(kb,k/2)=0$. This is the vertical strain derivative per site divided by $b$. The strain derivative vanishes by sixfold symmetry and stationarity under uniform dilation, also directly by $Z_6=\alpha Z_{12}$.
+
+\head{Solving all rows together.} On the space of sequences in $[b,0.88]$ with the supremum norm define $y'_i$ by $\row_y(y'_i,1/2)=-T_i(y)$. The nearest derivative increases strictly to a positive value at $0.88$. At $b$ its magnitude equals the entire bulk tail and strictly exceeds $T_i(y)$ since some crossing terms are absent at every finite $i$. Thus $b<y'_i<0.88$. The tail derivative estimate makes this a contraction with factor at most $17/95$. Its unique fixed point $y^*$ is strictly expanded at each gap. Once summability is checked, strong convexity gives uniqueness of the minimizing gap profile.
+
+Starting with all gaps $b$, the first change at $i$ is bounded by
+\[
+ f_i/95,\qquad f_i=\sum_{k\ge i+2}(k-i-1)\row_y(kb,k/2)=O((1+i)^{-4}).
+\]
+The same contraction estimate holds in $\ell^1$ for differences. Indeed each input gap occurs in at most $k$ intervals, each of which affects $k$ output equations. Thus $g^*=y^*-b$ is summable, so the fixed point is admissible in the extended class of Section 34. Strong convexity passes to this class by truncation. Every finite-depth competitor is strictly more expensive because every optimal gap is positive relative to $b$.
+
+\head{Equilibrium of the atoms.} Take $u_i=\nu\sum_{j\ge i}g^*_j$, so $u_i\to0$. Horizontal forces vanish by reflection within each row pair. The vertical force on a row is, up to sign, the difference of successive gap stresses, using zero stress outside the top row. Hence this is a genuine periodic equilibrium. Theorem G now gives, with $h=b$ and with no zero-mean row mode,
+\[
+ g^*_i=\frac{3C_*}{b^3}i^{-4}+O(i^{-5})\qquad(i\to\infty).
+\]
+
+\topic{rowbounds}{36. Derivative and phase estimates}
+
+\head{Vertical derivatives.} Write $S_j=\sum_m(y^2+(m+z)^2)^{-j}$. Comparison of a unimodal sum with its integral gives
+$|S_j-I_j y^{1-2j}|\le y^{-2j}$, where $I_j=\int_\R(1+t^2)^{-j}\dd t$. Indeed integrating the superlevel interval counts incurs error at most one per level. We use $I_3=3\pi/8$, $I_4=5\pi/16$, $I_5=35\pi/128$ and
+\[
+ \row_y=12\alpha y(S_4-\alpha S_7),\qquad
+ \row_{yy}=12\alpha\big[S_4-\alpha S_7-8y^2 S_5+14\alpha y^2 S_8\big].
+\]
+For $y\ge1.38$, $0<\row_y\le13(y^{-7}+y^{-6})$, and $|\row_{yy}|\le90(y^{-8}+y^{-7})$ by the pair Hessian. Its radial eigenvalue is $12\alpha r^{-8}(13\alpha r^{-6}-7)$ and its transverse one is $12\alpha r^{-8}(1-\alpha r^{-6})$. For $y\ge1.7$ negativity of $\row_{yy}$ follows since $S_8\le y^{-6}S_5$ and
+\[
+ 1+1/1.7<(8-14\cdot1.061/1.7^6)(0.85-1/1.7).
+\]
+Summing the first derivative bounds with multiplicity $k$ at $y\ge0.69 k,0.82 k$ for $k\ge2$ gives respectively $8,3$ as strict upper bounds. With multiplicity $k^2$ at $y\ge0.85k$ the absolute second derivative bound sums to less than $17$.
+
+The script \texttt{surface.py} verifies the four nearest-row inequalities in Sections 34--35 on $[0.69,0.82]$, $[0.82,0.85]$, $[0.88,1.011]$ and $[0.85,0.88]$. The first two cover $0\le z\le1/2$, sufficient by symmetry. Retain $|m|\le6$ and bound either derivative tail by $180/(7\cdot5.5^7)$ using the Hessian bound and the pair gradient for $|m|>6$. Interval subdivision uses respectively $71,122,9,4$ accepted boxes.
+
+\head{The shift.} In this paragraph write $P_j(t)$ for polynomials, distinct from the row energies in \eqref{eq:rows}. Put $P_1=1$, $P_{j+1}=((2j-1+t)P_j-tP_j')/(2j)$. With $v=2\pi y$ we have
+\[
+ S_j=\pi y^{1-2j}\left[P_j(0)+2\sum_{m\ge1}e^{-mv}P_j(mv)\cos(2\pi m z)\right].
+\]
+Indeed the Fourier coefficient for $j=1$ is $\pi e^{-v|m|}/y$ by integrating the rational function against the exponential, closing in the decaying half-plane. Apply $-(2jy)^{-1}\partial_y$ successively. All coefficients of the polynomials are nonnegative by the recursion. Denote the $m$th cosine coefficient of $\row=\alpha^2 S_6-2\alpha S_3$ by $A_m(y)$ and its absolute majorant obtained by adding the terms by $U_m(y)$. We finish the estimates on the next page.
+
+\topic{rowloss}{37. Angular coercivity and the depth error}
+
+\noindent For $0.85\le y\le1.011$ the script checks
+\[
+ A_1-4U_2-10U_3>0.04
+\]
+on 1,610 closed intervals of width $10^{-4}$. For $m\ge3$ the ratio of successive $m^2 U_m$ is at most $(4/3)^7 e^{-5}<0.1$ by the degree bound. Thus the sum from $m=3$ is at most $10U_3$. Use
+$1-\cos(2\pi m\omega)\le m^2(1-\cos(2\pi\omega))$ and
+$1-\cos(2\pi\omega)\ge8\omega^2$ for $|\omega|\le1/2$. Expanding about the shift $1/2$ proves the nearest-row bound in Section 34.
+
+For $k\ge2$ and $y\ge0.85 k$, each monomial of $U_m$ decreases in $y$. Since the exponential factor has exponent $-2\pi m y$, we have
+\[
+ U_m(y)\le U_1(1.7)m^5 e^{-5(k-2)} e^{-10(m-1)}.
+\]
+Summing $k^2(2\pi m)^2$ times this bound gives at most
+\[
+ \frac{4(2\pi)^2 U_1(1.7)}{(1-\frac94 e^{-5})(1-128 e^{-10})}<0.09 .
+\]
+This finishes the angular estimates.
+
+\head{The optimal loss from freezing deep rows.} Let $H_L$ be the infimum in \eqref{eq:rows} with $y_i=b,z_i=1/2$ for $i\ge L$. The reductions in Section 34 preserve these constraints. Truncate the optimal excess gaps at $L$, writing $\widetilde y$ for this trial. The Hessian in the reduced class is bounded entrywise by $C(1+|i-j|)^{-5}$, since for each $k>|i-j|$ at most $k$ pairs contain both gaps and each second derivative is $O(k^{-7})$. For $i<L$ the gradient at $\widetilde y$ is therefore $O(L^{-4}(1+L-i)^{-4})$ by Section 35. Strong convexity gives
+$0\le H(\widetilde y)-H_L=O(L^{-8})$ by completing the square.
+
+For a fixed $k$, the quadratic variation in the Taylor formula from $y^*$ to $\widetilde y$ contains the sum of squared changes of the $k$-gap intervals. Dividing this sum by $\sum_{i\ge L}(g_i^*)^2$, the ratio tends to $k^2$ by the last formula of Section 35. The $O(k)$ intervals crossing the cutoff contribute $O_k(L^{-8})$. All affected $k$-row separations tend uniformly to $kb$ for fixed $k$. The same ratio is bounded by $k^2$ for all $k$ by Cauchy--Schwarz, and the Hessian majorants are summable with that weight. The first variation vanishes. Dominated convergence gives
+\[
+ H_L-H_\infty\sim\tfrac12\sum_{k\ge1}k^2\row_{yy}(kb,k/2)
+ \sum_{i\ge L}(g_i^*)^2
+ \sim \underbrace{\frac{18\alpha Z_6}{14}\left(\frac{3C_*}{b^3}\right)^2}_{D_*^{\rm row}} L^{-7}.
+\]
+Here the first sum is $A_\parallel/b^2=18\alpha Z_6$ by Section 30. This is the sharp order in the period-one model.
+
+\topic{rowsums}{38. The energy of infinitely many relaxed rows}
+
+\noindent We detail the bounds verified by \texttt{layers.py}. The script uses a trial vector with just twelve nonzero entries. The error estimate compares it to the optimum over \emph{all} rows. Inputs to \texttt{surface.py} and \texttt{layers.py} are rational. Both use outward rounding at scale $10^{26}$. Use Machin's identity and alternating sums for $\pi$. For $0\le x\le70$ evaluate $e^{x/128}$ through degree 23 with error bounded by twice the next term. Invert and square seven times.
+
+\head{Base sums.} Use the expansion of Section 36 at alternating shifts for $j=3,4,6,7$. For $0.85\le y<11$ keep twelve frequencies. Bound the tail by twice the absolute first omitted term with the cosine replaced by one, since the ratio is at most $0.007(14/13)^6$. For $y\ge11$ bound all nonconstant terms by $10^{-21}$ using their values at 11 and a geometric series. With $M_0=4096$ compute
+\[
+ Z_{2j}=2\sum_{m\ge1}m^{-2j}+2\sum_{k\ge1}S_j(kb,k/2)\qquad(j=3,6)
+\]
+through $M_0$. For the first tail use the integral. For the second use $S_j(kb,k/2)\le(1.2+1/(M_0 b))(kb)^{1-2j}$ and then the integral. In $H_0$ the omitted positive tail is at most $2/M_0^3$ since $|P_k|\le12k^{-5}$ there.
+
+\head{Trial and residual.} Let $\widehat g$ be the entries \texttt{TRIAL} in units of $10^{-15}$ followed by zeros. Then $\sum(i+1)\widehat g_i<0.01$. Sum the changes in \eqref{eq:rows} for starts $0\le j<12$ and $k\le K=128$. For $y\ge kb$, $k\ge2$, the first and second derivatives are bounded by $70 k^{-6},600 k^{-7}$ in absolute value. The omitted energy change is between zero and $0.14/K^5$ by summing the interval increments over their starts.
+
+Let $r_i=\partial_i H(b+\widehat g)$. For $i<N_0=32$ compute $-f_i$ from Section 35 plus the changes of the crossing derivatives through step $K$. The error is at most $35/K^4$ by summing $140 k^{-5}$. For $i\ge N_0$ use
+\[
+ |r_i|\le \frac{70}{4(i+1)^4}+\frac1{(i-11)^6}\le\frac{20}{(i+1)^4}.
+\]
+The second term bounds the changes from starts at most 11 by summing $6k^{-7}$ for $k\ge i-10$. Thus the squared residual tail is at most $400/(7N_0^7)$. Strong convexity bounds the excess of the trial by $\sum r_i^2/140$, using just $70$ of the available curvature. The resulting intervals include
+\[
+ \begin{aligned}
+ 1.29019938&<H_0<1.29019939,\qquad
+ 1.2888727119<H_\infty<1.2888727121,\\
+ 0.0013266704&<H_0-H_\infty<0.0013266706 .
+ \end{aligned}
+\]
+This computes the shortest period to the displayed accuracy. Equality with the unrestricted infimum in Section 28 remains open. Independent review of the analysis is pending.
+
+\topic{periodstable}{39. Enlarging the period at small local strain}
+
+\noindent Continue with the horizontal surface. We can now remove the period restriction in a neighbourhood of the full half-lattice. The neighbourhood is defined by local bonds. Its size is independent of the repeat length.
+
+\head{Theorem I.} Take the triangular half-lattice with rows $i\ge0$ and map its sites to $x+u(x)$, with a horizontal period $P\in\mathbb N$ for $u$. Allow arbitrary vector displacements satisfying
+\begin{equation}
+ |D_eu(x)|=|u(x+e)-u(x)|\le 1/100
+ \qquad\text{on every unit edge}.
+ \label{eq:strain}
+\end{equation}
+Take $u=0$ in rows $i\ge L$, with row $L$ the first fixed row. Write $u^L$ for the optimal period-one displacements with those fixed rows. Let $u^\infty$ be the equilibrium in Section 35. For $J=L$ or $J=\infty$ put $v=u-u^J$. Then
+\begin{equation}
+ \boxed{\quad\surf(X_u)-H_J\ge\frac{2}{P}\sum_{\rm unit\ edges}(e\cdot D_ev)^2 .\quad}
+ \label{eq:local}
+\end{equation}
+The edges are counted once per period, including crossing bonds, with their directions taken in the reference lattice. For $J=\infty$ one can also take any $u$ summable in one period satisfying \eqref{eq:strain}. The infimum over all $P,L$ in this class is $H_\infty$. At every fixed $L$ the optimum over all $P$ is $H_L$, so Section 37 gives its exact leading truncation error.
+
+\head{Reference equilibria.} To obtain $u^L$ iterate the map in Section 35 on the first $L$ gaps, fixing the remainder to $b$. Exactly the same contraction and strict convexity arguments apply. Both reference solutions have gaps in $[b,0.876)$ since $\row_y(0.876,1/2)>0$ by the derivative check and all crossing tail terms are positive. Hence their unit bond changes obey \eqref{eq:strain}. As in Section 35 each individual free atom has zero force, so the first variation vanishes also at larger periods. For the infinite reference the energy comparison is valid by absolute summability of both displacements and the uniform derivative tails. Indeed a lattice bond $p$ joins sites by at most $2|p|/\sqrt3$ unit steps inside the half-plane. Under \eqref{eq:strain} its deformed length is at least $0.988|p|$ throughout interpolation. This also proves injectivity and admissible separation.
+
+\head{Implication for the exact cell.} If $h(0,1)<H_\infty$, Section 28 supplies a finite-depth periodic competitor below $H_\infty$. Every such competitor must fail to admit the complete half-lattice description with \eqref{eq:strain} and a bulk translation fixed at depth. The result allows arbitrarily large periods and cumulative displacements. It does not assert that every low-energy configuration has this description.
+
+\head{How large are the optimal changes?} Section 38 bounds the residual norm by less than $78\cdot 1.17\cdot10^{-6}$. Strong monotonicity with constant $78$ gives $\|\widehat g-g^*\|_2<1.17\cdot10^{-6}$. The first six optimal gap increases, in millionths of a lattice spacing, thus have absolute error below two in the following table.
+\begin{center}
+\begin{tabular}{lrrrrrr}\toprule
+Gap index $i$ & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$10^6 g_i^*$, rounded estimates & 4652 & 592 & 136 & 45 & 19 & 9\\
+\bottomrule\end{tabular}
+\end{center}
+
+\topic{korn}{40. A half-plane rigidity estimate independent of period}
+
+\noindent Write $A=\sum |D_ev|^2$ and $B_1=\sum(e\cdot D_ev)^2$ over unit edges in one period. Let $A_w,B_w$ count the top horizontal edges at half weight, keeping all others at full weight. We need
+\begin{equation}
+ A_w\le8B_w,\qquad A\le16 B_1 .
+ \label{eq:korn}
+\end{equation}
+Interpolate $v$ affinely over the unit triangles and use the inward vertical coordinate. If $F$ is its gradient on one triangle, the sum of the squared differences on its three edges is $3|F|^2/2$. The longitudinal sum is
+\[
+ \tfrac38(2|\operatorname{sym}F|^2+(\operatorname{tr}F)^2)
+\]
+by the fourth angular moment. Summing triangles counts boundary edges once and all others twice. Thus it suffices to show
+\[
+ \int(2|\operatorname{sym}\nabla v|^2+(\operatorname{div}v)^2)
+ \ \ge\ \tfrac12\int|\nabla v|^2
+\]
+on a half-plane per period. The integrands are quadratic. First work with finite Fourier sums in the horizontal variable and compact support in depth. The general assertion follows by approximation in $H^1$ since the interpolants here are square integrable with square integrable gradient.
+
+\head{A one-dimensional calculation.} Put $c=1/2$. By the identity
+$2|\operatorname{sym}F|^2+(\operatorname{tr}F)^2
+=|F|^2+2(\operatorname{tr}F)^2-2\det F$
+the zero mode is immediate. For each nonzero frequency rescale both coordinates to unit frequency. Consider the mode $(U(y)\sin x,V(y)\cos x)$, the other one being its translate with a possible sign change in a coefficient. The two types are orthogonal in the integrated expression. With $u=U(0)$, $v_0=V(0)$, integration of the determinant leaves the inequality
+\[
+ \int_0^\infty\left[c(U'^2+V'^2+U^2+V^2)+2(U+V')^2\right]\dd y+2uv_0\ge0.
+\]
+For fixed traces the integral is minimized by
+\[
+ (U,V)=(u+py,v_0+py)e^{-y},\qquad p=(v_0-u)/(1+c).
+\]
+Indeed these functions solve $c(U-U'')+2(U+V')=0$ and $c(V-V'')-2(U'+V'')=0$. Integrating against zero-trace differences cancels the cross term, leaving a nonnegative quadratic integral. Integration by parts on the minimizing pair gives the full expression including the boundary term as
+\[
+ \frac{c(c+2)(u^2+v_0^2)+2uv_0}{1+c}\ge0.
+\]
+This proves \eqref{eq:korn} without a boundary condition on the surface row.
+
+\topic{compare}{41. Long bonds compared with short ones}
+
+\noindent Work with twice the total energy change per period after subtracting its vanishing first variation. On a unit edge let $e+a$ and $e+a'$ be its initial and final bonds and $w=a'-a=D_ev$. With $U(t)=\alpha^2 t^{-6}-2\alpha t^{-3}$ we have $4U''(t)\ge69$ for $.99^2\le t\le1.01^2$. At the reference value $t_0=|e+a|^2\ge1$ we have $2U'(t_0)\ge-0.78$. Taylor's inequality in squared distance gives at least
+\[
+ 69\big((e+(a+a')/2)\cdot w\big)^2-0.78|w|^2 .
+\]
+The reverse triangle inequality in the edge sum and \eqref{eq:korn} yield a total of at least $[69(1-0.04)^2-0.78\cdot16]B_1>51B_1$.
+
+\head{The paths for longer bonds.} Orient each opposite pair $\pm p$ inward, or to the right if horizontal. Use $p=a e+b'f$ in two adjacent lattice directions, $a,b'\ge0$, with integer coefficients and $N=a+b'$. Here $e,f$ are unit vectors. Use all inward steps before any horizontal steps. Each fixed step over the admissible starting sites injects into the corresponding edges modulo the period. For nonhorizontal $p$ no horizontal step lies on the top row.
+
+Put $r=|p|$, $q=p/r$. The instantaneous bond direction differs from $q$ by at most $0.013$ by \eqref{eq:strain} and the derivative of normalization on the segment from $p$. Since the pair length is at least $0.988r$ with $r\ge\sqrt3$, the transverse Hessian eigenvalue is positive and the radial one is at least $-90/(0.988r)^8$. For the projection of $D_p v$ use three contributions, from the longitudinal and transverse parts on each step projected onto $q$, and the direction error bounded by $0.013\sum_{\rm path}|D_ev|$.
+
+In the squared norm with weights $90r^{-8}$ use Cauchy--Schwarz on the $N$ steps of each contribution. For the longitudinal part the coefficient summed over the three undirected step directions for this $p$, before the weight, is
+\[
+ N(a\cos^2\theta_e+b'\cos^2\theta_f)
+ =r^2(1+x)(1-3x/4)\le(49/48)r^2,\qquad x=ab'/r^2\le1/3,
+\]
+where $\theta_e,\theta_f$ are angles to $q$. The transverse coefficient is $r^2(1+x)3x/4\le r^2/3$. The unprojected coefficient is $N^2\le4r^2/3$. Each total splits equally over directions after summing by sixfold symmetry. For transverse contributions the top edges can be omitted, since horizontal paths have zero transverse coefficient.
+
+Thus the three norms are bounded by $\sqrt{5.76 B_1}$, $\sqrt{1.88 A_w}$ and $0.013\sqrt{7.52 A}$, using $90(Z_6-6)/6<5.64$. By \eqref{eq:korn} and the triangle inequality, the entire loss from long bonds is at most
+\[
+ (2.4+3.88+0.013\cdot11)^2 B_1/0.988^8<46 B_1 .
+\]
+This holds throughout interpolation, so also after Taylor integration with weight $2(1-t)$. Subtraction proves \eqref{eq:local}. Equality of energies forces all differences to vanish by \eqref{eq:korn}, and the bulk fixes the translation. \qed
+
+\topic{splice}{42. Cutting an equilibrated tail at a general period}
+
+\noindent There is a direct use of Theorem G for surface calculations. Take a fixed periodic configuration as in that theorem, separated by at least $s_0$ and stationary at \emph{all} sites. It may have arbitrary decorations in a bounded surface band. Use the coordinates of Section 31, and take the far-field translation as the reference. The energy per unit length is well defined by the series in Section 28. Indeed the displacements in the tail are summable in one period by \eqref{eq:tail}. Absolute convergence follows by comparison with the undeformed half-plane using the summable force tail.
+
+\head{Translate before cutting.} Set $R=d_N$ and translate every atom above row $N$ by $-U_N$, including the surface decorations. Replace rows $i\ge N$ by the ideal lattice. The new configuration $X^N$ is separated for large $N$ since all short bonds near the join converge to unit or greater length. This construction costs
+\begin{equation}
+ \surf(X^N)-\surf(X)=
+ \frac{9C_*^2 A_\parallel}{14 b}\,R^{-7}+o(R^{-7}).
+ \label{eq:splice}
+\end{equation}
+The coefficient uses physical depth in the units of Section 1. For the shortest period $R=bN+O(1)$, it gives the coefficient of Section 37 in row units. The translation prevents a jump of order $R^{-3}$ at the join.
+
+\head{Proof.} The change $v$ of site positions is summable per period at each $N$. The first variation vanishes by stationarity, and all pairwise Taylor expansions can be summed by separation. Pairs from any fixed surface decoration to the changed tail have total second-order cost $O(R^{-12})$ by the $O(R^{-3})$ displacement bound and the $O(R^{-6})$ Hessian tail. The other decoration pairs translate together.
+
+On the lattice portion the change is $-U_N$ above the join and $-U_i-w_{i,j}$ below it, including row $N$. For a fixed lattice vector $p$ with inward step $\tau=-p\cdot\nu$, Section 33 gives, when both endpoints are in the tail,
+\[
+ D_p v=3C_*\tau\,d_i^{-4}\nu+O_p(d_i^{-5}).
+\]
+The finitely many crossing rows for this $p$ have changes $O_p(R^{-4})$. The Hessians along the interpolation tend to $G(p)$. For domination, the mean gaps of $v$ have sum of squares $O(R^{-7})$, and its row deviations have sum of squares $O(R^{-9})$. Telescoping over the row steps gives $\sum_{i,j}|D_p v|^2\le C(1+|p|^2)R^{-7}$ per period. The pair Hessian is bounded by $C|p|^{-8}$ on the lattice portion, which can start at any sufficiently deep fixed row.
+
+Sum over ordered displacements with factor $1/4$ for Taylor expansion and double counting. There are $h/b$ sites per unit length per row, $\sum_{i\ge N}d_i^{-8}\sim R^{-7}/(7h)$ and $\sum_p\tau^2\nu\cdot G(p)\nu=2 A_\parallel$. Dominated convergence proves \eqref{eq:splice}. If such a configuration realizes $h(\nu)$, this also gives an upper error of order $R^{-7}$ for the band problem by Section 28, allowing a bounded adjustment of the cutoff to align the reference lattice. The lower bound of Section 29 needs no such hypothesis.
+
+\head{Checks for Part III.} Run \texttt{surface.py} and \texttt{layers.py} with Python assertions enabled. The file \texttt{SurfaceBounds.lean} verifies selected scalar implications in Sections 27 and 38--41. These checks leave the geometric and analytic arguments for independent review.
 \end{document}
