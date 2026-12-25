@@ -2,7 +2,7 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 71 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 72 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## Working revision after version 4
 
@@ -17,7 +17,7 @@
 | Theorem N, pp. 67–70 | The optimal cost with $n$ mobile substrate rows and a free cap is $H_{n+1}$ under the stated bond and near-uniformity hypotheses. A slowly varying common deformation is allowed. The finite number of nearly uniform rows required and the tolerance are qualitative. |
 | p. 71 | Holding the fully relaxed period-one substrate fixed gives a cost greater than 0.001012 per added atom in the cap class. |
 
-The fully unrestricted question remains open. The estimates concern the surface after subtracting the triangular bulk energy. A fixed substrate and a substrate reoptimized together with the added atoms give different comparisons. The archived v4 DOI refers only to the earlier 57-page paper.
+On p. 72, a two-row trial of height below 1.7365 improves on the best single row over the perfect frozen substrate. It still obeys the period-one lower bound. The fully unrestricted question remains open. The estimates concern the surface after subtracting the triangular bulk energy. A fixed substrate and a substrate reoptimized together with the added atoms give different comparisons. The archived v4 DOI refers only to the earlier 57-page paper.
 
 ## Version 4. Steps, missing sites and large bond changes
 

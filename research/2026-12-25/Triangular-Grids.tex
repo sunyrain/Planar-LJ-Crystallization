@@ -2026,5 +2026,38 @@ In $D_g(h)$ of Section 64 replace the term $g\ind_{\{k>1\}}$ by the sum of the f
 since the accumulated shift is at most $0.006+ke$. Applying the same residual inequality gives \eqref{eq:insertion}. The file \texttt{layer\_switch.py} checks both ends.
 
 \head{Limits of the result.} The comparison leaves open coordinated changes across several irregular layers. The tests in Sections 52, 55 and 62 constrain their geometry and number. None proves that the unrestricted Wulff body has a flat edge. The interval and scalar checks in this working revision are accompanied by paper proofs awaiting independent review.
+\topic{twoadded}{70. Why the height restriction matters}
+
+\noindent Can one extend the empty or complete single-row alternative of Theorem M simply by allowing a taller cap? Even for a fixed perfect substrate this fails by height $1.7365$. Consider the following period-one trial above a perfect top row at height zero. Write $g=0.00018$ and $h=0.00426$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Row & Horizontal phase & Height\\\midrule
+Upper added row & $0$ & $2b+g+h<1.7365$\\
+Lower added row & $1/2$ & $b+g$\\
+Top of the substrate & $0$ & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+The two added gaps are larger than $b$ and the phases alternate. All distances are at least one. Let $C_2$ be the cost per period of adding both rows simultaneously. Adding first the lower and then the upper one counts every changed pair exactly once, giving
+\[
+ C_2=D_0(g)+D_g(h)<-0.00130605 .
+\]
+Indeed the first addition produces exactly the substrate used in Section 64 with shift $g$, after a horizontal and vertical translation. Use the two \emph{upper} trial bounds there, without minimizing either gap. The script \texttt{layer\_switch.py} also checks the height. Since $\eta(0)>-0.00130360667$, this beats the best single complete row by more than $0.0000024$ per period.
+
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=1.1cm]
+ \foreach \j in {0,...,8} {
+   \fill[navy] (\j,0) circle (2.2pt);
+   \fill[rust] (\j,1.73649) circle (2.2pt);
+ }
+ \foreach \j in {0,...,7} {\fill[sea] ({\j+.5},.8662) circle (2.2pt);}
+ \draw[dashed,muted] (-.2,1.50)--(8.2,1.50);
+ \node[right,font=\small,text=muted] at (8.3,1.50) {Height $1.50$};
+ \node[right,font=\small,text=sea] at (8.3,.8662) {First addition};
+ \node[right,font=\small,text=navy] at (8.3,0) {Fixed substrate};
+\end{tikzpicture}
+\end{center}
+
+\head{What the example does and does not decide.}
+For the perfect substrate the infimum of heights allowing a strictly cheaper cap than the best single row is between $1.50$ and $1.7365$. No exact onset is claimed. Both rows in the example have period one, so by Theorem H the resulting total tension is still at least $H_\infty$. The example shows why an argument for the full problem must accommodate rearrangements of several rows. It supplies no counterexample to the conjectured unrestricted horizontal tension.
 
 \end{document}

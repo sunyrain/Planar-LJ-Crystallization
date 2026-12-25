@@ -69,6 +69,14 @@ def main():
     print("cost on already relaxed substrate bounded by", lower, upper)
     assert lower.l > down(".001012") and upper.h < up(".001014")
     print("relaxed substrate margin PASS")
+    # Only the upper endpoints are used here. They enclose the cost of
+    # the specified trial, including all deeper rows.
+    g, h = F(".00018"), F(".00426")
+    trial_upper = addition(a, F(0), g).h+addition(a, g, h).h
+    assert (2*B+g+h).h < down("1.7365")
+    assert trial_upper < -up(".00130605")
+    assert ideal.l-trial_upper > up(".0000024")
+    print("two-row trial upper bound PASS", F(trial_upper, Q))
 
 
 if __name__ == "__main__":
