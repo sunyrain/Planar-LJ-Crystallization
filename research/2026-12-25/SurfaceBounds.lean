@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to VI. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to VII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -248,6 +248,84 @@ theorem cap_clamp {E F U H n : ℝ}
     (retained : 1.73*n ≤ U) (move : F ≤ E + 0.006*n) :
     H+0.002*n ≤ E := by linarith
 
+/-- Coefficients of the two endpoints in the decomposition of a
+    chord of odd length. Each interior step has coefficient one. -/
+theorem odd_weights (n j : ℝ) :
+    n * ((n+1-j)+j) = n*(n+1) ∧
+    (n+1)*(j+(n-j)) = n*(n+1) := by
+  constructor <;> ring
+
+/-- Counting possible starts to one side of a mixed pair. -/
+theorem boundary_price {k S A B : ℝ} (left : A+B = (k-2)*S)
+    (symm : A = B) : 2*A = (k-2)*S := by linarith
+
+/-- Two opposite odd projections. The first square is the mean
+    displacement and the second is the alternating displacement. -/
+theorem alternating_loss (x y z w : ℝ) :
+    (x+y+(z-w)/2)^2 + (x+y-(z-w)/2)^2 ≤
+      3*x^2+6*y^2+z^2+w^2 := by
+  linarith [sq_nonneg (x-2*y), sq_nonneg (z+w)]
+
+/-- Eliminate the two vertical shifts in one step, retaining
+    the stronger estimate for a positive excess separation. -/
+theorem vertical_remainder {u v b : ℝ} (eq : b = -u-v) (top : 0 ≤ v) :
+    -0.87*b^2 ≤ (24*u^2-1.6*v^2)/2 ∧
+    (0 ≤ b → 30*b^2 ≤ (60*u^2-1.6*v^2)/2) := by
+  have eu : u = -b-v := by linarith
+  rw [eu]
+  constructor
+  · linarith [sq_nonneg (15*b+14*v), sq_nonneg b]
+  · intro hb
+    linarith [mul_nonneg hb top, sq_nonneg v]
+
+/-- For clipping at a high endpoint, either the low phase or
+    a horizontal displacement must contribute. -/
+theorem clipped_high {d A w : ℝ} (hd : 0 < d) (hw : 0.07 ≤ A+w) :
+    0.6*d < 49*d^2 + 3.6*(A-d)^2 - 2*A^2 + 4*w^2 := by
+  have cross := mul_le_mul_of_nonneg_left hw hd.le
+  have pos : 0 < d^2 := by positivity
+  linarith [sq_nonneg (A - (69/14)*d), sq_nonneg (w - (15/14)*d)]
+
+/-- The comparison term on adjacent steps disappears over a period.
+    The loss for long chords has already been charged to each boundary. -/
+theorem calibrated_period {ι : Type*} (s : Finset ι) (next : ι → ι)
+    (L G B : ι → ℝ) {E : ℝ}
+    (pair : ∀ i ∈ s, G (next i) - G i + B i ≤ L i)
+    (cyclic : ∑ i ∈ s, G (next i) = ∑ i ∈ s, G i)
+    (chords : ∑ i ∈ s, L i ≤ 2*E + ∑ i ∈ s, B i) : 0 ≤ E := by
+  have total := Finset.sum_le_sum pair
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, cyclic] at total
+  linarith
+
+/-- Bound the correction when the phase on a low endpoint clips.
+    A full square in the total width remains available. -/
+theorem clipped_low (d A : ℝ) :
+    0.6*d < 49*d^2+3.6*(A-d)^2-2*A^2+2*0.07^2 := by
+  linarith [sq_nonneg (A - (9/4)*d), sq_nonneg (d - 3/445)]
+
+/-- Three affine lower bounds for the canonical energy imply
+    the free minimum and its penalty for excess mass. -/
+theorem occupancy_lines {E η ρ P m : ℝ}
+    (lower : ρ ≤ η) (neg : η ≤ 0) (period : 0 ≤ P)
+    (one : m*η ≤ E)
+    (two : P*(2*η-ρ)+m*(ρ-η) ≤ E)
+    (many : P*(ρ-0.002)+m*0.001 ≤ E) :
+    P*ρ ≤ E ∧ P*ρ+0.001*(m-2*P) ≤ E := by
+  constructor
+  · rcases le_total m P with h | h
+    · linarith [mul_le_mul_of_nonpos_right h neg,
+        mul_le_mul_of_nonneg_left lower period]
+    rcases le_total m (2*P) with k | k
+    · linarith [mul_nonneg (sub_nonneg.mpr k) (sub_nonneg.mpr lower)]
+    · linarith
+  · linarith
+
+/-- Solve the two counting identities at intermediate density. -/
+theorem occupancy_sizes {P m s t X Y : ℝ}
+    (steps : m = s+t+X) (width : 2*P = 2*s+t+Y) :
+    s-(2*P-m) = X-Y ∧ t/2-(m-P) = Y/2-X := by
+  constructor <;> linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -281,3 +359,13 @@ end SurfaceBounds
 #print axioms SurfaceBounds.path_coefficients
 #print axioms SurfaceBounds.supercell_gap
 #print axioms SurfaceBounds.row_error
+
+#print axioms SurfaceBounds.odd_weights
+#print axioms SurfaceBounds.boundary_price
+#print axioms SurfaceBounds.alternating_loss
+#print axioms SurfaceBounds.vertical_remainder
+#print axioms SurfaceBounds.clipped_high
+#print axioms SurfaceBounds.calibrated_period
+#print axioms SurfaceBounds.clipped_low
+#print axioms SurfaceBounds.occupancy_lines
+#print axioms SurfaceBounds.occupancy_sizes

@@ -79,7 +79,8 @@ def cover(x0, x1, y0, y1, predicate):
     return n
 
 
-def substrate(pressure=F(0)):
+def substrate(pressure=F(0), clip=F(".14")):
+    assert F(".07") <= clip <= F(".14")
     assert 0 <= pressure <= F(".10")
     trial = front(iv(".87"), iv(0))
 
@@ -97,7 +98,7 @@ def substrate(pressure=F(0)):
 
     def outside(y, w):
         t = min(F(".46"), max(F(".88")-F(y.l, Q), F(y.h, Q)-F(".85")))
-        phase = max(0, F(w.h, Q)-F(".14"))
+        phase = max(0, F(w.h, Q)-clip)
         return lower(y, w) > F("3.2")*t*t+F("1.14")*phase
 
     bounds = [cover(".84", ".90", 0, ".04", central),
@@ -110,7 +111,7 @@ def substrate(pressure=F(0)):
                               (".693", ".75", "1.4"), (".693", ".74", "1.9"),
                               (".693", ".71", "3.7"), (".693", ".70", "4.5")):
         bounds.append(cover(lo, hi, 0, ".5", lambda y, w: lower(y, w) > F(threshold)))
-    assert F("3.2")*F(".46")**2+F("1.14")*F(".35") < F("1.53")
+    assert F("3.2")*F(".46")**2+F("1.14")*(F(".50")-clip) < F("1.53")
     print("substrate interval counts", bounds, flush=True)
 
 

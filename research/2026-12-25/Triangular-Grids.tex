@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III and IV.} Sections 26--42 give an unrestricted inradius above $0.521433$ and a shortest-period tension between $1.2888727119$ and $1.2888727121$. Part IV starts on page 45. It permits $10\%$ bond changes on a full half-lattice. With arbitrary occupancy and atoms within $0.01$ of lattice sites we prove a facet length above $0.346$. The free facet question remains open.
 
-\head{Parts V and VI, pages 58 and 73.} We solve arbitrary coverage through height $1.55$ (Section 92). We locate the successive transitions at period one and test longer periods using only the lower atoms.
+\head{Parts V--VII.} The first change from one row to two occurs at the same height for every integer period above a perfect substrate, with no site or density restriction (Theorem T, page 99).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -2101,7 +2101,7 @@ Use $T_1=1$ just as the left end of our range. In $[T_n,L_n)$ the new optimum ha
 \end{equation}
 The first correction to the height comes from the deep tail. The next comes from compressing the new stack just enough to exhaust the saving from one further row.
 
-\head{Longer periods.} Section 77 treats fully indexed solids. Theorems P and Q in Sections 78 and 82 impose no proximity to prescribed sites. In Theorem Q the outer particles need no approximate translation symmetry at all. Theorem R in Section 88 tests only low atoms without assigning any layers. Theorem S in Section 92 places the unrestricted crossing strictly above $1.55$. Its exact value is open.
+\head{Longer periods.} Section 77 treats fully indexed solids. Theorems P and Q in Sections 78 and 82 impose no proximity to prescribed sites. In Theorem Q the outer particles need no approximate translation symmetry at all. Theorem R in Section 88 tests only low atoms without assigning any layers. Theorem S in Section 92 places the unrestricted crossing strictly above $1.55$. Part VII identifies it with $T_2$.
 
 \topic{pressure}{72. A single pressure for all gaps}
 
@@ -2552,7 +2552,7 @@ As in Section 87 fill the complement of each type with the corresponding pressur
 
 After subtracting the filler energy we retain at least $M(R_j)$ per classified column up to a bounded cost per boundary by Section 87. There are at most two boundaries per unclassified or marked block. Every unclassified unmarked block more than covers its two charges for large $j$. Marked blocks and their charges cost together at most $O_{R_{\max}}(j)b_\epsilon$, less than $j^2 b_\epsilon$ when $b_\epsilon>0$ and $j$ is large. With no marked blocks equality requires a single type on the whole period, so Section 85 gives the actual winning stack. This contradicts either kind of counterexample. \qed
 
-\head{What remains.} Theorem R does not bound $\epsilon$ from below uniformly in depth. A positive density of failures on a low layer is still permitted by the original problem. Whether such configurations can lower the two-row threshold or the unrestricted horizontal surface tension remains open. The results in Part VI are analytical arguments with scalar and interval checks, pending independent review.
+\head{What remains.} Theorem R does not bound $\epsilon$ from below uniformly in depth. A positive density of failures on a low layer is still permitted by the original problem. Part VII rules out a lower two-row threshold over the perfect substrate. The unrestricted horizontal surface tension remains open. The results in Part VI are analytical arguments with scalar and interval checks, pending independent review.
 
 \topic{pairspan}{92. A taller cap with no translation test}
 
@@ -2705,7 +2705,492 @@ In the bounded cap the period sum \eqref{eq:coverage} holds without change. Thus
 
 For a pressure in $[0,0.10]$ and $0\le r\le1.55$, the proof of Section 83 works with height $1.55$ since $\xi_p>-0.41-0.10(1.55-0.85)=-0.48$. In Section 66 a moved atom stays near the well, so the auxiliary cap after moving still obeys the new height bound. Clamp any excess $o(1)$ above $1.55$ as in Section 83. This allows $1.55$ in place of $1.50$ above the top graph in Theorem Q. Use $r=\min(1.55,R-u)$ and the new clamping height in Sections 84--86. The two minimizing profiles and the sign argument are unchanged.
 
-\head{Where the open interval comes from.}
-A lower unrestricted threshold would require defects in the lower region by Theorem R and enough height for the new two-gap inequality to lose its force. A normal pair of complete rows cannot alone give such a counterexample. The distinction between a local loss in \eqref{eq:shortpair} and a lower energy after summing all interactions remains essential.
+\head{From the bounds to the exact value.}
+The bound in \eqref{eq:freetwo} leaves a gap. A loss in \eqref{eq:shortpair} need not imply a lower energy after summing all interactions. Part VII uses the vertical components of odd chords to close this gap for the perfect substrate.
+
+\topic{freecross}{97. Part VII. The first transition at every period}
+
+\noindent In Section 71 we kept the perfect half-plane fixed and found the height $T_2$ at which a second complete row first ties the optimal single row. Could a long pattern incorporating vacancies or inclined and vertical pairs win earlier? We now determine the entire minimum up to the height $L_2$ of the freely relaxed two rows.
+
+\head{Theorem T.}
+Let the substrate be $\{(i+j/2,-jb):i\in\Z,\ j\in\Z_{\ge0}\}$, $b=\sqrt3/2$. Allow any finite number of new atoms per integer period $P\ge1$, with $0<y\le R$, and separation at least $0.855$ including periodic images and the substrate. For $1\le R\le L_2$,
+\begin{equation}
+ \boxed{\quad \min_X\{H_0+C(X)/P\}=M(R),\qquad
+ T_{\rm free}=T_2\in(1.736440266347,1.736440266348).\quad}
+ \label{eq:freecross}
+\end{equation}
+Every minimizer has period one. For $R<T_2$ it is the complete optimal single row. For $R>T_2$ in this range the addition consists of the two alternating rows of $Y_2(p)$ of Section 72 with total height $R$. Exactly the two indicated profiles minimize at $T_2$. No indexing, density or local translation hypothesis is imposed.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \foreach \start/\name in {0/{One row},6.4/{Two rows}}{
+  \begin{scope}[shift={(\start,0)}]
+   \foreach \i in {0,1,...,5}{
+     \fill[muted] (\i,0) circle(2.5pt);
+     \ifnum\i<5
+       \fill[muted!65] (\i+.5,-.866) circle(2.5pt);
+       \fill[sea] (\i+.5,.87) circle(2.7pt);
+     \fi
+   }
+   \draw[dashed,muted] (-.25,1.737)--(5.25,1.737);
+   \node[navy] at (2.5,2.18){\name};
+  \end{scope}
+ }
+ \draw[rust,thick] (6.4,1.737)--(6.9,.87)--(7.4,1.737)--(7.9,.87)--(8.4,1.737);
+ \foreach \i in {0,...,5} \fill[rust] (6.4+\i,1.737) circle(2.7pt);
+\end{tikzpicture}
+
+{\small\color{muted}The two minimizers at the crossing. The dashed line is the ceiling.}
+\end{center}
+
+\head{Proof strategy.}
+The red path explains a difficulty. Projection onto the horizontal axis underestimates the length of every odd chord in the double row. Even a very small fixed error rules out a sharp comparison at coexistence. We use projections that are exact on each phase and pay for changes of direction at the ends of alternating runs. After this reduction it suffices to check two consecutive steps. The proof uses integer interval bounds outside a neighbourhood of the double row and a quadratic estimate inside. The unrestricted tension at arbitrary depth is still open.
+
+\head{A stronger conclusion.}
+The proof also controls the minimum at a prescribed number $m$ of added atoms. Sections 111--112 give its exact large-period limit up to two atoms per unit length, a uniform cost for intermediate counts and a lower bound for $m>2P$.
+
+\topic{stepcomparison}{98. A comparison on three successive atoms}
+
+\noindent Use one reference double row throughout each comparison. Its upper height is $H=\max(R,T_2)$, its lower height $\ell$, and $t_*=H-\ell$. Thus all competitors stay below or at $H$, also for $R<T_2$. Put
+\[
+ \rho=M(R)-H_0,\quad \eta=H_1-H_0,\quad J=J(1),\quad
+ U=F-\min F .
+\]
+Here $F$ is the perfect substrate field of Section 56. We have $\rho\le\eta<0$, and the double row at $H$ has cost $\rho$ per unit length, even when used only as a reference. Section 105 verifies
+\[
+ 0.8662<\ell<0.8667,\qquad 0.87023<t_*<0.87069,\qquad H<1.738 .
+\]
+
+\head{Steps.} It suffices to prove the lower bound with heights in $[0.693,H]$ and mutual separation $0.8549$. The actual height lower bound follows from the substrate by Section 57. The empty set costs more. Otherwise sort as in Section 92, breaking horizontal ties by height and extending by periods. Label two consecutive oriented steps $i,i+1$ by $(x,t),(y,u)$, using horizontal lengths and absolute vertical increments. Write $D=x+y$. Among three heights two differ by at most $1.045/2$, so
+\[
+ D\ge0.675,\qquad 0.675^2+(1.045/2)^2<0.8549^2 .
+\]
+All chord sums converge absolutely, including for just one or two atoms per period.
+
+\head{Three supporting lines.}
+We will prove $C\ge P\lambda+m\mu$ simultaneously for
+\begin{equation}
+ (\lambda,\mu)=(0,\eta),\quad(2\eta-\rho,\rho-\eta),\quad
+                      (\rho-0.002,0.001).
+ \label{eq:threelines}
+\end{equation}
+The first two lines join successive points $(0,0),(1,\eta),(2,\rho)$ in the diagram of energy per length against density. The last one rises after density two. Their maximum is at least $\rho$ per length. In particular $\eta-\mu-\lambda\ge0$ and $\rho-2\mu-\lambda\ge0$ in every case, with the first slack zero on the first two lines and the second slack zero on the last two.
+
+\head{Local energy.} Write $U_i$ for the field excess at vertex $i$. Set
+\[
+ L_i=V\big(\sqrt{x^2+t^2}\big)+(U_i+U_{i+1})/2-J+\eta-\mu-\lambda x .
+\]
+Let $W_{k,i}$ denote the two-step contributions for chords of $k$ steps defined below. We construct numbers $G_i$ on the oriented steps and nonnegative charges $B_i$ at changes of type such that
+\begin{align}
+ A_i&:=L_i+L_{i+1}+\sum_{k\ge2}W_{k,i}
+            \ \ge\ G_{i+1}-G_i+B_i, \label{eq:stepcost}\\
+ \sum_i A_i&\le 2(C-P\lambda-m\mu)+\sum_i B_i .\label{eq:stepchord}
+\end{align}
+Indeed $\sum_i L_i$ already accounts for the fields, nearest interactions and subtraction of $P\lambda+m\mu$. In \eqref{eq:stepchord} the sum runs over one period. The difference in \eqref{eq:stepcost} sums to zero. Section 99 constructs the chord bounds and Section 100 proves \eqref{eq:stepchord}. The remaining sections prove \eqref{eq:stepcost} and characterize equality.
+
+\topic{weightedsteps}{99. Decomposing odd chords into pairs of steps}
+
+\noindent Let $v=V_{\rm low}$ from Section 59, increasing and concave on the whole real line. For any projection of norm at most one, $V$ of the chord length dominates $v$ of its signed projection. Use the actual interaction twice for $W_{2,i}$. For even $k=2n\ge4$ set
+\[
+ W_{k,i}=2V(nD).
+\]
+This follows by projecting horizontally and applying Jensen's inequality to the $n$ disjoint consecutive pairs of steps, each dilated by $n$. We always sum over all starts and multiply by two. Here $nD>1.13$.
+
+\head{Odd chords.}
+For $k=2n+1\ge3$, let $e_1,\ldots,e_k$ be the actual oriented vectors in a chord. Its vector is $\sum_{j=1}^{2n} w_j Z_j$. For $a=1,\ldots,n$ the vectors and weights are
+\[
+\begin{array}{ccl}
+ j& Z_j & w_j\\ \midrule
+ 2a-1&(n+1)e_{2a-1}+n e_{2a}&(n+1-a)/(n(n+1))\\
+ 2a&n e_{2a}+(n+1)e_{2a+1}&a/(n(n+1)).
+\end{array}
+\]
+The first and last coefficients are one. The interior coefficients are $n(w_{2a-1}+w_{2a})=1$ and $(n+1)(w_{2a}+w_{2a+1})=1$ whenever both indices occur. The weights are symmetric and the odd and even groups each have total $1/2$. Project the entire chord in a single direction, then apply Jensen to these vectors. After summing twice over all starts we obtain one term per parity at each adjacent pair, counting occurrences with multiplicity.
+
+\head{The third step.}
+Call a step \emph{eligible} if $x>0.20$ and $t>0.56$. Consecutive eligible steps alternate vertically since $2(0.56)>1.045$. Write
+\[
+ r_k=\sqrt{(k/2)^2+\ind_{\{k\ {\rm odd}\}}t_*^2},\qquad
+ c_k=k/(2r_k),\qquad q_k=\ind_{\{k\ {\rm odd}\}}t_*/r_k .
+\]
+For three steps project opposite to the middle step's vertical sign, with horizontal and absolute vertical components $(c,q)$ chosen by that middle step. Use $(1,0)$ for $x\le0.20$ or $t\le0.10$, then $(0.9871,0.16)$ for $t\le0.23$, $(0.9474,0.32)$ for $t\le0.56$ and $(c_3,q_3)$ otherwise. All norms are at most one. With $\epsilon=1$ for opposite vertical signs and $-1$ otherwise, this gives
+\[
+ W_{3,i}=v(c_{i+1}'(D+x)+q_{i+1}'(2\epsilon t-u))
+         +v(c_i'(D+y)+q_i'(2\epsilon u-t)),
+\]
+where primes denote the chosen components. At zero increment either sign works.
+
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=2.4cm,font=\small]
+ \draw[muted,dashed] (0,0)--(1.5,0) node[midway,below] {$3/2$}--(1.5,.87)
+ node[midway,right] {$t_*$};
+ \draw[sea,line width=1pt] (0,0)--(.5,.87)--(1,0)--(1.5,.87);
+ \draw[rust,line width=1.2pt,->] (0,0)--(1.5,.87) node[pos=.82,above left] {$r_3$};
+ \foreach \x/\y in {0/0,.5/.87,1/0,1.5/.87} \fill[navy] (\x,\y) circle(2pt);
+ \node[anchor=west,text width=7.2cm,align=left,muted] at (2,.43) {At the exact double row the middle step points down. Both $2e_1+e_2$ and $e_2+2e_3$ equal the red chord. Their projection on its own direction recovers its full length.};
+\end{tikzpicture}
+\end{center}
+
+\topic{endofrun}{100. The cost at the end of an alternating run}
+
+\noindent For odd $k=2n+1\ge5$ use $(c_k,q_k)$ with vertical sign that of the first step if all steps of the chord are eligible. Use horizontal projection otherwise. At a pair of eligible steps define
+\[
+ z=nD+x,\qquad Z=c_k z+q_k((n+1)t-nu).
+\]
+Use $z',Z'$ for the reflected expressions interchanging $(x,t)$ and $(y,u)$. Alternation gives precisely $Z,Z'$ at the respective parities in a fully eligible chord. Define the region
+\[
+ \mathcal M:\quad x,y\in[0.30,0.70],\quad
+ t,u\in[0.69,0.98],\quad 0.94\le D\le1.06 .
+\]
+Assign to $W_{k,i}$ the sum of the two terms in the corresponding line.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Pair & First term & Second term\\\midrule
+At least one step ineligible & $v(z)$ & $v(z')$\\
+Both eligible, outside $\mathcal M$ & $\min(v(z),v(Z))$ & $\min(v(z'),v(Z'))$\\
+Inside $\mathcal M$ & $v(Z)$ & $v(Z')$\\\bottomrule
+\end{tabular}
+\end{center}
+Only the last line can exceed the Jensen contributions, when the full chord had to use horizontal projection. We charge this error to a pair of steps of different eligibility in that chord.
+
+\head{Counting the charge.}
+Put $s_n=0.94n+0.30$, $d_n=-(1-c_k)s_n+q_k(0.98+0.29n)$. In $\mathcal M$ we have $z\ge s_n$ and $Z-z\le d_n$. Thus the possible excess, before its weight, is bounded by
+\[
+ b_n=2.122\big[s_n^{-6}-(s_n+(d_n)_+)^{-6}\big].
+\]
+This uses just the attractive term and applies to the reflection too. At each occurrence choose an end of its own eligible run within the chord, taking the first if both ends occur. Fix such a change in the infinite sequence. If the chosen pair lies to its left, at relative position $j$, at most $k-1-j$ starts are possible. The pair can be assigned only from the eligible side of this change, even when the chord crosses several runs. The right-hand count is the reflection. Symmetry gives
+\[
+ 2\sum_{j=1}^{k-1}w_j(k-1-j)=k-2,\qquad
+ \sum_{n\ge2}(2n-1)b_n<0.048 .
+\]
+For the sum use ten as the last index and integrate the remaining powers as in \texttt{core.py}. Hence $B_i=0.048$ at each change, zero elsewhere, proves \eqref{eq:stepchord}. Count on the periodic extension before passing to one period. For example when $k=5$, the weights are $(2,1,1,2)/6$. To the left of a fixed change the possible multiplicities are at most $3,2,1,0$. Their weighted sum is $3/2$, giving the factor three after doubling. The upper bound returned by the rational check for the full charge is below $0.044789$.
+
+\topic{steptransfer}{101. Choosing a difference that sums to zero}
+
+\noindent Represent horizontal phases relative to $1/2$ (low) and zero (high) in $[-1/2,1/2)$. Write $f(w)=\max(-0.07,\min(0.07,w))$. For the perfect substrate the well of Section 57 has phase $1/2$ by symmetry and uniqueness. Let
+\[
+ \sigma=\sum_{k\ge1} k c_k V'(r_k)-\lambda .
+\]
+We will only need $-0.60<\sigma<0$. An oriented step from atom $i$ to atom $i+1$ receives $G_i$ according to the following rules.
+\begin{itemize}
+\item For an ordinary step ($t\le0.10$) use $(s-\lambda)(f_i+f_{i+1})$, where both phases are low and $s=J'(1)$.
+\item For an eligible step use $\sigma(f_i+f_{i+1})$, taking low phase at its lower endpoint and high phase at its higher endpoint.
+\item For $x\le0.20$ use minus the sign of the vertical increment times $0.48$, $0.44$ or $0.15$ for $0\le x\le0.05$, $0.05<x\le0.10$ or $0.10<x\le0.20$, respectively. Such a step is never ordinary.
+\item Use zero elsewhere.
+\end{itemize}
+The third rule exploits a difference between two ways a vertical pair can occur. At its higher end the shared atom carries a larger field cost. We ask for more there and give the same amount back at its lower end.
+
+\head{Two ordinary steps.}
+Jensen applied once more gives $\sum_{k\ge2}W_{k,i}\ge R(x)+R(y)$ in the notation of Section 59. All contributions here are horizontal lower bounds except the second chord, which also dominates its horizontal bound. For each step Section 61 works with clipping at $0.07$. Indeed Section 58 holds with $(|w|-0.07)_+$, checked by \texttt{cap.py} with this parameter. The perfect well has zero offset, so the bound applies directly. At a wrap for $1<x<1.10$ the two excesses now sum to at least $0.76$, while $x-1-\Delta f\le0.24$.
+
+Take weights $\lambda/s$ and $1-\lambda/s$ on the first and second bounds of \eqref{eq:cancel}, respectively. Subtracting $\lambda(x-1)$ leaves $(s-\lambda)\Delta f$ and the nonnegative slack $\eta-\mu-\lambda$ in the comparison for $L_i$ with its share of the chords. The two steps add to $G_{i+1}-G_i$. For clarity the retained amount per ordinary step, besides the phase difference and the slack, is at least
+\[
+ 0.005(U_i+U_{i+1})/2+(1-\lambda/s)\,0.002\,\ind_{\{x\ge1.10\}} .
+\]
+This gives exactly the equality test of Section 61.
+
+\topic{boxphases}{102. The comparison away from the two exact profiles}
+
+\noindent By the trial enclosures in Section 74 and \texttt{core.py},
+\[
+ -0.001326<\rho\le\eta,\qquad -0.001304<\eta<-0.001303 .
+\]
+For each of the three lines we consequently have $-0.003326<\lambda\le0$ and
+\[
+ -2J+2(\eta-\mu)-\lambda D>
+ \begin{cases}2.0641 & D\ge0.94,\\ 2.063 & D\ge0.675.\end{cases}
+\]
+Check the respective left endpoints in $D$ with $\rho=\eta$, the least favourable value there for the second and third lines. The two ordinary steps have already been disposed of.
+
+\head{Outside $\mathcal M$.}
+For an ordinary or eligible step $|G_i|\le0.084$. For two eligible steps, cancellation at their common endpoint gives the same bound on the \emph{difference}. Otherwise add the two individual bounds. When just one step is eligible add $0.048$ for the change of type. Keep the signed contribution from a step of width at most $0.20$, positive if its higher atom is shared and negative otherwise. There can be only one such step in a pair. These rules give the target on the right of \eqref{eq:stepcost}.
+
+\head{Inside $\mathcal M$.}
+Write $\delta=D-1$. The middle phase cancels and the outside atoms have the same phase convention. The right side is $\sigma\Delta f$, with $\Delta f$ now the difference across \emph{both} steps. If $\delta\le0$, then $\Delta f\ge\delta$ even at a wrap. If $\delta>0$ and there is no wrap, $\Delta f\ge0$. We will thus test the upper bound $0.60(-\delta)_+$ outside the smaller region
+\[
+ \mathcal K:\quad x,y\in[0.42,0.58],\quad
+ t,u\in[0.80,0.93],\quad 0.97\le D\le1.03 .
+\]
+
+\head{Paying for a wrap.}
+For $\delta>0$ at a wrap both outer phases have absolute value at least $0.44$. At least one low atom has absolute phase at least $0.24$. Indeed if the outer atoms are high, their low neighbour differs by at most $0.20$ modulo one. A low atom has height at most $1.048$. When its height is at most $0.938$, Section 106 gains at least $0.225(1-0.02\pi)>0.20$ above the lower field estimate at the ideal phase. Above $0.938$ the grid bound of Section 103 exceeds the grid value at $0.870$ by $0.17$. Replacing the lower height by $0.870$ only increases its vertical distance from the other atom. Thus the pair minimum used for that step can be improved by $0.17$ in either case. Half this gain pays more than $0.084$. Inside $\mathcal K$ we use the phase gain itself.
+
+\topic{heightgrid}{103. Bounding the field uniformly in the height}
+
+\noindent We describe \texttt{zig\_field.py}. Construct a common continuous piecewise affine minorant $g$ for $U$ on the mesh $0.693,0.694,\ldots,1.738$. The upper bound $\min F<-2.35060$ follows by taking the first 25 rows at $(1/2,0.87067)$ and dropping negative terms.
+
+\head{Row values.}
+For the top row through height $1.011$, the phase $1/2$ minimizes its field alone, by $A_1-4U_2-10U_3>0$ as in Section 37. Sum horizontal distances $1/2$ to $31.5$ on both sides, with tail loss $1/31^5$. At the last mesh point of this range and above it, and for the second row throughout, use the constant Fourier mode minus $|A_1|+2U_2$ in the notation of Section 37. The ratio of successive upper bounds from the second mode on is below $1/2$. For rows $j=2,\ldots,24$, use the constant modes with a total error $0.000004$. Indeed the first depth exceeds $2.42$, the sum over frequencies is at most twice the first majorant, and depth increments reduce each by a factor below $0.01$. The remaining rows cost at most $3/24^4<0.000010$ by the integral bound $12j^{-5}$.
+
+\head{Between mesh points.}
+On each interval keep the deeper phases fixed. Below $1.011$ first put just the top row at its minimizing phase. An upper bound for the vertical second derivative of this comparison field is $4000$ below $0.80$ and $1000$ above. Sum $180r^{-14}+13r^{-8}$ for the top row through $1.011$, then use $90(y^{-8}+y^{-7})$ at arbitrary phase. The latter follows as in Section 36 since $1.011^6>\alpha$. The deeper rows contribute less than 20. Subtract the larger adjacent interpolation loss $\sup F_{yy}/(8\cdot10^6)$ at each mesh point, rounding down to multiples of $10^{-8}$. Keep negative entries.
+
+\head{Minima.}
+Write $m_k$ for the minimum sum of two grid values at separation at least $k/1000$ in height, $a_k$ for the minimum at either endpoint of such a pair, and $b_k'$ for the minimum at heights at least $0.693+k/1000$. For example, with grid indices starting at zero, $g_i=g(0.693+i/1000)$ and $N=1045$, use
+\[
+ m_k=\min_{0\le i\le j-k,\ j\le N}(g_i+g_j),\qquad
+ a_k=\min\Big\{\min_{i\le N-k}g_i,\min_{i\ge k}g_i\Big\}.
+\]
+These bounds hold on the continuum. The separation constraint cuts each grid square along a diagonal or through corners, so all vertices are mesh points. The file also checks the comparison at height $0.870$ needed for a phase wrap.
+
+\topic{outercheck}{104. The finite comparison outside the central region}
+
+\noindent Run \texttt{zigzag.py}. Exchange the two steps if necessary so $x\le y$, keeping track of which atom is shared. This does not change the bounds in Section 102. Cap both horizontal lengths at $1.4$. If this changes a length, it and the second chord stay above the potential minimum. All projected lower bounds are increasing in the changed lengths and the case is outside $\mathcal M$.
+
+\head{Field contribution.}
+For each closed box let $f,r$ be the lower bounds on $t,u$, rounded down in thousandths, and $j$ the corresponding bound on the absolute height difference of the outer atoms. Use $m_f+m_r$ for twice the field contribution. Outside $\mathcal M$ we may also take the maximum with
+\[
+ \begin{cases}
+ \max(m_f,m_r)+a_{\max(f,r)}+a_j &\text{opposite increments},\\
+ m_j+2a_{\max(f,r)} &\text{increments of the same sign}.
+ \end{cases}
+\]
+The first line takes $m$ for the larger rounded lower bound. The second copy of the shared atom is incident to that step. The unused outer atom lies at height distance at least $j/1000$ from the other outer atom. In the second line pair the two outer atoms. If $x\le0.20$ and the shared atom is higher than the first, also use $m_f+b_f'+b_{j'}'$ with $j'$ the rounded lower bound on $(t-u)_+$. This uses the actual high endpoint twice.
+
+\head{Long chords.}
+The second chord uses its full squared length interval. Keep the third projections of Section 99. For even $k\ge4$ the sum is at least $-0.073605D^{-6}$. In $\mathcal M$ add $1.12/(2D)^{12}$ from $k=4$. For a pair with an ineligible step combine all $k\ge4$ into the lower bound
+\[
+ -0.082414D^{-6}-0.066371\big[(D+x)^{-6}+(D+y)^{-6}\big].
+\]
+Indeed for odd $k$, $z$ is the weighted average of $kD/2$ and $k(D+x)/3$ with weights $1-3/k,3/k$. Use concavity of $-2.122r^{-6}$ at positive arguments, since $z\ge1.35$.
+
+For two eligible steps outside $\mathcal M$ use $-0.074D^{-6}$ for the even tail, and the smaller lengths of Section 100 for $k=5,7$. For $n\ge4$ both choices are at least $0.82nD$, costing at most $0.00260D^{-6}$ per parity. In $\mathcal M$ keep the projections through $k=11$ and use $0.91nD$ from $n=6$, costing at most $0.000225D^{-6}$ per parity. In both cases discard the odd repulsions from $k=5$. Section 110 gives implementation details.
+
+\topic{calibratedcell}{105. Expansion at the constrained double row}
+
+\noindent We work in $\mathcal K$. All three atoms have unambiguous low or high roles, and consecutive vertical increments have opposite signs. Write
+\[
+ a=x-1/2,\quad a'=y-1/2,\quad d=t-t_*,\quad d'=u-t_*,\quad
+ \delta=a+a' .
+\]
+For one step denote its two endpoint heights by $\ell+w,H-v$, so $v\ge0$ and $d=-w-v$. Use separate variables on the other step, respecting the shared vertex. Define $F_l(h)=F(1/2,h)$ and $F_h(h)=F(0,h)$.
+
+\head{Location of the reference.}
+Use the two trials of Section 74. For the free optimum, the error in the pair of gaps has norm below $10^{-7}$ by strong convexity and the residual norm below $10^{-7}$. At the crossing let $z$ be the trial height and $p_0=0.05109010$ its trial pressure. The trial energy is below $\eta$ relative to the perfect surface, and $z-T_2<10^{-12}$. For the gap distance $s_0$ to the actual optimum, the tangent inequality at the trial gives
+\[
+ 39s_0^2\le p_0\,10^{-12}+10^{-7}s_0 .
+\]
+Again $s_0<10^{-7}$. Monotonicity of each gap with pressure in Section 72 proves the enclosures of Section 98. Summing the slope in Section 101 through $k=64$ and bounding the tail by $7\cdot256/(5\cdot64^5)$ gives $-0.60<\sigma<-0.57$ uniformly over the whole interval.
+
+\head{Constant and linear terms.}
+At the reference positions $A_i=\rho-2\mu-\lambda\ge0$ since
+\[
+ F_l(\ell)+F_h(H)-2e_*+2\sum_{k\ge1}V(r_k)=\rho .
+\]
+All odd projections are exact there. In particular this is true also for the third chord. The first variation of the field part on one step is
+\[
+ \tfrac12\big(-F_l'(\ell)d+p v\big),\qquad
+ F_l'(\ell)+F_h'(H)=-p,\quad p\ge0.
+\]
+At fixed upper height, stationarity in the lower height gives $F_l'(\ell)=2\sum_{k\ {\rm odd}}q_k V'(r_k)$. This differentiates the preceding display before imposing the stationary value of $\ell$. Each parity pair of projected lengths sums, to first order, to $2r_k+k c_k\delta+q_k(d+d')$. The linear terms of $A_i$ thus reduce to $\sigma\delta+p(v+v')/2$. The quadratic estimates below will include the nonnegative pressure term with the field.
+
+\head{Why stationarity matters.}
+Termwise differentiation is justified by the summable bound $O(k^{-6})$ on the full first variations. The slope used in $G$ depends on the exact minimizer, even though the checks need only an enclosure of that slope. Rounding the reference height in the definition of $G$ would introduce a linear error. No strictly quadratic remainder could absorb it at every scale.
+
+\topic{pinnedcell}{106. Field cost in the two height ranges}
+
+\noindent In $\mathcal K$, the lower height lies in $[0.693,0.938]$ and the upper one in $[1.493,1.738]$. Write $\theta$ for the signed low phase. On the first range the gain over $F_l$ is at least
+\[
+ 0.225(1-\cos(2\pi\theta))\ \ge\ 4\min(|\theta|,0.07)^2.
+\]
+On the second range the gain over $F_h$ is nonnegative. For the first inequality use the Fourier argument of Section 37 with the first coefficient positive for low atoms and negative for high ones. With $h$ the height and the appropriate sign, check
+\[
+ \pm A_1(h)-4U_2(h)-10U_3(h)-2U_1(h+b)
+\]
+above $0.225$ or zero, respectively, on intervals of width $0.001$. The last term covers all deeper rows since both the successive depth ratio and the majorized frequency ratio with quadratic weights are below $0.01$ there. The cosine bound follows from its fourth-order estimate up to $0.07$ and monotonicity thereafter.
+
+\head{Vertical variation.}
+The following lower bounds for second derivatives use the first five rows with the derivative enclosure of Section 36, plus $0.01$ allowance for the remaining tail. All interval tests on this page are in \texttt{core.py}.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+ &\multicolumn{3}{c}{$F_l$}&\multicolumn{2}{c}{$F_h$}\\
+Endpoints & $0.693,0.867$ & $0.867,0.903$ & $0.903,0.938$
+ & $1.493,1.614$ & $1.614,1.738$\\
+Lower bound & 120 & 60 & 28 & $-4.4$ & $-2.8$\\\bottomrule
+\end{tabular}
+\end{center}
+The first half of a Taylor integral has weight $3/4$. The midpoint of the low interval from $\ell$ to any higher allowed value is below $0.903$. The high midpoint is above $1.614$. Thus the low remainder is at least $60w^2$ for $w\le0$ and $24w^2$ otherwise. The upper remainder is at least $-1.6v^2$.
+
+\head{Eliminating the common shift.}
+Split the fields equally between incident steps. Beyond the linear term in $d$, and in addition to the phase gain divided by two, we retain on each step at least
+\[
+ K(d)=\begin{cases}30d^2 &d\ge0,\\ -0.87d^2 &d<0.\end{cases}
+\]
+Indeed if $d\ge0$, then $-w=d+v\ge d$, so use the stronger low estimate. Otherwise minimize $(24(d+v)^2-1.6v^2)/2$ over all $v$. Dropping $pv/2$ is harmless. For $d=0$ the estimate is strict unless $w=v=0$. The sign of $v$ is essential to this argument.
+
+\topic{projectedloss}{107. The cost of varying the longer chords}
+
+\noindent All remainders on this page are taken after subtracting constant and linear terms. Put $Q(s)=V(\sqrt s)$. At the second chord set $\Delta=2\delta+\delta^2+(d-d')^2$. Since $\Delta\le0.078$, Taylor's divided difference at $1$ gives
+\[
+ 2[Q(1+\Delta)-Q(1)-2Q'(1)\delta]
+ \ \ge\ 16\Delta^2-0.78(\delta^2+(d-d')^2).
+\]
+Indeed $Q'''<0$ up to $1.25$, the divided difference at $\Delta=0.078$ exceeds 8, and $2Q'(1)>-0.78$. For $\delta\ge0$ this yields $63\delta^2-0.91(d-d')^2$. For $\delta<0$ use $(X+Y)^2\ge0.3X^2-3Y^2/7$ with $X=(2+\delta)\delta$, $Y=(d-d')^2\le0.13^2$ to retain $17\delta^2-0.91(d-d')^2$.
+
+\head{Longer steps.}
+Write $\zeta=a+2t_*d$ and $\zeta'=a'+2t_*d'$. For odd $k=2n+1\ge3$ the two projected arguments differ from $r_k$ by
+\[
+ c_k k\delta/2+q_k(d+d')/2\ \pm\ c_k(\zeta-\zeta')/2 .
+\]
+They exceed $1.13$. Use the lower endpoint $l_k=c_k(0.97n+0.42)+q_k(0.80-0.13n)$, or $0.97n$ for $k=2n\ge4$. A bound on the Taylor loss per squared deviation is
+\[
+ D_k=2\alpha\,\frac{l_k^{-6}-r_k^{-6}+6r_k^{-7}(l_k-r_k)}
+                            {(l_k-r_k)^2}.
+\]
+The repulsive term is convex and the attractive loss is largest at the lower endpoint. The sum of the two odd squares is at most
+\[
+ 3(c_k k/2)^2\delta^2+3q_k^2(d^2+d'^2)+c_k^2(\zeta^2+\zeta'^2).
+\]
+For even $k$ use $2n^2\delta^2$. Multiplying by $D_k$ and summing bounds the loss by
+\[
+ 6.5\delta^2+0.60(d^2+d'^2)+0.60(\zeta^2+\zeta'^2).
+\]
+Indeed the mean and difference of the two arguments separate after squaring. Use $(X+Y)^2\le1.5X^2+3Y^2$ on the mean and $(\zeta-\zeta')^2\le2(\zeta^2+\zeta'^2)$ on the difference. The certificate sums through $n=10$ and then uses $l_k,r_k\ge0.9n$, $D_k\le45/(0.9n)^8$. It returns upper bounds $6.028$, $0.586$ and $0.595$, respectively. Keeping the combination $\zeta$ saves a large loss on steps whose length barely changes.
+
+\topic{normalizededge}{108. The nearest interaction at every scale}
+
+\noindent Put $S=1/4+t_*^2$, $h=a^2+d^2$ and $\zeta=a+2t_*d$. For one step we have
+\begin{equation}
+ \begin{aligned}
+ &Q(S+\zeta+h)-Q(S)-Q'(S)\zeta+K(d)-2.45d^2-0.60\zeta^2\\
+ &\hspace{20mm}\ge \Phi(a),\qquad
+ \Phi(a)=3.6(a_-)^2-2(a_+)^2 .
+ \end{aligned}
+ \label{eq:normalizededge}
+\end{equation}
+Equality requires $(a,d)=(0,0)$. Here $u_\pm=\max(\pm u,0)$. The allowance $2.45$ covers $2(0.91)+0.60$ in Section 107. The asymmetric estimate expresses the effect of the ceiling. A shorter horizontal step can preserve its length only by increasing the vertical separation. This pushes its lower endpoint down into the more costly part of the field.
+
+\head{Verification without a puncture at zero.}
+Set $(a,d)=r(X,Y)$, $r=\max(|a|,|d|)\le0.08$. On a face of the unit square in this norm use one coordinate $\pm1$ and the other in $[0,1]$ or $[-1,0]$. Put $N=X^2+Y^2$, $Z=X+2t_*Y$. After division by $r^2$, the nearest interaction remainder becomes
+\[
+ Q'(S)N+\mathcal D(S,r(Z+rN))(Z+rN)^2,\quad
+ \mathcal D(s,z)=\frac{Q(s+z)-Q(s)-Q'(s)z}{z^2}.
+\]
+The extension at zero is evaluated by replacing the divided difference of $s^{-j}$ with
+\[
+ s^{-j-2}\sum_{i=1}^{j}(j+1-i)\left(\frac{s}{s+z}\right)^i .
+\]
+This identity follows by multiplying by $(s+z)^j$. Since $Q'''<0$ on the range, use the upper endpoint of the interval in $z$ in $\mathcal D$. The other terms of \eqref{eq:normalizededge} are homogeneous on each half-face. The tests in \texttt{core.py} take $2,1,64,1,53,3,2,1$ boxes, including exclusions using $-0.071\le d\le0.060$. This proves strict positivity uniformly up to the face $r=0$ after division.
+
+\head{Result of the expansion.}
+Combining Sections 105--108 gives
+\[
+ A_i\ge \sigma\delta+\Phi(a)+\Phi(a')+
+ \begin{cases}56\delta^2&\delta\ge0,\\10\delta^2&\delta<0,\end{cases}
+\]
+in addition to half the low phase gain on each step. There is no charge $B_i$ in this region.
+
+\topic{crossfinish}{109. Clipping at the double row and equality}
+
+\noindent Set $A=\max(|a|,|a'|)$. For $\delta\le0$ a largest displacement in absolute value can be taken negative or zero. Then $\Phi(a)+\Phi(a')\ge1.6 A^2$ and $\sigma\delta\ge\sigma\Delta f$. Equality in \eqref{eq:stepcost} requires $a=a'=d=d'=0$, ideal heights by Section 106, and zero low phase. The horizontal lengths then put the high phases at zero too.
+
+\head{Positive increment.}
+For $\delta>0$ take the larger displacement to be $A$. If $A\ge\delta$ the other one is nonpositive. If $A<\delta$, changing the coefficient of its square from $-2$ to $3.6$ costs at most $5.6\delta^2$. Thus, beyond $\sigma\delta$, we have at least
+\[
+ 50\delta^2+3.6(A-\delta)^2-2A^2 .
+\]
+This form is positive definite. A wrap gains at least $0.225/2>0.084+0.60(0.03)$ by Section 102. Without a wrap and without clipping, $\Delta f=\delta$. In all other cases without a wrap it suffices to gain $0.60\delta$. If the outer endpoints are low, a clipped one contributes at least $2(0.07)^2$, enough since the displayed form is at least $45.5\delta^2$.
+
+If both endpoints are high, let $w=\min(|\theta|,0.07)$ at the common low atom. A clipped endpoint forces $A+w\ge0.07$ by the triangle inequality modulo one. Now
+\[
+ 50\delta^2+3.6(A-\delta)^2-2A^2+4w^2
+   > (60/7)\delta(A+w)\ge0.60\delta .
+\]
+Subtract the middle expression and complete squares in $A,w$. This proves the comparison, strictly for $\delta>0$.
+
+\head{Global equality.}
+Section 110 verifies strict inequality on every remaining pair outside the ordinary case. A period with equality must therefore consist entirely of ordinary steps or entirely of the exact alternating steps just found. In the former case Section 101 forces a single complete row. Its cost per length equals the free minimum only if $\rho=\eta$. In the latter case the period consists of the reference double row, feasible only for $R\ge T_2$. Indeed \eqref{eq:stepcost} and \eqref{eq:stepchord} prove the three bounds \eqref{eq:threelines}. Their maximum is at least $P\rho$ in total, and both profiles have the claimed energy where indicated. By Theorem O the double row improves strictly immediately above $T_2$. This proves Theorem T. \qed
+
+\topic{reproducecross}{110. Reproducing the first transition}
+
+\head{Coverage of the boxes.}
+After the reductions of Section 104 the steps fall into seven initial rectangles. Split at horizontal lengths $0.05,0.10,0.20$ and vertical differences $0.10,0.23,0.56$. Separation leaves just the largest vertical range on the first three horizontal intervals. Test closed rectangles, both relative vertical signs, and both endpoint choices for a narrow step. Discard pairs forbidden by separation, the order $x\le y$, $D\ge0.675$ or the total height range. For opposite increments the second chord uses $|t-u|$, and for like increments use $t+u\le1.045$.
+
+Subtract the target of Section 102 from the lower bound. Use the estimates on $\mathcal M$ only for boxes contained in it. A box crossing its boundary can use the exterior bound throughout because taking the smaller projected term and charging the full possible phase difference only weakens the estimate. Similarly, only boxes wholly in $\mathcal K$ can pass directly to the analytic proof. Bisect the longest side on the integer mesh, with shared endpoints. Each tested bound must reach $0.004$ or the box is subdivided. Failure to finish triggers an assertion.
+
+\head{Outward rounding.}
+Use length unit $10^{-6}$ and energy unit $10^{-8}$. For $k=3$ replace $(c_3,q_3)$ by $(0.8648,0.5019)$ and subtract $0.0004$ from the projected argument. For $k=5,7,9,11$ use
+\[
+ (0.944,0.329),\quad(0.970,0.241),\quad
+ (0.981,0.190),\quad(0.987,0.156)
+\]
+and subtract $0.003$. Horizontal coefficients round down. Vertical errors are below $0.00012$ or $0.0005$ respectively, multiplied by at most $3(1.045)$ for the third chord and $1.045+3(0.485)$ or $0.98+5(0.29)$ for the others. These and the summable remainder estimates are verified in \texttt{core.py}. The lower affine continuation uses $V(1.13)>-0.7595$.
+
+\head{Checks and scope.}
+Run \texttt{ceiling.py}, \texttt{core.py}, \texttt{zig\_field.py} and \texttt{zigzag.py} with assertions enabled. The last program evaluates 2,042,868 bounds, including parents before subdivision. All sign decisions are rational. Selected identities on weights, projection loss, vertical shifts, clipping, summation and the three supporting lines are checked separately in \texttt{SurfaceBounds.lean}. The mathematical reduction and its correspondence with the interval checks require independent review.
+
+\head{Beyond the free height.}
+If $R>L_2$, an upper atom may rise above the reference height. The estimate for $d\ge0$ in Section 106 then loses its justification. Extending the comparison past $L_2$, or allowing the substrate to reorganize at unbounded depth, requires more information.
+
+\topic{twooccupancy}{111. The cost at a prescribed coverage}
+
+\noindent Let $I_{P,R}(m)$ be the minimum of $C$ in Theorem T with exactly $m$ added atoms, interpreted as $+\infty$ if infeasible. A feasible minimum exists by compactness modulo $P$. Write
+\[
+ f_R(s)=\begin{cases}
+  s\eta &0\le s\le1,\\
+  (2-s)\eta+(s-1)\rho &1\le s\le2,\\
+  \rho+0.001(s-2) &s\ge2 .
+ \end{cases}
+\]
+This is the maximum of the three affine functions in \eqref{eq:threelines}. The slopes are strictly increasing. The first two pieces have a direct interpretation as mixtures, and the third is only a lower bound.
+
+\head{Corollary U.}
+For $1\le R\le L_2$, $I_{P,R}(m)\ge P f_R(m/P)$, in particular
+\[
+ C\ge P\rho+0.001(m-2P)\qquad (m>2P).
+\]
+For $T_2\le R\le L_2$ and $0\le m\le2P$ we have
+\begin{equation}
+ 0.002\,\ind_{\{m\notin\{0,P,2P\}\}}
+ \ \le\ I_{P,R}(m)-P f_R(m/P)\ <12 .
+ \label{eq:partialdouble}
+\end{equation}
+The cost is exactly $P f_R(m/P)$ at $0,P,2P$. For $R<T_2$ the same conclusions hold through $m=P$. Thus along $m/P\to s$ in the stated ranges the energy per length converges to $f_R(s)$.
+
+\head{Upper bound.}
+Use unit cells indexed by integers. A single cell contains its low atom at horizontal offset $1/2$ and the optimal single-row height. A double cell contains the low atom at offset $1/2$ and height $\ell$, and its high atom at offset zero and height $H$. Juxtapose consecutive blocks of $P-m$ empty and $m$ single cells if $m\le P$, or $2P-m$ single and $m-P$ double cells otherwise. Repeat the two blocks periodically. Separation holds even across the two joins, since the vertical difference between low and high atoms exceeds $0.85$ and their horizontal separation is at least $1/2$.
+
+Compute each cell's interactions with future cells as if its own pattern continued indefinitely, then correct the discrepancies. At forward offset $k$ at most $2k$ starts see a different type. Each block of interactions between two cells has at most four terms, all in $[-1,0]$ since all relevant distances exceed $0.98$. For $k\ge2$ use instead $-2.122/(k-1/2)^6$ as a lower bound per term. The fields and within-cell costs are unchanged. The total error is at most
+\[
+ 8+8(2.122)\sum_{k\ge2}k(k-1/2)^{-6}<12 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.83cm,font=\small]
+ \foreach \j in {0,...,11}{
+    \fill[muted] (\j,0) circle(2pt);
+    \fill[sea] (\j+.5,.87) circle(2.3pt);
+ }
+ \foreach \j in {5,...,11} \fill[rust] (\j,1.737) circle(2.3pt);
+ \draw[muted,dashed] (-.25,-.23)--(-.25,2.05) (4.75,-.23)--(4.75,2.05)
+   (11.75,-.23)--(11.75,2.05);
+ \node[navy] at (2.25,1.75){$2P-m$ single cells};
+ \node[navy] at (8.25,2.40){$m-P$ double cells};
+\end{tikzpicture}
+
+{\small\color{muted}A trial period with $P=12$ and $m=19$. Only the two joins contribute to the error.}
+\end{center}
+
+\topic{twojoins}{112. A positive cost for mixing and the sizes of the regions}
+
+\noindent For the active line of \eqref{eq:threelines} put
+\[
+ e_i=A_i-G_{i+1}+G_i-B_i\ge0,\qquad
+ \sum_i e_i\le2(C-P f_R(m/P)).
+\]
+Call a pair ordinary if both steps are ordinary. Every pair that is neither ordinary nor in $\mathcal K$ pays $e_i\ge0.004$. Indeed the last integer comparison in Section 110 requires a margin of 400,000 units of $10^{-8}$. The wrap allowance of Section 102 covers the full difference of the clipped phases.
+
+\head{Lower bound in \eqref{eq:partialdouble}.}
+It remains to consider periods entirely of ordinary pairs or entirely in $\mathcal K$, since those classes cannot share a step. In the first case summing the tangent inequality of Section 61 gives a surplus at least $(\lambda-s)(m-P)$ if $m>P$, where $s=J'(1)$. For $0<m<P$ the index jump argument of Section 63 applies verbatim to the ordinary steps. A long gap retains at least $0.002$ since $\lambda=0$, and otherwise the two fields at a skipped index suffice.
+
+In the second case low and high atoms alternate. Unless $m=2P$, some low phase has absolute value at least $0.4$. Otherwise all consecutive low indices advance by one since $0.97\le D\le1.03$, forcing $m/2=P$. Take the pair starting at this low atom. Section 106 contributes at least $0.225/2$. Even losing $0.60(0.03)$ in the linear term and $0.084$ in the clipped difference leaves more than $0.01$ by Sections 108--109. This proves the lower bound. \qed
+
+\head{What minimizers look like between one and two layers.}
+Fix $T_2\le R\le L_2$ and let $m/P\to r\in(1,2)$. For minimizers the number of pairs outside the two classes is bounded independently of $P$, by the preceding estimate and \eqref{eq:partialdouble}. Their total horizontal length is also bounded. In fact $e_i\ge-\lambda D-O(1)$ uniformly by the chord bounds and $\lambda=2\eta-\rho<-0.00128$. The same observation handles the bounded number of ordinary pairs containing a step of width at least $1.10$.
+
+Write $N_1,N_2$ for the counts of ordinary and $\mathcal K$ pairs. In ordinary pairs with both steps shorter than $1.10$ all three fields approach their minima except on a vanishing fraction, by Section 101. Thus $D$ approaches two by separation. In $\mathcal K$ the proof of Section 109 retains $\delta^2$ by using 49 instead of 50. Hence
+\[
+ 2P=2N_1+N_2+o(P),\qquad m=N_1+N_2+O(1).
+\]
+Consequently $N_1/P\to2-r$ and $N_2/(2P)\to r-1$. There are only boundedly many changes between the two types. Whether exactly two joins minimize the finite-period energy remains open.
 
 \end{document}
