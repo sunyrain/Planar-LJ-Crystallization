@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Theorems O–S, starting on page 73](2026-12-25/Triangular-Grids.pdf#page=73), concern successive layer transitions and long-period reconstructions over a fixed substrate. The first two-row transition at period one lies in $(1.736440266347,1.736440266348)$. For arbitrary integer periods the [lower-atom test](2026-12-25/Triangular-Grids.pdf#page=90) is sufficient to recover it. With no such test the [empty or complete row comparison](2026-12-25/Triangular-Grids.pdf#page=94) now holds up to height 1.55. [Pressure checks](2026-12-25/ceiling.py) · [Two-gap checks](2026-12-25/paired_gaps.py)
+
 [Theorems M and N, starting on page 58](2026-12-25/Triangular-Grids.pdf#page=58), concern the formation of a complete outer row, a change of coverage and the stability of the minimum under perturbations of the underlying solid. The archived fourth version ends on page 57. [Cap checks](2026-12-25/cap.py) · [Coverage threshold](2026-12-25/layer_switch.py)
 
 [Theorems J–L, starting on page 45](2026-12-25/Triangular-Grids.pdf#page=45), extend the full-lattice comparison to 10 percent bond changes and prove a facet for arbitrary occupations within 0.01 of lattice sites. Two estimates test possible improvements in the unrestricted model. [Constants and finite checks](2026-12-25/terraces.py)

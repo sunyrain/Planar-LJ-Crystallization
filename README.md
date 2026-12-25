@@ -6,6 +6,8 @@
 
 **26 December 2026 · Independent working revision by Jiangjie Qiu** · [Refined triangular grids and surface relaxation](research/2026-12-25/Triangular-Grids.pdf) · [Proof guide and checks](research/2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](research/2026-12-25/Surface.zh-CN.md)
 
+[Part VI, pp. 73–98](research/2026-12-25/Triangular-Grids.pdf#page=73) determines successive layer transitions over a fixed perfect substrate at period one. The first threshold satisfies $1.736440266347<T_2<1.736440266348$. At arbitrary integer periods, the corresponding threshold is strictly above 1.55 and at most $T_2$. A test on lower atoms alone recovers the period-one transition under a local translation hypothesis. [Pressure calculation](research/2026-12-25/ceiling.py) · [Two-gap estimate](research/2026-12-25/paired_gaps.py)
+
 [Part V, pp. 58–72](research/2026-12-25/Triangular-Grids.pdf#page=58) solves the choice of outer atoms up to height 1.50 over a substrate of complete horizontal rows of period one, with minimum separation 0.855. The only possible optimal states are an empty cap and one complete row. The paper gives a coverage threshold for a prescribed lift of the top substrate row, a stability theorem for nonuniform rows and a necessary condition for a cheaper free surface. This working revision extends the archived 57-page version.
 
 [Part III](research/2026-12-25/Triangular-Grids.pdf#page=28) raises the unrestricted inradius bound to $m>0.521433$ and proves a strict cost for every finite relaxation depth. The horizontal period-one tension lies between 1.2888727119 and 1.2888727121.

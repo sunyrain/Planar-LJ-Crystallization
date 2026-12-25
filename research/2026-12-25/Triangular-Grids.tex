@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III and IV.} Sections 26--42 give an unrestricted inradius above $0.521433$ and a shortest-period tension between $1.2888727119$ and $1.2888727121$. Part IV starts on page 45. It permits $10\%$ bond changes on a full half-lattice. With arbitrary occupancy and atoms within $0.01$ of lattice sites we prove a facet length above $0.346$. The free facet question remains open.
 
-\head{Part V, page 58.} For a cap of arbitrary occupancy up to height $1.50$ on a stack of complete unit-period rows, only the empty and full states can minimize. We locate a change of coverage and give a stability result for nonuniform solids.
+\head{Parts V and VI, pages 58 and 73.} We solve arbitrary coverage through height $1.55$ (Section 92). We locate the successive transitions at period one and test longer periods using only the lower atoms.
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -2058,6 +2058,654 @@ Indeed the first addition produces exactly the substrate used in Section 64 with
 \end{center}
 
 \head{What the example does and does not decide.}
-For the perfect substrate the infimum of heights allowing a strictly cheaper cap than the best single row is between $1.50$ and $1.7365$. No exact onset is claimed. Both rows in the example have period one, so by Theorem H the resulting total tension is still at least $H_\infty$. The example shows why an argument for the full problem must accommodate rearrangements of several rows. It supplies no counterexample to the conjectured unrestricted horizontal tension.
+For the perfect substrate the infimum of heights allowing a strictly cheaper cap than the best single row is between $1.50$ and $1.7365$. Section 71 narrows this interval in specified classes. Both rows in the example have period one, so by Theorem H the resulting total tension is still at least $H_\infty$. The example shows why an argument for the full problem must accommodate rearrangements of several rows. It supplies no counterexample to the conjectured unrestricted horizontal tension.
+
+\topic{ceiling}{71. Part VI. At what height does the next layer win?}
+
+\noindent Fix the perfect triangular substrate with top row at height zero. Let $R\ge1$ be a ceiling. As in Section 56 the number of atoms between zero and $R$ is free. Use the total surface energy per length, $H_0+C/P$ for period $P$. Denote the minimum at $P=1$ by $M(R)$. We also set $M(\infty)=H_\infty$ for the infimum over finite additions. The reference substrate stays fixed, including its top row.
+
+\head{Theorem O. Successive changes of layer count.}
+Write $L_n$ for the total height of the $n$ new rows at the free optimum $H_n$, with $L_0=0$. For every $n\ge2$ there is precisely one transition $T_n$ from $n-1$ to $n$ rows. In particular
+\begin{equation}
+ \boxed{\quad nb<T_n<L_n<nb+0.006,\qquad
+ 1.736440266347<T_2<1.736440266348 .\quad}
+ \label{eq:secondheight}
+\end{equation}
+Use $T_1=1$ just as the left end of our range. In $[T_n,L_n)$ the new optimum has height $R$, and in $[L_n,T_{n+1})$ it is the free optimum. At each $T_n$, $n\ge2$, the preceding free optimum also minimizes. There are no further equalities. All phases alternate and the pressure equations of Section 72 determine every gap.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[->,navy] (-.2,0)--(13.6,0) node[right]{$R$};
+ \draw[navy,very thick] (0,.38)--(3,.38);
+ \draw[rust,very thick] (3,.38) .. controls (3.6,.94) and (4.2,1.22) .. (4.8,1.22);
+ \draw[sea,very thick] (4.8,1.22)--(9,1.22);
+ \draw[rust,very thick] (9,1.22) .. controls (9.6,1.78) and (10.2,2.06) .. (10.8,2.06);
+ \draw[navy,very thick] (10.8,2.06)--(13.2,2.06);
+ \foreach \x/\y/\lab in {3/.38/T_n,4.8/1.22/L_n,9/1.22/T_{n+1},10.8/2.06/L_{n+1}}{
+ \draw[dashed,muted] (\x,\y)--(\x,0) node[below,text=navy]{$\lab$};
+ \fill[navy] (\x,\y) circle (1.8pt);}
+ \node[above,navy] at (1.35,.4) {$n-1$ rows};
+ \node[above,sea] at (6.9,1.22) {$n$ free rows};
+ \node[above,navy] at (12,2.06) {$n+1$ rows};
+ \node[above,rust] at (3.06,1.26) {Compressed};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}Schematic of $-M(R)$ with the compression intervals enlarged. Their slope is the pressure.}
+\end{center}
+
+\head{Two scales.} Put $K=18\alpha Z_6$, $\beta=3C_*/b^3$ and $S=\sum_{i\ge0}g_i^*$. Then
+\begin{equation}
+ H_{n-1}-H_n\sim \tfrac12 K\beta^2 n^{-8},\qquad
+ T_n=nb+S-\tfrac{\beta}{3}n^{-3}-\beta n^{-7/2}+o(n^{-7/2}).
+ \label{eq:heightlaw}
+\end{equation}
+The first correction to the height comes from the deep tail. The next comes from compressing the new stack just enough to exhaust the saving from one further row.
+
+\head{Longer periods.} Section 77 treats fully indexed solids. Theorems P and Q in Sections 78 and 82 impose no proximity to prescribed sites. In Theorem Q the outer particles need no approximate translation symmetry at all. Theorem R in Section 88 tests only low atoms without assigning any layers. Theorem S in Section 92 places the unrestricted crossing strictly above $1.55$. Its exact value is open.
+
+\topic{pressure}{72. A single pressure for all gaps}
+
+\noindent With exactly $n$ added rows write $H$ for \eqref{eq:rows}, keeping all gaps from index $n$ down fixed at $b$ with the perfect shifts. The total added height is $\ell=\sum_{i<n}y_i$. For $0\le p\le0.10$ minimize $H+p\ell$. Denote the minimizing stack by $Y_n(p)$, its height by $L_n(p)$ and its energy before the pressure term by $E_n(p)$. Thus $L_n(0)=L_n$ and $E_n(0)=H_n$. We allow even the auxiliary class with gaps at least $0.69$, without enforcing separation during reduction.
+
+\head{Global reduction.} The first two tail bounds in Section 36 are below $7.5$ and $2.5$ by summing through 40 and integrating the powers afterwards. Thus raising a gap to $0.82$ and then to $0.85$ as in Section 34 saves at least $0.4$ per unit increase, even under pressure. Lowering gaps above $1.011$ still improves the cost. Resetting the shifts saves at least $0.275\sum\omega_i^2$. The last lowering to $0.88$ also saves energy. On the resulting box the Hessian $D$ in gap variables has lower bound 78. At the optimum
+\[
+ \row_y(y_i,1/2)+T_i(y)=-p,\qquad b-0.0013< y_i\le b+g_i^* .
+\]
+Indeed start at the interior optimum for $p=0$. Throughout the box the nearest diagonal matrix dominates the remaining matrix by the bounds 95 and 17 of Section 35. The latter matrix has nonpositive entries. Expansion of the inverse by a geometric series gives $D^{-1}\ge0$ entrywise, with row and column sums at most $1/78$. The derivative of the gap vector is $-D^{-1}\mathbf1$. Continuation stays interior since $0.10/78<0.0013$. The resulting rows are separated. The single interval $[0.8647,0.88]$ in the second derivative test of Section 36 gives the upper bound $D\le200I$, since the remaining matrix is a sum of negative semidefinite forms.
+
+\head{Compliance.} Differentiation gives
+\begin{equation}
+ -L_n'(p)=\mathbf1^TD^{-1}\mathbf1=:J_n(p)\in[n/200,n/78],
+ \qquad E_n'(p)=p J_n(p).
+ \label{eq:compliance}
+\end{equation}
+In particular $E_n(0.10)-H_n\ge n/40000$. For $n\ge2$ this exceeds $H_1-H_\infty<0.000024$ by Sections 38 and 64. Hence there is a unique $p_n^*\in(0,0.10)$ with $E_n(p_n^*)=H_{n-1}$. Define $T_n=L_n(p_n^*)$.
+
+\head{A quantitative consequence.} For $1\le n\le N$, if the excess of $H+p\ell$ above its minimum is below $10^{-4}/N$, every added site lies within $0.02$ of its corresponding site in $Y_n(p)$. Indeed any gap outside $[0.85,0.88]$ ends at a box boundary, costing at least $39(0.88-0.867-0.006)^2$ by strong convexity. Inside the box sum gap and phase errors up from the substrate. Cauchy--Schwarz bounds the squared distance by $10^{-4}(1/39+1/0.275)<0.02^2$.
+
+\topic{layersupport}{73. Comparing all possible layer counts}
+
+\head{Spacing the transitions.} The infinite free gaps decrease with depth. Remove the top gap of the optimal sequence. Each remaining equation now lacks a positive crossing force, so the iteration of Section 35 increases the shifted sequence to the original optimum. Also the finite optima increase componentwise with the number of free gaps by order preservation, using zero excess on the pinned part. By Sections 39 and 45,
+\[
+ \sum_{i\ge1}g_i^*<0.00135,\qquad
+ 0<\Delta_n:=H_{n-1}-H_n
+ \le100(g_{n-1}^*)^2\le100\left(\frac{0.00135}{n-1}\right)^2
+ \quad(n\ge2).
+\]
+Pin just the last free gap to $b$, using the upper Hessian bound along the segment. Similarly $H_0-H_1\le100(L_1-b)^2$ gives $L_1-b>0.0036$. At the crossing, strong convexity gives
+$39(L_n-T_n)^2/n\le\Delta_n$. Since $n/(n-1)^2\le2$, the height loss is below $0.0031$. This proves $nb<T_n<L_n<nb+0.006$.
+
+\head{Lower supports.} For each $n\ge1$ define
+\[
+ \mathcal B_n(R)=\max_{0\le p\le0.10}\{E_n(p)+p(L_n(p)-R)\}.
+\]
+Use $\mathcal B_0=H_0$. Denote the maximizing pressure by $p_n(R)$. The derivative in the maximization is $L_n(p)-R$. Thus the pressure is zero above $L_n$, solves $L_n(p)=R$ when possible, and is $0.10$ below the pressure range. At $R=\infty$ use $p=0$ and $\mathcal B_n=H_n$. Each feasible stack of $n$ rows has energy at least $\mathcal B_n(R)$, with equality only at $Y_n(p_n(R))$ and with $p_n(R)(L_n(p_n(R))-R)=0$ for a finite ceiling.
+
+For finite $R$, choose $k\ge1$ with $L_k\le R<L_{k+1}$. The best among $n\le k$ is $H_k$. The strictly decreasing support $\mathcal B_{k+1}$ crosses $H_k$ at $T_{k+1}$. On the winning side the support is attained. To exclude every $n\ge k+2$, put $d=L_n-R>0.86(n-k-1)$. Integrating \eqref{eq:compliance} in the support gives
+\[
+ \mathcal B_n-H_n\ge\max_{0\le p\le0.10}(pd-np^2/156)
+ \ge\min(39d^2/n,0.05d).
+\]
+This exceeds $H_k-H_n<0.000365/k$ by the bound on $\Delta_j$ and $(n-k-1)^2/n\ge1/(k+2)$. Consequently $M(R)=\min_n \mathcal B_n(R)$ with precisely the winners of Section 71. Even the pressure support of a losing count is strictly above the minimum. This last distinction will matter when filling gaps between intervals.
+
+\topic{bilayer}{74. Certifying the first two-row crossing}
+
+\noindent Let $g$ be the excess of the gap just above the substrate, and $h$ the excess between the two new rows. In the alternating configuration put
+\[
+ E(g,h)=D_0(g)+D_g(h),\qquad z(g,h)=2b+g+h .
+\]
+Here the two terms use the addition function of Section 64, distinct from the indexed supports of Section 73. $E$ measures energy relative to $H_0$. With $\eta_0=H_1-H_0$ the test is whether a feasible pair gives $E<\eta_0$. Section 72 gives, for a trial in the reduced box and $0\le p\le0.10$,
+\begin{equation}
+ \mathcal B_2(R)-H_0\ge E+p(z-R)
+   -\frac{(E_g+p)^2+(E_h+p)^2}{156}.
+ \label{eq:twotest}
+\end{equation}
+This is a lower bound against all phases and heights. The trial itself is an upper test if $z\le R$.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Purpose & $g$ & $h$ & $p$\\\midrule
+Free minimum & $0.00059010624$ & $0.00465184350$ & $0$\\
+Crossing & $0.000175630441$ & $0.004213828338$ & $0.05109010$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Intervals.}
+Use the first trial at zero pressure and the one-row enclosure from Section 64. Then
+\[
+ \begin{aligned}
+ -0.0013253570340 &<H_2-H_0<-0.0013253570339,\\
+ 0.00002175037650 &<H_1-H_2<0.00002175037652 .
+ \end{aligned}
+\]
+For the second trial, $1.736440266347<z<1.736440266348$ and the squared residual in \eqref{eq:twotest} is below $8\cdot10^{-18}$. At the left endpoint the right side of \eqref{eq:twotest} minus $\eta_0$, multiplied by $10^{15}$, is between $7$ and $12$. At the right endpoint $10^{15}(E-\eta_0)$ is between $-38$ and $-33$. This proves the bracket in \eqref{eq:secondheight}. A single feasible trial without the pressure term would give only one side.
+
+\head{Reproduction.}
+The program \texttt{ceiling.py} uses the same $\alpha$ enclosure and 512 steps as Section 64. Every first addition term depends on $g$. In the second addition every term depends on $h$, and all except the nearest depend also on $g$. With $a=70/(5\cdot512^5)$ the omitted positive contributions to $E,E_g,E_h$ are bounded by $(2g+h)a,2a,a$, respectively. All decisions compare outward rounded intervals to rational numbers. The two-dimensional lower test just completes two squares using curvature 78.
+
+\head{Which threshold?}
+This determines the first improvement over the best single row at period one. The same two trials give an upper bound for unrestricted periods. The lower bound at larger periods needs a hypothesis, as in Sections 77, 78, 82 or 88.
+
+\topic{onegain}{75. The saving from one more relaxed gap}
+
+\head{Diminishing returns.}
+The leading term of $H_n-H_\infty$ in Section 37 does not by itself give an asymptotic for its first difference. We prove that $\Delta_n$ strictly decreases. Fix the gap of index $n-1$ at $b+t$ for $0\le t\le0.006$, and let $q_n(t)$ be the optimum with the first $n-1$ gaps free and the rest pinned to bulk values. Use alternating shifts throughout. Iteration on the free gaps is again order preserving and converges in $[b,0.88]$. The derivative $q_n'(t)$ is the stress at the prescribed gap by stationarity of the free gaps and invertibility of their Hessian.
+
+Compare with $q_{n+1}(t)$. Removing its top gap leaves a trial for $q_n(t)$. At every free gap the removal deletes positive crossing forces. The shorter iteration therefore increases the remaining free gaps to the optimum for $q_n(t)$. Each of these increases weakly decreases the forces from steps of length at least two. At the prescribed gap the nearest term is identical, and deleting the top row has already removed a strictly positive force. Hence
+\[
+ q_{n+1}'(t)>q_n'(t).
+\]
+This includes $n=1$ with no free gap in the shorter problem. Since $\Delta_n=\max_t[q_n(0)-q_n(t)]$ and the maximizer for $n+1$ is positive, the claim follows.
+
+\head{Differencing the tail.}
+For fixed $\lambda>1$, average the decreasing increments over indices $n+1,\ldots,\lfloor\lambda n\rfloor$ for a lower bound on $\Delta_n$, and over $\lfloor n/\lambda\rfloor+1,\ldots,n$ for an upper bound. Section 37 gives
+\[
+ \frac{1-\lambda^{-7}}{\lambda-1}
+ \ \le\ \liminf_n \frac{n^8\Delta_n}{K\beta^2/14}
+ \ \le\ \limsup_n \frac{n^8\Delta_n}{K\beta^2/14}
+ \ \le\ \frac{\lambda^7-1}{1-1/\lambda}.
+\]
+Taking $\lambda\downarrow1$ proves the first asymptotic in \eqref{eq:heightlaw}.
+
+\head{Pressure and compression.}
+By \eqref{eq:compliance}, $p_n^*=O(n^{-9/2})$. Uniformly over $0\le p\le p_n^*$ one has $J_n(p)\sim n/K$. Indeed for indices tending away from both ends the row sums of $D$ converge to $\sum_{k\ge1}k^2\row_{yy}(kb,k/2)=K$. At fixed $k$ all participating gaps tend to $b$ by Section 72. The remaining terms have the summable bound of Section 35. Thus $\|(D-KI)\mathbf1\|_1=o(n)$ uniformly. Applying $D^{-1}$ with its column sum bound proves the assertion. Integrate first $pJ_n$ and then $J_n$ to obtain
+\[
+ p_n^*\sim K\beta n^{-9/2},\qquad L_n-T_n\sim\beta n^{-7/2}.
+\]
+
+\topic{heighttail}{76. The height correction from the deep solid}
+
+\noindent To resolve the term of order $n^{-7/2}$ in $T_n$ we need more than the leading asymptotic $g_i^*\sim\beta i^{-4}$. We estimate the summed tail directly. Let $A$ be the Hessian in gap variables averaged on the segment from the bulk to the infinite optimum. Section 35 gives
+\[
+ Ag^*=f,\quad
+ f_i=\sum_{k\ge i+2}(k-i-1)\row_y(kb,k/2),\qquad
+ |A_{ij}|\le C(1+|i-j|)^{-5}.
+\]
+The last bound follows by summing $O(k)$ terms of order $k^{-7}$ at each $k>|i-j|$. From Section 36 with $I_4=5\pi/16$,
+\[
+ \row_y(kb,k/2)=12\alpha I_4(kb)^{-6}+O(k^{-7}),\qquad
+ f_i=\frac{12\alpha I_4}{20 b^6}i^{-4}+O(i^{-5})=K\beta i^{-4}+O(i^{-5}).
+\]
+For the second identity apply the integral comparison separately to the two powers in the leading sum. All uses of the expansion are at positive large indices.
+
+\head{Column sums.} At column $j\ge2$ we have
+\[
+ \sum_{i\ge0} A_{ij}=K+O(j^{-4}).
+\]
+Indeed the terms $k>j/2$ in both sums contribute $O(j^{-4})$. For smaller $k$, the $k$ intervals containing $j$ are complete and every excess gap on them is $O(j^{-4})$. Their lengths differ from $kb$ by $O(kj^{-4})$. A third row derivative is $O(k^{-8})$ by summing the radial derivative bounds of order three, with a fixed constant for $k=1$. Multiplying by $k^2$ for the column sum gives a summable error of order $O(k^{-5}j^{-4})$.
+
+\head{Crossing the cutoff.}
+In $\sum_{i\ge n}(Ag^*)_i$, replacing the sum by $\sum_{j\ge n}g_j^*\sum_i A_{ij}$ costs $O(n^{-4})$. For $j<n/2$ the missing tail is bounded by $Cn^{-4}$ per column and $g^*$ is summable. For $j\ge n/2$ use $g_j^*=O(n^{-4})$ and the finite first moment of the entry bound across the cut. Consequently
+\[
+ \sum_{j\ge n}g_j^*=\frac{\beta}{3}n^{-3}+O(n^{-4}).
+\]
+After replacing this tail by zeros, the gradient in the first $n$ gaps has $\ell^1$ norm $O(n^{-4})$ by the same crossing bound for the Hessian along the truncation segment. The averaged Hessian on the free gaps from this trial to $Y_n(0)$ has the same inverse column sum bound $1/78$ as in Section 72. Reoptimization thus changes the sum of the first $n$ gaps by $O(n^{-4})$. This proves $L_n=nb+S-\beta n^{-3}/3+O(n^{-4})$. Combining with Section 75 finishes Theorem O. \qed
+
+\topic{pressurestable}{77. A pressure bound at every horizontal period}
+
+\noindent Keep the substrate fixed. Add $n$ fully indexed triangular rows as in Theorem J, with horizontal period $P$ and changes of every unit bond vector bounded by $0.10$. The rows need not be flat. For $p\in[0,0.10]$ compare with $Y_n(p)$. Write $B_p$ for the sum $B$ of Section 44 applied to the displacement from this reference. Denote the actual heights of the $P$ top sites by $z_j$. Then for $n\ge1$
+\begin{equation}
+ P\surf(X)+p\sum_j z_j
+ \ \ge\ P[E_n(p)+pL_n(p)]+\tfrac32 B_p .
+ \label{eq:pressperiod}
+\end{equation}
+Equality requires $X=Y_n(p)$. If each $z_j\le R$, the right choice $p=p_n(R)$ gives $\surf(X)\ge \mathcal B_n(R)\ge M(R)$. For this application the mean height bound $\sum_j z_j\le PR$ also suffices.
+
+\head{First variation.} Every free gap has the same stress $-p$. Taking differences cancels the vertical force at every intermediate row. Horizontal forces vanish by reflection. At the top the energy derivative per site is $-p$ vertically. The linear pressure term cancels it even for variations of longer period. The substrate does not vary.
+
+\head{Changes to Section 45.} The reference unit bond lengths now lie between $0.9987$ and $1.006$. Their vectors differ from the lattice vectors by at most $0.006$. The bound 38 in the short chord calculation still applies, by the same decreasing divided difference. At a reference length $r_0$,
+\[
+ V'(r_0)/r_0\ge-0.90 .
+\]
+For a long lattice chord of length $r$ the reference vertical change is between $-0.0013r/b$ and $0.006$, by Section 72 and the sum of the infinite free profile. Its direction changes by at most
+\[
+ \frac{0.006/\sqrt3+0.0013/b}{1-0.0013/b}<0.006 .
+\]
+The initial length exceeds $0.883r$, and the final projection on the initial direction is at least $(1-0.006^2/2-0.20/\sqrt3)r$. For the integrated radial curvature estimate in Section 45, the initial length can now be as short as $(1-0.0013/b)r$. Along the segment use the lower bound $(0.9984-0.117t)r$. This replaces the number 127 there by 130, as checked in \texttt{ceiling.py}.
+
+Thus, using $A\le14B_p$ in the notation of Section 44, twice the remainder is bounded below by
+\[
+ [38(1-0.053\cdot3.75)^2-0.90\cdot14
+ -130(0.188/3)(1+0.006\cdot3.75)^2] B_p>3B_p
+\]
+if $B_p>0$. Otherwise the displacement is constant and hence zero by anchoring. This proves \eqref{eq:pressperiod}. Its comparison with $Y_n(p)$ holds even when that reference would be too tall for a proposed ceiling. \qed
+
+\topic{horizontaltest}{78. Testing a translation without assigning sites}
+
+\noindent We next drop the full indexing. Write $X$ for the set of added atoms with period $P$, including copies, and $\surf$ for the energy of the combined solid. Let $1\le R\le\infty$ and $0<y\le R$ on $X$. Assume the same separation $0.855$ throughout. Choose an integer $N\ge1$ such that every closed horizontal window of width two, at all heights together, contains at most $N$ added atoms. Here $N$ bounds a local count and is independent of the length of the period. Put
+\[
+ \epsilon_N=10^{-11}N^{-2},\qquad
+ B_N=\#\{a\in X\bmod P:\dist(a+e_1,X)>\epsilon_N\}.
+\]
+
+\head{Theorem P.}
+For arbitrary occupation, including $X=\varnothing$,
+\begin{equation}
+ \boxed{\qquad P\surf\ \ge\ P M(R)-2\cdot10^{13}N^3 B_N .\qquad}
+ \label{eq:translationtest}
+\end{equation}
+If $B_N=0$, equality is possible only at a winning period-one stack in Theorem O. At $R=\infty$ the comparison is strict for every finite addition with $B_N=0$. The count is made before any registration to the substrate. It detects a change of horizontal spacing or direction even when the atoms stay close to prescribed sites. Conversely, translating an entire horizontal row contributes no failure, even for a large shift.
+
+\head{Two consequences.}
+For $1\le R\le1.74$ use $N=6$. Indeed every window is contained above height $0.693$ and divides into three columns and two bands of rectangles of diameter less than $0.855$. Thus $T_2$ remains exact at every period if every right translate has a partner within $10^{-11}/36$. The precision in this sufficient condition is very conservative. Theorem Q will remove all horizontal tests on the upper part of the configuration in a different class.
+
+At any fixed height bound, a decrease by $\delta>0$ per length below $M(R)$ needs at least $\delta P/(2\cdot10^{13}N^3)$ failures. A fixed height bound permits a fixed $N$ by packing. In an arbitrary finite-depth competitor for the unrestricted tension one can start at any perfect substrate below the changes. The resulting $N$ may grow with depth. Thus this estimate alone cannot rule out a strict improvement of $H_\infty$.
+
+\head{Proof strategy.}
+Freeze almost horizontal strings over a long interval. A period-one comparison then has a definite excess unless all strings fit a single pressure profile. Intervals that fit can be joined to copies of the exact profile and tested by Section 77. Their combined boundary cost is smaller than the excess of the intervening intervals, except near failed translations. This preserves an exact lower bound even when the number per unit length differs slightly from a whole number of layers.
+
+\topic{localfreeze}{79. Freezing the horizontal strings}
+
+\noindent For $a\in X$ define $c(a)=F(a)-e_*+\tfrac12\sum_{u\in X\setminus\{a\}}V(|a-u|)$, with $F$ the fixed substrate potential. Define a local energy
+\[
+ A_j=H_0+\sum_{a\in X}(1-|a_x-j|)_+ c(a),\qquad j\in\Z .
+\]
+The triangular weights sum to one, so $\sum_{j\bmod P}A_j=P\surf$. On a period-one stack every $A_j$ equals its full tension, regardless of the phases.
+
+\head{Absolute bounds.}
+At separation at least $s=0.85$ the annuli of Section 52 give $\sum r^{-6}\le24(5/4)s^{-6}<100$. Since $|V|\le4r^{-6}$ there, $|c(a)|<400$ using the sharper sum in \texttt{ceiling.py}. The absolute interaction from distances at least $d\ge1$ is at most $3000d^{-4}$. Start the annuli at index at least $d/(2s)$ and sum the fifth powers by the integral bound.
+
+\head{Local hypothesis.}
+Let $L=10^9 N^2$ and $\epsilon=\epsilon_N$. Suppose the translates in both directions have partners within $\epsilon$ at every source with $|a_x-j|\le 8L$. These partners are unique and the two maps are inverses wherever both are defined, by separation. Following partners gives disjoint strings with horizontal steps in $[1-\epsilon,1+\epsilon]$. Every string crossing the middle window $|x-j|\le 3L$ extends on both sides past that window. Select its atom closest horizontally to $j$, resolving a tie to the left. Its horizontal distance from $j$ is at most $(1+\epsilon)/2$. There are at most $N$ representatives. Repeat each representative with exact spacing one to form a stack $Z_j$.
+
+Each gap of $Z_j$ exceeds $0.69$. For any two representatives compare one with the best of the other and its two actual neighbours. Their horizontal difference is at most $0.5+\epsilon$, and changing the representative changes its height by at most $\epsilon$. In fact any repeated pair has distance at least $0.855-\epsilon$ by using the nearest integer offset, which is $0$ or $\pm1$. Substrate distances are unchanged under exact horizontal translation. The stack stays below $R$.
+
+\head{Error in freezing.}
+One has
+\begin{equation}
+ |A_j-H(Z_j)|\le10^6 N(\epsilon+L^{-4})<0.00005/N .
+ \label{eq:freeze}
+\end{equation}
+To see this, pair each actual atom $k$ steps from its representative to the exact translate by $k$. The error is at most $|k|\epsilon$. Only $|k|\le2$ can have nonzero weight in either configuration, giving at most $5N$ central comparisons. The change in weight contributes at most $800\epsilon$ per comparison. We bound the changes of their interactions next.
+
+\topic{classifyblocks}{80. Distinguishing a misplaced stack from an end effect}
+
+\noindent For a central comparison of Section 79, match all neighbours with string indices $|k'|\le 2L$ and leave the substrate unchanged. At actual distance $r$ the error in a relative vector is at most $10r\epsilon$. Indeed $|k'|(1-\epsilon)\le r+4$ by the distances of the central atom and the other representative from $j$. The bound also holds with a fixed substrate neighbour. Along the segment the length exceeds $0.99r$ and $0.8$, giving gradient at most $100r^{-7}$. Summation costs at most $1000\epsilon\sum r^{-6}$ per central atom. All unmatched terms on either side lie at distances at least $L/2$ and cost together at most $2\cdot3000\cdot16L^{-4}$. The constants in \eqref{eq:freeze} follow even without the half factor on cap pairs.
+
+\head{Partition.}
+By repeating the given period we may assume it is a multiple of $L$. All extensive quantities scale by the same factor. Use columns $I_j=[j-1/4,j+3/4)$ in the horizontal variable. Partition their indices into blocks of $L$ consecutive integers. Mark a block if a failed translate in either direction has a source within horizontal distance $8L$ of one of its indices. Each source marks at most 20 blocks. The number of left failures equals the number of right failures per period since successful bonds have unique partners at both ends. Thus at most $40 B_N$ blocks are marked.
+
+\head{Fitting a block.}
+For each unmarked block, if there exists an index $j$ there with
+\[
+ A_j<M(R)+0.00005/N ,
+\]
+then $H(Z_j)<M(R)+0.0001/N$. The empty stack is excluded by $H_0-H_1>0.0013$. With $n$ representatives use the pressure $p_n(R)$. Since $\ell(Z_j)\le R$ and $\mathcal B_n(R)\ge M(R)$, the pressure excess is less than $0.0001/N$. For an infinite ceiling use pressure zero. Section 72 places every site of $Z_j$ within $0.02$ of the corresponding site of $Y_n(p_n(R))$. In the block each actual site differs from its exact translate by at most $(L+2)\epsilon$. Thus the whole block has one atom per reference site within $0.04$, and no others. The reference sites, at horizontal phases zero and one half, are at least $1/4$ from column boundaries. This gives a bijection in each column, including at the ends.
+
+Call such a block fitted, of type $n$. Two adjacent fitted blocks have the same type. Indeed the construction from the first $j$ controls one more column by the same estimate, so the column counts agree. Every unmarked block which was not fitted pays at least $0.00005L/N$ above its share of $M(R)$. This excess is available to pay for the boundaries of the fitted blocks.
+
+\topic{joinblocks}{81. The price of joining two intervals}
+
+\noindent Let $G_n$ be the union of the columns of all fitted blocks of type $n$. Keep their atoms and fill all other columns by $Y_n(p_n(R))$. Call the combined solid $X_n'$. A unit bond changes from the perfect lattice by at most $2\cdot0.04+0.006<0.10$. Thus Section 77 applies to the entire period. The pressure term on unchanged reference columns cancels exactly. On $G_n$ the actual top sites obey the ceiling. If $g$ is the number of columns of $G_n$, then
+\[
+ P\surf(X_n')\ge(P-g)E_n(p_n(R))+g\mathcal B_n(R)
+ \ge(P-g)E_n(p_n(R))+g M(R).
+\]
+This also holds for $R=\infty$, where both functions of the pressure on the first line reduce to $H_n$. The possibly excessive height of the filler in a losing branch causes no difficulty.
+
+\head{Cost per boundary.}
+Compare the local energies of $X_n'$ with $A_j$ on $G_n$ and with $E_n(p_n(R))$ outside. Where $d$ is the integer distance of an index to the nearest opposite index, at $d\le3$ the absolute difference is at most $800N$. Indeed both configurations being compared have $|c|<400$ and at most $N$ atoms in the weight window in the original set. The weighted count bound for the filled set and reference follows below. At $d\ge4$ the central atoms agree. Only interactions from distance at least $d-1.75\ge d/2$ change. Including the half weight on both tails gives an error at most $16\cdot3000 N/d^4$. The estimates sum to at most $10000N$ per boundary by counting one index at each distance on each side.
+
+\head{Weighted counts.}
+In this comparison each unperturbed row has total weight one at any index. On the filled set the atoms are within $0.04$ of that array, with at most three possibly contributing per row, hence total weight at most $1.12n$. For $n$ obtained from a fitted block, there are $2n$ actual atoms in two adjacent columns of that block. Thus $2n\le N$. This proves the required bound also for the filled set.
+
+\head{Summing.}
+There are at most two boundaries per nonfitted block in total. Each unmarked nonfitted block pays $0.00005L/N=50000N$, more than the required $20000N$. A marked block loses at most $400NL$ before the boundary charge since $M(R)\le H_0$. Consequently the total loss is at most $40(400NL+20000N)B_N\le 2\cdot10^{13}N^3B_N$. If $B_N=0$, equality forces a single fitted type across the period. Section 77 and the count comparison give precisely the asserted equality condition. \qed
+
+\topic{freeouter}{82. One entire outer region can be disordered}
+
+\noindent The preceding test includes even the top atoms in its translation count. We now omit them altogether. The price is a qualitative tolerance on the rows underneath.
+
+\head{Theorem Q.}
+Fix $n\ge1$. Above the same perfect substrate use $n$ ordered polygonal graphs, each formed by connecting consecutive atoms from left to right and periodic with integer period $P$. Their heights and horizontal phases are free. Write $h(x)$ for the highest graph. Add any further atoms in
+\[
+                  h(x)<y\le h(x)+1.50.
+\]
+Require all atoms above the substrate to obey the ceiling $R\ge1$, possibly infinite, and retain separation $0.855$. There exists $\rho_n>0$, independent of $P,R$, such that if each step vector on the $n$ graphs is within $\rho_n$ of $e_1$, then
+\begin{equation}
+             \boxed{\qquad \surf\ge \max\{M(R),H_{n+1}\} .\qquad}
+             \label{eq:freeheight}
+\end{equation}
+There is no test on the horizontal steps of the further atoms. Their positions and number can be chosen jointly with the graphs. The number of vertices per period on each graph is also free. No graph has a prescribed distance to the next graph or to a line.
+
+Equality is possible precisely at the following stacks when they give the displayed bound. The $n$ graphs are the $n$ added rows of $Y_n(p_n(R))$, with nothing above, or they are the lower $n$ added rows of $Y_{n+1}(p_{n+1}(R))$, with the final row complete. Only feasible stacks with zero pressure times unused height qualify. In particular the minimum is $H_{n+1}$ once $R\ge L_{n+1}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=1.08cm,font=\small]
+ \fill[sea!7] (0,.87)--(3,.93)--(6,.85)--(8,.90)--(8,2.4)--(6,2.35)--(3,2.43)--(0,2.37)--cycle;
+ \draw[sea,dashed] (0,2.37)--(3,2.43)--(6,2.35)--(8,2.40);
+ \draw[sea,thick] (0,.87)--(3,.93)--(6,.85)--(8,.90);
+ \foreach \x/\y in {0/.87,1/.89,2/.91,3/.93,4/.903,5/.877,6/.85,7/.875,8/.90}{\fill[sea] (\x,\y) circle (2.4pt);}
+ \foreach \x in {0,...,7}{\fill[navy] ({\x+.5},0) circle (2.2pt);}
+ \foreach \x/\y in {.5/1.76,1.56/1.95,3.46/1.87,4.51/1.75,6.46/1.86,7.53/2.04}{\fill[rust] (\x,\y) circle (2.5pt);}
+ \node[right,text=rust] at (8.22,1.89) {Arbitrary outer atoms};
+ \node[right,text=sea] at (8.22,.88) {One graph, $n=1$};
+ \node[right,text=navy] at (8.22,0) {Fixed substrate};
+\end{tikzpicture}
+
+{\footnotesize\color{muted}Admissible geometry in schematic form. The variation of the lower graph is exaggerated.}
+\end{center}
+
+\head{The two-layer implication.}
+For $n=1$ the crossing of Section 74 is exact throughout this class. Below $T_2$ the single graph relaxes alone. At $T_2$ it can lower its own height and support a second row at no net cost. Above $T_2$ the two rows win. The proof uses a separate pressure comparison for each possible choice of coverage.
+
+\topic{tiltcap}{83. Applying the outer-row proof under pressure}
+
+\noindent Take the substrate of Section 56, allowing also substrate gaps down to $0.69$ in the estimates on the field. Use the auxiliary cap of Section 59 with all heights in $[0.693,1.50]$. Add to its cost $p\sum_i(y_i-r)$ with $0\le p\le0.10$ and $0\le r\le1.50$. Write
+\[
+ \xi_p(Y,r)=J(1)-e_*+\min_{x,\ y\ge0.693}
+                      [F_Y(x,y)+p(y-r)] .
+\]
+Coordinates here put the top row of $Y$ at zero, with one atom at the origin.
+
+\head{Uniform lower bound.}
+The estimates of Sections 57--61 still give \eqref{eq:coverage} with $F_Y+p(y-r)$ in place of $F$ and $\xi_p$ in place of $\eta$ in its main term. In the well calculation subtract an additional $0.10(0.87-y)_+$ from the trial lower bound in Section 58. The same table and exterior estimates hold, verified by \texttt{substrate(F(".10"))} in \texttt{cap.py}. The vertical sign at $0.85$ follows from $-3+2.21+0.10<0$. The Hessian and horizontal derivative are unchanged. At the minimum $\xi_p>-0.41-0.10(1.50-0.85)>-0.48$. Hence for $m>P$ the retained count penalty above $P\xi_p$ is at least $0.07(m-P)$. The tilted cap cost is always at least $P\min(0,\xi_p)$.
+
+\head{Small perturbations when $\xi_p<0$.}
+Sections 65--66 apply to the tilted field. The high-atom isolation used there survives since $p\ge0$. We need the conclusion even for a varying upper cutoff $1.50+o(1)$, with lower height at least $0.693$ and mutual separation $0.855$. Clamp only heights above $1.50$ down to $1.50$. Separation stays above $0.85495$ eventually. The energy error is $o(1)$ per moved atom by bounded derivatives there and summability. Each moved atom contributes one to the count $r$ of far atoms in Section 66, unrelated to the height parameter here. That proof retains at least $c_F\mathcal D/2$ for sufficiently small perturbations, so absorbs this error. The unique comparison row stays near the well. It need not respect a lower ceiling imposed on the original competitor.
+
+Changes of the pressure and the height origin by $o(1)$ can be treated as small field perturbations on the bounded range of the cap. Extend the field difference from the added affine term with a smooth cutoff equal to one up to height $1.6$ and zero above 2. Changes of finitely many complete rows by uniformly small displacements give small $C^2$ changes on $y\ge0.693$ by summation. If $\xi_p>0$ the same clamping and uniform field convergence cost only $o(1)$ per atom, so the empty cap still wins strictly.
+
+\topic{twoprofiles}{84. Two possible local profiles of the lower rows}
+
+\noindent Put $W_n(R)=\max(M(R),H_{n+1})$. Freeze the lower $n$ graphs into any period-one stack $Y$ above the fixed substrate, of total height $u\le R$ and gaps at least $0.69$. Set
+\[
+ p=p_{n+1}(R),\qquad r=\min(1.50,R-u),\qquad
+ B(Y,R)=H(Y)+\min(0,\xi_p(Y,r)).
+\]
+The field in $\xi_p$ includes the whole underlying solid. Then
+\begin{equation}
+ B(Y,R)\ \ge\ \min\{\mathcal B_n(R),\mathcal B_{n+1}(R)\}\ \ge\ W_n(R).
+ \label{eq:twobranches}
+\end{equation}
+Indeed $H(Y)\ge \mathcal B_n(R)$. For the other choice insert the minimizing row at height $y$ above the stack. Since $p(y-r)\ge p(u+y-R)$, its pressure cost gives at least $\mathcal B_{n+1}(R)$. Use zero pressure for infinite $R$. Each support also exceeds or equals its free energy. The new row is used just for this comparison.
+
+\head{Isolation of the lower profiles.}
+Let $R_j$ converge to $R_*\in[1,\infty]$. All supports, maximizing pressures and $W_n$ are continuous, including at infinity by $H_k\to H_\infty$. If $B(Y_j,R_j)-W_n(R_j)\to0$, one branch realizes the minimum along a subsequence. In the empty branch the excess of $H+p_n(R_j)\ell$ on $Y_j$ tends to zero. In the complete branch the pressure excess of the supplemented stack does so. By Section 72 and the same squared distance estimate with vanishing excess, $Y_j$ approaches a limiting pressure profile, omitting its top row in the complete branch. Convergence means convergence of each height and each phase modulo one. The limiting branch must attain $W_n(R_*)$. Indeed a support equal to $W_n$ equals either $M$ or the free energy $H_{n+1}$, so the pressure is below the upper endpoint and complementary slackness holds. These facts follow from Section 73 and strict increase of $E_m(p)$ for $p>0$.
+
+\head{Strict signs at the two profiles.}
+If the empty branch wins with positive pressure, its top touches the ceiling and leaves no room for further atoms nearby. At zero pressure its top gap exceeds $b+0.0036$ by the componentwise comparison in Section 73. Deeper gaps are at least $b$, so Section 64 implies strict positivity of the untilted addition cost. This argument applies also to $n=1$.
+
+If the complete branch wins, $r$ accommodates the last gap, and equals it when $p>0$. Thus the tilted cost of that row is $W_n(R_*)-H(Y)<0$. Indeed $W_n\le H_n$ in this case and $Y$ differs from the unique free $n$-row optimum. Its top gap is at most $b+0.00135$ by Section 73. Hence $\xi_p<0$. When both branches win their two lower profiles are distinct.
+
+\topic{freepatch}{85. Stability on an interval close to either profile}
+
+\noindent Continue with ceilings $R_j\to R_*$. First consider a whole period with all $n$ graphs uniformly close to one of the limiting lower profiles of Section 84. Here closeness requires one site within a small distance of each reference site and no others. We show that for a sufficiently small fixed neighbourhood and all large $j$ the energy per length is at least $W_n(R_j)$, with equality only as in Theorem Q. All estimates are independent of the period.
+
+\head{Empty branch.}
+If the limiting pressure is positive, the available height above the top graph tends to zero as the neighbourhood shrinks and $R_j\to R_*$. Every extra atom would need a height difference above a nearby graph vertex of at least $0.69$ by separation. Otherwise, at zero limiting pressure, the strict positive addition cost and Section 83 exclude all extra atoms from equality and show that deleting them can only help. For the remaining graphs use Section 77 at $p_n(R_j)$. Their unit bonds satisfy its hypotheses since the reference changes are at most $0.006$. This gives $\mathcal B_n(R_j)\ge W_n(R_j)$.
+
+\head{Complete branch.}
+Let $u_*$ be the height of the limiting lower stack and use coordinates relative to its top. For every extra atom at absolute height $z$ add the nonpositive term
+\[
+                p_{n+1}(R_j)(z-R_j)
+\]
+to its energy, taking the term zero at an infinite ceiling. The limiting added field in these coordinates is the affine term of Section 83. For $R_*=\infty$ the pressure is eventually zero. For a positive limiting pressure $R_*-u_*$ equals the last gap. At a finite ceiling with zero limiting pressure the perturbation of the affine term likewise tends to zero.
+
+As the neighbourhood shrinks the heights relative to $u_*$ lie above $0.693$ by separation and the half-spacing estimate, and below $1.50+o(1)$. The strict negative sign in Section 84 permits replacement in the tilted cost by the single stationary row of Section 83. This gives a lower bound even if the comparison row would exceed $R_j$. Its sites approach the top sites of the limiting full stack. Indeed the top row there minimizes the tilted field at fixed lower stack by the pressure minimization of Section 72. All unit bonds after replacement therefore change by less than $0.10$. Now \eqref{eq:pressperiod} gives precisely the bound $\mathcal B_{n+1}(R_j)$ after subtracting the constant pressure term. Equality forces the pressure optimum and the original extra atoms must already be its complete top row.
+
+\head{Uniformity.} If no fixed neighbourhood worked for all large $j$, take counterexamples with distances tending to zero. The preceding perturbation and comparison arguments apply along that sequence, a contradiction. The same proof permits the extra height measured above the top graph to be at most $1.50+o(1)$.
+
+\topic{longpatch}{86. From slow horizontal variation to the two profiles}
+
+\noindent Suppose Theorem Q fails, including failure of the equality assertion. Pass to a sequence with maximum step error $\delta_j\to0$ and ceilings tending to $R_*$ as in Section 84. Choose integer block lengths $l_j\to\infty$ with $l_j\delta_j\to0$. Repeat the period to make it divisible by $l_j$. Denote the total energy of a block by summing $A_i$ from Section 79 over its $l_j$ column indices, using all added atoms. Counts in windows of width two are bounded by a constant depending only on $n$. The graphs each have bounded counts there, and the outer atoms lie in a strip of bounded local height by the top slope and separation.
+
+\head{Freezing on a block.}
+Choose one representative on each graph closest horizontally to the middle of the block. Repeat at spacing one. This gives $Y$ as in Section 84 by the separation argument of Section 79. Throughout the block and one block length to each side, the graphs match the frozen sites to $O(l_j\delta_j)$, extending the matched lists past both ends. The ordering agrees by separation and the small slopes. Uniformly in the block, its energy is at least
+\begin{equation}
+                 l_j B(Y,R_j)-o(l_j).
+ \label{eq:blocklower}
+\end{equation}
+Here are details to account for the free outer atoms. Replacing the sum of triangular weights by membership in the block changes only bounded end regions, costing $O_n(1)$. Charge each outer-to-graph pair entirely to the outer atom. This changes the sum by at most $O_n(1)$ since the absolute interaction across either vertical cut is summable by the $O(d^{-4})$ tail. Match graph atoms by their indices, allowing bounded end discrepancies in counts. Pair and field changes from freezing are $o(1)$ per central atom by the uniform local displacement and summable derivative bounds. Terms beyond the matched region have uniformly vanishing tails. The graph contribution including the substrate is therefore $l_j H(Y)+o(l_j)$.
+
+Discard outer atoms within two horizontal units of the ends and repeat the remainder with period $l_j$. This and the replacement of exterior interactions cost $O_n(1)$ by the same cut bound. In coordinates relative to the frozen top the actual outer heights exceed $0.693$ for large $j$ and are at most $1.50+o(1)$. They are also at most $R_j-u$. Clamp them to $1.50$ from above if necessary. The energy error is $o(l_j)$, separation remains above $0.8549$ among outer atoms and all heights are at most $r$. Thus adding $p(y-r)$ can only lower the cost. Apply Section 83 for the lower bound $l_j\min(0,\xi_p)$ on this part. This proves \eqref{eq:blocklower} without requiring the outer atoms to resemble rows.
+
+\topic{outerjoin}{87. Joining intervals with free outer atoms}
+
+\head{Classification.}
+Take small disjoint neighbourhoods of the possible limiting lower profiles of Section 84, within the tolerances of Section 85. Classify a block by the profile near its frozen $Y$, leaving it unclassified if there is none. Use distances in heights and phases, with neighbourhoods small enough that the true graphs on a classified block still satisfy Section 85. Adjacent frozen stacks differ by $O_n(l_j\delta_j)$ in this distance. Hence adjacent classified blocks have the same type. On unclassified blocks the excess $B(Y,R_j)-W_n(R_j)$ has a uniform positive lower bound for all large $j$, by the sequential assertion in Section 84. This also covers the case of no eligible profile. By \eqref{eq:blocklower} each such block pays at least $c l_j$ above its share of $W_n(R_j)$ for some $c>0$.
+
+\head{Completing a period for comparison.}
+For each type keep the graphs on its classified columns and fill the rest of the period by the corresponding pressure optimum of that count at the current ceiling. In the complete branch use its lower $n$ rows for the graphs and its outer row on the filler columns. In the empty branch add no outer row there. The optimum used for filling obeys the ceiling for large $j$, by continuity of the pressures and their strict inequality to $0.10$ at a winning limit. Its energy per length equals $\mathcal B_m(R_j)$ for the relevant count $m=n$ or $n+1$.
+
+Keep the original outer atoms on retained columns except within two units of their boundaries with filler. Delete those end atoms. Actual and filler outer atoms across such a boundary are now separated. At a join the lower graphs remain uniformly close to the same reference, so all their bonds are admissible and the inserted outer atoms also have separation from the lower solid. Retained outer atoms see their original graph locally. The vertical and ceiling bounds needed for Section 85 hold, including for the inserted row. That section bounds the completed period below by $P \mathcal B_m(R_j)$, including the branch-specific support even when this type loses at the current ceiling.
+
+\head{Removing the filler.}
+Replacing the local energies over the filler by their exact reference value costs $O_n(1)$ per boundary. The same bound compares the other local energies to their original values, including the bounded end deletions. Use the tail sum as in Section 81. After subtracting the filler we retain at least $\mathcal B_m(R_j)\ge W_n(R_j)$ per original classified column up to this boundary cost. There are at most two boundaries per unclassified block and $cl_j\to\infty$, so any unclassified block makes the total bound strict. Otherwise one profile applies on the entire period and Section 85 gives the result directly. This contradiction proves Theorem Q. \qed
+
+\head{Remaining question.} A cheaper reconstruction could break horizontal order on the lower graphs, or lack any such decomposition. Sections 88--91 address this issue for a finite height range by finding the lower graphs locally. No conclusion about an unrestricted facet follows from the height transition alone.
+
+\topic{lowtest}{88. Testing only the lower atoms}
+
+\noindent The graphs in Theorem Q can also be found locally. We give a test using only atoms up to a specified height. No decomposition, layer count or restriction on the other atoms is assumed.
+
+\head{Theorem R.} Fix $R_{\max}\ge1.74$. There exist $\epsilon>0$ and $C<\infty$ depending only on $R_{\max}$ with the following property. Above the perfect substrate, take any period $P$ and any separated addition $X$ below a ceiling $1\le R\le R_{\max}$, including the ceiling itself. Set
+\[
+ q(R)=\begin{cases}1& R\le1.74,\\ R-0.50& R>1.74.\end{cases}
+\]
+Count each added atom $v$ of height at most $q(R)$ once if either $v+e_1$ or $v-e_1$ has distance greater than $\epsilon$ from $X$, using periodic copies. If the count per period is $b_\epsilon$, then
+\begin{equation}
+             \boxed{\quad P\surf\ge P M(R)-C b_\epsilon .\quad}
+             \label{eq:lowtest}
+\end{equation}
+For $b_\epsilon=0$ the only minimizers are the winners of Theorem O. In particular $T_2$ is the exact transition when only atoms at height at most one are tested for both neighbours. Above one the atoms can move, be absent or accumulate subject to separation and the ceiling. The constants here are qualitative, unlike those of Theorem P.
+
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=1.4cm,font=\small]
+ \fill[sea!7] (-.35,0) rectangle (7.35,1);
+ \draw[sea,dashed] (-.35,1)--(7.35,1);
+ \draw[navy,thin] (-.35,1.74)--(7.35,1.74);
+ \foreach \x in {0,...,7}{\fill[navy] (\x,0) circle (2pt);}
+ \foreach \x in {0,...,6}{\fill[sea] ({\x+.5},.866) circle (2.5pt);}
+ \foreach \x/\y in {0/1.72,1.1/1.68,3/1.73,4.08/1.69,6/1.726,7.06/1.71}{\fill[rust] (\x,\y) circle (2.5pt);}
+ \draw[<->,navy] (2.5,.62)--(3.5,.62);
+ \draw[<->,navy] (3.5,.62)--(4.5,.62);
+ \node[anchor=west,text=navy] at (7.6,1.74) {Ceiling $R=1.74$};
+ \node[anchor=west,text=sea] at (7.6,1) {Test up to height one};
+ \node[anchor=west,text=navy] at (7.6,0) {Fixed perfect substrate};
+\end{tikzpicture}
+\end{center}
+
+\noindent The top points in the drawing have no horizontal test. The arrows show the two neighbours required by the test at one lower point. For $R\le1.50$, Theorem M already gives the conclusion for every configuration over the perfect substrate. For $R>1.50$, the next three sections give the proof. It uses the strict comparison when an upper atom is away from a field minimum.
+
+\head{Consequence for a counterexample.} At fixed $R_{\max}$, an improvement of $\delta$ per length over $H_\infty$ requires at least $\delta P/C$ such low atoms with a failed neighbour test. This excludes improvements coming solely from an arbitrary outer reconstruction of a horizontally regular lower region.
+
+\topic{findgraphs}{89. Finding the lower rows in a long interval}
+
+\noindent Suppose \eqref{eq:lowtest} or its equality assertion fails for every choice of constants. Take counterexamples with $\epsilon=j^{-2}$, $C=j^2$ and $j\to\infty$. Pass to a subsequence with $R_j\to R_*$ and one fixed choice of branch in $q$. We may assume $R_j>1.50$. Use blocks of $j$ columns, repeating the period as needed. Mark any block within horizontal distance $8j$ of a counted source. At most $20b_\epsilon$ blocks are marked, since each bad source lies near at most that many blocks. By separation and bounded height, the loss on a marked block relative to $j M(R_j)$ is at most $O_{R_{\max}}(j)$.
+
+\head{Choice of cutting height.} For $R_j\le1.74$ use $a_j=0.995$. Otherwise take one of $R_j-0.55$ and $R_j-0.70$ with distance at least $0.07$ from $b\Z$. Such a choice exists because their difference is $0.15$. Pass to a subsequence with $a_j\to a_*$. In all cases
+\[
+ a_j\ge0.995,\quad a_j\le q(R_j)-0.005,\quad
+ R_j-a_j\le0.745,\quad \dist(a_j,b\Z)\ge0.07 .
+\]
+Every site in a winning stack has height within $0.006$ of a multiple of $b$. Indeed its free cumulative shift is at most $0.006$, and its total compression is at most $0.0031$ by Section 73. Each gap decreases under pressure. Thus the cut stays uniformly away from all winning heights.
+
+\head{Local strings.} In each unmarked block start with all added atoms at height at most $a_j$ in its columns. Follow both neighbours for three block lengths, extending a little beyond the ends if needed. The accumulated change in height is $O(1/j)$, so the required tests are available throughout. Uniqueness of each partner follows by separation. Merge overlapping lists belonging to the same string. As in Section 79 choose one representative per string at the middle, and repeat it at exact unit spacing. The resulting $n$ rows have gaps over $0.69$ including the substrate gap, and they stay within $O(1/j)$ of their actual lists throughout the block. Their number is bounded in terms of $R_{\max}$. Polygonal interpolations are ordered since their slopes tend to zero and the representative heights are separated.
+
+All remaining atoms of the block are above the cut. If $n>0$ they are above the top graph. Indeed the latter has height at most $a_j+O(1/j)$, and any further atom must be separated from a graph vertex at horizontal distance at most $1/2+o(1)$. It must therefore be on the upper side, at height at least $0.693$ above the frozen top for sufficiently large $j$.
+
+\topic{upperonly}{90. The cost of the remaining interval of heights}
+
+\noindent Use the comparison with one frozen block in Section 86. Retain all the selected strings, including any of their sites slightly above the cut. Trim the remaining atoms at the ends and repeat them as in that proof. The errors are $o(j)$ uniformly. Exterior atoms need no string assignment since cross interactions at a cut cost $O_{R_{\max}}(1)$. The remaining heights have span at most $0.745$, so they satisfy the exclusion in Theorem M regardless of their absolute height. No clamping is needed.
+
+\head{No selected string.}
+Against the perfect substrate every remaining atom has $U\ge3.2(0.995-0.88)^2>0.04$ by \eqref{eq:pin}. With $m$ remaining atoms in the repeated block, \eqref{eq:coverage} gives at least $m\eta(0)+0.0002m$ in addition cost, retaining also $0.14(m-j)$ above $j\eta(0)$ for $m>j$. Since $\eta(0)<-0.0013$, the energy per length is at least $H_1+0.0002$ up to vanishing error. Such a block cannot approach $M(R_j)$.
+
+\head{The top string is far below the ceiling.}
+Suppose the frozen lower stack $Y$ has height $u$ with $R_j-u>2.20$. Every remaining atom lies higher than $1.43$ relative to this stack. Sections 58--60 give $U\ge1.73$ and $Q\ge-0.82$ since the height span is at most $0.75$. For the last inequality use $s(d-1)\ge0$ at $d\le1$ and $Q>-0.02$ otherwise. Thus \eqref{eq:chain} with $\eta>-0.41$ costs at least $0.50$ per remaining atom. The lower comparison $H(Y)\ge\mathcal B_n(R_j)$ suffices. Approaching the minimum forces the empty-branch profile.
+
+\head{The other blocks.}
+For $R_j-u\le2.20$ apply Section 83 with $r=R_j-u$. The same proof applies to this height span. Indeed $\xi_p>-0.41-0.10(2.20-0.85)>-0.545$, leaving at least $0.005$ per surplus atom since $s<-0.55$. We retain \eqref{eq:twobranches}, now with target $M(R_j)$ alone, and the extra term $0.005\sum U$ for the tilted field. In a sequence approaching the target take a constant $n$ subsequence. Section 84 gives convergence to the lower portion of a winning stack.
+
+If the complete branch wins in the limit, its strict negative sign forces $m/j\to1$ by the count penalties for both underfilling and crowding. Its top site must lie above $a_*$. Otherwise the cut clearance and convergence of the field minima give a fixed positive $U$ per remaining atom by the height bound in \eqref{eq:pin}, which is impossible. The field minima converge by the compact central box and uniqueness. All selected rows in either branch have limiting heights below $a_*$ by the same clearance.
+
+\topic{lowjoin}{91. Why changes of the lower pattern cannot pay}
+
+\noindent Classify an unmarked block if its frozen rows lie in a small fixed neighbourhood of the portion below $a_*$ of a winning stack at $R_*$. A possible complete branch has exactly one further row above $a_*$. The height conclusions of Section 90 show that every unclassified unmarked block pays a uniform $cj$ above its share of $M(R_j)$ for all sufficiently large $j$, with $c>0$. Indeed a contrary subsequence with vanishing or negative excess per length would yield one of the classified profiles. The finitely many eligible profiles can be separated by disjoint neighbourhoods. At a tie the two counts have the same number below the cut, but their highest lower gaps differ as in Section 84.
+
+\head{Agreement across a boundary.}
+In adjacent classified blocks every selected string stays strictly below the cut across both blocks by the fixed clearance and the $O(1/j)$ accumulated error. Hence it is selected from both sides, and the same holds in reverse. The two frozen arrays then differ by $o(1)$ in phases and heights. Thus the blocks have the same type.
+
+\head{Comparison over the classified columns.}
+As in Section 87 fill the complement of each type with the corresponding pressure stack at $R_j$. Its pressure is below $0.10$ for large $j$ and its energy is its current support. In the complete branch keep its top row outside the classified columns. Delete the original outer atoms within two units of an interface on the retained side. The comparison of Section 85 applies. For $R_j\le1.74$ all remaining outer heights relative to the limiting lower top are below $1.50$, since that top exceeds $0.69$. For $R_j>1.74$ all outer atoms, including any filler row, are above $a_j$ and at or below $R_j$. Their height span is at most $0.70$. Thus no pair satisfies \eqref{eq:robustpair}. Sections 65--66 and 83 apply directly, extending the cutoff on the affine perturbation beyond the fixed bound $R_{\max}+2$ if needed. The argument for the positive sign uses the same exclusion. The empty branch uses the pressure of its own count on the lower rows.
+
+After subtracting the filler energy we retain at least $M(R_j)$ per classified column up to a bounded cost per boundary by Section 87. There are at most two boundaries per unclassified or marked block. Every unclassified unmarked block more than covers its two charges for large $j$. Marked blocks and their charges cost together at most $O_{R_{\max}}(j)b_\epsilon$, less than $j^2 b_\epsilon$ when $b_\epsilon>0$ and $j$ is large. With no marked blocks equality requires a single type on the whole period, so Section 85 gives the actual winning stack. This contradicts either kind of counterexample. \qed
+
+\head{What remains.} Theorem R does not bound $\epsilon$ from below uniformly in depth. A positive density of failures on a low layer is still permitted by the original problem. Whether such configurations can lower the two-row threshold or the unrestricted horizontal surface tension remains open. The results in Part VI are analytical arguments with scalar and interval checks, pending independent review.
+
+\topic{pairspan}{92. A taller cap with no translation test}
+
+\noindent The estimates so far leave a gap between the unrestricted height in Theorem M and the transition in Section 74. We close part of this gap by changing how interactions are assigned to the horizontal gaps. Vertical pairs now occur within the allowed height range.
+
+\head{Theorem S.}
+In the bounded-height assertion of Theorem M, the upper limit $1.50$ can be increased to $1.55$, with every other hypothesis unchanged. In particular, even with no ordering or translation test, arbitrary integer period and any number of atoms in $0<y\le1.55$, the only possible minimizers are the empty cap and the complete optimal row. This holds over every substrate of Section 56. For the perfect frozen substrate put
+\[
+ T_{\rm free}=\inf\{R\ge1:\ \text{some cap of integer period below or at }R
+                              \text{ gives }\surf<H_1\}.
+\]
+Then
+\begin{equation}
+              \boxed{\qquad 1.55<T_{\rm free}\le T_2<1.736440266348 .\qquad}
+              \label{eq:freetwo}
+\end{equation}
+The strict lower estimate uses the margin in Section 96. The upper estimate uses the strict improvements just above $T_2$. The possibility of a strictly earlier transition at a longer period is open.
+
+\head{The obstruction to using Section 59 directly.}
+Order the atoms horizontally, breaking ties by increasing height. Use the auxiliary hypotheses $y\ge0.693$ and separation $s_*=0.8549$. A gap $d_i$ can now be zero. For example, at the midpoint above two consecutive substrate sites, heights $0.694$ and $1.549$ give an admissible vertical pair over the perfect substrate. The series $\sum_{k\ge2} V_{\rm low}(kd_i)$ then diverges to minus infinity. The actual energy remains finite.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.4cm,font=\small]
+ \foreach \x in {0,1,2}{\fill[navy] (\x,0) circle (2.1pt);}
+ \draw[sea,dashed] (-.35,1.55)--(2.35,1.55);
+ \draw[rust,thick] (.5,.694)--(.5,1.549);
+ \fill[rust] (.5,.694) circle (2.3pt);
+ \fill[rust] (.5,1.549) circle (2.3pt);
+ \fill[sea] (1.50,.87) circle (2.3pt);
+ \draw[<->,sea] (.5,.45)--(1.50,.45);
+ \node[right,navy] at (2.8,1.5) {First gap $d_1=0$};
+ \node[right,sea] at (2.8,.9) {Two gaps together have width one};
+ \node[right,muted] at (2.8,.3) {All three atoms fit under the new limit};
+\end{tikzpicture}
+\end{center}
+
+\head{Idea.} Consecutive gaps cannot both be small. Split every even chord into two-step pieces and every odd chord into such pieces plus one single step. A concavity estimate allows a gain on one short gap by exploiting the minimum length of its neighbour. The remaining single-step terms have a summable bound even at zero.
+
+\topic{pairdistance}{93. How much width do three atoms need?}
+
+\noindent Write $x,y$ for two consecutive horizontal gaps, with no ordering between their sizes. Among the three heights two belong to the same half of the allowed interval of width $0.857$. Therefore
+\[
+ x+y\ \ge\ \sqrt{s_*^2-(0.857/2)^2}>0.739 .
+\]
+No two consecutive gaps are both below $0.42$. In fact both height differences would exceed $0.720$. They would have opposite signs since $2\cdot0.720>0.857$. The endpoints would differ in height by at most $0.137$, contradicting separation since $0.84^2+0.137^2<s_*^2$.
+
+For $0\le x<0.42$, let $a(x)$ be the middle column of the table. We claim
+\[
+ x+y\ge a(x),\qquad 2x\le a(x).
+\]
+The same bounds hold for the neighbour on either side.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Range of $x$ & $a(x)$ & Minimum height step used\\\midrule
+$[0,0.15)$ & 0.739 & Half-interval estimate\\
+$[0.15,0.25)$ & 0.78 & 0.577\\
+$[0.25,0.32)$ & 0.81 & 0.645\\
+$[0.32,0.38)$ & 0.83 & 0.685\\
+$[0.38,0.42)$ & 0.84 & 0.720\\\bottomrule
+\end{tabular}
+\end{center}
+For a row starting at $u>0$, suppose $x+y<a(x)$. Both gaps are bounded by $\max(0.42,a(x)-u)$. Separation gives the last column $t$ as a lower bound on both absolute height steps. Again the steps have opposite signs, and $a(x)^2+(0.857-t)^2<s_*^2$ is impossible.
+
+\head{A concavity rule.} Let $W$ be concave and increasing on $[0.3695,\infty)$. Set
+\[
+ W_*(x)=\begin{cases}
+      W(x) & x\ge0.42,\\
+      2W(a(x)/2)-W(a(x)-x)& 0\le x<0.42 .
+      \end{cases}
+\]
+Then $W_*$ is nondecreasing and
+\begin{equation}
+  2W((x+y)/2)\ge W_*(x)+W_*(y).
+  \label{eq:reflect}
+\end{equation}
+For two large gaps use concavity. For a small $x$, the other gap satisfies $y\ge a(x)-x\ge x$ and $y\ge0.42$. The function $2W((x+y)/2)-W(y)$ is nondecreasing in $y$ there by decreasing slopes. Its value at $a(x)-x$ is $W_*(x)$. This also proves monotonicity across jumps of $a(x)$. Between jumps use monotonicity of $W$, and at $0.42$ use $a(0.42-)=0.84$.
+
+\topic{pairsums}{94. Assigning the long chords to pairs of gaps}
+
+\noindent Write $v=V_{\rm low}$ from Section 59. For $k\ge3$ put $w_k=0$ at even $k$ and $w_k=1/k$ at odd $k$. Define
+\[
+ W(x)=\sum_{k\ge3}(1-w_k)v(kx),\quad x\ge0.3695,
+ \qquad
+ O(x)=\sum_{\substack{k\ge3\\ k\ {\rm odd}}}
+             \max\left\{\frac{v(kx)}{k},m_k\right\},\quad x\ge0 ,
+\]
+where $m_3=-1$ and $m_{2i+1}=V(0.739i)$ for $i\ge2$. Both sums converge, including $O(0)$, since the summands in the second sum are between $m_k$ and zero. The first function is concave and increasing.
+
+\head{Chords of length $k$ in the ordering.}
+Group $k$ consecutive gaps into disjoint adjacent pairs, leaving the first gap alone at odd $k$. Apply Jensen to $v$ at their total horizontal length. Each pair $x,y$ contributes $(2/k)v(k(x+y)/2)$ and the single gap $d$, when present, contributes $v(kd)/k$. In that last contribution one may take the maximum with $m_k$. Indeed the actual chord energy is at least $m_k$, since it spans $\lfloor k/2\rfloor$ pairs of width at least $0.739$ and $V$ increases from $1.478$ onwards. For $k=3$ use $V\ge-1$. All other contributions are nonpositive.
+
+Sum over every start in the period. At each pair position every consecutive pair occurs once. This gives at least
+\[
+ \sum_i \big[O(d_i)+ W((d_i+d_{i+1})/2)\big]
+ \ \ge\ \sum_i[O(d_i)+W_*(d_i)]
+\]
+for all chords with $k\ge3$, by \eqref{eq:reflect}. The argument includes repeated indices in a short period and follows first for finite sums, then by convergence.
+
+\head{Chords of two steps.}
+Use $v_2(x)=v(2x)$ for $x\ge0.42$. Below $0.42$ set
+\[
+ v_2(x)=\max\{v(2x),-2-v(2(1.13-x))\}.
+\]
+For consecutive gaps $x,y$, twice the actual two-step interaction is at least $v_2(x)+v_2(y)$. Jensen gives the unmodified bound. For the extra choice at $x<0.42$, if $y\le1.13-x$ use $V\ge-1$ and monotonicity. If $y\ge1.13-x$, then $2V(x+y)-v(2y)$ is nondecreasing in $y$ by concavity on $[1.13,\infty)$ and $2y\ge x+y$. The interaction is bounded below by $V(x+y)$ on this range. Use the preceding endpoint bound. The function $v_2$ is nondecreasing, including at $0.42$, since $v(0.84)\ge-2-v(1.42)$.
+
+\topic{pairverify}{95. The estimate down to zero horizontal distance}
+
+\noindent Set $R_*(d)=v_2(d)+O(d)+W_*(d)$. This is nondecreasing. It equals $R(d)$ of Section 59 for $d\ge0.42$ since the odd caps are inactive there. Where $0<d<0.42$, $R_*(d)\ge R(d)$ by concavity of the same series $W$ on the positive axis and the two maxima. Section 94 gives \eqref{eq:chain} with the new
+\[
+          Q_*(d,t)=V(\sqrt{d^2+t^2})+R_*(d)-J(1).
+\]
+Thus everything in Sections 60--61 for $t\le0.75$ or $d\ge0.60$ still applies. In the former case separation gives $d>0.40$. We need just one new bound. For $0\le d\le0.60$, $0.75\le t\le0.857$, $d^2+t^2\ge s_*^2$, the two endpoints satisfy
+\begin{equation}
+ Q_*(d,t)+0.995(U_i+U_{i+1})/2\ \ge\ s(d-1).
+ \label{eq:shortpair}
+\end{equation}
+This is valid also with the field tilted as in Section 83.
+
+\head{Field bounds.}
+Use $Y=1.55-t\in[0.693,0.80]$. The bottom atom has height at most $Y$. The top atom lies at least at $0.693+t$. With $G$ as in Section 57 use
+\[
+ \begin{aligned}
+ U_{\rm bottom}\ge{}&
+ G(Y,0)-G(0.87,0)-0.00005-3.55(0.80-Y)\\
+ &\hspace{16mm}{}-2.21\cdot0.07-0.10(0.87-Y),\\
+ U_{\rm top}\ge{}& 1.73+0.07\ind_{\{t\ge0.797\}} .
+ \end{aligned}
+\]
+For the first inequality the trial lower bound decreases up to height $0.80$ by the vertical derivative estimate in Section 34. The phase calculation of Section 37 on $[0.693,0.80]$ gives $A_1-4U_2-10U_3>2$, now using $(4/3)^7 e^{-2\pi\cdot0.693}<0.1$. Hence $G(Y,w)-G(Y,0)\ge16w^2$, and $16w^2-0.055|w|\ge-0.00005$. The top bound adds a check at $1.49$ to Section 58. The pressure term can only help there.
+
+\head{Conclusion.}
+The interval proof of \eqref{eq:shortpair} is on the next page. For these short gaps the first bound of \eqref{eq:cancel} implies the second, also at a tie in horizontal position since $\Delta f=0$. The sum and all equality arguments in Section 61 apply unchanged. This proves Theorem S. \qed
+
+\topic{paircheck}{96. Reproducing the extension and using it}
+
+\head{Interval certificate.}
+Run \texttt{paired\_gaps.py}. It checks the geometry table and the two-step endpoint inequality. For $W$ stop at $k=32$, allowing a negative remainder of magnitude
+\[
+ \frac{2.122}{5\cdot32^5 x^6}.
+\]
+For $O$ stop at $i=32$ in $k=2i+1$ and use the same remainder with $0.739$ in place of $x$. The lower bound $m_k$ controls the tail even at $d=0$. At $d\ge0.42$ use the earlier expression for $R$. The low field comparison uses 107 intervals of width $0.001$ in height. The additional top field comparison takes nine phase intervals.
+
+For \eqref{eq:shortpair} bisect rectangles in $(d,t)$, splitting first at $t=0.797$. Discard only those wholly outside separation. Evaluate $R_*(d)-s(d-1)$ at the lower end of $d$ by monotonicity, both field bounds at the lower end of $t$ for the same reason, and the actual nearest interaction on the full rectangle. The checks close on 141 and 649 rectangles, respectively. They use rational endpoints and include the possible vertical pairs. No numerical optimizer enters any sign decision.
+
+\head{Strict margin.}
+For heights at most $1.55+10^{-6}$ lower just the atoms above $1.55$ to $1.55$. Separation stays above $0.8549$. The absolute energy change per moved atom is at most $0.006$ by Section 79, since the incident gradient sum is at most $13(1+1.061/0.85^6)\cdot100/0.85<6000$ throughout the motion. Each lowered atom pays at least $0.005\cdot1.73>0.006$ in the retained field term of \eqref{eq:coverage}. This proves the strict lower estimate in \eqref{eq:freetwo}.
+
+\head{Further consequences.}
+In the bounded cap the period sum \eqref{eq:coverage} holds without change. Thus the partial-coverage result of Section 63 also holds at height $1.55$. For the horizontal concavity test there use $|t|\le0.857$ in place of $0.807$. Sorting with ties keeps the well indices nondecreasing, and equal horizontal coordinates already incur the cost for a repeated index. The unrestricted extension subject to the relative-position exclusion in Section 56 retains its original thresholds.
+
+For a pressure in $[0,0.10]$ and $0\le r\le1.55$, the proof of Section 83 works with height $1.55$ since $\xi_p>-0.41-0.10(1.55-0.85)=-0.48$. In Section 66 a moved atom stays near the well, so the auxiliary cap after moving still obeys the new height bound. Clamp any excess $o(1)$ above $1.55$ as in Section 83. This allows $1.55$ in place of $1.50$ above the top graph in Theorem Q. Use $r=\min(1.55,R-u)$ and the new clamping height in Sections 84--86. The two minimizing profiles and the sign argument are unchanged.
+
+\head{Where the open interval comes from.}
+A lower unrestricted threshold would require defects in the lower region by Theorem R and enough height for the new two-gap inequality to lose its force. A normal pair of complete rows cannot alone give such a counterexample. The distinction between a local loss in \eqref{eq:shortpair} and a lower energy after summing all interactions remains essential.
 
 \end{document}

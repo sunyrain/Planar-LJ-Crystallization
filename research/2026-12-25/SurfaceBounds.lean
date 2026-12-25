@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to V. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to VI. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -154,7 +154,112 @@ theorem cap_residual {D g t η : ℝ}
     (curvature : D + g*t + 7/2*t^2 ≤ η) :
     D-g^2/14 ≤ η := by nlinarith [sq_nonneg (7*t+g)]
 
+/-- Pressure lower test for two scalar gaps, Section 74. -/
+theorem two_gap_test {F Z E p R u v g h t : ℝ}
+    (comparison : F+p*(Z-R) + (g+p)*u + (h+p)*v + 39*(u^2+v^2) ≤ t)
+    (lower : t ≤ E) :
+    F+p*(Z-R) - ((g+p)^2+(h+p)^2)/156 ≤ E := by
+  nlinarith [sq_nonneg (78*u+(g+p)), sq_nonneg (78*v+(h+p))]
+
+/-- Comparing the best release of the last gap with the next release. -/
+theorem diminishing_gain {oldMin oldTrial oldPinned newMin newPinned : ℝ}
+    (admissible : oldMin ≤ oldTrial)
+    (stressIntegral : oldPinned-oldTrial > newPinned-newMin) :
+    oldPinned-oldMin > newPinned-newMin := by linarith
+
+/-- Summing a pressure inequality on a set of g retained columns, Section 81. -/
+theorem retained_columns {P g E L R M p F Z : ℝ}
+    (ng : 0 ≤ g) (hp : 0 ≤ p)
+    (height : Z ≤ (P-g)*L+g*R)
+    (support : M ≤ E+p*(L-R))
+    (bulk : P*(E+p*L) ≤ F+p*Z) :
+    (P-g)*E+g*M ≤ F := by
+  linarith [mul_le_mul_of_nonneg_left height hp,
+    mul_le_mul_of_nonneg_left support ng]
+
+/-- Block charges after using the specified length 10^9 N^2.
+    m counts marked blocks, u counts unmarked blocks not fitted. -/
+theorem translation_faults {N B m u E W : ℝ}
+    (size : 1 ≤ N) (holes : 0 ≤ B) (count : 0 ≤ m)
+    (marked : m ≤ 40*B)
+    (bound : W + 50000*N*u - 20000*N*(u+m) - 400*10^9*N^3*m ≤ E) :
+    W - 2*10^13*N^3*B + 30000*N*u ≤ E := by
+  have hn : 0 ≤ N := by linarith
+  have hc : N ≤ N^3 := by nlinarith [mul_nonneg hn (sq_nonneg (N-1))]
+  have hcube : 0 ≤ N^3 := by positivity
+  linarith [mul_le_mul_of_nonneg_left marked hcube,
+    mul_le_mul_of_nonneg_right hc count, mul_nonneg hcube holes]
+
+/-- Inserting the tilted row and then using the two layer counts. -/
+theorem outer_coverage {E C F extra p y u R r W : ℝ}
+    (nonneg : 0 ≤ p) (room : r ≤ R-u)
+    (empty : W ≤ E)
+    (filled : W ≤ E+extra+p*(u+y-R))
+    (insertion : C = extra+p*(y-r))
+    (before : E+min 0 C ≤ F) :
+    W ≤ F := by
+  have a : W ≤ E + C := by linarith [mul_le_mul_of_nonneg_left room nonneg]
+  have b : W-E ≤ min 0 C := le_min (by linarith) (by linarith)
+  linarith
+
+/-- An upper-only interval costs a positive amount per length,
+    even when the particle count is unrestricted. -/
+theorem high_interval {η m P E : ℝ}
+    (gain : η < -0.0013)
+    (low : m*η + 0.0002*m ≤ E)
+    (dense : P*η + 0.0002*m + 0.14*(m-P) ≤ E) :
+    P*η + 0.0002*P ≤ E := by
+  rcases le_total m P with h | h
+  · linarith [mul_le_mul_of_nonneg_left h
+      (show 0 ≤ -η-0.0002 by linarith)]
+  · linarith
+
+/-- The concavity comparison of two consecutive horizontal gaps, Section 93.
+    The input is the decreasing-slope inequality on shifted intervals. -/
+theorem reflected_gap {A B C D : ℝ} (slope : D-B ≤ 2*(C-A)) :
+    (2*A-B)+D ≤ 2*C := by linarith
+
+/-- A lower bound on the entire chord permits a floor on its
+    single-step term even before summing over the period. -/
+theorem odd_chord {S T E guard : ℝ} (jensen : S+T ≤ E)
+    (rest : T ≤ 0) (floorBound : guard ≤ E) :
+    max S guard+T ≤ E := by
+  rcases le_total S guard with h | h
+  · rw [max_eq_right h]
+    linarith
+  · rw [max_eq_left h]
+    exact jensen
+
+/-- A cyclic sum of bounds on two consecutive gaps gives
+    one copy of the modified potential on every gap. -/
+theorem pair_gaps_sum {ι : Type*} (edges : Finset ι) (next : ι → ι)
+    (W R : ι → ℝ)
+    (pair : ∀ i ∈ edges, R i + R (next i) ≤ 2*W i)
+    (cyclic : ∑ i ∈ edges, R (next i) = ∑ i ∈ edges, R i) :
+    ∑ i ∈ edges, R i ≤ ∑ i ∈ edges, W i := by
+  have h := Finset.sum_le_sum pair
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, cyclic] at h
+  linarith
+
+/-- Actual cap cost after transferring the energy comparison back
+    from the clamped set in Section 96. -/
+theorem cap_clamp {E F U H n : ℝ}
+    (count : 0 ≤ n) (before : H+0.005*U ≤ F)
+    (retained : 1.73*n ≤ U) (move : F ≤ E + 0.006*n) :
+    H+0.002*n ≤ E := by linarith
+
 end SurfaceBounds
+
+#print axioms SurfaceBounds.two_gap_test
+#print axioms SurfaceBounds.diminishing_gain
+#print axioms SurfaceBounds.retained_columns
+#print axioms SurfaceBounds.translation_faults
+#print axioms SurfaceBounds.outer_coverage
+#print axioms SurfaceBounds.high_interval
+#print axioms SurfaceBounds.reflected_gap
+#print axioms SurfaceBounds.odd_chord
+#print axioms SurfaceBounds.pair_gaps_sum
+#print axioms SurfaceBounds.cap_clamp
 
 #print axioms SurfaceBounds.cap_clip
 #print axioms SurfaceBounds.cap_cross

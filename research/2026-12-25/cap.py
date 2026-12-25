@@ -79,7 +79,8 @@ def cover(x0, x1, y0, y1, predicate):
     return n
 
 
-def substrate():
+def substrate(pressure=F(0)):
+    assert 0 <= pressure <= F(".10")
     trial = front(iv(".87"), iv(0))
 
     def central(y, w):
@@ -91,6 +92,7 @@ def substrate():
     def lower(y, w):
         a, c = F(y.l, Q), F(w.h, Q)
         lost = F("3.55")*max(0, F(".8")-a)+F("2.21")*min(F(".07"), max(0, F(".87")-a))
+        lost += pressure*max(F(0), F(".87")-a)
         return F(front(y, w).l-trial.h, Q)-lost-F(".055")*c
 
     def outside(y, w):

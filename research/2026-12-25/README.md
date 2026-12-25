@@ -2,9 +2,28 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 72 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 98 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## Working revision after version 4
+
+[Part VI starts on page 73](Triangular-Grids.pdf#page=73). Keep a perfect triangular half-plane fixed, with its top row at height zero. Add any number of atoms up to height $R\ge1$, subtracting the bulk energy per added atom. The length unit is the optimal spacing and the minimum separation is 0.855.
+
+* At horizontal period one, successive layers become favorable one at a time. The first crossing satisfies $1.736440266347<T_2<1.736440266348$. Allowing two fully relaxed rows saves between 0.00002175037650 and 0.00002175037652 per unit length compared with one.
+* For arbitrary integer periods, the first height allowing a strict improvement over a single row has infimum $1.55<T_{\rm free}\le T_2$. No equality of the two thresholds is claimed in the unrestricted problem.
+* Up to height 1.74, the exact period-one transition still holds for arbitrary periods if only atoms at height at most one have nearby partners after translation one unit both left and right. The tolerance is qualitative. Higher atoms have no such test.
+
+| Location | Result |
+|---|---|
+| [O, pp. 73–78](Triangular-Grids.pdf#page=73) | The pressure method determines every transition at period one. If the free truncation error is asymptotic to $D n^{-7}$, the strictly decreasing saving from one further row is asymptotic to $7D n^{-8}$. The height corrections have orders $n^{-3}$ and $n^{-7/2}$. |
+| [p. 79](Triangular-Grids.pdf#page=79) | The long-period comparison for a fully indexed solid survives pressure. The ceiling may be imposed on the mean of the top heights. |
+| [P, pp. 80–83](Triangular-Grids.pdf#page=80) | A translation test with explicit tolerance $10^{-11}/N^2$ and error proportional to the number of failures. $N$ bounds the count of added atoms in any horizontal window of width two. The constants are conservative. |
+| [Q, pp. 84–89](Triangular-Grids.pdf#page=84) | For a fixed number of lower graphs with steps close to the horizontal unit vector, all outer atoms may be chosen freely up to 1.50 above the highest graph, improved to 1.55 on p. 98. |
+| [R, pp. 90–93](Triangular-Grids.pdf#page=90) | No graphs are prescribed. At each bounded height scale a fixed improvement per length requires a positive density of failed translations in the lower region. The tolerance may depend on the height bound. |
+| [S, pp. 94–98](Triangular-Grids.pdf#page=94) | The empty or complete row conclusion of Theorem M holds through height 1.55 with no translation test. Grouping two consecutive horizontal gaps controls vertical pairs even at zero projected distance. |
+
+The two-row crossing concerns a fixed substrate. Whether arbitrary reconstructions of arbitrary depth lower the true horizontal surface tension below $H_\infty$ remains open. The archived version 4 ends on page 57. All new arguments await independent review.
+
+### Outer-row results in Part V
 
 [Part V starts on page 58](Triangular-Grids.pdf#page=58). For a substrate of complete horizontal rows of period one, allow any number of extra atoms per integer period up to height 1.50 above its top row. The substrate rows can have arbitrary shifts and gaps. All atoms have separation at least 0.855. After subtracting the bulk energy of the added atoms, the only possible minimizing states are the empty cap and one complete row. The cap has no prescribed site labels.
 
@@ -49,7 +68,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The five programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The seven programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -57,9 +76,13 @@ python -B layers.py
 python -B terraces.py
 python -B cap.py
 python -B layer_switch.py
+python -B ceiling.py
+python -B paired_gaps.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
+
+[The pressure and height checks](ceiling.py) enclose the free two-row saving, bracket the constrained transition and verify the bounds on pressures, translation errors and seams. [The paired-gap check](paired_gaps.py) verifies the three-atom width constraints, the tilted low and high field bounds and the short-gap estimate on 790 accepted rectangles. The scripts use rational inputs and outward rounding. Ten further Lean lemmas check scalar or finite-sum steps in Part VI, including both the pressure residual and the cyclic two-gap comparison.
 
 [The interval code](surface.py) checks the sign of the kernel upper bound, the geometric constants, the nearest-row derivatives, the phase bound on 1,610 intervals and the comparison constants for arbitrary integer periods. [The energy calculation](layers.py) uses the same interval operations, evaluates the lattice sums and covers the infinite energy by a trial with a residual bound for all gaps. Its trial values are inputs to the proof. No floating-point optimizer is needed.
 
