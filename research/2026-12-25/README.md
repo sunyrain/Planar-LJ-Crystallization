@@ -2,7 +2,20 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 307 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 326 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## How could period four lower the tension?
+
+If $c(4)<H_\infty$, every realizing surface must pass **both** of these necessary conditions. Use the optimal triangular spacing as the unit.
+
+* The four highest orbits have a vertical span $d>0.007$.
+* Some pair in the planar lift has distance $r<0.98$ or $1.02<r<1.72$. This pair need not lie at the top.
+
+The same conclusion holds below $4H_\infty$ within $6\cdot10^{-8}$ of the free infimum per repeat. Whether a lower value can be attained remains open.
+
+[AY, pp. 308–320](Triangular-Grids.pdf#page=308) recovers the indexing of AW at integer horizontal periods up to four. Assume the tail of Section 157 and distances in $[0.98,1.02]\cup[1.72,\infty)$, including periodic images. Either the contacts give the complete mesh and $E_T\ge PH_\infty+4.3\mathcal B$, or a finite change saves more than $0.03$ per period. Key steps are a [circular translation](Triangular-Grids.pdf#page=309), a [coupled insertion](Triangular-Grids.pdf#page=314) for two uncovered edges, and [a ninth missing edge](Triangular-Grids.pdf#page=318) for a group with one attachment. The energy window refers to $E_T-Pc(P)$.
+
+[AZ, pp. 321–326](Triangular-Grids.pdf#page=321) works at period four with separation $0.855$ and no pair test. The lower bound $4H_\infty$ holds when $d\le0.00037$ for arbitrary forces, or $d\le0.007$ with the sum of the four force norms at most $0.25$. At equality the surface must be the primitive profile up to translation. The argument uses [surviving seam triangles](Triangular-Grids.pdf#page=322) to enlarge the energy window for level strips to $0.02$, then [vertical force balance](Triangular-Grids.pdf#page=326) to control the cost of levelling. See p. 321 for the quantitative stability statements.
 
 ## How far can the unit edges stretch?
 
@@ -189,7 +202,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The twenty programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The twenty-two programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -212,11 +225,15 @@ python -B holes.py
 python -B charts.py
 python -B stepforce.py
 python -B wide.py
+python -B rowcheck.py
+python -B level.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[wide.py](wide.py) verifies the new global ratio, nominal jump, stress estimate, variance sum and horizontal vacancy count. It reuses [holes.py](holes.py). The 11 additional [Lean lemmas](SurfaceBounds.lean) include the oriented projection and the two energy deductions, bringing the total to 211. These are selected steps of the proof.
+[rowcheck.py](rowcheck.py) checks the translation, insertion, sector and row estimates for AY. [level.py](level.py) checks the reflected energy, rotation, force and curvature estimates for AZ. There are 25 additional [Lean lemmas](SurfaceBounds.lean), bringing the total to 236. These check selected deductions. The geometric reductions and infinite sums require mathematical review.
+
+[wide.py](wide.py) verifies the new global ratio, nominal jump, stress estimate, variance sum and horizontal vacancy count. It reuses [holes.py](holes.py). The 11 additional [Lean lemmas](SurfaceBounds.lean) include the oriented projection and the two energy deductions, bringing the total through Part XVII to 211. These are selected steps of the proof.
 
 [charts.py](charts.py) checks the transfer of coefficients, the large-distance costs, both constant tables and sample circuits. [stepforce.py](stepforce.py) checks sector bounds, the 900 intervals for insertion and the two force budgets in rational arithmetic. [SurfaceBounds.lean](SurfaceBounds.lean) has 15 new lemmas for Part XV and 17 for Part XVI, bringing the total through Part XVI to 200 with axiom checks. They cover selected deductions including the strict energy decrease. The geometric and analytic arguments still require review.
 

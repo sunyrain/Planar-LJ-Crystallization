@@ -1,6 +1,21 @@
 # 离格重构怎样才可能降低水平表面张力
 
-邱江杰 · 2026 年 12 月 26 日 · [307 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+邱江杰 · 2026 年 12 月 26 日 · [326 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+
+## 周期四若能降能，表面必须同时出现什么现象？
+
+将最优三角晶格的格距定为 1。记 $c(4)$ 为水平周期四的自由表面张力，$H_\infty$ 为周期一充分松弛后的张力。若 $c(4)<H_\infty$，则每个实现最优值的表面都必须同时满足两点。
+
+1. 每个周期内取最高的四颗原子，它们的最大高差 $d>0.007$。原有的平衡构型下界是 $0.00004$。
+2. 至少一对原子的距离满足 $r<0.98$ 或 $1.02<r<1.72$，包括跨周期的原子对。这一对可以出现在别处。
+
+有限重构若满足 $E_T<4H_\infty$ 且 $E_T-4c(4)\le6\cdot10^{-8}$，也要同时满足以上两点。两个量都按每周期总能量计算。符合两项必要条件的重构是否有可能降低能量，仍未解决。
+
+**从距离恢复网格。** [定理 AY，第 308 页](Triangular-Grids.pdf#page=308)适用于水平整数周期 $P\le4$。保留第 157 节的深处条件，所有距离落在 $[0.98,1.02]\cup[1.72,\infty)$。要么接触边给出完整半晶格，且 $E_T\ge PH_\infty+4.3\mathcal B$，要么每周期改变有限个原子轨道就能降能超过 $0.03$。因此误差 $E_T-Pc(P)\le0.03$ 时无需预先给定编号。证明从最深的完整行向上逐行检查。[两个相邻缺口](Triangular-Grids.pdf#page=314)要同时选两个新位置。[只有一条键连接的上方原子组](Triangular-Grids.pdf#page=318)至少缺九条边，删去整组可以降能。
+
+**单独看顶层高差。** [定理 AZ，第 321 页](Triangular-Grids.pdf#page=321)只要求原来的最小间距 $0.855$，不要求距离分档。周期四下，$d\le0.00037$ 即可排除严格降能。若最高四点的受力模长之和不超过 $0.25$，则可放宽到 $d\le0.007$。思路是先数[镜面上保留的三角形](Triangular-Grids.pdf#page=322)，允许等高构型的能量高出 $4H_\infty$ 最多 $0.02$。再由[竖直力估计](Triangular-Grids.pdf#page=326)限制短键排斥，证明拉平最高四点的代价落在这个范围内。回到原构型后仍可用定理 AJ。
+
+[距离与补点核算](rowcheck.py) · [高差与受力核算](level.py) · [部分 Lean 检查](SurfaceBounds.lean)。第十八、十九部分新增 25 条引理，累计 236 条。几何分类、无限求和与完整证明仍待独立审阅。
 
 ## 已知网格时，单位边可以偏离 2%
 
@@ -10,7 +25,7 @@
 
 **周期四及以下**，若能补成 AW 的完整网格，则可任意删去每周期有限个点。非单位点对的条件自动满足。更长周期只需在删点前检查插值顶边上任意两点的距离比。[第 307 页](Triangular-Grids.pdf#page=307)把离开网格的弦段直接换成原坐标里的边界区间。能否从自由表面自动得到这样的补全仍是关键问题。
 
-[核算程序](wide.py) · [部分 Lean 验证](SurfaceBounds.lean)。第十七部分新增 11 条引理，累计 211 条。[第 145 节](Triangular-Grids.pdf#page=147)已将平行四边形投影式左侧改为后一个长度减前一个长度，与右侧方向一致。后续只取和的绝对值，估计常数不变。
+[核算程序](wide.py) · [部分 Lean 验证](SurfaceBounds.lean)。第十七部分新增 11 条引理，至此累计 211 条。[第 145 节](Triangular-Grids.pdf#page=147)已将平行四边形投影式左侧改为后一个长度减前一个长度，与右侧方向一致。后续只取和的绝对值，估计常数不变。
 
 ## 先找表面首次出现的缺边
 

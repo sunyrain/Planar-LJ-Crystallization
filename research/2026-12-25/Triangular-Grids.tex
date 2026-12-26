@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XVII.} Vacancies (p.~254), local increments (p.~276), a distance test at every period (p.~292) and two percent on a full mesh (p.~302).
+\head{Parts XIV--XIX.} Vacancies (p.~254), local increments (p.~276), general periods (p.~292), two percent (pp.~302, 308) and the height obstruction at period four (p.~321).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -8198,5 +8198,533 @@ The cosine rule bounds each triangle angle error by $0.048$. Thus successive ori
 where $\theta_i$ is the angle to the horizontal. The last average is at most one for $P\le4$. Horizontal components are positive since $P-1.02(P-1)>0$. Each exceeds $0.98\sqrt{1-(1.02\theta)^2}>0.969$. All boundary chords, including fractional edges, therefore pass. Apply AX to any surviving subset with finitely many deletions per repeat. \qed
 
 The checks for this part are in \texttt{wide.py}. Recovering a mesh or a completion from an unrestricted set of particles remains open.
+
+\topic{shortdistance}{306. Part XVIII. Two percent without labels}
+
+\noindent Can a gap in the first incomplete layer survive when angles and lengths are allowed the full error of Theorem AW? For short periods, a pair of trial sites and an extra edge in a boundary count will suffice to exclude all such gaps.
+
+\head{Theorem AY.}
+Use a horizontal integer period $1\le P\le4$, a finite reconstruction or a summable relaxation as in Section 157, and all pairs of distinct points in the planar lift, including images. Suppose all distances belong to
+\[
+        [l,u]\ \cup\ [D,\infty),\qquad
+        l=0.98,\quad u=1.02,\quad D=1.72 .
+\]
+Then at least one of the following holds.
+\begin{itemize}
+\item The contacts (pairs in $[l,u]$) give a complete half-lattice indexing. In particular
+\[
+                E_T\ge PH_\infty+4.3\mathcal B
+\]
+with the strains of Section 227. Equality requires the primitive equilibrium up to translation.
+\item An admissible change of finitely many orbits saves more than $0.03$ per repeat. The competitor need only respect the original separation $0.855$.
+\end{itemize}
+Consequently $E_T-Pc(P)\le0.03$ forces the first conclusion. Indeed, truncation of the summable tail at depth gives the same lower bound $Pc(P)$ for every changed competitor. At the splice all local distances tend to their lattice values, and the energy error tends to zero by summability as in Section 165.
+
+\head{Where a period-four drop would show up.}
+If $c(4)<H_\infty$, every realization of Section 157 and every sufficiently accurate finite approximation below $4H_\infty$ must have a pair with
+\[
+                 \boxed{\quad r<0.98\qquad\text{or}\qquad1.02<r<1.72 .\quad}
+\]
+This strengthens the short-period conclusion of AM. AV has a smaller noncontact threshold but a narrower contact interval. The two tests need not fail on the same pair. Section 319 adds a necessary height span above $0.007$. We have no exclusion of all such failures.
+
+\head{Proof convention.}
+Suppose no finite change per repeat saves more than $0.03$. We write $\phi=-V$, $L=1.06091$, $U=1.061$. By Sections 8 and 191 and the bounds on $\alpha$, $3.36<|e_*|<3.385$. Numerical bounds for this part are checked in \texttt{rowcheck.py}.
+
+\topic{circletranslate}{307. Moving a detached set on a circle}
+
+\noindent This step and the next one work at any integer period. The contacts are connected at depth. Let $X$ be the component there in the lift, and $Y$ all remaining points. Both sets are periodic. If $Y$ is nonempty, it has finitely many orbits. Write $r$ for the least cross distance. It is attained and at least $D$. For $r\ge5$ delete $Y$ by Section 156, saving at least $0.089$. Thus assume $D\le r<5$.
+
+\head{One pair pays for the translation.}
+Translate all of $Y$ by the same vector on the circle of radius $r-h$, with $h=1.15$. The entire disk of translations keeps every cross distance at least $h$. Internal energies do not change. At distance $s\ge h$,
+\[
+  \Delta\phi(s)=72\alpha s^{-8}(1-2\alpha s^{-6})>0 .
+\]
+Each cross attraction therefore has nonnegative mean gain. We may sum over one set of representatives of $Y$ against the entire lift of $X$ by uniform convergence, using separation for the tail.
+
+For one nearest pair write $x=(1-h/r)^2$. The mean of its inverse sixth power after translation is
+\[
+ \frac1{r^6}\int_0^{2\pi}\frac{\dd t}{2\pi|1-\sqrt x\,e^{it}|^6}
+ =\frac1{r^6}\sum_{n\ge0}\binom{n+2}{2}^2 x^n
+ =\frac{1+4x+x^2}{r^6(1-x)^5}.
+\]
+Expand the two conjugate inverse cubes and integrate. The last identity follows by comparing coefficients. Use $\phi(s)\ge(2L-U^2/h^6)s^{-6}$ on the circle and $\phi(r)\le2U/r^6$ before the change. The gain in the mean exceeds $0.034$ by
+\[
+  \frac{1}{r^6}\left[\left(2L-\frac{U^2}{h^6}\right)
+                  \frac{1+4x+x^2}{(1-x)^5}-2U\right]>0.034 .
+\]
+On each interval $[i,i+1]/100$ for $172\le i<500$ use its left endpoint for $x$ and right endpoint for the outside denominator. The bracket is positive even with these roundings. Hence some translation saves more than $0.03$, a contradiction. This proves connectivity without differentiating the total energy at a minimizer.
+
+\topic{collarmass}{308. Counting in a disk and above a line}
+
+\noindent From a fixed centre, count particles at radius at least $D$. We need two bounds on their combined attraction. One uses the whole plane. The other counts only particles at least $0.5$ vertically above the centre.
+
+\head{Cumulative counts.}
+The table gives successive outer radii $R$ in thousandths. In the first line the counts run from ten through twenty-one and in the second from five through ten, increasing by one each time.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}\toprule
+Region & $1000R$\\\midrule
+Plane & $1739,\ 1893,\ 2047,\ 2184,\ 2257,\ 2315,\ 2361,\ 2400,\ 2432,\ 2459,\ 2482,\ 2500$\\
+Above & $1799,\ 2151,\ 2312,\ 2407,\ 2471,\ 2500$\\\bottomrule
+\end{tabular}
+\end{center}
+For count $k$, one more point would give an angular gap at most $360^\circ/(k+1)$ in the plane or $158^\circ/k$ above, since $2.50\cos79^\circ<0.5$. At that angle the squared distance is below $l^2$ at all four radial corners of $[D,R]^2$, hence throughout by separate convexity.
+
+As in Section 238 charge each increment at the preceding radius, starting at $D$, with $2Ur^{-6}-L^2r^{-12}$. Beyond $2.50$ use the subharmonic majorant $2Ur^{-6}$ on disjoint disks of radius $0.49$. This costs at most
+\[
+                \frac{2U}{2(0.49)^2(2.01)^4}
+\]
+in the plane and half that above, since in the second case the disks lie entirely in the upper half-plane. Including the finite sums gives upper bounds
+\[
+     1.324299<1.325\quad\text{and}\quad 0.653702<0.654
+\]
+respectively, rounded upwards in \texttt{collar}.
+
+\head{Every site has at least three contacts.}
+With at most two, deleting the entire orbit would save more than $3.36-2-1.325=0.035$. Indeed each contact attraction is at most one and a self-image interaction needs only half weight. All these interactions are attractive. This deduction uses no force condition.
+
+\topic{shortfans}{309. The first incomplete layer}
+
+\noindent Return to $P\le4$. The contact graph is embedded with empty triangles by Section 231 since $u^2/2<0.855^2$. By the cosine rule every contact triangle angle is in $[57.42^\circ,62.72^\circ]$, within $\delta=0.048$ radians of $\pi/3$. A sector between successive contacts without a triangle has angle at least $114.94^\circ$ since its opposite pair, for angles below $\pi$, has distance at least $D$. Two tips on the same side of an edge are impossible by separation.
+
+\head{Reading a row from below.}
+As in Section 243 start at depth, with three lower triangles at each vertex of the current row. Mark a row edge when there is a triangle on its upper side. Two marks at a vertex leave an angle below $74^\circ$ between the tips, forcing them to be contacts. With no marks any new ray above would require two unfilled angles in an aperture of at most $360^\circ-3(57.42^\circ)$. With one mark the remaining angle is at most $130.32^\circ$. An extra ray there would require at least $114.94^\circ$ next to the unmarked edge and at least $57.42^\circ$ more. Thus this whole sector is empty and has angle at least $114.94^\circ$.
+
+\head{Control of the whole row.}
+Successive oriented row vectors turn by at most $3\delta=0.144$ and sum to $(P,0)$ in a repeat. Section 305 gives horizontal projections above $0.969$, tilt sines below $0.147$ in magnitude and vertical components below $0.15$. The total vertical span is below $0.154$. Only two successive steps for $P=4$ need checking. For cyclic vectors $a,b,c,d$,
+\[
+  2(a+b)_y=(a-d)_y+(b-c)_y,\qquad
+  |a-d|^2,\ |b-c|^2\le (u-l)^2+u^2(3\delta)^2<0.154^2 .
+\]
+
+An upper tip projects along the base between $0.449$ and $0.550$ from either end. Its normal height lies between $0.836$ and $0.895$ by the cosine rule (height increases in either side at fixed base for acute triangles). Its vertical rise from either end lies between $0.745$ and $0.976$. Thus successive rows are disjoint. With all edges marked, the tips form the next row with its three lower triangles. Height is bounded above, so we must reach an unmarked or partially marked row.
+
+\topic{shortinsert}{310. One trial site between two flanks}
+
+\noindent In a partial row take a maximal run of unmarked edges. Its length is one, two or three. For a single gap let $BC$ be the unmarked edge of length $s$, with third vertex $G$ below and the flanking tips above. We give a slightly more general test for later use. At either end suppose the outward sector from the base to the next contact (the flank) is empty, with angle $\gamma$ between $114.94^\circ$ and $130.32^\circ$. Call an end supported if the rest of its fan consists of four triangles.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.32,every node/.style={font=\small}]
+ \foreach \x in {-1.5,-.5,.5}{
+ \draw[muted] (\x,0)--(\x+.5,-.866)--(\x+1,0)--cycle;}
+ \draw[muted] (-1,-.866)--(1,-.866);
+ \draw[navy,thick] (-1.5,0)--(-1,.866)--(-.5,0)--(.5,0)--(1,.866)--(1.5,0);
+ \foreach \x in {-1.5,-.5,.5,1.5} \fill[navy] (\x,0) circle(1.45pt);
+ \foreach \x in {-1,0,1} \fill[navy] (\x,-.866) circle(1.45pt);
+ \foreach \x in {-1,1} \fill[navy] (\x,.866) circle(1.45pt);
+ \draw[sea,dashed] (-1,.866)--(0,.847)--(1,.866) (-.5,0)--(0,.847)--(.5,0);
+ \fill[sea] (0,.847) circle(2pt) node[above=2pt] {$w$};
+ \node[below] at (0,-.866) {$G$};
+ \node[above left=1.5pt,fill=white,inner sep=.45pt] at (-.5,0) {$B$};
+ \node[above right=1.5pt,fill=white,inner sep=.45pt] at (.5,0) {$C$};
+ \node[muted,anchor=west,text width=8.4cm] at (2,0) {Both ends are supported here. Each supplies two more attractions besides the base, flanks and common lower vertex. Count sites in the lift, even when they belong to the same orbit.};
+\end{tikzpicture}
+\end{center}
+
+In base coordinates with origin at the midpoint each flank has coordinates $(\pm X,Y)$. For its length $v$ from the near end and distance $r$ from the far end,
+\[
+  X=s/2-v\cos\gamma=(r^2-v^2)/(2s)\in[0.940,1.171],
+       \qquad Y=v\sin\gamma\in[0.747,0.925].
+\]
+Here $r\ge D$. If $\gamma\le122.58^\circ$ then $X\le1.060$.
+
+\head{Clearance for $w=(0,0.847)$.}
+Neither end nor flank meets its closed $0.90$ disk. The base angles to $w$ are in $[58^\circ,61^\circ]$. All other contact rays at the ends are at least $57.42^\circ$ beyond a bounding ray of the empty sector, so make obtuse angles with the trial direction.
+
+For a blocker not contacting either end use thousandths. Its absolute abscissa is in $[i,i+1]$ for $0\le i<900$. Its ordinate must be positive by the nearer end and between
+\[
+ a=\left\lfloor\sqrt{1720^2-\max(510-i,i+1-490)^2}\right\rfloor,
+ \qquad b=848+\left\lfloor\sqrt{900^2-i^2}\right\rfloor .
+\]
+On all 278 intervals with $a\le b$, $a>925$ and
+\[
+ 1020^2<(939-i)^2+(a-925)^2,\qquad (1171-i)^2+(b-747)^2<1720^2 .
+\]
+The flank on the same side would be at a forbidden distance.
+
+\topic{shortgain}{311. Paying for one extra orbit}
+
+\head{The attractions.}
+In the original units define
+\[
+  g(r)=2Lr^{-6}-U^2r^{-12},\qquad
+  m(a,b)=\min\{g(a),g(b)\}.
+\]
+Then $\phi(r)\ge m(a,b)$ for $r\in[a,b]$ by concavity in $r^{-6}$. In particular all distances above $0.90$ help, and $g$ decreases above $1.01$. Write
+\[
+  b_0=m\left(\sqrt{0.490^2+0.847^2},\sqrt{0.510^2+0.847^2}\right),
+ \qquad f(t)=m\left(0.940,\sqrt{t^2+0.100^2}\right).
+\]
+The two base ends supply $2b_0$. Each flank supplies $f(1.171)$, improved to $f(1.060)$ for a sector at most $122.58^\circ$. The opposite vertex $G$ supplies $g(1.75)$ since its horizontal offset from the midpoint is below $0.060$ and the sum of heights is between $1.683$ and $1.742$.
+
+\head{The two additional neighbours.}
+From a supported end take rays two and three triangles around the filled side, starting with the base. The first ray after the base goes to $G$. Rays two and three make obtuse angles with the direction to $w$, with the third angle at most $360^\circ-3(57.42^\circ)-58^\circ<131^\circ$. Distances exceed $1.01$. The triangle inequality gives $2.01$ for the second and the cosine rule gives $1.83$ for the third, since the trial length is below $0.990$. Thus each supported end supplies an additional $a_0=g(2.01)+g(1.83)$.
+
+In a single gap these sites are the two row continuations and the other two lower neighbours, all distinct in the lift. The total attraction is at least
+\[
+      2b_0+2f(1.171)+g(1.75)+2a_0\ge3.446445.
+\]
+With just one supported end and the other angle at most $122.58^\circ$, when the counted sites are distinct, we still have
+\[
+     2b_0+f(1.171)+f(1.060)+g(1.75)+a_0\ge3.426077 .
+\]
+Self images of the new site only help. In either case insertion saves more than $0.03$ after the charge $|e_*|$. This excludes a run of one edge.
+
+\topic{twoframes}{312. The distance across a double gap}
+
+\noindent Suppose now that $BC,CE$ are unmarked, with tips $K,K'$ above the adjacent marked edges $AB,EF$. Necessarily $P=3$ or $4$. At $C$ choose an orthonormal frame so that the unit rays towards $B,E$ are $(-q,z),(q,z)$, with upward normal pointing out. By the turn estimate,
+\[
+                  |z|\le0.072,\qquad q=\sqrt{1-z^2}>0.9974 .
+\]
+Also use a local frame on each base, starting at $C$, pointing along that base away from $C$, with second axis in the outward normal direction to that base. Reflection on the left causes no change in the length estimates.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.28,every node/.style={font=\small}]
+ \foreach \x in {-2,-1,0,1}{
+   \draw[muted] (\x,0)--(\x+.5,-.866)--(\x+1,0);
+   \fill[navy] (\x+.5,-.866) circle(1.55pt);}
+ \draw[muted] (-1.5,-.866)--(1.5,-.866);
+ \draw[navy,thick] (-2,0)--(2,0) (-2,0)--(-1.5,.866)--(-1,0) (1,0)--(1.5,.866)--(2,0);
+ \foreach \x/\t in {-2/A,-1/B,0/C,1/E,2/F} \fill[navy] (\x,0) circle(1.5pt) node[below=3pt,inner sep=.5pt,fill=white] {$\t$};
+ \foreach \x in {-.5,.5} \fill[sea] (\x,.87) circle(2pt);
+ \draw[sea,dashed] (-1.5,.866)--(1.5,.866) (-1,0)--(-.5,.87)--(0,0)--(.5,.87)--(1,0);
+ \fill[navy] (-1.5,.866) circle(1.6pt) node[above] {$K$};
+ \fill[navy] (1.5,.866) circle(1.6pt) node[above] {$K'$};
+ \node[muted,anchor=west,text width=8cm] at (2.5,.1) {The two green sites are chosen together. For period three the flanks are translates. For period four $K'$ is joined to the next copy of $K$ by one contact.};
+\end{tikzpicture}
+\end{center}
+
+Write $(S,Y)$ for $K$ in the local frame on $CB$, with $s=|CB|$. By Section 310, $S=s/2+X$, so
+\[
+ 1.450\le\frac{D^2-u^2+s^2}{2s}\le S\le1.681,\qquad s\ge S-0.661 .
+\]
+Use primes on the right. In the common frame the horizontal distance between tips is
+\[
+        W=(S+S')q-(Y+Y')z,\qquad 2.968\le W\le3.065 .
+\]
+
+\head{Why the interval is narrow.}
+The sine of the tilt of the common frame to the true horizontal is less than $0.076$ in magnitude. Indeed the two base vectors along the row contribute at most $0.04|z|$ to the normal sum. Their angles are $\pm a$ in this frame, $|a|\le0.072$. At period four the other two angles lie within $0.144$ of opposite choices of $\pm a$. Their combined normal component is at most $2u(0.144)$ in magnitude by summing the two absolute angle bounds $0.144\pm a$. At period three the remaining angle is within $0.144$ of both. Divide by $P$ in either case.
+
+\topic{trialboxes}{313. Choosing two safe heights}
+
+\noindent At period three $W$ is the projection of $(3,0)$ onto the frame axis. At period four $F=A+(4,0)$, so the two marked edges there force a contact vector $J$ from $K'$ to $K+(4,0)$. Its direction differs from that of $EF$ by at most $2\delta$ by the two triangle angles at $F$ and $K'$ along their shared edge. Hence its tilt to the true horizontal is at most $0.148+2\delta=0.244$ from Section 309. Projecting $(4,0)-J$ gives
+\[
+   4\sqrt{1-0.076^2}-u\le W\le
+          \sqrt{(4-l\cos 0.244)^2+(0.244u)^2}.
+\]
+This proves the interval in Section 312.
+
+\head{One base at a time.}
+Use thousandths. Subdivide $1450\le S\le1681$ into closed intervals $[A_0,B_0]$ of width ten, shortening the last. Write $s_0=\max(980,A_0-661)$. Enclose $Y$ by $[y_-,y_+]$, intersecting $[747,925]$ with
+\[
+ \left[\sqrt{980^2-(B_0-980)^2},\sqrt{1020^2-(A_0-1020)^2}\right]
+\]
+rounded outwards, since $980\le |BK|\le1020$ in these units.
+
+Try $(p,h)$ in the local frame, $p=440,450,\ldots,620$, $830\le h\le884$. Require
+\[
+           \min\{p^2+h^2,(s_0-p)^2+h^2,(A_0-p)^2\}\ge910^2 .
+\]
+This clears $C,B,K$. Both angles to the proposed site from the base are between $53^\circ$ and $68^\circ$. Other contact rays at $B$ lie on the filled side or beyond $K$, making obtuse angles to the trial direction. At $C$ the two lower neighbours and the continuation to $E$ also make obtuse angles by the three lower triangles. All these contacts are clear.
+
+\head{A blocker contacting neither endpoint.}
+Its abscissa lies in $I=[i,i+1]$, $-460\le i<1520$. Use $d_-,d_+$ for the minimum and maximum distance between intervals on the line. Its ordinate is positive since it is at least $-70$ and the nearer endpoint is within $520$ horizontally. Thus it is bounded below by
+\[
+  H=\left\lfloor\sqrt{1720^2-
+          \min\{d_+(I,\{0\}),d_+(I,[s_0,1020])\}^2}\right\rfloor .
+\]
+
+\topic{trialpairs}{314. A finite certificate for the double insertion}
+
+\noindent Put $J_0=[A_0,B_0]$. We have $H>y_+$. If $d_-(I,J_0)^2+(H-y_+)^2>1020^2$ the blocker cannot contact $K$, so increase $H$ to at least
+\[
+       y_-+\left\lfloor\sqrt{\max(0,1720^2-d_+(I,J_0)^2)}\right\rfloor .
+\]
+For each $p$ start at $h=884$. For every $I$ with $d=d_-(I,\{p\})\le900$ reduce $h$ if needed to satisfy
+\[
+            h\le H-1-\left\lfloor\sqrt{900^2-d^2}\right\rfloor .
+\]
+Keep heights at least $830$ passing the three clearances of Section 313. This excludes all blockers in the closed disk. In computing the three gains use the actual trial distance to $C$. For $B$ use the two endpoints $s_0,1020$. For $K$ use squared distances between
+\[
+         (A_0-p)^2\quad\text{and}\quad (B_0-p)^2+\max_{\pm}|h-y_\pm|^2 .
+\]
+Apply $m$ of Section 311 after rescaling. These are the candidates of \texttt{proposals}.
+
+\head{Coupling the choices.}
+Take unordered pairs of intervals $J_0,J'_0$ and cover $[-0.072,0.072]$ by closed intervals of width $0.006$ for $z$. Discard boxes where the interval for $W$ in Section 312 misses $[2968,3065]$. Use $q\in[0.9974,1]$ and the enlarged $Y+Y'\in[1492,1852]$. For each pair of retained proposals the mutual horizontal separation and an upper bound on the absolute vertical difference are
+\[
+      (p+p')q-(h+h')z,\qquad |h-h'|+0.072|p-p'| .
+\]
+Round outwards in thousandths. Require the horizontal lower bound to reach $910$. The mutual distance is below $1400$, so all other images of either new site are clear as $P\ge3$. The images of old sites were already included.
+
+For each box maximize the certified sum of the six attractions to the old sites and the one mutual attraction over the finite choices, rounding gains down in millionths. The least of these maxima over the $2182$ boxes is $6.516399$ by \texttt{double}. One choice for a box works throughout that box. This argument only requires existence of a choice.
+
+\topic{trialbalance}{315. Completing two sites and reducing the last case}
+
+\head{Five other sites for each proposal.}
+Return to physical units. For each trial site the common lower vertex of its own base is within $1.80$ by horizontal and vertical bounds $0.180$ and $1.780$. Both distances to its own base ends are at most $1.08$. From each end the ray to the row continuation makes an angle at most
+\[
+                360^\circ-3(57.42^\circ)-53^\circ<136^\circ
+\]
+with the proposal by the three lower triangles. Thus each continuation is within $1.95$ by the cosine rule. The other lower neighbour at each end is within $2.10$ by the triangle inequality. The lower neighbours and continuations all have distances above $1.01$ by normal height or the obtuse angles of Section 313.
+
+These five sites are distinct in the lift and different from the endpoints and the flank. Each new orbit is counted against all old sites. A common old site serving both proposals gives two different pairs, while the mutual interaction between proposals is used once. Other new interactions only help. Together the five gains on each side supply
+\[
+       2\big[g(1.80)+2g(1.95)+2g(2.10)\big]\ge0.374040 .
+\]
+Thus the saving is at least $6.890439-2|e_*|>0.12$. This excludes every double gap.
+
+\head{Three unmarked edges.}
+Only $P=4$ with a single mark remains. Write $X$ for the complete rows through this row, $K$ for the tip of its one marked edge, and $Y$ for all other orbits after setting aside $X$ and the orbit of $K$. The fans at $X$ are exhausted by Section 309. All contacts between $Y$ and the lower part must go through $K$ or its translates.
+
+The tip $K$ has at least one further contact by Section 308. Its two sides to the row are exposed on the outside, since neither base end has room for another ray. Three further contacts would require at least $2(114.94^\circ)+3(57.42^\circ)>360^\circ$. With two, the sector between them must be filled. The smaller of the two exposed angles is then at most $122.58^\circ$. Use Sections 310--311 on this exposed side of the marked triangle, with the row end supported. The flank at $K$ lies in $Y$, distinct from the counted row sites. Insertion again contradicts the hypothesis. Hence there is exactly one contact to $Y$ per period.
+
+\topic{fourdensity}{316. A single attachment costs a ninth missing edge}
+
+\head{Heights.}
+Put the maximum height of $X$ at zero. On each row of $X$ there is a site within $0.51$ horizontally of any given site in $Y$. The vertical separation for that pair is at least $\sqrt{D^2-0.51^2}>1.642$. The row span is below $0.154$ and successive row maxima decrease to minus infinity in steps of at most $0.976$ by Section 309. Thus every site of $Y$ lies above height $1.488$. In particular $K$ lies more than $0.5$ below every site of $Y$.
+
+\head{The graph of $Y$.}
+This graph is connected modulo the period by the single attachment and Section 307. With $n,e$ vertices and edges per repeat we claim
+\[
+                           3n-e\ge9 .
+\]
+The attached vertex has degree at least two within $Y$. All others have degree at least three.
+
+\head{A winding cycle.}
+If there is a closed walk with nonzero winding on the cylinder, a simple cycle separates the two ends. Add the ends as points to make a sphere. Let $m_-,m_+$ be the lengths of the two face walks containing the ends, counting both sides of a bridge. Each walk winds once in absolute value (its face contains one end only), hence each has at least four sides by projection. Other faces have at least three sides since the graph is simple and has minimum degree two. There are no loops or parallel edges since $2u<4$. Euler gives
+\[
+              3n-e=m_-+m_++\sum_{\rm other\ faces}(m_F-3).
+\]
+
+Consider the lower walk at the attachment. The direction to $K$ lies in that face since $K$ is below all of $Y$ and edges do not cross. Each of the two adjacent rays of $Y$ is separated from this direction by at least $114.94^\circ$, since their endpoints cannot contact $K$. Thus this sector has width at least $229.88^\circ$, and the two rays on the complementary side span at most $130.12^\circ$. The displacement over the two steps through this corner is at most $2u\sin65.06^\circ$ by the cosine rule, maximizing over lengths in $[l,u]$. With two more steps this would give at most
+\[
+                     2u(1+\cos24.94^\circ)<4 .
+\]
+Hence $m_-\ge5$, proving the claim in this case.
+
+\topic{fivecorner}{317. Ruling out a five-sided outer walk}
+
+\noindent Without winding, a lifted component has one copy of each vertex by lifting paths from the attachment. In this finite connected plane graph the outer walk has length $m$, and
+\[
+              3n-e=3+m+\sum_{\rm bounded\ faces}(m_F-3).
+\]
+A walk of length at most five around the outside would be simple. There is no immediate reversal by minimum degree two, and a repeated vertex would split the walk into two closed parts of length at least three.
+
+\head{At least five.}
+On a simple outer polygon every vertex other than the attachment has interior angle at least $2(57.42^\circ)$. The attachment has angle at least $57.42^\circ$. Thus four or fewer corners give total turn at most
+\[
+             4(180^\circ-2(57.42^\circ))+57.42^\circ<360^\circ .
+\]
+A failure of $3n-e\ge9$ would now require $m=5$ and all bounded faces triangular.
+
+\head{Why equality at eight cannot occur.}
+Interior degrees would all be six by the contact angle bounds. The boundary vertices consequently satisfy
+\[
+             \sum_{\rm boundary}(4-\deg v)=6
+\]
+by Euler and triangle counting. This forces the attachment to be a boundary vertex of degree two and the other four to have degree three. Remove the degree-two vertex and its incident triangle. The remaining quadrilateral with triangulated interior has two adjacent vertices of degree two. This is impossible. The triangle along their common edge would need both of the other two boundary vertices as its third vertex.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.06,every node/.style={font=\small}]
+ \fill[sea!11] (-1,0)--(0,-.92)--(1,0)--cycle;
+ \draw[navy,thick] (-1,0)--(-.72,1.04)--(.72,1.04)--(1,0)--cycle;
+ \draw[sea,thick] (-1,0)--(0,-.92)--(1,0);
+ \draw[rust,dashed] (-1,0)--(.72,1.04) (1,0)--(-.72,1.04);
+ \foreach \x in {-1,1} \fill[navy] (\x,0) circle(1.7pt) node[below=2pt] {$2$};
+ \foreach \x in {-.72,.72} \fill[navy] (\x,1.04) circle(1.7pt);
+ \fill[sea] (0,-.92) circle(1.7pt);
+ \node[muted,anchor=west,text width=10cm] at (1.6,.13) {Combinatorial diagram. After removal of the shaded triangle the marked degrees are two. The two dashed edges show the incompatible demands on the triangle above the common edge.};
+\end{tikzpicture}
+\end{center}
+
+This proves the count in both cases. By Sections 154 and 156, $\Delta_T(Y)\ge0.445(3n-e)\ge4.005$. Indeed the diameter-disk graph there consists precisely of contacts by separation and the distance hypothesis. Taking consecutive repeats and dividing by their number gives the periodic bound.
+
+\topic{shortconclusion}{318. Removing the upper group and recovering the mesh}
+
+\head{Attraction across the cut.}
+By Section 308 the attraction of all of $Y$ to one $K$ is below $1+0.654$, including the one contact. To sum against $X$, use Section 248 with the new spacings. Each height slab
+\[
+              [1.488+0.56i,\ 1.488+0.56(i+1)),\qquad i\ge0,
+\]
+contains at most four sites of $Y$ per repeat since projected separation there exceeds $0.8$. For row $j$ of $X$, numbering the top row zero, put
+\[
+  h=1.488+0.56i+0.745j,\qquad f(x)=\frac{2U}{\max(D^2,h^2+x^2)^3}.
+\]
+For a site in the slab choose $a=0,0.01,\ldots,0.50$ with nearest horizontal distance in $[a,a+0.01]$. Each step on the row advances by at least $0.969$ horizontally. Thus the attraction from that row is bounded by
+\[
+            f(a)+\sum_{k\ge1}\big[f(0.969k+a)+f(0.969k-a-0.01)\big] .
+\]
+For $N=i+j+k\le32$ maximize the truncated row sum over $a$ and multiply by four, counting the first term as $k=0$. Round each term up to a multiple of $10^{-12}$.
+
+For $N>32$ the radius is at least $0.48N$, since $h/0.56+|x|/0.969\ge N$ and $0.56^{-2}+0.969^{-2}<0.48^{-2}$. There are at most $0.55N^2$ triples. The remainder therefore costs at most
+\[
+            \frac{8(2U)(0.55)}{0.48^6\cdot3\cdot32^3}.
+\]
+Including this tail gives at most $1.876369$ by \texttt{rows}. Deleting $Y$ consequently saves more than $4.005-1.877-1-0.654>0.47$ per period. The single attachment is impossible.
+
+\head{End of the proof.}
+All partial rows have been excluded. At a row with no marks, Section 309 exhausts every contact. The indexing is locally bijective, onto by connectivity, and injective by lifting paths to a deep vertex with just one preimage as in Section 243. It agrees with the original summable tail up to translation. Theorem AW proves the assertion, including its equality statement. \qed
+
+\topic{higherwindow}{319. Part XIX. A larger height obstruction}
+
+\noindent At period four two simple observations about the top row allow us to improve Theorem AI. First, even a defective reflected crystal must retain triangles on the reflecting line. Their tips attract their own reflected images. Second, the cost of moving the four highest orbits to one level can be estimated using just the vertical forces exerted by short pairs.
+
+\head{Theorem AZ.}
+Take a horizontal strip of period four as in Theorem AI, with separation at least $0.855$, and write $d$ for the vertical span of the four highest orbits. Let $R$ be the sum of the norms of the four forces there, counting each orbit once. No further distance condition is imposed. Each line below gives a sufficient set of hypotheses.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Maximum $d$ & Bound on $R$ & Maximum $E_T-4H_\infty$\\\midrule
+General & $0.00037$ & none & $0.0005$\\
+Small forces & $0.007$ & $0.25$ & $0.001$\\
+Equilibrium at the four sites & $0.007$ & $0$ & $0.002$\\\bottomrule
+\end{tabular}
+\end{center}
+Then there is a complete half-lattice indexing with unit vector errors below $0.15$. In particular
+\[
+                  E_T\ge4H_\infty+B ,
+\]
+with the squared projected differences $B$ of Theorem AJ relative to the primitive equilibrium. Equality requires that equilibrium up to translation. Thus the lower bound $4H_\infty$ itself holds without the energy hypotheses in the table, since above the indicated windows it is automatic.
+
+\head{A necessary condition without a force measurement.}
+If $c(4)<H_\infty$, every realization and every approximation with $E_T<4H_\infty$ and $E_T-4c(4)\le6\cdot10^{-8}$ must satisfy both
+\[
+        \boxed{\quad d>0.007,\qquad
+             \exists\,r\ \text{with}\ r<0.98\ \text{or}\ 1.02<r<1.72 .\quad}
+\]
+Here $r$ is a pair distance, with no requirement that a highest orbit occur in the pair. The first condition follows from Section 324 below and the second from AY. The new threshold for $d$ is $175$ times the equilibrium threshold of Section 222. The checks for the new height argument are in \texttt{level.py}. The strict drop remains open.
+
+\topic{seamtriangles}{320. The triangles that survive reflection}
+
+\noindent First assume $d=0$ and $E_T\le4H_\infty+0.02$. Use the reflected crystal and notation of Sections 222--224. We do not assume a bound on the vertical gap to the next orbit. Reflection is separated as in Section 222. The budget now reads
+\[
+              0.445d_G+W+D+\mathcal C<0.954 .
+\]
+All terms are nonnegative. In particular the crossing attractions are positive even at the initial clearance of $0.915$.
+
+\head{The four line edges.}
+By Section 223 each gap is below $1.26$ since $(2+37/3)(0.26)^2>0.954$. A pair touching the open lower half at distance at most $0.914$ would be unblocked with a distinct reflected copy, costing at least $2w(0.914)>0.954$. Thus both legs of an off-line blocker would exceed $0.914$, with sum of squares above $1.26^2$. The four seam edges are present, and the improved clearance between open halves exceeds $1.15$.
+
+As in Section 223, $d_G$ is even. The line cost $D$ dominates the seam weights. With $U$ the sum of graph weights in the closed lower half we have $2U\le W+D$. Use the symmetric closing in Section 197 and triangulate the lower half, reflecting the added edges in the other half. The two fixed rows already consist of graph edges, so this adds exactly $d_G/2$ edges below. Each added edge can affect at most two of the four triangular faces directly below the seam. Indeed each seam edge borders one such face and no triangle can use two collinear seam edges.
+
+\head{Two missing edges in the double are impossible.}
+If $d_G=2$ then $U<0.032$. All graph lengths lie between $0.97$ and $1.035$ by $w$. At least two of the four faces have all edges present. They are acute by the empty diameter disks, so their tips project strictly inside distinct seam intervals, also modulo the period. Each has height $h$ below the line with
+\[
+            4h^2\le 4(1.035)^2-0.97^2 .
+\]
+The attractions from these two tips to their own reflections alone exceed $0.111$ by evaluating $\phi$ at the above distance bound (all crossing distances exceed $1.15$), but $\mathcal C<0.064$. This excludes the only possible positive deficit.
+
+\topic{levelangles}{321. A level strip within 0.02 of the primitive cost}
+
+\head{Four intact triangles.}
+Now $U<0.477$ and all four triangles are present. Their tips are distinct modulo four as above, so the eight legs are distinct. At most one triangle can have both legs longer than $1.08$, since $4w(1.08)>0.477$. The other three tips have height at most $1.08$ and all have height at most $1.31$. Consequently
+\[
+ \mathcal C\ge3\phi(2.16)+\phi(2.62)>0.068,\qquad
+              2U\le W+D<0.886 .
+\]
+Thus $U<0.443$ as in Section 224. In particular $w(0.915)>0.443$ and $w(1.31)=0.445$ exclude both extremes. Its full fan argument gives the developed triangular indexing, with horizontal seam and the two asymptotic phases.
+
+\head{Length control.}
+The crossing estimate of Section 225 uses only the clearance above $1.15$ and this indexing. With $m=(1+R_*)R_*^4/6$ for an upper length bound $R_*$, we have
+\[
+ U\le4(H_\infty-H_0)+0.02+0.37m\sqrt{2U}
+       <0.0147+0.525m\sqrt U .
+\]
+Use $H_0-H_\infty>0.001326$ as there. Successive columns give strict upper bounds, with the last column yielding lengths in $(0.96,1.06)$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$R_*$ & $1.31$ & $1.262$ & $1.162$ & $1.091$ & $1.068$ & $1.061$\\
+$U$ & $0.384$ & $0.281$ & $0.147$ & $0.095$ & $0.083$ & $0.079$\\\bottomrule
+\end{tabular}
+\end{center}
+For entry $x$ check $(x-0.0147)^2>(0.525m)^2 x$ and $w$ at the next length exceeds $x$.
+
+\head{Choosing the small root.}
+Triangle angles are between $53^\circ$ and $68^\circ$, hence within $0.14$ radians of $\pi/3$. The four-step projection of Section 305 bounds the sine of the horizontal tilt by $1.06(3)(0.14)<\sin0.47$, with positive horizontal component. A diagonal adds at most $0.14$ in angle. The supremum $\delta$ of unit vector errors is below $0.47+0.14+0.06<0.80$. If $\delta>0.06$ the seam cannot attain it. By reflection and the full-plane estimate of Section 225,
+\[
+             \delta(1-\delta)\le m\sqrt U
+                  <0.434\sqrt{0.079}<0.145(1-0.145).
+\]
+Thus $\delta<0.145$. On the seam itself the error is below $0.06$.
+
+\topic{topforces}{322. An upper bound for the attractive forces}
+
+\noindent We will move just the four highest orbits. We first give bounds at one of these sites against the lower part when the latter is at vertical distance at least $0.45$. Assume separation $s=0.855$ in the lower part and distances to the site at least $s$. Write $[t]_+=\max(t,0)$. We claim
+\[
+       \sum_{\rm lower}[V'(r)]_+<17.3,\qquad
+       \sum_{\rm lower}|V'(r)|<220 .
+\]
+
+\head{A half-plane count.}
+For radii in $[a,b]$ the angular span about the site is at most $2\arccos(0.45/b)$. The following upper bounds use the endpoint test of Section 308 with separation $s$. For each count $k$, an angular gap no larger than the listed span divided by $k$ would violate separation at all four radial corners.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+$a$ & $0.855$ & $1$ & $1$ & $1$ & $1$\\
+$b$ & $1.13$ & $1.38$ & $1.56$ & $1.64$ & $1.70$\\
+Span in degrees & $133.2$ & $142$ & $147$ & $149$ & $150$\\
+Count & $3$ & $4$ & $5$ & $6$ & $7$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The positive radial derivative occurs only above one and is below $2.67$ by maximizing at $r^6=13\alpha/7$. Put $\rho=s/2$ and $\alpha_+=1.061$. Average the majorant $12\alpha_+r^{-7}$ over $\rho$ disks beyond $1.70$. These lie below the horizontal through the centre. Charging the increments as in Section 308 gives
+\[
+ 4(2.67)+12\alpha_+\left[
+       \frac1{1.38^7}+\frac1{1.56^7}+\frac1{1.64^7}
+         +\frac1{5\rho^2(1.70-\rho)^5}\right]<17.3 .
+\]
+At most three terms can have negative derivative. Each has absolute value below $66$. This proves the two bounds. The first also bounds the sum of positive tangential Hessian eigenvalues $[V'(r)/r]_+$, since these occur only for $r>1$.
+
+\head{Other sites on top.}
+For successive horizontal gaps at least $a_0=0.854$, count the two adjacent sites at $68$ each in absolute radial derivative. All others together cost at most
+\[
+        \frac{24\alpha_+}{a_0^7}
+                \left(2^{-7}+\int_2^\infty t^{-7}\dd t\right)<1 .
+\]
+Thus the absolute sum is below $140$, and the positive tangential sum is below $7$ using $2(2.67)+1$.
+
+\topic{fourmove}{323. Levelling the four highest sites}
+
+\noindent Let $d\le0.007$. Consecutive horizontal gaps between the top sites are at least $\sqrt{s^2-d^2}\ge s-0.6d^2>0.854$ and at most $1.436$. Every lower site therefore lies at least $\sqrt{s^2-0.718^2}>0.46$ below the old maximum. Throughout the moves below all four sites are more than $0.45$ above the lower part.
+
+Raise the gaps smaller than $s$ to $s$ and deduct the increase from a largest gap, originally at least one. At most three gaps need raising. The partial sums of all changes range over an interval of length at most $1.8d^2$ since there is just one deduction. Centre the interval to move each site horizontally by at most $0.9d^2$. Interpolate these and the vertical changes linearly. For two top sites the relative velocity has norm squared at most $1.001d^2$ and radial component bounded in absolute value by
+\[
+                 1.8d^2+d^2/0.854<3d^2\qquad (d>0).
+\]
+This uses their vertical separation at most $d$ throughout. The case $d=0$ was proved above. At the end all top gaps are at least $s$. Along the interpolation the pair sums and their first two derivatives converge absolutely by separation and the summable tails.
+
+\head{General forces.}
+Take $d\le0.00037$ and raise the four to the old maximum plus $4d^2$. Against the lower sites all distances remain at least $s$. For old horizontal distances at most one the gain in squared vertical distance is at least $2(0.45)4d^2$ at the endpoint, and the horizontal loss is at most $2(0.9)d^2$, with the same comparison at each fraction of the motion. Larger horizontal distances stay above $s$. The total upward motion is at most $3d+16d^2$. By Section 322 the cost is bounded above by
+\[
+         17.3(3d+16d^2)+4(220)(0.9)d^2+2(140)(3)d^2<0.0195 .
+\]
+The first term uses the sign of the motion against the lower half, and the last counts top pairs at half weight from each end.
+
+\head{Small forces.}
+Instead take $R\le0.25$ and level at the midpoint of the two extreme heights. Let $t$ be the original vertical separation divided by the original length $r$ of a pair from a fixed top site to a lower one. The repulsive vertical force from all lower sites on this one site satisfies
+\[
+           \sum_{\rm lower} t[-V'(r)]_+
+               \le17.3+140d/0.854+R<19 .
+\]
+Thus every such $r>0.87$, since $[-V'(0.87)](0.45/0.87)>19$. The site velocity $v$ satisfies $|v|^2\le0.251d^2$, hence $|v|<0.004$. All cross distances stay above $s$.
+
+\topic{pressurecost}{324. The quadratic cost from the vertical pressure}
+
+\noindent Continue the midpoint move. For a cross pair from Section 323 let $r'$ be its length during the interpolation. If $r>1.13$ then $V''(r')\le0$. Otherwise,
+\[
+  [V''(r')]_+\le82+21[-V'(r)]_+ .
+\]
+Indeed $V''(x)=156\alpha^2x^{-14}-84\alpha x^{-8}$ decreases while positive. On $[i,i+1]/1000$ for $870\le i<1130$ evaluate the upper bound for $V''$ at $(i-4)/1000$ and the lower bound for repulsion at $(i+1)/1000$, using $1.06091<\alpha<1.061$.
+
+The change in unit direction is at most $2(0.004)/0.87$. Thus the radial component of $v$ has magnitude at most $(d/2)(t+0.023)$, including $0.9d^2$ horizontally. Here $t\ge0.45/1.13>0.39$, so $(t+0.023)^2\le1.05t$ by convexity. At most three lower sites can contribute positive radial curvature. By Section 323 and the tangential bound of Section 322, the second derivative against the lower part at one top site is at most
+\[
+                d^2\left[\frac{1.05}4(3\cdot82+21\cdot19)+0.251(17.3)\right].
+\]
+Top pairs counted from one end cost at most $1700(3d^2)^2+7(1.001)d^2$ in second derivative, using $V''\le1700$ above $0.854$. Sum both bounds over four sites, overcounting the positive bounds for top pairs. Taylor's factor $1/2$ gives total remainder below $0.01778$. The linear term costs at most $0.004R$.
+
+\head{Return to the original sites.}
+In each line of AZ the level comparison thus lies below $4H_\infty+0.02$. Undoing it adds less than $0.004$ to any off-seam vector error and less than $0.008$ on the seam. By Section 321 all errors are below $0.15$. Apply AJ, and Section 227's control of the full differences at equality.
+
+Finally, a strip within $6\cdot10^{-8}$ of $4c(4)$ has $R<0.25$. Move one orbit by $\eta=2\cdot10^{-6}$ along its force. The new energy is at least $4c(4)$ even if separation is lost, by Section 214. The Hessian bound $900(32)$ of Section 226 gives each force norm at most $6\cdot10^{-8}/\eta+14400\eta=0.0588$. Sum over four sites. This proves the stated obstruction. \qed
 
 \end{document}

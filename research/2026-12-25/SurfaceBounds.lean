@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XVII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XIX. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1262,6 +1262,112 @@ theorem wide_boundary {a b c d r s t : ℝ} (h : d≤a+b+c)
 theorem wide_short :
     (0.969:ℝ)^2<0.98^2*(1-(3*1.02*0.048)^2) := by norm_num
 
+/-- Coefficients of (1+4*x+x^2)/(1-x)^5, after expansion of the denominator. -/
+theorem row_circle_coeff (n : ℝ) :
+    ((n+1)*(n+2)*(n+3)*(n+4) +
+      4*n*(n+1)*(n+2)*(n+3) + (n-1)*n*(n+1)*(n+2))/24 =
+    ((n+1)*(n+2)/2)^2 := by ring
+
+theorem row_translate {m a b : ℝ} (h : a≤m) (hb : 0≤b)
+    (g : 0.034<a-b) : 0.03<m := by linarith
+
+theorem row_degree {e n a : ℝ} (h : 3.36<e) (k : n≤2) (f : a<1.325) :
+    0.035<e-n-a := by linarith
+
+theorem row_gap_angles {x y z : ℝ} (hx : 114.94≤x) (hy : 114.94≤y)
+    (hz : 57.42≤z) : 360<x+y+3*z := by linarith
+
+theorem row_three_turns :
+    (0.04:ℝ)^2+(1.02*0.144)^2 < 0.154^2 ∧
+    (0.989:ℝ)*0.836-0.147*0.550>0.745 ∧
+    (0.895:ℝ)+0.147*0.550<0.976 := by norm_num
+
+theorem row_two_steps {a b c d : ℝ} (h : a+b+c+d=0)
+    (u : |a-d|<0.154) (v : |b-c|<0.154) : |a+b|<0.154 := by
+  rw [abs_lt] at *
+  constructor <;> linarith [u.1,u.2,v.1,v.2]
+
+theorem row_frame :
+    ((0.04:ℝ)*0.072+2*1.02*0.144)/4<0.076 ∧
+    (4:ℝ)^2*(1-0.076^2)>(2.968+1.02)^2 ∧
+    (4-0.98*(1-0.244^2/2):ℝ)^2+(1.02*0.244)^2<3.065^2 := by norm_num
+
+theorem row_single {e a : ℝ} (h : e<3.385) (g : 3.426077≤a) :
+    0.03<a-e := by linarith
+
+theorem row_double {e a b : ℝ} (h : e<3.385)
+    (g : 6.516399≤a) (f : 0.374040≤b) : 0.12<a+b-2*e := by linarith
+
+theorem row_two_flanks {x y b c : ℝ} (hb : 57.42≤b) (hc : 57.42≤c)
+    (s : x+y+b+c=360) : x≤122.58 ∨ y≤122.58 := by
+  by_cases h : x≤122.58
+  · exact Or.inl h
+  · exact Or.inr (by linarith)
+
+theorem row_winding {n e f a b r : ℤ} (g : n-e+f=2)
+    (s : 2*e=a+b+3*(f-2)+r) (p : 5≤a) (q : 4≤b) (h : 0≤r) :
+    9≤3*n-e := by linarith
+
+theorem row_outer {n e f m r : ℤ} (g : n-e+f=2)
+    (s : 2*e=m+3*(f-1)+r) (p : 5≤m) (q : 0≤r) (h : 3*n-e<9) :
+    m=5 ∧ r=0 := by
+  constructor <;> linarith
+
+theorem row_attachment {d a b : ℝ} (g : 9*0.445≤d)
+    (h : a<1.877) (k : b≤1+0.654) : 0.47<d-a-b := by linarith
+
+theorem row_exclusion {E C F : ℝ} (a : E-C≤0.03) (b : C≤F) :
+    E-F≤0.03 := by linarith
+
+/-- The two open halves and the four shared seam edges. -/
+theorem level_half {s l c q u : ℝ}
+    (h : s+l+c+q<0.954) (a : 2*u≤s+l) (b : 0≤c) (d : 0.89≤q) :
+    u<0.032 := by linarith
+
+theorem level_triangles {s l c u : ℝ} (h : s+l+c<0.954)
+    (a : 2*u≤s+l) (g : 0.068<c) : u<0.443 := by linarith
+
+theorem level_altitude {x y r : ℝ} :
+    4*y^2 = 2*(x^2+y^2+((r-x)^2+y^2))-r^2-(2*x-r)^2 := by ring
+
+theorem level_root {a b x y : ℝ} (h : x^2≤a+b*x) (s : a+b*y<y^2)
+    (p : b≤2*y) : x<y := by
+  by_contra! q
+  nlinarith [mul_nonneg (sub_nonneg.mpr q) (show 0≤x+y-b by linarith)]
+
+theorem level_turn {t : ℝ} (h : t*(1-t)<0.145*0.855)
+    (b : t≤0.8) : t<0.145 := by
+  by_contra! q
+  nlinarith [mul_nonneg (sub_nonneg.mpr q) (show 0≤0.855-t by linarith)]
+
+theorem level_pressure {r p a f : ℝ}
+    (g : r≤p+a+f) (hp : p≤17.3) (ha : a≤140*0.007/0.854) (hf : f≤0.25) :
+    r<19 := by linarith
+
+theorem level_projection {t : ℝ} (h : 0.39≤t) (k : t≤1) :
+    (t+0.023)^2≤1.05*t := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr k)]
+
+theorem level_radial {b p a : ℝ} (h : b≤82+21*p)
+    (k : 0≤p) (c : 0.39≤a) (u : a≤1) :
+    b*(a+0.023)^2 ≤ 1.05*(82+21*(p*a)) := by
+  calc
+    _ ≤ (82+21*p)*(a+0.023)^2 := mul_le_mul_of_nonneg_right h (sq_nonneg _)
+    _ ≤ (82+21*p)*(1.05*a) := mul_le_mul_of_nonneg_left (level_projection c u)
+      (by linarith)
+    _ ≤ _ := by linarith
+
+theorem level_lift :
+    (17.3:ℝ)*(3*0.00037+16*0.00037^2) +
+    (4*220*0.9+2*140*3)*0.00037^2+0.0005<0.02 := by norm_num
+
+theorem level_cost :
+    (2:ℝ)*(1.05/4*(3*82+21*19)+0.251*17.3+
+      9*0.007^2*1700+1.001*7)*0.007^2+0.004*0.25+0.001<0.02 := by norm_num
+
+theorem level_residual {r : ℝ} (h : 0.000002*r ≤ 0.00000006+14400*0.000002^2) :
+    4*r<0.25 := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1488,3 +1594,29 @@ end SurfaceBounds
 #print axioms SurfaceBounds.wide_remote
 #print axioms SurfaceBounds.wide_boundary
 #print axioms SurfaceBounds.wide_short
+
+#print axioms SurfaceBounds.row_circle_coeff
+#print axioms SurfaceBounds.row_translate
+#print axioms SurfaceBounds.row_degree
+#print axioms SurfaceBounds.row_gap_angles
+#print axioms SurfaceBounds.row_three_turns
+#print axioms SurfaceBounds.row_two_steps
+#print axioms SurfaceBounds.row_frame
+#print axioms SurfaceBounds.row_single
+#print axioms SurfaceBounds.row_double
+#print axioms SurfaceBounds.row_two_flanks
+#print axioms SurfaceBounds.row_winding
+#print axioms SurfaceBounds.row_outer
+#print axioms SurfaceBounds.row_attachment
+#print axioms SurfaceBounds.row_exclusion
+#print axioms SurfaceBounds.level_half
+#print axioms SurfaceBounds.level_triangles
+#print axioms SurfaceBounds.level_altitude
+#print axioms SurfaceBounds.level_root
+#print axioms SurfaceBounds.level_turn
+#print axioms SurfaceBounds.level_pressure
+#print axioms SurfaceBounds.level_projection
+#print axioms SurfaceBounds.level_radial
+#print axioms SurfaceBounds.level_lift
+#print axioms SurfaceBounds.level_cost
+#print axioms SurfaceBounds.level_residual
