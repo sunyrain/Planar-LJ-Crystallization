@@ -2,17 +2,20 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 341 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 350 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## How could period four lower the tension?
 
-If $c(4)<H_\infty$, every realizing surface must pass all three of these necessary conditions. Use the optimal triangular spacing as the unit.
+If $c(4)<H_\infty$, every realizing surface must pass all four of these necessary conditions. Use the optimal triangular spacing as the unit.
 
-* The four highest orbits have a vertical span $d>0.08$.
+* The four highest orbits have a vertical span $0.08<d<1.16$. From highest to lowest, their three successive height gaps are strictly below $0.72$, $0.80$ and $0.855$, respectively.
+* All distances in the planar lift are strictly above $0.88$.
 * Some pair in the planar lift has distance $r<0.98$ or $1.02<r<1.72$. This pair need not lie at the top.
 * Every placement of a rigid exterior half-crystal at cross distances at least $0.855$ has comparison sum $S<6.627$.
 
-The same conclusion holds below $4H_\infty$ within $6\cdot10^{-8}$ of the free infimum per repeat. Whether a lower value can be attained remains open.
+The same conclusion holds below $4H_\infty$ within $10^{-5}$ of the free infimum per repeat. Whether a lower value can be attained remains open.
+
+[BC and BD, pp. 342–350](Triangular-Grids.pdf#page=342) give the upper bounds on the height gaps. BC controls the nearest pair at period four within $10^{-5}$ of the infimum per repeat. The [force estimate](Triangular-Grids.pdf#page=344) charges edges at both endpoints. BD applies at separation $0.88$ without any force or energy condition. If any upper height bound fails, deleting one, two or three orbits lowers the energy by more than $0.001$. The [overlapping bands](Triangular-Grids.pdf#page=347) require no information on the arrangement below the cut beyond separation.
 
 [BA and BB, pp. 327–341](Triangular-Grids.pdf#page=327) use the separation and tail conditions alone to test the height span or the comparison sum. Either $d\le0.08$ or one placement with $S\ge6.627$ suffices for $E_T\ge4H_\infty$. No force measurements are needed. In the window $E_T\le4H_\infty+0.00004$ either test recovers the full indexing and the stability estimate of AJ. See the [cut inequality](Triangular-Grids.pdf#page=328), [shared vertices](Triangular-Grids.pdf#page=334), [path cancellation](Triangular-Grids.pdf#page=338) and [local inverse](Triangular-Grids.pdf#page=340). A finite partial sum can verify BB.
 
@@ -205,7 +208,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The twenty-three programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The twenty-four programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -231,11 +234,14 @@ python -B wide.py
 python -B rowcheck.py
 python -B level.py
 python -B seam.py
+python -B crests.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[seam.py](seam.py) checks field bounds by interpolation, estimates for the edge weights and angles, and the rational inverse on three rows. Part XX adds 15 [Lean lemmas](SurfaceBounds.lean) for a total of 251.
+[crests.py](crests.py) checks the pressure bounds in angular bins and the deletion tests in horizontal bands, including all image tails. Part XXI adds 14 [Lean lemmas](SurfaceBounds.lean) for a total of 265.
+
+[seam.py](seam.py) checks field bounds by interpolation, estimates for the edge weights and angles, and the rational inverse on three rows. Part XX adds 15 [Lean lemmas](SurfaceBounds.lean) for a total of 251 through Part XX.
 
 [rowcheck.py](rowcheck.py) checks the translation, insertion, sector and row estimates for AY. [level.py](level.py) checks the reflected energy, rotation, force and curvature estimates for AZ. There are 25 additional [Lean lemmas](SurfaceBounds.lean), bringing the total through Part XIX to 236. These check selected deductions. The geometric reductions and infinite sums require mathematical review.
 

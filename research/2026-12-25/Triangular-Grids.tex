@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XX.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), and period four by levelling (p.~321) or an exterior crystal (p.~327).
+\head{Parts XIV--XXI.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), and the four highest orbits (p.~342).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -4185,7 +4185,7 @@ For instance, in the horizontal strip shift all atoms at depth $y\ge0$ horizonta
 \[
                u(y)=\frac{\delta}{2}(L-y)_+ .
 \]
-At depth $L$ and below use the unshifted lattice. The required separation follows from the small Lipschitz constant. The relative error on any pair is at most $\delta/2$. Taking $L$ arbitrarily large produces arbitrarily large accumulated shifts of the rows, with intermediate rows far from the original lattice. Conversely Theorem K permits relative displacements up to $0.02$ between nearby atoms. Its test and the present one are distinct. The pair test still refers to a fixed lattice orientation and limits local changes of direction as well as bond lengths.
+At depth $L$ and below use the unshifted lattice. The required separation follows from the small Lipschitz constant. The relative error on any pair is at most $\delta/2$. Taking $L$ arbitrarily large \mbox{produces arbitrarily} large accumulated shifts of the rows, with intermediate rows far from the original lattice. Conversely Theorem K permits relative displacements up to $0.02$ between nearby atoms. Its test and the present one are distinct. The pair test still refers to a fixed lattice orientation and limits local changes of direction as well as bond lengths.
 
 \head{The unresolved case.}
 The proof gives no positive cost per failure in a dense competing region. In particular it does not establish $h(0,1)=H_\infty$ or a facet of the unrestricted body. A useful next step is to separate slow changes of orientation on large patches from incompatible short triangles. The radius here enters through the cost of unmatched interactions in Sections 135 and 142.
@@ -9111,5 +9111,289 @@ The indexing agrees at depth with the prescribed crystal up to translation, so T
 
 \head{Remaining case.}
 A rough surface may present several levels to the exterior lattice. The proof needs one placement giving the test of BB or the separate argument of BA. It does not show that every realizing surface admits one of these comparisons.
+
+\topic{crestresults}{340. Part XXI. The four highest orbits}
+
+\noindent How far can a single site protrude above the surface? What if there are two or three sites on a terrace? At period four the energy of a group of this size can be tested against a completely unspecified arrangement below it. First we need a little extra separation.
+
+\head{Theorem BC.}
+Use the finite reconstructions or summable relaxations of Section 157 with horizontal period four. Suppose
+\[
+                E_T\le4c(4)+10^{-5}.
+\]
+Then every pair in the planar lift is at distance greater than $0.88$. The sum $U$ on the short graph of Section 326, without added edges, satisfies
+\[
+                       U+0.445(m-4)<3.017 .
+\]
+The force estimate uses the whole repeat, including the edge weights incident at both ends of a closest pair.
+
+\head{Theorem BD.}
+For any period-four strip as above with separation at least $0.88$, list the four highest orbits with heights $h_1\ge h_2\ge h_3\ge h_4$. Set $d=h_1-h_4$ and $g_i=h_i-h_{i+1}$. Each line in the table gives a sufficient condition for an improvement of more than $0.001$ in energy per repeat.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Orbits to delete from the top\\\midrule
+$g_1\ge0.72$ & one\\
+$g_2\ge0.80$ & two\\
+$g_3\ge0.855$ & three\\
+$d\ge1.16$ & one\\\bottomrule
+\end{tabular}
+\end{center}
+No force or energy condition is needed here.
+
+\head{Consequence for the open case.}
+If $c(4)<H_\infty$, every realizing surface from AA must satisfy
+\[
+ \boxed{\ 0.08<d<1.16,\qquad g_1<0.72,\quad g_2<0.80,\quad g_3<0.855.\ }
+\]
+The same conclusion holds below $4H_\infty$ within $10^{-5}$ of the free infimum per repeat. The lower endpoint is BA. The three separate bounds exclude a partial layer at the ideal row spacing $b=\sqrt3/2$ above any lower set. A reconstruction with less distinct layers remains possible under these tests. The integer and rational checks are in \texttt{crests.py}.
+
+\topic{crestbudget}{341. Three points on the exterior}
+
+\noindent We first prove the weight bound in BC. By Section 214 the original separation is greater than $0.855$, even if no separation was assumed. By repetition $c(4)\le H_\infty$. Use the graph, deficit and weights of Section 326. We will show
+\[
+                     E_T\ge0.445m+U+0.359 .
+\]
+
+\head{A periodic choice of points.}
+Take the union of closed disks about the sites with common generic radius $\rho\in(1.05,1.055)$. On the cylinder it contains a full lower end because of the crystalline tail. Use the boundary loop separating that component from the upper end. More explicitly, the boundary in the transition band is a finite union of simple loops by the generic choice. At least one loop separates the two ends, since the union covers the lower end and misses the upper end. Take such a loop. Each exposed arc has horizontal projection of length at most $2\rho$.
+
+The projections of the junctions leave no open interval of length greater than $2\rho$ on the circle of length four. Indeed lift the loop and follow a crossing of the interval, from a last visit at one endpoint to the first subsequent visit at the other. Without a junction it would lie on one arc. In particular junctions exist.
+
+Choose one junction. A second can be chosen at circular horizontal distance at least $0.855$, since $4-2(0.855)>2\rho$. On the longer of the two projection intervals take its midpoint and a point of the loop over it. All distances between the chosen periodic points are at least $0.855$. Their distances from the solid are at least $\rho$, with at least $2,2,1$ contacts at $\rho$, respectively.
+
+\head{Closing at depth.}
+First use an exact tail. Join to a half-turned copy along a deep exact row, retaining the row once. This finite-height strip has two exposed ends and is periodic horizontally. Its excess tends to $2E_T$ as the cut recedes. Its graph deficit $3n-e$ is $2m$ by the four shared vertices and edges. The edge cost is $2U$. Use large horizontal arrays as in Section 197, retaining the kernel form. Test it on the three points at each end as in Section 27, with masses $0.572/4.095$ times $2,2,1$. The gain per end is at least
+\[
+                  \frac{0.572^2}{2(4.095)}(4+4+1)>0.359 .
+\]
+All off-diagonal terms between test points have the favourable sign. This proves the inequality, also by truncation for summable tails. Use $H_\infty<1.288873$ and $m\ge4$ from Section 327 to get the stated bound.
+
+\topic{crestpressure}{342. Pressure at a shortest edge}
+
+\head{Small first variations.}
+The force norm at every orbit in BC is below $0.78$. Indeed move that orbit by $\eta=0.000026$ along its force. The comparison is allowed without a hard separation wall by Section 214. As in Section 324 the second variation is bounded above by $900(32)$ per unit squared displacement, since separation stays above $0.85$. Consequently the norm is at most $10^{-5}/\eta+14400\eta<0.78$.
+
+Suppose a closest pair has length $s\le0.88$. The minimum is attained by the tail assumption. Put one endpoint at zero with the other at $se$, for a unit vector $e$. All other particles have
+\[
+           r\ge s,\qquad c=\frac{x\cdot e}r\le\frac{r}{2s},
+                     \qquad r=|x| .
+\]
+The second inequality uses $|x-se|\ge s$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.32,every node/.style={font=\small}]
+ \draw[muted,dashed] (1,0) circle (1);
+ \draw[muted,dashed] (0,-1.31)--(0,1.31);
+ \draw[navy,thick] (0,0)--(1,0);
+ \draw[sea,thick,->] (0,0)--(-1,.57);
+ \draw[rust,thick,->] (0,0)--(.62,1.12);
+ \fill[navy] (0,0) circle (1.6pt) node[below left] {$0$};
+ \fill[navy] (1,0) circle (1.6pt) node[below] {$se$};
+ \node[muted,anchor=west,text width=9.2cm] at (2.34,0) {A short edge behind the endpoint can push it forward. A longer edge in front can pull it forward. The empty disk restricts the forward angle.};
+\end{tikzpicture}
+\end{center}
+
+\head{Two ranges.}
+Use $(l,u,R)$ from the table below, with $l\le s\le u$. Every other neighbour at $r\le R$ is joined to zero in the graph, since $R<\sqrt2\,l$. Let $A$ be their total weight. The force they and all farther particles exert along $e$ is bounded by
+\[
+    \sum_{x\ne 0,se} V'(r)c\ \le\ 26 A + C .
+\]
+For each range we give the computed upper bound on $C$ and the resulting lower bound on the expression in the last column.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$l$&$u$&$R$&$C$ at most & $w(u)+(-V'(u)-C)/13$ greater than\\\midrule
+$0.855$&$0.870$&$1.209$&$17.271400$&$4.074$\\
+$0.870$&$0.880$&$1.230$&$16.540717$&$3.086$\\\bottomrule
+\end{tabular}
+\end{center}
+The next two sections prove the estimates. To see why they suffice, apply them from both endpoints. The two lists of charged edges are disjoint modulo four, apart from the closest edge which was omitted. This follows already from $2R+s<4$. As $-V'$ and $w$ decrease on the two ranges,
+\[
+    U\ge w(u)+\frac{-V'(u)-C-0.78}{13}>3.017 ,
+\]
+contradicting Section 341. The factor $1/13$ accounts for both endpoints.
+
+\topic{crestpush}{343. Contributions through the short range}
+
+\noindent Subtract $26w(r)$ from each contribution $V'(r)c$ in this range. All angular computations use degrees. The upper and lower bounds on $\alpha$ are $L=1.060911$ and $U_0=1.060912$. Let $Q=10^7$ be the scale for integer rewards in the next four sections.
+
+\head{Forward directions.}
+For $c\ge0$ we need only $r\ge1.009$, by the sign of $V'$. On each interval $[a,z]$ of width $10^{-4}$ from $1.009$ to $1.231$ the positive part of the remainder is at most
+\[
+   \left[\frac{12U_0(1-L/z^6)z}{2(0.855)a^7}-26w(a)\right]_+<0.08 .
+\]
+Here $w$ is increasing. For two radii in $[1.009,1.231]$ the angular gap exceeds $40^\circ$. Test the four radial corners in the cosine rule at $40^\circ$ and use separate convexity. Thus the whole semicircle costs at most $5(0.08)=0.4$.
+
+\head{Backward directions.}
+For $c\le0$ only $l\le r\le1.010$ is needed. Use angles relative to $-e$ in the $360$ bins of width $1/2$ degree starting at $-90^\circ$. Include either axial endpoint if needed. On radial intervals $[a,z]$ of width $10^{-4}$ take the maximum of
+\[
+ \left[\frac{12U_0(U_0/a^6-1)}{a^7}\right]_+ c_{\max}
+     -26\,\beta(a)\frac{(1-z)_+^2}{z^8}
+\]
+where $c_{\max}$ bounds the cosine relative to $-e$ over the bin and $\beta(a)$ is $32$ below $0.93$, $36$ otherwise. This uses monotonicity of the repulsive magnitude where positive. Round the two coefficients outwards at scale $Q$, and round the product up. Denote the resulting upper reward in angular bin $i$ by $p_i$.
+
+\head{The recursion.}
+Use the four corner tests for the radial range $[l,1.010]$ to certify a gap greater than $d$ half-degrees, $d\ge100$. Thus occupied bin indices differ by at least $d$. With bins numbered from one, $D_i=\max(D_{i-1},p_i+D_{i-d})$ and $D_j=0$ for $j\le0$ give upper bounds through bin $i$ by considering whether that bin is occupied. The final integers are $111851294$ and $109571781$ for the two ranges in order.
+
+\topic{crestpull}{344. Contributions beyond the short range}
+
+\noindent Since $V'>0$ here, retain just the forward semicircle. Use the three successive radial bands of width $0.70$ starting at $R$, with $35$ bins of width $0.02$ in each. A shared endpoint may be assigned to either bin. Within each band use the half-degree bins of Section 343, now measured from $e$.
+
+\head{The reward.}
+For a radial bin $j$ with endpoints $a,z$ and angular bin $i$, delete the option if its cosine lower bound exceeds $z/(2l)$. Otherwise $p_{ij}$ is an upper bound on
+\[
+              12U_0(1-L/a^6)a^{-7}\min(c_{\max},z/(2l)).
+\]
+Indeed $a\ge1.20$ and $1.20^6>13U_0/7$ give monotone decrease of $V'$ throughout. Both factors are rounded upwards at scale $Q$ before multiplication. Use the cosine enclosures of \texttt{intrinsic.py} rounded outwards at the same scale.
+
+\head{Propagation.}
+Let $d_{jk}\ge1$ certify a gap greater than $d_{jk}$ half-degrees between sites in radial bins $j,k$. Use any lower cosine bound passing all four strict tests
+\[
+              x^2+y^2-2xy\cos(d_{jk}/2)<l^2
+\]
+at their radial endpoints $x,y$, by separate convexity as before. The angles in this formula are in degrees. Let $D_{ij}$ bound the sum through angular bin $i$ when the last selected site is in radial bin $j$, with zero also allowed for the empty list. Start with zero for nonpositive angular indices and use
+\[
+       D_{ij}=\max\left(D_{i-1,j},\;
+                    p_{ij}+\max_k D_{i-d_{jk},k}\right).
+\]
+Omit the second option for a deleted cell. The predecessor can be any compatible earlier site. Ignoring all other constraints only increases the result. Take the maximum over $j$ at the end of the semicircle.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$R$ & Band 1 & Band 2 & Band 3 & Tail\\\midrule
+$1.209$&47349436&6990181&1120411&1402670\\
+$1.230$&43250266&6251507&1010186&1323425\\\bottomrule
+\end{tabular}
+\end{center}
+
+For the tail use $12U_0r^{-7}$ and its subharmonic mean on disjoint disks of radius $a_0=l/2$. Integrate on the full plane outside radius $R+2.10-a_0$. The bound before rounding is
+\[
+          24U_0/\big(5a_0^2(R+2.10-a_0)^5\big).
+\]
+Sum the four entries, divide by $Q$, and add both estimates of Section 343. This proves the bounds in Section 342 and hence BC. \qed
+
+\topic{crestbands}{345. Attraction below a horizontal cut}
+
+\noindent For BD take any separated set below a line, with all distances between its points at least $0.88$. From an observation point at height $g$ above that line write $y$ for the downward coordinate and $x$ for the horizontal one. The sum of the positive parts of $\phi=-V$ at distances from the observation point has the following upper bounds $M(g)$. The set may be infinite. We include all points of the plane lift.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$g$ at least & $0.72$ & $0.80$ & $0.855$ & $1.105$ & $1.16$\\
+$M(g)$ & $3.362$ & $2.873$ & $2.683$ & $1.594$ & $1.328$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Overlapping horizontal bands.}
+Use the listed threshold for $g$. Take seven bands with lower depth endpoints $g+0.63i$, $i=0,\ldots,6$, each of depth $0.76$. Write $t=y-g-0.63i$ in band $i$. Split each attraction with the weights
+\[
+        \lambda_i(t)=
+          \min\left(1,\frac{0.76-t}{0.13},\frac{t}{0.13}\right),
+                       \qquad 0\le t\le0.76,
+\]
+omitting the third entry for $i=0$. The sum equals one through depth $g+7(0.63)$, including overlaps.
+
+\begin{center}
+\begin{tikzpicture}[x=5.5cm,y=1.25cm,every node/.style={font=\small}]
+  \draw[->,muted] (0,0)--(2.12,0) node[right] {$y-g$};
+  \foreach \u in {.63,1.26} {\fill[sea!9] (\u,0) rectangle (\u+.13,1);}
+  \draw[thick,navy] (0,1)--(.63,1)--(.76,0);
+  \draw[thick,sea] (.63,0)--(.76,1)--(1.26,1)--(1.39,0);
+  \draw[thick,rust] (1.26,0)--(1.39,1)--(1.89,1)--(2.02,0);
+  \foreach \x in {0,0.63,0.76,1.26,1.39} \node[below,muted] at (\x,0) {$\x$};
+  \node[above,navy] at (.3,1) {$\lambda_0$};
+  \node[above,sea] at (1,1) {$\lambda_1$};
+  \node[above,rust] at (1.63,1) {$\lambda_2$};
+\end{tikzpicture}
+\end{center}
+
+Restrict the bands to $|x|<4.8$. Any uncovered weight is at a distance at least $4.8$. For all these points sum $2U_0r^{-6}$ by subharmonicity on disjoint disks of radius $0.44$. These disks are in the lower half-plane, outside radius $4.8-0.44$. The tail costs at most $U_0/[2(0.44)^2(4.8-0.44)^4]$, or $75823$ after rounding upwards in units $Q^{-1}$.
+
+\topic{crestscan}{346. Scanning each band from left to right}
+
+\noindent Within one band the vertical difference between two sites is at most $0.76$. The separation $0.88$ therefore enforces a horizontal gap greater than $0.44$. A bound can use just the last site in horizontal order, even if the other constraints are dropped.
+
+\head{Boxes.}
+In units of $1/2000$, the horizontal and vertical bin widths $(a,b')$ for the seven bands are respectively
+\[
+       (5,20),\ (8,16),\ (20,20),\ (20,40),\
+              (40,40),\ (40,40),\ (40,40).
+\]
+Take half-open bins in each coordinate. In a box in horizontal column $i$ and vertical bin $j$, bound the positive attraction by maximizing $[u(2-u)]_+$ over the interval for $u=\alpha/r^6$ from the extreme radii of the box and $L,U_0$. Round up at scale $Q$. Multiply by an upper bound on $\lambda$ in the box, using the maximum of each entry of the minimum in Section 345. Round up again at scale $Q$, obtaining an integer $p_{ij}$.
+
+\head{Horizontal separation.}
+Between vertical bins $j,k$ use the column gap
+\[
+   d_{jk}=\left\lfloor
+        \frac{\sqrt{1760^2-((|j-k|+1)b')^2}}{a}\right\rfloor .
+\]
+Indeed if the indices differed by less than $d_{jk}$ then the horizontal separation would be strictly less than $ad_{jk}$ in these units. Use the recurrence of Section 344 with horizontal columns in place of angular bins. There is at most one site per column. Retaining the previous bound when $p_{ij}=0$ is valid by dropping that site before optimizing.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$g$ & First band & Second band & All seven and tail\\\midrule
+$0.720$ & 28575318 & 3966807 & 33617341\\
+$0.800$ & 24736588 & 3071205 & 28726538\\
+$0.855$ & 23408297 & 2591459 & 26828117\\
+$1.105$ & 14129246 & 1270263 & 15939909\\
+$1.160$ & 11680142 & 1098875 & 13275405\\\bottomrule
+\end{tabular}
+\end{center}
+Divide the last column by $Q$ to obtain the bounds in Section 345. This computation only uses separation among the lower particles. In particular it does not require that they form rows.
+
+\topic{crestinternal}{347. Interactions within the top group}
+
+\head{Self-images and pairs.}
+For an orbit the attraction of its own images, counted once per pair, is bounded by
+\[
+        J_*=\frac{2U_0}{4^6}\left(1+\frac1{64}+\frac1{160}\right)<0.00053 .
+\]
+Use the integral bound from two for the tail. For two different orbits with horizontal gap $x\in[0,4]$, take all images against one representative. Write
+\[
+   p(x)=
+     \begin{cases}
+        1,&0\le x\le1.010,\\
+        u(2-u),\quad u=U_0/x^6,&x>1.010 .
+     \end{cases}
+\]
+This is nonincreasing since $1.010^6>U_0$. The total attraction is at most $p(x)+p(4-x)+2J_*$, with two rays of images beyond the nearest terms. On $[0,2]$ take intervals of width $0.002$, evaluating each term at its smaller argument. This gives less than $1.005$ for arbitrary heights.
+
+\head{Three orbits of vertical span at most $0.25$.}
+Let their three cyclic gaps in increasing order be $x,y,z$. Each exceeds $0.84$ by separation and $x+y+z=4$. We claim the three pair attractions together are at most $2.084$, before counting self-images.
+
+If $x<0.92$, the actual length for this gap is below $0.954$, giving attraction at most $t(2-t)$ with $t=L/0.954^6>1$. The other images for this pair contribute less than $0.005$ by the pair estimate above with the nearest term omitted. This pair thus costs at most $0.85$. We have $1.54\le z\le2.32$, so its contribution is at most $p(1.54)+p(2)+2J_*<0.20$. Use $1.005$ for the remaining pair.
+
+Otherwise let $i,j$ be the integer parts of $500x,500y$. Use
+\[
+     460\le i\le666,\qquad i\le j\le\lfloor(2000-i)/2\rfloor .
+\]
+Take the interval bounds above for $x,y$. For $z$ use $p((1998-i-j)/500)+p((i+j)/500)+2J_*$. The maximum total is below $2.084$ by \texttt{roofs} in \texttt{crests.py}. This estimate includes pairs crossing the end of a period.
+
+\topic{crestdelete}{348. The deletion comparison}
+
+\noindent Let $A$ consist of the highest $k$ orbits with $1\le k\le3$ and let $Y$ be all remaining orbits. Count the attractions $I_A$ between distinct orbits of $A$ once per pair, with all relative translations. Write $I_{A,Y}$ for the attraction of $Y$ to one representative of each orbit in $A$. Both sums use the signed function $\phi=-V$. The decrease in excess obtained by deleting $A$ is bounded below by
+\[
+ E_T(X)-E_T(Y)
+      \ \ge\ k(3.38212-0.00053)-I_A-I_{A,Y}.
+\]
+Indeed the bulk term gives $k|e_*|$ by Section 159, with $|e_*|>3.38212$ by \cite[Appendix A]{v4}. The subtracted self-image attractions use Section 347.
+
+\head{One and two orbits.}
+If $g_1\ge0.72$, take $k=1$ and $I_{A,Y}\le3.362$. If $g_2\ge0.80$, take $k=2$. Use $I_A\le1.005$ and $I_{A,Y}\le2(2.873)$ by Section 345. Each decrease exceeds $0.001$.
+
+\head{Three orbits.}
+Suppose $g_3\ge0.855$. If $h_1-h_3\le0.25$, then
+\[
+            I_A+I_{A,Y}\le2.084+3(2.683)=10.133 .
+\]
+If $h_1-h_3>0.25$, the highest orbit has depth gap greater than $1.105$ to all of $Y$. Now
+\[
+            I_A+I_{A,Y}\le3(1.005)+2(2.683)+1.594=9.975 .
+\]
+Both bounds again give the claimed decrease.
+
+\head{Total span.}
+If $d\ge1.16$, delete just the highest orbit. Bound the attraction of the second and third orbits separately by $1.005$ each. From the fourth orbit downwards the whole remaining attraction is bounded by $1.328$, giving $I_{A,Y}\le3.338$. This finishes BD. \qed
+
+\head{What remains.}
+If any deletion applies, the new surface is admissible and costs at least $4c(4)$. This proves the consequence in Section 340. A possible strict improvement over the primitive profile must satisfy all four height bounds and the conditions of Section 325 simultaneously. Those requirements have yet to be shown incompatible.
 
 \end{document}

@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XX. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXI. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1438,6 +1438,58 @@ theorem seam_root {t : ℝ} (a : 0.15≤t) (b : t≤0.55) :
   have h : 0≤(t-0.15)*(0.55-t) := mul_nonneg (sub_nonneg.mpr a) (sub_nonneg.mpr b)
   constructor <;> nlinarith
 
+theorem crest_cover :
+    4 - 2*(0.855:ℝ) > 2*1.055 ∧ (2:ℝ)/2 > 0.855 := by norm_num
+
+theorem crest_kernel {E : ℝ}
+    (h : 0 ≤ E - 0.572*(0.572/4.095)*9 + (4.095/2)*(0.572/4.095)^2*9) :
+    0.359 < E := by linarith
+
+theorem crest_budget {E m W : ℝ}
+    (h : 0.445*m+W+0.359 ≤ E) (p : 4 ≤ m)
+    (q : E ≤ 4*1.288873+0.00001) : W < 3.017 := by linarith
+
+theorem crest_force {f : ℝ}
+    (h : 0.000026*f-14400*0.000026^2 ≤ 0.00001) :
+    f < 0.78 := by linarith
+
+theorem crest_forward {t x y s : ℝ}
+    (h : s^2 ≤ (x-s)^2+y^2) (g : x^2+y^2=t) : 2*s*x ≤ t := by nlinarith
+
+theorem crest_two_stars {A B W w f r : ℝ}
+    (a : f ≤ 26*A+r+0.78) (b : f ≤ 26*B+r+0.78) (c : w+A+B ≤ W)
+    (d : 3.086 ≤ w+(f-r)/13) : 3.017 < W := by linarith
+
+theorem crest_split {t : ℝ} :
+    t/0.13 + (0.13-t)/0.13 = 1 := by ring
+
+theorem crest_projection {a b x y : ℝ} (h : 0.88^2 ≤ x^2+y^2)
+    (g : y^2 ≤ a^2) (k : b^2 ≤ 0.88^2-a^2) : b^2 ≤ x^2 := by linarith
+
+theorem crest_last_gap {a b c : ℝ}
+    (h : a+b+c=4) (g : 0.84 ≤ a) (j : a ≤ b) (k : b ≤ c)
+    (m : a ≤ 0.92) : 1.54 ≤ c ∧ c ≤ 2.32 := by constructor <;> linarith
+
+theorem crest_orbit {q e j : ℝ}
+    (h : q ≤ 3.362) (g : 3.38212 ≤ e) (k : j ≤ 0.00053) :
+    0.001 < e-j-q := by linarith
+
+theorem crest_pair {q e j p : ℝ}
+    (h : q ≤ 2*2.873) (g : 3.38212 ≤ e) (k : j ≤ 0.00053) (m : p ≤ 1.005) :
+    0.001 < 2*(e-j)-q-p := by linarith
+
+theorem crest_triple {q e j p : ℝ}
+    (h : q ≤ 3*2.683) (g : 3.38212 ≤ e) (k : j ≤ 0.00053) (m : p ≤ 2.084) :
+    0.001 < 3*(e-j)-q-p := by linarith
+
+theorem crest_tall {q e j p : ℝ}
+    (h : q ≤ 2*2.683+1.594) (g : 3.38212 ≤ e) (k : j ≤ 0.00053)
+    (m : p ≤ 3*1.005) : 0.001 < 3*(e-j)-q-p := by linarith
+
+theorem crest_span {q e j p : ℝ}
+    (h : q ≤ 1.328) (g : 3.38212 ≤ e) (k : j ≤ 0.00053)
+    (m : p ≤ 2*1.005) : 0.001 < e-j-q-p := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1706,3 +1758,18 @@ end SurfaceBounds
 #print axioms SurfaceBounds.seam_absorb
 #print axioms SurfaceBounds.seam_small_cost
 #print axioms SurfaceBounds.seam_root
+
+#print axioms SurfaceBounds.crest_cover
+#print axioms SurfaceBounds.crest_kernel
+#print axioms SurfaceBounds.crest_budget
+#print axioms SurfaceBounds.crest_force
+#print axioms SurfaceBounds.crest_forward
+#print axioms SurfaceBounds.crest_two_stars
+#print axioms SurfaceBounds.crest_split
+#print axioms SurfaceBounds.crest_projection
+#print axioms SurfaceBounds.crest_last_gap
+#print axioms SurfaceBounds.crest_orbit
+#print axioms SurfaceBounds.crest_pair
+#print axioms SurfaceBounds.crest_triple
+#print axioms SurfaceBounds.crest_tall
+#print axioms SurfaceBounds.crest_span

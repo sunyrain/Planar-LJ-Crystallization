@@ -1,20 +1,25 @@
 # 离格重构怎样才可能降低水平表面张力
 
-邱江杰 · 2026 年 12 月 26 日 · [341 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+邱江杰 · 2026 年 12 月 26 日 · [350 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
 
 ## 周期四若能降能，表面必须同时出现什么现象？
 
-将最优三角晶格的格距定为 1。记 $c(4)$ 为水平周期四的自由表面张力，$H_\infty$ 为周期一充分松弛后的张力。若 $c(4)<H_\infty$，则每个实现最优值的表面都必须同时满足三点。
+将最优三角晶格的格距定为 1。记 $c(4)$ 为水平周期四的自由表面张力，$H_\infty$ 为周期一充分松弛后的张力。若 $c(4)<H_\infty$，则每个实现最优值的表面都必须同时满足四点。
 
-1. 每个周期内取最高的四颗原子，它们的最大高差 $d>0.08$。
-2. 至少一对原子的距离满足 $r<0.98$ 或 $1.02<r<1.72$，包括跨周期的原子对。这一对可以出现在别处。
-3. 在表面外侧放置任意平移的刚性三角半晶格，要求两边原子的距离至少为 $0.855$。每种允许的位置都必须满足第 325 节定义的比较和 $S<6.627$。
+1. 每个周期内取最高的四颗原子，它们的最大高差满足 $0.08<d<1.16$。按高度从高到低，三个相邻高差依次小于 $0.72$、$0.80$ 和 $0.855$。
+2. 所有原子对的距离都大于 $0.88$。
+3. 至少一对原子的距离满足 $r<0.98$ 或 $1.02<r<1.72$，包括跨周期的原子对。这一对可以出现在别处。
+4. 在表面外侧放置任意平移的刚性三角半晶格，要求两边原子的距离至少为 $0.855$。每种允许的位置都必须满足第 325 节定义的比较和 $S<6.627$。
 
-有限重构若满足 $E_T<4H_\infty$ 且 $E_T-4c(4)\le6\cdot10^{-8}$，也要同时满足以上三点。两个量都按每周期总能量计算。符合三项必要条件的重构是否有可能降低能量，仍未解决。
+有限重构若满足 $E_T<4H_\infty$ 且 $E_T-4c(4)\le10^{-5}$，也要同时满足以上四点。两个量都按每周期总能量计算。符合四项必要条件的重构是否有可能降低能量，仍未解决。
+
+**限制最短距离和台阶高度。** [定理 BC 和 BD，第 342 页](Triangular-Grids.pdf#page=342)使用不同的假设。BC 只要求每周期总能量距自由下确界不超过 $10^{-5}$。若两点距离不超过 $0.88$，就需要周围更多受压的键来抵消这对原子的排斥力。[两端的受力估计](Triangular-Grids.pdf#page=344)表明这种代价超过可用的总能量。
+
+BD 只要求最小间距至少为 $0.88$。一旦某个相邻高差或总高差达到上述上界，删去顶部的一至三个原子轨道就能使每周期能量降低超过 $0.001$。这里用[七条相互重叠的水平带](Triangular-Grids.pdf#page=347)控制下方所有原子的吸引，没有假设它们能排成整齐的行。[复算程序](crests.py) · [部分 Lean 检查](SurfaceBounds.lean)。第二十一部分新增 14 条引理，累计 265 条。
 
 **把另一块晶体放在表面外侧。** [定理 BA 和 BB，第 327 页](Triangular-Grids.pdf#page=327)沿用第 157 节的深处条件和 $0.855$ 的最小间距。只要 $d\le0.08$ 或找到一个位置使 $S\ge6.627$，就有 $E_T\ge4H_\infty$。无需预先给原子编号或测量受力。每项贡献都非负，所以用有限项就有可能验证后一条。在 $E_T\le4H_\infty+0.00004$ 时，还能恢复完整网格，得到定理 AJ 的稳定性下界。
 
-[切开两块晶体的能量估计](Triangular-Grids.pdf#page=328)同时保留缺边、键长和跨界作用。顶面有轻微起伏时，先排除[相邻三角形共用下方原子](Triangular-Grids.pdf#page=334)和[单个四边形缺口](Triangular-Grids.pdf#page=336)。再沿[两个方向的斜边](Triangular-Grids.pdf#page=338)估计深处的总误差，用[连续三行的 28 条键](Triangular-Grids.pdf#page=340)限制每条键的向量偏差。[复算程序](seam.py)使用整数和有理数。第二十部分新增 15 条 [Lean 引理](SurfaceBounds.lean)，累计 251 条，覆盖部分推导。
+[切开两块晶体的能量估计](Triangular-Grids.pdf#page=328)同时保留缺边、键长和跨界作用。顶面有轻微起伏时，先排除[相邻三角形共用下方原子](Triangular-Grids.pdf#page=334)和[单个四边形缺口](Triangular-Grids.pdf#page=336)。再沿[两个方向的斜边](Triangular-Grids.pdf#page=338)估计深处的总误差，用[连续三行的 28 条键](Triangular-Grids.pdf#page=340)限制每条键的向量偏差。[复算程序](seam.py)使用整数和有理数。第二十部分新增 15 条 [Lean 引理](SurfaceBounds.lean)，至此累计 251 条，覆盖部分推导。
 
 **从距离恢复网格。** [定理 AY，第 308 页](Triangular-Grids.pdf#page=308)适用于水平整数周期 $P\le4$。保留第 157 节的深处条件，所有距离落在 $[0.98,1.02]\cup[1.72,\infty)$。要么接触边给出完整半晶格，且 $E_T\ge PH_\infty+4.3\mathcal B$，要么每周期改变有限个原子轨道就能降能超过 $0.03$。因此误差 $E_T-Pc(P)\le0.03$ 时无需预先给定编号。证明从最深的完整行向上逐行检查。[两个相邻缺口](Triangular-Grids.pdf#page=314)要同时选两个新位置。[只有一条键连接的上方原子组](Triangular-Grids.pdf#page=318)至少缺九条边，删去整组可以降能。
 
