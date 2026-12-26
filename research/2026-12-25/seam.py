@@ -239,6 +239,9 @@ def three_rows():
         return m
     for i,h,j in [(0,1,0),(1,1,1),(0,0,1)]:
         x,y=(recover(diff(i,0,h,j,t)) for t in (0,1))
+        if (i,h,j)==(0,0,1):
+            # Section 367. The first measurement is this same base edge.
+            assert B[0]==diff(0,0,0,1,0) and y[0]==0
         d=F("1.10" if h else "1.38")**2
         a0=d-dot(x,x)
         b0=3*d-dot(y,y)

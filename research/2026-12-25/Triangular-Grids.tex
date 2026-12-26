@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXIII.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351) and the flat regime (p.~360).
+\head{Parts XIV--XXIV.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360) and short boundary walks (p.~366).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -9831,5 +9831,196 @@ This expression lies strictly below $\delta$ at $0.15$ and $0.556$, hence throug
 
 \head{The remaining problem.}
 The interval in Section 358 leaves configurations whose four top heights are neither almost level nor separated by a full row gap. They must also fail the exterior test of BB and the distance test of AY. We have not excluded all such surfaces or produced one below $H_\infty$.
+
+\topic{fiveresult}{364. Part XXIV. Four or five boundary edges}
+
+\noindent A short boundary walk need not be a nearly horizontal row. In fact we can treat one missing edge beyond the minimum deficit without any height restriction. The partial rows that appear in the proof are identified by the graph. Their sites need not be the highest ones in physical coordinates.
+
+\head{Theorem BH.}
+Consider period four with either tail condition of Section 157 and separation at least $0.855$. Use the short graph $G$, deficit $m$ and weight $U$ of Section 326, without additional edges. Suppose
+\[
+                              m\le5,\qquad U<0.13 .
+\]
+Then one of the following holds.
+\begin{itemize}
+ \item If $m=4$, the full half-lattice indexing and stability estimate $E_T\ge4H_\infty+B$ of BA hold. The primitive profile up to translation is required at equality with $4H_\infty$.
+ \item If $m=5$, the strip consists in its graph labels of the full half-lattice and a partial row of one, two or three consecutive sites per period. Deleting the partial row lowers $E_T$ by more than $0.015$.
+\end{itemize}
+Neither assertion requires force bounds or near optimality.
+
+\head{Combining this with the exterior comparison.}
+Suppose $E_T<4H_\infty$ and $E_T-4c(4)\le10^{-5}$. For every placement in BB the following necessary conditions hold.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+Deficit & Required weight & Exterior sum\\\midrule
+$m=4$ & $U\ge0.13$ & $S<6.627$\\
+$m=5$ & $U\ge0.13$ & $S<6.182$\\
+$m\ge6$ & & $S<5.867$\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed use BC for separation, then BH and $0.445(m-4)+U+S<6.756342$ from Section 327. A saving of $0.015$ would violate the free infimum. Section 358's height restrictions apply simultaneously.
+
+The new arithmetic checks are in \texttt{five.py}. We first isolate what the angle estimate of Section 361 implies away from the flat regime.
+
+\topic{fivecorner}{365. A missing edge between two rays}
+
+\noindent The graph is connected by Section 327. Its winding upper walk has $h=4$ or $5$ sides. It is simple on the cylinder. A repeated vertex would split it into two nonempty closed walks, at least one winding. That one needs at least four steps by projection, and a one-step loop is impossible. All lengths are in $(0.945,1.083)$ by $U<0.13$. Every pair within $1.31$ is joined, as in Section 361.
+
+\head{Five triangles at one vertex.}
+Take five consecutive graph triangles around a vertex, with distinct end rays and no repeated edges except the shared sides. Their two outer endpoints must be within $1.31$. Indeed, if farther apart, the angle in the remaining sector has the same lower bound as the quadrilateral angle of Section 361. The cosine rule gives that estimate for the smaller angle, hence also for the remaining sector. The common edges and the sum of squares are unchanged. We would require a deficit of at least $21^\circ$, which Section 361 excludes. This argument makes no assumption about the face or faces in the remaining sector.
+
+\head{The four-sided walk.}
+If $h=4$ and $m=5$, there is one quadrilateral. As in Section 361 it is convex, has both diagonals longer than $1.31$, and has all corners above $74^\circ$. At any interior corner the estimate of Section 361 with the quadrilateral and the incident triangles again gives at most four such triangles. The angle therefore exceeds $104^\circ$. Here and below the deep cut is taken far enough not to meet any exceptional face.
+
+No diagonal can have both endpoints on the upper walk. For consecutive vertices on the walk their distance in the corresponding lift is below $1.083$ and all other choices have distance at least $4-1.083>2(1.083)$. For opposite vertices of the walk either route uses two edges. Their smallest possible horizontal separation is at least $4-2(1.083)=1.834$. But the sum of squared diagonals is at most the sum of squared sides, and
+\[
+                       1.834^2+1.31^2>4(1.083)^2 .
+\]
+Thus at least two adjacent corners are interior. Three interior angles above $104^\circ$ cannot fit with the fourth above $74^\circ$. With exactly two the projection of the opposite side on their common edge exceeds $0.945(1+2\sin14^\circ)>1.083$, again impossible.
+
+If $m=4$, we already have the mesh by Sections 327--328 and the vector bound by Sections 337--339. In the argument for BB there only $U<0.13$ and the four-sided triangulated band are needed after Section 327. This proves the first case of BH.
+
+\topic{fivewords}{366. Five unit steps with displacement four}
+
+\noindent In the remaining case $h=m=5$, every face in the band is triangular. Every interior degree is six. The lower bound is Section 224. Seven consecutive triangles would have angular deficit at least $\pi/3$ from their equilateral angles. Section 361 and Cauchy--Schwarz bound its square by
+\[
+                   7\big(0.193^2+0.322^2\big)(0.13)<(\pi/3)^2 .
+\]
+All edges of the fan are distinct modulo the period except for adjacent incidences, by the diameter bound.
+
+\head{Development.}
+Lay out unit equilateral triangles from a deep complete row as in Section 328. Continuation in the lift is single valued by the six triangles at every interior site. The period acts by translation by $(4,0)$ since it does so on the deep rows. In the five developed boundary steps the losses of horizontal projection from one sum to one. The only possibility is three forward horizontal steps and one each of the two forward diagonals. Indeed the other unit directions lose at least $3/2$.
+
+The resulting upper path is a simple graph over the horizontal axis. The developed triangles fill exactly the region between it and the bottom row. To see this, orient the triangles consistently and sum their boundaries on the cylinder. Across an interior edge the two contributions cancel. Thus the multiplicity at generic points is one between the walks and zero outside, by crossing from below the bottom row. The walks are disjoint since the cut can be taken arbitrarily deep in the regular tail. All triangle orientations are positive. Hence there is no overlap, and the edges and vertices have exactly the identifications of this region.
+
+\begin{center}
+\begin{tikzpicture}[scale=.97]
+ \foreach \k/\x in {1/0,2/4.75,3/9.5}{
+  \begin{scope}[shift={(\x,0)}]
+   \draw[muted] (0,0)--(4,0);
+   \foreach \j in {0,...,3}{
+     \draw[muted!60] (\j,0)--++(.5,-.866)--++(.5,.866);
+     \fill[navy] (\j,0) circle (1.6pt);}
+   \fill[navy] (4,0) circle (1.6pt);
+   \foreach \j in {1,...,\k}{
+     \draw[sea,thick] (\j-1,0)--(\j-.5,.866)--(\j,0);
+     \fill[sea] (\j-.5,.866) circle (2pt);}
+   \draw[sea,thick] (.5,.866)--(\k-.5,.866);
+   \node[navy] at (2,-1.26) {$k=\k$};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\noindent Let $k$ count the sites from the upward step until the downward step, including both ends of the high segment. If $k=4$, the single lower boundary vertex in a period has five triangles. The two tips flanking the gap would have to be joined by Section 365. That edge would run across the exterior of the developed region. This excludes $k=4$. We are left with the three partial rows shown in nominal coordinates.
+
+\topic{fiveapex}{367. Controlling a leg of the partial row}
+
+\noindent Call the sites of the partial row tips. For each tip the two legs down to the complete row and the base between their endpoints form its supporting triangle. Over all graph edges per repeat,
+\[
+ R^2=\sum (r-1)^2\le (1.083)^8(0.13)/36<0.083^2.
+\]
+Apply the vector estimates of Sections 337--339 on the complete rows only. These estimates use the triangles below each horizontal line and require no faces above the highest complete row. Let $\delta$ be the supremum of their unit vector errors. We have $\delta<0.15$, and in fact $\delta<0.144$. Both quadratics of Section 339 lie below the argument also on $[0.144,0.15]$. Away from the top horizontals of this complete mesh the bound improves to
+\[
+                        1.10R+1.45(0.144)^2<0.122 .
+\]
+
+\head{The base length does not enter one linear measurement.}
+Use the three-row inverse of Section 338 on the highest complete rows, with the base as target. Consider just the row recovering the vertical difference. Its coefficient on the base itself is zero. Indeed the recovery row is the unique row of least Euclidean norm among exact linear recoveries, by the formula for $G$ there. Reflection about the vertical bisector of the nominal base permutes the longitudinal measurements, fixes the base measurement and reverses the target vertical difference. This symmetry acts on displacements modulo translation, so the pinned vertex does not affect the argument. Uniqueness gives the zero coefficient.
+
+Write $R_1^2$ for the contribution to $R^2$ of the supporting triangle and $R_2^2$ for the rest. For the base angle $\theta$ to the horizontal, Sections 338--339 now give
+\[
+                 0.945|\sin\theta|\le 1.38R_2+1.37\delta^2
+                                   <1.38R_2+0.029 .
+\]
+The two legs are absent from that patch. We have $|\theta|<0.16$ by $\delta$, so $|\theta|\le1.01|\sin\theta|$. The angular error within the triangle is at most $\sqrt{1.30^2+2(0.82)^2}\,R_1$ by Section 363. Hence the direction error of either leg is at most
+\[
+  0.083\sqrt{1.30^2+2(0.82)^2+(1.01\cdot1.38/0.945)^2}
+                    +1.01(0.029)/0.945<0.222 .
+\]
+Its vector error is below $\sqrt{0.083^2+1.083(0.222)^2}<0.25$.
+
+\topic{fivenear}{368. The two shortest nonunit distances}
+
+\noindent For one tip count sites below it in the complete rows. Two are joined by the legs. In the nominal mesh three are at distance $\sqrt3$ and two at distance two. We need physical lower bounds in each case.
+
+\head{Across two triangles.}
+The distance between opposite vertices of two triangles sharing an edge is at least the sum of their altitudes to that edge. With sides $a,b'$ and base $c$ write
+\[
+       x=(a^2+c^2-(b')^2)/(2c),\qquad H=\sqrt{a^2-x^2}.
+\]
+For a lower bound clip the sides above at one and the base below at one. Indeed the triangles are acute, $H_a=a(c-x)/(cH)>0$ with the symmetric formula on the other side, and $H_c=-x(c-x)/(cH)<0$. In the clipped range $H\ge\sqrt{0.945^2-(1.083/2)^2}>0.774$. Thus
+\[
+           H_a\le\frac{1+(1-0.945^2)}{2(0.774)}<0.716,\qquad
+           |H_c|\le\frac{1.083}{4(0.774)}<0.35 .
+\]
+Apply these bounds along segments from the equilateral data. With four outer edges and one shared edge the physical distance is at least
+\[
+       \sqrt3-\sqrt{0.13\big(4(0.716/6)^2+(0.70\cdot1.083^4/6)^2\big)}
+             >1.625 .
+\]
+
+\head{Counting and the two ends.}
+For each tip this covers the site two levels down directly below it. In the first complete row it covers the sites at horizontal offset $\pm3/2$ whenever the next tip on that side is present. Thus there are $3k-2$ such pairs. For each of the other two pairs use the intervening base endpoint. There are four triangles on the occupied side between its rays to the tip and to the next site in the row. By Section 328 their angular excess above $4\pi/3$ is at most $\sqrt{4(0.28^2+0.24^2)(0.13)}<0.267$. Since each triangle angle exceeds $40^\circ$, the occupied sector also exceeds $160^\circ$. Thus the smaller angle between the rays is at least $2\pi/3-0.267$ and the distance exceeds $2(0.945)\sin(\pi/3-0.267/2)>1.49$.
+
+\head{Two straight steps.}
+On a nominally straight two-edge path with three incident triangles on one side the turn is below $0.083\sqrt{3(1.30)^2+10(0.82)^2}<0.286$ by Section 363. Its chord exceeds $2(0.945)\cos(0.286/2)>1.87$. This applies to the two paths continuing the legs downwards and, when $k=3$, to the path between the outer tips.
+
+\topic{fivefar}{369. Using the period on longer paths}
+
+\noindent For a tip, let $(x,ib)$ be the nominal offset to a lower site, with $b=\sqrt3/2$, $i\ge1$, $x-i/2$ integral, $r^2=x^2+3i^2/4>4$. We claim the entire attraction from these offsets is less than $0.178$.
+
+\head{A bound independent of distant translations.}
+Put $v=\min_{j\in\Z}|x-4j|$. The displacement difference is unchanged by translating the endpoint by a period. To bound this difference use a path to the nearest translate, with all horizontal steps taken at its final level. The number of steps is
+\[
+                       n=\max(i,i/2+v).
+\]
+Indeed $i$ diagonal steps can reach every allowed horizontal coordinate in $[-i/2,i/2]$. Both initial legs exist. The error on the first step is below $0.25$. By Section 367 the remaining errors are below $0.122$ if $i\ge2$ and $0.144$ otherwise. In the latter case at most one further step is needed. The physical distance to the \emph{original} endpoint is at least
+\[
+ D=r-0.25-(n-1)
+   \begin{cases}0.144,&i=1,\\0.122,&i\ge2.\end{cases}
+\]
+Only the displacement estimate used a different image.
+
+\head{Finite sum.}
+For $2<r\le8$ take $1\le i\le9$, $h=2x$ integral of the same parity as $i$, and $16<h^2+3i^2\le256$. Use the integer square root of $10^{12}(h^2+3i^2)$ divided by $2\cdot10^6$ as lower bound for $r$. On these $105$ offsets \texttt{five.py} gives
+\[
+                       \sum 2.122D^{-6}<0.173961 .
+\]
+
+\head{Outside the sum.}
+For $r>8$ we have $n\le2r/\sqrt3$ by Cauchy--Schwarz. Thus $D>0.859r-0.128>6.74$ for $i\ge2$, and also $D>6.74$ in the first row. Sum by subharmonicity on disjoint disks of radius $0.45$ in the entire plane outside radius $6.74-0.45$. The tail is at most
+\[
+               \frac{1.061}{(0.45)^2(6.74-0.45)^4}<0.003348 .
+\]
+This proves the claim with all relative period translations included.
+
+\topic{fivedelete}{370. Removing a partial row without a height test}
+
+\noindent Write $A$ for the $k$ tips identified by development, and $Y$ for the complete rows. The deletion identity of Section 348 only needs a finite number of deleted orbits. It applies to this set in any order of physical heights. We sum the positive parts of the attractive terms.
+
+\head{Interactions within the partial row.}
+Each successive pair of tips contributes less than $1.005$ by Section 347. For $k=3$ the two end tips are more than $1.87$ apart along the chosen lift by Section 368. Their horizontal separation in this lift is at most the sum of their two edge lengths, below $2+\sqrt2(0.083)<2.12$. Thus of the two images considered in Section 347 both are at least $1.87$ away and one is at least two away. With the extra rays this pair contributes less than
+\[
+                    2.122(1.87^{-6}+2^{-6})+0.00106<0.085 .
+\]
+
+\head{Every term against the lower rows.}
+Use one for each leg and $2.122r^{-6}$ at every other physical distance $r$. Sections 368--369 give
+\[
+               I_{A,Y}\le 2k+(3k-2)0.116+2(0.194)+2k(0.050)+0.178k .
+\]
+Together these are the following bounds per repeat. The last column subtracts the total from $3.38159k$ and uses the strict saving in Section 348.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+Tips & $I_A$ at most & $I_A+I_{A,Y}$ at most & Saving greater than\\\midrule
+1 & $0$ & $2.782$ & $0.59959$\\
+2 & $1.005$ & $6.413$ & $0.35018$\\
+3 & $2.095$ & $10.129$ & $0.01577$\\\bottomrule
+\end{tabular}
+\end{center}
+This proves BH. All estimates on the graph use the regular indexing at depth. For a summable tail, take the deep cut in the region where graph incidence agrees with the triangular lattice. Its nominal development is exact there. The bounds use actual lengths and the full convergent sum $U$, so they do not require the tail displacements to vanish at a finite level. \qed
+
+\head{Remaining obstruction.}
+At deficit four or five a possible strict minimizer below the primitive tension must spend at least $0.13$ on the short edges themselves. A larger deficit is also possible under these tests. The bounds of Sections 358 and 364 do not yet prove $c(4)=H_\infty$.
 
 \end{document}

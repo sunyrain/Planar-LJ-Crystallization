@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXIII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXIV. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1579,6 +1579,44 @@ theorem rim_inverse {δ : ℝ} (p : δ ≤ 1.10*0.095+1.45*δ^2)
   by_contra! h
   nlinarith [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr q)]
 
+/- Part XXIV. Short exterior walks. -/
+theorem five_diagonal {a b s : ℝ}
+    (p : 1.834 ≤ a) (q : 1.31 ≤ b) (h : a^2+b^2 ≤ s) : 4*1.083^2 < s := by
+  nlinarith
+
+theorem five_next {x : ℝ} (p : x ≤ 0.15) (q : x ≤ 0.115+1.37*x^2) :
+    x < 0.144 := by
+  by_contra! h
+  nlinarith [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr p)]
+
+theorem five_lift {u v w : ℝ} (h : u^2+v^2 ≤ w) :
+    (1.48*u+1.75*v)^2 ≤ (1.48^2+1.75^2)*w := by
+  nlinarith [sq_nonneg (1.75*u-1.48*v)]
+
+theorem five_error {z : ℝ}
+    (h : z^2 ≤ 0.083^2+1.083*0.222^2) : z < 0.25 := by nlinarith
+
+theorem five_shell {s : ℝ}
+    (h : s^2 ≤ 0.13*(4*(0.716/6)^2+(0.70*1.083^4/6)^2)) :
+    1.625 < 1.732-s := by nlinarith
+
+theorem five_far {r d : ℝ} (p : 8 < r) (q : 0.859*r-0.128 ≤ d) :
+    6.74 < d := by linarith
+
+theorem five_one {q : ℝ}
+    (a : q ≤ 2+0.116+2*0.194+2*0.05+0.178) : 0.59 < 3.38159-q := by linarith
+
+theorem five_two {q : ℝ}
+    (a : q ≤ 4+4*0.116+2*0.194+4*0.05+2*0.178+1.005) :
+    0.34 < 2*3.38159-q := by linarith
+
+theorem five_three {q : ℝ}
+    (a : q ≤ 6+7*0.116+2*0.194+6*0.05+3*0.178+2*1.005+0.085) :
+    0.01577 ≤ 3*3.38159-q := by linarith
+
+theorem five_exterior {u s : ℝ}
+    (h : 0.445+u+s ≤ 6.756342) (p : 0.13 ≤ u) : s < 6.182 := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1883,3 +1921,14 @@ end SurfaceBounds
 #print axioms SurfaceBounds.rim_stress
 #print axioms SurfaceBounds.rim_strain
 #print axioms SurfaceBounds.rim_inverse
+
+#print axioms SurfaceBounds.five_diagonal
+#print axioms SurfaceBounds.five_next
+#print axioms SurfaceBounds.five_lift
+#print axioms SurfaceBounds.five_error
+#print axioms SurfaceBounds.five_shell
+#print axioms SurfaceBounds.five_far
+#print axioms SurfaceBounds.five_one
+#print axioms SurfaceBounds.five_two
+#print axioms SurfaceBounds.five_three
+#print axioms SurfaceBounds.five_exterior

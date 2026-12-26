@@ -2,18 +2,21 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 365 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 372 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## How could period four lower the tension?
 
-If $c(4)<H_\infty$, every realizing surface must pass all four of these necessary conditions. Use the optimal triangular spacing as the unit.
+If $c(4)<H_\infty$, every realizing surface must pass all five of these necessary conditions. Use the optimal triangular spacing as the unit.
 
 * The four highest orbits have a vertical span $0.10<d<1.10$. From highest to lowest, their three successive height gaps are strictly below $0.70$, $0.74$ and $0.84$, respectively.
 * All distances in the planar lift are strictly above $0.88$.
 * Some pair in the planar lift has distance $r<0.98$ or $1.02<r<1.72$. This pair need not lie at the top.
-* Every placement of a rigid exterior half-crystal at cross distances at least $0.855$ has comparison sum $S<6.627$.
+* On the original short graph of [Section 326](Triangular-Grids.pdf#page=328), either the deficit $m$ is at least six or the total edge weight $U$ is at least $0.13$.
+* Every placement of a rigid exterior half-crystal at cross distances at least $0.855$ has comparison sum $S<6.627$. This tightens to $S<6.182$ at $m=5$ and $S<5.867$ at $m\ge6$.
 
 The same conclusion holds below $4H_\infty$ within $10^{-5}$ of the free infimum per repeat. Whether a lower value can be attained remains open.
+
+[BH, pp. 366–372](Triangular-Grids.pdf#page=366) works without any height or force condition at separation $0.855$. For $U<0.13$ the deficit $m=4$ gives a full mesh. At $m=5$ it gives a partial row whose deletion saves more than $0.015$ per repeat. The [five-step boundary](Triangular-Grids.pdf#page=368) determines the sites in the partial row. The [reflection symmetry of a local inverse](Triangular-Grids.pdf#page=369) controls the legs that join this row to the complete crystal. The [deletion bound](Triangular-Grids.pdf#page=372) includes every image and does not assume that the tips are physically the highest sites.
 
 [BE and BF, pp. 351–359](Triangular-Grids.pdf#page=351) give the four new upper bounds. With separation at least $0.88$, a second gap of $0.74$ already permits a deletion saving more than $0.001$ per repeat. The two highest sites [share the same lower atoms](Triangular-Grids.pdf#page=354). The other three tests in BF use near optimality. Check the [joint translation of three sites](Triangular-Grids.pdf#page=356) and the [exclusion disks of two neighbours](Triangular-Grids.pdf#page=358).
 
@@ -212,7 +215,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The twenty-five Python programs below use only the standard library. Part XXII also requires a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The twenty-six Python programs below use only the standard library. Part XXII also requires a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -240,13 +243,16 @@ python -B level.py
 python -B seam.py
 python -B crests.py
 python -B coupling.py
+python -B five.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[joint.c](joint.c) checks the integer recurrences of Part XXII. Expect 234 joint boxes, a three-site external bound of 2684263 in millionths per site, and 60 accepted leaves at level six. A failed bound at the last level stops the program. [coupling.py](coupling.py) checks the rational margins in both new parts, including the exterior field on two rectangles. It imports the weights and cosine bounds used in earlier checks. Parts XXII and XXIII add 20 selected [Lean lemmas](SurfaceBounds.lean) for a total of 285. The geometric arguments and the implementation of the scans still require independent review.
+[five.py](five.py) enumerates the five-step walks, checks the angle and vector bounds and sums the 105 longer offsets through radius eight. [seam.py](seam.py) also checks the vanishing base coefficient in Section 367 by exact row reduction. Part XXIV adds 10 [Lean lemmas](SurfaceBounds.lean) for a total of 295. Lean covers selected implications. The graph development and the geometric estimates require independent review.
+
+[joint.c](joint.c) checks the integer recurrences of Part XXII. Expect 234 joint boxes, a three-site external bound of 2684263 in millionths per site, and 60 accepted leaves at level six. A failed bound at the last level stops the program. [coupling.py](coupling.py) checks the rational margins in both new parts, including the exterior field on two rectangles. It imports the weights and cosine bounds used in earlier checks. Parts XXII and XXIII add 20 selected [Lean lemmas](SurfaceBounds.lean) for a total of 285 through Part XXIII. The geometric arguments and the implementation of the scans still require independent review.
 
 [crests.py](crests.py) checks the pressure bounds in angular bins and the deletion tests in horizontal bands, including all image tails. Part XXI adds 14 [Lean lemmas](SurfaceBounds.lean) for a total of 265 through Part XXI.
 
@@ -340,7 +346,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XXIII.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XXIV.
 
 ## Results retained from version 1
 
