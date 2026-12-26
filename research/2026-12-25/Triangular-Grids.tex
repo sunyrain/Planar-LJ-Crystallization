@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XL.} Vacancies and local tests (pp.~254, 276, 292), period four (p.~321), heights (p.~342), boundary walks (p.~366), pairs of surfaces (p.~385), energy gaps (p.~398), local estimates (pp.~412, 426), films and cuts (pp.~434, 447, 451, 459, 465), boundary reduction (p.~472). All periods with holes, terraces and face tests (pp.~487, 495, 500).
+\head{Parts XIV--XLIII.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces and energy gaps (pp.~385, 398), local estimates (pp.~412, 426), films and cuts (pp.~434, 447, 451, 459, 465, 472). All periods with holes and terraces (pp.~487, 495, 500), many layers and contact graphs (pp.~505, 512, 520).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -13599,14 +13599,556 @@ At an interior vertex the full fan covers all six sectors. Along either boundary
 The recovered indexing agrees with the tail. A complete band gives AW. In the other case the top row is partial. Its contacts and the rows below are exactly those of CE, hence $M\ge2$ and the energy is at least $PH_\infty+0.010$. Since $c(P)\le H_\infty$, this contradicts the assumed accuracy. \qed
 
 \head{A necessary alternative at every period.}
-If $c(P)<H_\infty$, take a realizing surface as in Section 157. For $P\ge3$ at least one of the following must occur.
+If $c(P)<H_\infty$, take $E_T<PH_\infty$ with $E_T\le Pc(P)+0.009$ by the definition of the infimum. This includes any realizing surface when one exists. For $P\ge3$ at least one of the following must occur.
 \begin{itemize}
  \item Some distance is below $0.98$ or strictly between $1.02$ and $1.72$.
  \item With the distance rule in force, there is a particle beyond the tips at the first incomplete row, and either a bounded face of at least seven sides or an upper walk of at least $P+2$ sides.
 \end{itemize}
-The same holds for the indicated near minimizers strictly below $PH_\infty$. These statements concern any horizontal repeat, with constants independent of its size. The admissible assignment in CD, the distance rule and the geometry beyond the first incomplete row have not been established for arbitrary minimizers. In particular we have not proved $h(0,1)=H_\infty$ without restrictions.
+These statements concern any horizontal repeat, with constants independent of its size. The admissible assignment in CD, the distance rule and the geometry beyond the first incomplete row have not been established for arbitrary minimizers. In particular we have not proved $h(0,1)=H_\infty$ without restrictions.
 
 \head{Checks.}
 The integer and rational checks in \texttt{periods.py} use the crossing inventory of \texttt{holes.py}, outward rounding and alternating sine and cosine series. The Lean file checks selected scalar deductions. The geometric constructions and infinite sums still require mathematical review.
+
+\topic{roofscope}{503. Part XLI. Arbitrarily many incomplete layers}
+
+\noindent A surface may have many steps without having any holes underneath them. We will compare such a surface with the relaxed flat crystal using only its unit edges and the orientation of its triangles. Neither the number of levels nor the width of a terrace enters the error terms.
+
+\head{Setting.}
+In the coordinates of Section 252 take $e=(1,0)$, $f=(1/2,b)$, $g=f-e$, with depth increasing downwards. Use $T=(P,bK)$ as in Section 46, with $P$ an integer, $K$ even and $P>|K|/2$. A path of steps $e,f,-g$ runs to the right, repeating by $T$. Write it as $z=w(x)$ and take all lattice sites in
+\[
+                   \Omega=\{(x,z): z\ge w(x)\}.
+\]
+Denote this set of sites by $X$. Both descending neighbours of every site belong to $X$. In particular $N=N'=0$. The positions $Y$ respect the period and have summable displacements per repeat up to a common translation. Use $\mathcal B,M$ from Section 254, reflecting both coordinate systems horizontally to use $K\le0$ before choosing the ranks.
+
+Require positive orientation on each elementary triangle with occupied vertices. Equivalently for the results below, one can assume separation at least $0.855$ in place of the sign condition. Indeed Section 231 applies also to the wider interval, and we prove separation from the signs. All unit pairs with occupied ends are tested. If $f,-g$ occur successively, replace this pair by $e$. This fills one elementary triangle and leaves the sites unchanged. Thus we may use the full triangular complex on $X$.
+
+\head{Theorem CG.}
+If every unit pair has physical length in $[0.99,1.01]$, then
+\begin{equation}
+                 E_T\ge PH_\infty+6\mathcal B+0.020 M .
+ \label{eq:rooftight}
+\end{equation}
+Every other pair has physical length greater than $1.64$.
+
+\head{Theorem CH.}
+Allow $[0.98,1.02]$ and assume at least two horizontal edges between successive oblique edges of the path, also across a period seam. Then
+\begin{equation}
+                 E_T\ge PH_\infty+0.38\mathcal B+0.006 M .
+ \label{eq:roofwide}
+\end{equation}
+Every other pair has physical length greater than $1.50$. Both results hold at all horizontal periods, including $P=1$. Neither assumes any bound on the rotation of a row.
+
+\topic{roofmap}{504. Distance control from inside the solid}
+
+\noindent An interaction may join the ends of a gap. The nominal segment then leaves the mesh. Assigning values of $Y$ in the gap could distort the unit lengths, even if one simply fills in a single row. We will use two cones contained in the solid instead.
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+ \fill[sea!7] (0,0)--(2,0)--(2.5,.866)--(5.5,.866)--(6,0)--(8,0)--(8.5,-.866)--(11.5,-.866)--(12,0)--(15,0)--(15,-2.598)--(0,-2.598)--cycle;
+ \foreach \x in {0,1,...,14} {
+  \draw[muted!65] (\x,-1.732)--(\x+.5,-2.598)--(\x+1,-1.732);
+  \draw[muted!65] (\x,-1.732)--(\x+.5,-.866)--(\x+1,-1.732);
+  \fill[navy] (\x,-1.732) circle(1.3pt);
+  \fill[navy] (\x+.5,-.866) circle(1.3pt);}
+ \draw[muted!65] (0,-1.732)--(15,-1.732) (.5,-.866)--(14.5,-.866) (.5,-2.598)--(14.5,-2.598);
+ \foreach \x in {0,1,...,7,12,13,14} {
+  \draw[muted!65] (\x,0)--(\x+.5,-.866)--(\x+1,0);}
+ \draw[muted!65] (2,0)--(6,0);
+ \foreach \x in {2,...,5} {\draw[muted!65] (\x,0)--(\x+.5,.866)--(\x+1,0);}
+ \draw[sea,very thick] (0,0)--(2,0)--(2.5,.866)--(5.5,.866)--(6,0)--(8,0)--(8.5,-.866)--(11.5,-.866)--(12,0)--(15,0);
+ \foreach \x in {0,1,...,8,12,13,14,15} \fill[sea] (\x,0) circle(1.4pt);
+ \foreach \x in {2,...,5} \fill[sea] (\x+.5,.866) circle(1.4pt);
+ \draw[rust,dashed,thick] (8,0)--(12,0);
+ \foreach \x in {9,10,11} \draw[rust,fill=white] (\x,0) circle(1.6pt);
+\end{tikzpicture}
+
+\parbox{.91\linewidth}{\small\color{muted}Two incomplete levels. The dashed chord crosses three absent sites. A deeper segment and two crossed chords will estimate its length without using these sites.}
+\end{center}
+
+\head{Parameters.}
+Interpolate affinely on $\Omega$. Set $m_0=\sqrt{1-\epsilon}$, $M_0=\sqrt{1+\epsilon}$. The singular values on each triangle lie in $[m_0,M_0]$ by Section 231. Use the following constants throughout Part XLI.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $\epsilon$ & $\rho$ & $s$ & $H$ & $L$ & $p$\\ \midrule
+CG & $0.0335$ & $0.264$ & $\sqrt3$ & $1.50$ & $0.70$ & $1/4$\\
+CH & $(5/3)0.0404$ & $0.381$ & $0.35$ & $0.61$ & $0.275$ & $1/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\rho$ determines the width of a comparison ellipse, $s$ the slope of a cone and $H,L,p$ the successive depths used to return to the free edge.
+
+\head{Local invertibility.}
+A triangle angle differs from $\pi/3$ by at most $\theta=0.024$ in CG and $0.048$ in CH by the cosine rule. For side range $[l,u]$ the extreme cosines are $1-u^2/(2l^2)$ and $1-l^2/(2u^2)$, by acuteness. At an interior vertex all six angles turn the same way. The sum is a multiple of $2\pi$ within $6\theta$ of $2\pi$, hence exactly $2\pi$. The map is a local homeomorphism there, along each interior edge and in the faces. No global inverse is needed.
+
+\topic{roofellipse}{505. A criterion using an ellipse}
+
+\head{Lemma.}
+Let $A,B$ be distinct points, $d=|B-A|$. Suppose the closed ellipse
+\[
+        \mathcal E(A,B)=\{Z:|Z-A|+|Z-B|\le d\sqrt{1+\rho^2}\}
+\]
+is contained in the interior of $\Omega$. Then
+\begin{equation}
+                   m_0d\le |Y(B)-Y(A)|\le M_0d .
+ \label{eq:roofellipse}
+\end{equation}
+
+\head{Proof.}
+The image of the segment gives the upper bound. Let $\gamma_0$ be that image with the nominal segment traversed at constant speed on $[0,1]$. Let $\gamma_1$ traverse the straight physical chord at constant speed. Set $\gamma_t=(1-t)\gamma_0+t\gamma_1$. Every $\gamma_t$ has Lipschitz constant at most $M_0d$.
+
+The initial lift is the nominal segment. Consider the set of $t$ for which there is an interior lift starting at $A$ and ending at $B$. It is open in $[0,1]$. Indeed subdivide a given lift into finitely many pieces in inverse charts, using overlapping neighbourhoods at the division points. A sufficiently small uniform perturbation with fixed endpoints lifts by the same branches. In particular both endpoints stay fixed.
+
+Every such lift is Lipschitz with constant $M_0d/m_0$ by local affine inversion, using small balls in the image charts also across edges and at vertices. Each point of the lift belongs to the smaller closed ellipse with sum of distances at most $M_0d/m_0$, since the two portions of the lift have this total length bound. Here
+\[
+             2\epsilon<(1-\epsilon)\rho^2,\qquad
+                       M_0/m_0<\sqrt{1+\rho^2}.
+\]
+The smaller ellipse is compact in the interior. Uniform subsequential convergence now proves closedness. Thus $\gamma_1$ lifts with the required endpoints. Its lift has length at most $|Y(B)-Y(A)|/m_0$, proving the lemma. \qed
+
+\head{A half-plane test.}
+Suppose the foci have positive perpendicular distances $u,v$ to a line on the same side. The open half-plane contains the ellipse if $4uv>\rho^2d^2$. Reflect one focus. The minimum sum of distances on the line is the distance to the reflected focus, whose square is $d^2+4uv$. This also gives the test for each supporting line of a cone.
+
+\topic{roofcones}{506. Two cones with an arbitrary height difference}
+
+\noindent With origin $(a,c)$ use the open cone $z>c+s|x-a|$. In CG the cone from every point of $\Omega$ lies in its interior by the slope bound on $w$. In CH first move both points down by $0.696$ in the original units. Indeed
+\[
+                 |w(x)-w(y)|\le0.35|x-y|+0.696 .
+\]
+For a positive rise count the $n$ oblique edges contributing to it, including fractional ends, and let $a$ be their total horizontal extent. For $n\ge1$ the rise is at most $\sqrt3a$, with $a\le n/2$ and $|x-y|\ge a+2(n-1)$. The excess over $0.35|x-y|$ is at most $n(b-0.175)-0.70(n-1)<0.696$. Reversal gives the other sign. The two vertical moves together cost at most $2M_0(0.696)<1.45$ in physical distance.
+
+\head{Normalize the distance between cone origins to one.}
+Translate and if needed interchange and reflect so that $A=(0,0)$, $B=(q,t)$, $q,t\ge0$, $q^2+t^2=1$. A subscript means additional depth. We need \eqref{eq:roofellipse} on three segments $A_U B_V$ with
+\[
+                    (U,V)=(H,H),\ (H,L),\ (L,H).
+\]
+Put $D=H-L$. Their lengths are at most $1+D$. If $t\ge sq$, both foci lie in the first cone with clearances from each side at least $L/\sqrt{1+s^2}$. This suffices since
+\[
+                   4L^2>\rho^2(1+s^2)(1+D)^2 .
+\]
+
+\head{The complement when $t<sq$.}
+For $x\le0$ it lies in $z\le-sx$, and for $x\ge q$ in $z\le t+s(x-q)$. The same clearance bound excludes both regions. For $0\le x\le q$ the remaining obstruction is
+\[
+       z\le\min(sx,t+s(q-x)),\qquad
+       C=\left(\frac q2+\frac{t}{2s},\frac{sq+t}{2}\right)
+\]
+with $C$ the intersection of the two lines. It remains to keep the ellipse on the inward side of a supporting line here.
+
+\topic{roofpeak}{507. Clearance over the intersection of the sides}
+
+\noindent Set $c=(U+V)/2$, $v=V-U$, $d^2=1+2tv+v^2$. If $(t+v)/q>s$, use the support $z=sx$. At $A_U$ the vertical clearance is $U$ and at $B_V$ it is even larger. If $(t+v)/q<-s$, use $z=t+s(q-x)$ starting from $B_V$. Section 506's half-plane estimate applies in both cases.
+
+Otherwise the line through $C$ parallel to the segment supports the obstruction. Both perpendicular distances, signed towards the solid, are
+\[
+                   \frac{cq-sq^2/2+t(t+v)/(2s)}d .
+\]
+To make these larger than $\rho d/2$ it suffices that
+\begin{equation}
+ cq>\frac{s(1-t^2)-t^2/s+\rho(1+v^2)}2
+             +|\rho-1/(2s)|\,|v|t .
+ \label{eq:roofpeak}
+\end{equation}
+This treats all inclinations at once, including a horizontal pair across a notch.
+
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+ \fill[muted!10] (-.55,-.953)--(0,0)--(2.5,-4.33)--(5,0)--(5.55,-.953)--(5.55,1)--(-.55,1)--cycle;
+ \draw[navy,thick] (-.55,-.953)--(0,0)--(2.5,-4.33)--(5,0)--(5.55,-.953);
+ \draw[muted,dashed] (0,0)--(0,-7.5) (5,0)--(5,-3.5);
+ \draw[sea,thick] (0,-7.5)--(5,-3.5);
+ \draw[sea] (2.5,-5.5) [rotate around={38.66:(2.5,-5.5)}] ellipse (3.311 and .845);
+ \draw[rust,thick] (-.2,-6.49)--(5.2,-2.17);
+ \foreach \x/\y/\a/\p in {0/0/A/above,5/0/B/above,0/-7.5/A_H/left,5/-3.5/B_L/right,2.5/-4.33/C/above}
+    \fill[navy] (\x,\y) circle(1.55pt) node[\p] {$\a$};
+ \node[anchor=west,text width=6cm,text=muted] at (6.6,-1.7)
+ {An example for CG with $t=0$. The shaded region lies outside the two cones. The support in red is parallel to the crossed chord. The minor axis of the ellipse has length $\rho d$.};
+ \node[anchor=west,text width=6cm,text=muted] at (6.6,-5.55)
+ {In \texttt{roofs.py} use intervals of width $0.001$ from $0$ to $0.867$ or $0.331$, covering $t<sq$. Bound $q$ from below at the right endpoint and the decreasing terms on the right of \eqref{eq:roofpeak} from above at the left. The slack exceeds $0.015$ in both cases.};
+\end{tikzpicture}
+\end{center}
+
+\topic{roofbars}{508. Controlling successive changes of direction}
+
+\noindent Return to $A$ from $A_H$ along the depths $H,L,pL,p^2L,\ldots$ and likewise at $B$. For two consecutive steps divide by their common depth at the join. The three depths become $g,1,p$, with $g=H/L$ at the first join and $1/p$ subsequently. Place a horizontal segment of half-length $R$ at depth $T$, centred on this vertical line. In the following table $a,c$ bound the absolute cosines of the two image steps with the image chord across this bar.
+\begin{center}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & Join & $T$ & $R$ & $a$ & $c$ & Change\\ \midrule
+CG & first &1.06&.465&.053&.055&.116\\
+   & later &1.20&.50&.097&.067&.173\\
+CH & first &1&.70&.105&.105&.229\\
+   & later &1&1.18&.144&.132&.297\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Ten distances in one cone.}
+Write $\kappa=\rho^2(1+s^2)/4$. For the bar, the six segments from its ends to the vertical points and the three vertical pairs respectively, the tests of Section 505 read
+\begin{align*}
+ T^2&>(s^2+4\kappa)R^2,\\
+ z(T-sR)&>\kappa((z-T)^2+R^2) &&(z=g,1,p),\\
+ xy&>\kappa(x-y)^2 &&(x,y\in\{g,1,p\},\ x>y).
+\end{align*}
+Here each inequality just tests the two boundary lines of the cone. The middle one uses the smaller of the two clearances for an end of the bar.
+
+\head{Cosines.}
+Subtract the squared distances to the two ends of the bar, then difference the results between depths $x>y$. In the nominal picture both differences vanish. In the image the resulting mixed difference is twice the dot product up to sign. The ellipse bounds therefore give an absolute cosine at most
+\[
+            \frac{\epsilon((x-T)^2+(y-T)^2+2R^2)}
+                 {2R(x-y)(1-\epsilon)} .
+\]
+The columns $a,c$ use $(x,y)=(g,1),(1,p)$. This calculation allows the bar to be placed at a different depth from the join.
+
+\topic{roofreturn}{509. Returning to the endpoints}
+
+\head{The last column.}
+The two directed image steps have positive dot product since
+\[
+       (1-\epsilon)(g-p)^2>(1+\epsilon)((g-1)^2+(1-p)^2).
+\]
+Their unit vectors therefore have normal components of the same sign. Those components differ by at most $f_0=0.005$ in CG and $0.011$ in CH since $\max(a,c)^2+(1-f_0)^2<1$. Divide the steps by their nominal lengths. The squared difference of the results is at most
+\[
+                 (M_0-m_0)^2+M_0^2((a+c)^2+f_0^2),
+\]
+by separating length and direction. This proves the last column of Section 508, denoted $J_0$ at the first join and $J$ later.
+
+\head{Extrapolation.}
+Put $W=Y(B_H)-Y(A_H)$, $u=Y(A_L)-Y(A_H)$ and $w'=Y(B_L)-Y(B_H)$. The two crossed chords are $W+w'$ and $W-u$. Their nominal squared lengths sum to $2(1+D^2)$, so
+\[
+ W\cdot(w'-u)\ge(1-\epsilon)(1+D^2)-|W|^2-(1+\epsilon)D^2 .
+\]
+Since $H/D>1$ and $|W|\le M_0$ this yields
+\[
+ W\cdot\big(W+(H/D)(w'-u)\big)
+             \ge 1+\epsilon-2\epsilon(1+D^2)H/D .
+\]
+Replacing all the steps by their first normalized vector costs at most $LJ_0+pLJ/(1-p)$ at each end. Indeed each change affects only the remaining length after that join. The infinite paths converge to the required endpoints by continuity. Divide the last dot product by $|W|$ and subtract the two errors. The resulting bound
+\[
+       \frac{1+\epsilon-2\epsilon(1+D^2)H/D}{M_0}
+                    -2L\left(J_0+\frac{pJ}{1-p}\right)
+\]
+exceeds $0.57$ in CG and $0.60$ in CH. Undo the normalization and the preliminary vertical moves of Section 506. Every pair of nominal distance $r$ satisfies
+\begin{equation}
+               \ell\ge0.57r\quad\text{in CG},\qquad
+               \ell\ge0.60r-1.45\quad\text{in CH}.
+ \label{eq:roofglobal}
+\end{equation}
+For short pairs the second estimate can be vacuous. We next give paths that stay on the occupied sites.
+
+\topic{roofpaths}{510. Part XLII. Paths across missing intervals}
+
+\noindent Write a step as $je+kf$, with $k>0$ or $k=0,\ j>0$. In the middle sector $-k<j<0$ the short rectangle of Section 255 is complete by descent in $f,g$. For the side sectors we may reflect $j\le-k$ to $-j-k$ when $k>0$. Hence assume $j\ge0$. Take occupied endpoints. We use a path with steps in the following order, where exponents count repetitions,
+\begin{equation}
+          f^{k+t}\ e^{j-t}\ (-g)^t,\qquad
+ t=\begin{cases}
+ \max(0,j-1)&\text{CG},\\
+ \max(0,1+\lfloor(j-2-2k)/5\rfloor)&\text{CH}.
+ \end{cases}
+ \label{eq:roofpath}
+\end{equation}
+The sloping portions exist by descent from the two endpoints. If $t>0$ then $t<j$. In CG there is at most one horizontal edge.
+
+\head{How far can a gap extend upwards in CH?}
+Call the initial row zero. At the abscissa of a lattice site the boundary height is an integer multiple of $b$, since the oblique edges have horizontal length $1/2$. Every bounded gap on an integer row contains at least two missing sites. Indeed on leaving the row downwards the path takes a diagonal step followed by at least two horizontal edges before any return. The two abscissas one and two units after departure give missing sites. The same argument on entering the occupied interval gives at least three sites in each finite occupied run, including the entering site.
+
+Suppose a gap interrupts the horizontal portion at row $k+t$. At the first and last missing sites the boundary has depth at least $(k+t+1)b$. The horizontal distance from the start to the first must be at least $1/2+(5/2)(k+t)$. A net descent by $k+t+1$ rows needs this much space, with two horizontal edges between successive diagonals. Equivalently count the total horizontal extent of contributing diagonals as in Section 506. From the end to the last the distance is at least $1/2+(5/2)t$. The missing sites are at least one apart. Thus
+\[
+      j+k/2\ge1/2+(5/2)(k+t)+1+1/2+(5/2)t .
+\]
+But $j<2+2k+5t$ by construction. This proves \eqref{eq:roofpath} in CH as well.
+
+\topic{roofshort}{511. A lower bound on the short paths}
+
+\head{Turns.}
+Write the headings of the path as $a_i=1,0,-1$ for $f,e,-g$. At a straight join one side contains three consecutive triangles. For a horizontal segment use the lower side. On an $f$ segment use the side through $-e,g$ at the join, available by descent from the preceding site and the join. Reflect for the other leg. At the change from $f$ to $e$ we have the four sectors from $e$ through $f,g,-e$ to $-f$. At the change from $e$ to $-g$ use the reflected fan. The angle bound of Section 504 gives errors at most $3\theta$ on straight parts and $4\theta$ at a turn.
+
+\head{Squared lengths.}
+For $i<i'$ put $a=|a_i-a_{i'}|$, $n=i'-i$. Since the headings are monotone, there are exactly $a$ changes. A lower bound for the cosine between the two physical edges is
+\[
+         c_{n,a}=\cos\big(\min(\pi,a\pi/3+(3n+a)\theta)\big).
+\]
+Use $l=1-\delta$, $u=1+\delta$ with $\delta=0.01,0.02$ respectively. With $m$ edges define
+\[
+          W=m l^2+2\sum_{i<i'} c_{n,a}
+              \begin{cases}l^2&c_{n,a}\ge0,\\ u^2&c_{n,a}<0.\end{cases}
+\]
+Then $\ell^2\ge W$ by expansion. In the checks take $\pi/3$ upwards to $1.047198$ and use the lower cosine polynomial through degree 14, using $-1$ from $3.14159$ on.
+
+\head{Separation.}
+For $1<r<25$ in the two side sectors, except for $2e$ in CH, use the larger of $W$ and the squared positive part of \eqref{eq:roofglobal}. For the middle sector and the horizontal step $2e$ in CH use the complete rectangle estimate of Section 512 when $r<5$. The latter rectangle is complete by Section 510. At $r\ge5$ equation \eqref{eq:roofglobal} alone suffices for separation. The bounds on $\ell^2$ exceed $1.64^2$ in CG and $1.50^2$ in CH. This establishes the separation needed for the occupied-label comparison without an independent test. The local rectangle estimate itself uses only orientation and unit lengths.
+
+\topic{roofintact}{512. The cost on complete rectangles}
+
+\noindent We keep the linear term of Section 257 on every chord. On good steps the physical potential itself can now be used throughout. For the two rows use the constants
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & $a$ & $C_0$ & $T_0$ & $\lambda$ & $c(r)$ & Mean multiplier\\ \midrule
+CG & .953 &5.72&.0142&.00221&$.57$&130\\
+CH & .919 &5.94&.0243&.0092&$(.60-1.45/r)_+$&156\\
+\bottomrule
+\end{tabular}
+\end{center}
+On $1<r\le60$ put $Z=Z_p^{\rm cross}$ as in Section 266. Sections 301--302 give
+\[
+  \ell^2/r^2\ge1-\epsilon-\lambda Z,\qquad
+  Y_p=\max\big\{(c(r)/1.007)^2,a-\lambda Z\big\}\le\ell^2/r_*^2 .
+\]
+Indeed the two differences of side evaluations at a crossing are bounded by $2\delta$ each. Thus $(4/3)(4\delta)^2/(1-\epsilon)<\lambda$ bounds the squared jump of the nominal derivative. Also $a(1.007)^2\le1-\epsilon$. For the short pairs in Section 511 the first estimate is applied directly to the complete nominal rectangle. For $r>60$ take $Y_p=(c(60)/1.007)^2$.
+
+\head{Sum of the variances.}
+Use $h_0=4T_0(0.00477)$, $h_2=2(0.00406)(0.00477)$. As in Sections 488--490 the price through radius 60, in doubled energy, is at most
+\[
+ \sum_{1<r\le60}2 C_0 Z S(Y_p)r^{-6}(\mathcal B+h_0 J_p M).
+\]
+Beyond 60 replace $Z$ by $0.320(4.85)r^2$ and the parenthesis by $2\mathcal B+2h_2 J_p M$ using Section 489. Here $S$ is \eqref{eq:secantvar} with the indicated $a$. No cutoff error remains. The totals for CG and CH respectively are at most
+\[
+              29.238\mathcal B+0.046M,\qquad
+              41.241\mathcal B+0.111M .
+\]
+For the squared means keep Section 267, row I, in CG and Section 488 in CH. No step with a missing endpoint enters either sum.
+
+\topic{rooftransport}{513. Horizontal transfer along complete descending rays}
+
+\noindent Use Section 260 directly for CG at a cost of $0.076M$. For CH a smaller bound follows from the geometry of the occupied set. In coordinates $ie+nf$ the occupied levels at fixed $i$ form a ray starting at an integer $b(i)$. This follows from descent and $P>|K|/2$. Work modulo the translation of columns by $P-K/2$, with the induced vertical shift $K$.
+
+\head{Variation between two rays.}
+Extend each coefficient $F(n)$ of Section 139 by zero for $n<0$ and put $F^\circ=\lim F(n)$. Write $d=b(i+1)-b(i)$. If $d=0$ there is no change. Otherwise the sum of the absolute changes between the two translates is at most
+\[
+                 |d|\,|F^\circ|+2\sum_{n\ge0}|F(n)-F^\circ|.
+\]
+Subtract the step sequence of height $F^\circ$ and use the triangle inequality. Moreover $\sum_i |d|=M$, counting the horizontal pairs with one end present, and each nonzero $d$ has magnitude at least one.
+
+When $k=1$ the second term can be dropped. The triangle times are fixed and $T_i^{-1}p_*=p$ in the one slab. All coefficients are fixed numbers times the same positive radial factor $V'(r_*)/r_*$. This increases to its limit by Section 137, since $r_*$ decreases and $V'(r)/r$ decreases for $r\ge\sqrt3$. A monotone sequence from zero to $F^\circ$ has total shift cost exactly $|d|\,|F^\circ|$ by telescoping. For $k=0$ the list is constant on each ray.
+
+\head{Sum.}
+The subsequent vertical translation is exact because $N=0$. In Section 260 the new cost is at most
+\[
+ 25.48(0.0202)M\sum_{r>1}r^{-6}
+       \left[\tfrac12\sum_a |j-j_a||\lambda_a|+
+                2J_p(0.045k+0.136)\ind_{\{k\ge2\}}\right]
+       \le0.127M .
+\]
+Here $j_e=1,j_f=0,j_g=-1$. Beyond radius 60 use $J_p\le1.155r+1$, $\sum|\lambda_a|\le5/3$ and Section 149. This accounts for all translates including the horizontal parts of blocked steps.
+
+\topic{roofblocked}{514. Blocked rectangles with occupied endpoints}
+
+\noindent With both ends present the price of Section 491 is at most
+\begin{equation}
+   r^{-6}\big[B_0+4(1.061)(z^{-3}-1)_+\big],
+                    \qquad 0<z\le\ell^2/r^2,
+ \label{eq:roofprice}
+\end{equation}
+where $B_0=0.435$ in CG and $0.866$ in CH. Indeed $0.008+25.48(5/3)u$ is below these numbers with $u=0.01005,0.0202$. The actual price of increased attraction is bounded by dropping the increased repulsion. If $\ell\ge r$, monotonicity gives zero for that part.
+
+\head{An improvement at squared distance three in CH.}
+The middle sector cannot be blocked here. In the step $e+f$ the only possible failure is $x+e\notin X$. The segment traverses two triangles for half the time each. In the first, only the side from $x$ to $x+f$ survives. In the second, only the horizontal side from $x+f$ to the end survives. Both have coefficient $2/3$ at the flat unit direction, and the middle side has no actual edge value. The times and these coefficients before the radial multiplier are unchanged in the one slab by Section 513. Reflection gives the other side sector. Hence
+\[
+                    B_0=0.352>0.008+25.48(2/3)(0.0202)
+\]
+suffices for these blocked pairs.
+
+\head{Counts per repeat.}
+Use $2D_e=M+K\le M$ and $C_e+D_e=M$. Through radius 60 the two reflected side steps with $k>0$ and right-hand index $j\ge0$ together cost at most $\max(1,j)M$ copies of \eqref{eq:roofprice} by Section 491. Horizontal steps cost at most $(j-1)D_e$ copies. In CH this drops to $(j-2)D_e$. Indeed the first absent site must be followed by at least one more before the occupied end. In particular no occupied $2e$ step is blocked.
+
+Take $z$ from \eqref{eq:roofglobal} and Section 511 through radius 60, using the paths for $r<25$. Beyond 60 apply Section 258 with $(|j|+2)M$ and price $4(1.061)(0.57)^{-6}r^{-6}$. The summed costs are below $0.314M$ in CG and $0.290M$ in CH. Missing ends are counted next.
+
+\topic{roofcredits}{515. The contribution of missing endpoints}
+
+\noindent A missing endpoint costs at most $B_0 r^{-6}$ for the nominal comparison and the linear term of Section 259. Here use the ordinary $B_0$ of Section 514. Since $2\phi(r)>4r^{-6}$ on the nonunit steps, their missing-end credits cover this. The remaining signed horizontal term $-jK\phi(j)$ is nonnegative. In CG the term at $j=2$ alone covers $0.020|K|$, the change of reference profile in Section 486.
+
+\head{Two horizontal steps in CH.}
+Write $t=|K|$ and $D_j=D_{je}$. Each right end has at least three sites up to that end and at least two empty sites after it. Thus
+\[
+                     D_2=2D_e=M-t,\qquad D_3\ge2D_e .
+\]
+For $D_2$ the two starts are the last and the penultimate sites. For $D_3$ use the second and third sites counted backwards from the last, including the last as the first. The argument counts right ends modulo the period and also works with runs infinite to the left.
+
+On the horizontal comparison there is no change of reference length. The last site has no active edge on the segment of length two. The penultimate has just one edge with time $1/2$. The radial multiplier in Section 139 is at most one, so the total credit including the signed term, less the cost of the linear term, is at least
+\[
+            2\phi(2)(D_2+t)-\frac{25.48(0.0202)}{4\cdot2^6}D_2
+                     \ge 0.0637M .
+\]
+The factor $1/4$ averages over the two starts as well as the two edges.
+
+\head{Three horizontal steps in CH.}
+Use the full cost at a missing endpoint. Since $D_3\ge M-t$ the remaining credit is at least
+\[
+                  (2D_3+3t)\phi(3)-0.866\,D_3/3^6
+                            \ge0.0046M .
+\]
+Both computations use $\phi(j)\ge 2(1.06091)j^{-6}-1.061^2j^{-12}$. Thus the two families together supply at least $0.0683M$. We still have to pay for the change of reference profile in CH.
+
+\topic{roofstress}{516. Paying for the tilt from the discarded starts}
+
+\noindent Work in CH. In the sign convention fixed in Section 503, every change of tilt is favourable for the number of right ends. We use it in the stress bound, independently of the credits just counted.
+
+\head{The starts outside $Q$.}
+Use $L,J$ of Section 265 with the improved quadratic coefficient of Section 487. Since $x+f$ is always present, both horizontal tests succeeding implies $x+e+f$ is present as well. Thus
+\[
+                     |X\setminus Q|\le 2D_e=M-|K| .
+\]
+Each discarded difference costs at most $2\delta$ for $A$ and $2h$ for $D$ in the notation of Section 263. Use $\delta=0.02$, $h=1.02$. The resulting last terms in $L,J$ are at most
+\[
+                   2\delta H(M-|K|),\qquad 2hH(M-|K|),
+                     \qquad H=0.247 .
+\]
+Here $H$ is the stress sum bound, distinct from the depth parameter of Part XLI. The horizontal variation on the retained level sets still uses $M$ as in Section 261, since changes at both ends matter there.
+
+\head{Contribution to the stress.}
+At $K=0$ these two terms give exactly the allowances used in Section 487. Keep every other term in that calculation. In \eqref{eq:recoverlength} the reduction in the upper bound is
+\[
+             4\delta H(1+\delta+h)|K|>0.040|K|
+                       \qquad (K\ne0).
+\]
+In particular, the bound
+\[
+             15.367\mathcal B+0.508 M
+\]
+pays both the stress loss and the $0.020|K|$ cost in Section 486. The calculation uses absolute values for both discarded differences, so no extra sign allowance is needed. For CG retain the larger stress estimate $19.031\mathcal B+0.499M$ of Section 267. Its reference change has already been paid in Section 515.
+
+The reflection before defining the ranks matters in this calculation. It exchanges the two descending directions. Both are complete on $X$, so the hypothesis on the occupied set is preserved.
+
+\topic{roofbalance}{517. Comparison with the flat equilibrium}
+
+\noindent We collect the contributions to $2(E_T-PH_\infty)$. Each pair of columns gives coefficients of $(\mathcal B,M)$. Entries below the first line are upper bounds on amounts to be subtracted. The change of rank multiplicity is included as described in Sections 515--516.
+\begin{center}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+&\multicolumn{2}{c}{CG}&\multicolumn{2}{c}{CH}&Sections\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+&$\mathcal B$&$M$&$\mathcal B$&$M$&\\ \midrule
+Credits &70&.996&70&1.0643&254, 257, 515\\ \midrule
+Transfer &0&.076&0&.127&260, 513\\
+Stress &19.031&.499&15.367&.508&267, 516\\
+Squared mean&9.216&.019&12.624&.016&267, 488\\
+Variance &29.238&.046&41.241&.111&512\\
+Blocked with end present&0&.314&0&.290&514\\ \midrule
+Remainder at least&12.515&.042&.768&.0123&\\
+\bottomrule
+\end{tabular}
+\end{center}
+All longer steps enter the linear sum, even when an endpoint is absent. In particular the one-dimensional equilibrium cancellation is the same as in Section 261. Summability of the displacements permits the limits as in Section 267. Division by two and rounding down prove \eqref{eq:rooftight} and \eqref{eq:roofwide}. \qed
+
+\head{Rigidity.}
+Equality at $PH_\infty$ forces $M=0$ and $\mathcal B=0$. Since $M\ge|K|$, the period is horizontal. Each row is complete or empty and descent orders the rows. The full half-plane and its equilibrium profile follow as in Section 267. Conversely the equilibrium attains this value in the summable class. At a horizontal period a nonempty partial row costs at least $0.040$ per repeat under CG or $0.012$ under CH, since $M\ge2$.
+
+\head{Scope.}
+Neither estimate tests any nonunit length or assigns positions to vacant sites. The set of labels and the orientation still matter. In particular, when the boundary runs backwards in the developed lattice the cones of Part XLI need not be available. We turn to the question of detecting this situation from the contacts.
+
+\topic{roofdevelop}{518. Part XLIII. From contacts to many layers}
+
+\noindent In this part the period is horizontal, $P\ge3$ an integer. Use the two tail conventions of Section 157 with the given horizontal lattice at depth. First suppose the particles above a sufficiently deep cut, including its row, are the vertices of an embedded triangulated annulus. Assume the deep indexing, all edge lengths in $[0.99,1.01]$ and simple boundary cycles. Give each triangle the equilateral metric. Interior degrees are six by Section 504. As in Section 501, continuation from the complete rows develops the lift with period $Pe$.
+
+\head{When the development runs forwards.}
+If the upper cycle uses only $e,f,-g$, with no immediate $f,-g$ pair, the multiplicity proof of Section 502 identifies the whole band with the part below that path. Indeed extend the bottom below the lowest developed boundary point. Across each edge the difference of the two face counts agrees with that of the ordinary band. The counts agree outside, hence everywhere. The six sectors at each interior vertex and the single upper and lower boundary paths give bijectivity on the closed band.
+
+Every pair of occupied lattice neighbours is then joined by an edge. This is automatic on either descending direction. On a horizontal unit segment with occupied ends the only possible excursion outside the solid would be an immediate $f,-g$ detour of the upper boundary. Thus CG applies, with positive orientation from the embedded annulus. For lengths in $[0.98,1.02]$ the same argument gives CH if the developed path has its indicated spacing. These two implications require no condition on the lengths of pairs outside the triangulation.
+
+\head{A test without prescribing the annulus.}
+Now use the graph of contacts, taking all distances in the planar lift in
+\begin{equation}
+       [0.99,1.01]\ \cup\ [1.72,\infty),\qquad
+                        E_T\le Pc(P)+0.009 .
+ \label{eq:roofrule}
+\end{equation}
+A contact means a pair in the first interval. Use $h$ as in Section 498. We call a bounded nontriangular face isolated if at each vertex of its walk every other sector is a contact triangle. In particular it cannot touch another pore, a second visit of its own walk or the upper exposed face at a vertex.
+
+\topic{roofalternative}{519. What a competing surface must contain}
+
+\head{Theorem CI.}
+Under \eqref{eq:roofrule} at least one of the following holds.
+\begin{itemize}
+ \item The surface is a complete triangular half-mesh, with $E_T\ge PH_\infty+6\mathcal B$.
+ \item There is a bounded nontriangular face. Every such face has at least seven sides, and every isolated one has at least eighteen.
+ \item There are no such faces and $h\ge P+6$. If the upper walk is simple, its development has a step with negative horizontal projection.
+\end{itemize}
+In particular the first alternative is forced for a triangulated interior with $h\le P+5$. For a simple forward development the first alternative follows with no bound on $h$ when there are no pores. Compare CF, which allows a wider contact interval and has threshold $P+2$.
+
+\head{Local facts.}
+By Sections 307--308 and 498 the graph is connected, is embedded and has minimum degree at least three before cutting off the deep rows. The cut preserves all neighbours at the upper end. The quotient is simple. Section 500 excludes bounded nontriangular faces with fewer than seven sides.
+
+At a vertex with exactly one exposed sector let $k$ count the triangles in the remaining fan. By Section 238 the exposed angle is at least $116.74^\circ$. Thus $k=2,3,4$. The case $k=4$ is sharp in the terminology of Section 239. The case $k=3$ is straight. In the development, where available, these three values give the two opposite $60^\circ$ turns and zero, with zero at $k=3$.
+
+\head{Two exclusions.}
+Consecutive sharp sectors on one exposed walk are impossible by Section 240. Two sharp sectors separated by just one straight sector are also impossible whenever the two extreme edges have filled triangles on the other side, by Section 241. The former insertion saves more than $0.01$. In the latter, twice $2.996$ plus $0.859$ exceeds $2(3.4)+0.009$. All inserted orbits respect the separation required for competing with $c(P)$. They need not preserve the distance rule on the original surface. The same comparisons apply to the summable tail by truncation as in Section 306.
+
+\topic{roofpore}{520. Isolated pores with degree-three corners}
+
+\noindent The argument of Section 242 can be localized to an isolated face. The only new fan is $k=2$, permitted even on this face. Traverse the face with its interior on the left and count signed turns in degrees. The upper bounds at $k=4,3,2$ respectively are
+\[
+                    63.26,\qquad 4.026,\qquad -57.316 .
+\]
+For the last, the sum of the two filled angles is at most $2(61.342)$. The exposed sector is the rest of the circle.
+
+\head{A count at the exceptional corners.}
+Write $n$ for the perimeter, $q$ for the number of sharp sectors and $m$ for the number of two-triangle fans. No two sharp sectors are consecutive. Between two successive sharp sectors there must be two other vertices unless there is a two-triangle fan between them. Indeed all extreme edges have opposite triangles by isolation, so Section 519 applies. Consequently
+\[
+                           2q\le n,\qquad 3q\le n+m .
+\]
+These also hold trivially for $q\le1$ since $n\ge7$.
+
+At least $(2q-2m)_+$ edges join a sharp vertex to a straight one. On each, Section 242 saves $0.48^\circ$ in the sum of the two turn bounds. The saving is available for both edges at the same vertex when indicated, by the two-edge checks there. Only the two incident fans enter this calculation. Thus
+\begin{align*}
+ 360 &\le 63.26q+4.026(n-q-m)-57.316m\\
+     &\hspace{21mm}{}-0.48(2q-2m)_+ .
+\end{align*}
+Over $7\le n\le17$ with the displayed constraints the maximum on the right is $359.812$, attained in the count at $(n,q,m)=(17,5,0)$. This short integer check is included in \texttt{roofs.py}. Hence $n\ge18$.
+
+\head{Where isolation enters.}
+If two exposed sectors share a vertex, its angle need not belong to any of these three ranges. Also the availability of the opposite triangles for the two-site insertion could fail. We retain the bound of seven from CF in that case. The rest of the proof concerns the case of no pores at all.
+
+\topic{roofcuts}{521. A repeated vertex costs at least six steps}
+
+\noindent Assume every face other than the two ends is triangular. A simple winding cycle extracted from the upper walk has length at least $P$ by the development between that cycle and the bottom as in Section 501. We show that a nonsimple upper walk has length at least $P+6$.
+
+\head{A disk at a cut vertex.}
+Cap both ends and regard the finite graph as drawn on the sphere. A repeated vertex of a facial walk of a connected plane graph is a cut vertex. Indeed paths between the separated intervals of incident edges avoiding the vertex would separate two occurrences of that face. Use the decomposition into maximal two-connected blocks and bridges, joined at cut vertices. Its incidence graph with the cut vertices is a tree, since a cycle of blocks would join them without a separating vertex. Root it at the block containing the deep bottom cycle.
+
+Take a terminal block different from the root. A terminal bridge would have an endpoint of degree one. The block therefore has a simple outer cycle of length $n$ on the side of the attachment to the rest. That side belongs to the upper face. To see this, the face passing from the block to the rest at the cut vertex repeats the vertex, so it is neither triangular nor the simple bottom face. The other vertices of the block have no attachments. Thus the outer cycle is an entire excursion of the upper walk. The other side consists of a disk triangulated by the block, disjoint from both caps. In particular the excursion has winding zero. Removing it still leaves a walk of winding one up to sign, contributing at least $P$ steps.
+
+\head{The disk perimeter.}
+All interior degrees are six by the angle bounds. At a boundary vertex count the number $k$ of disk triangles. Euler's formula gives $\sum_{\partial}(3-k)=6$, by counting triangle corners. At every vertex except the attachment $k\ge2$ by minimum degree, and at the attachment $k\ge1$. Hence $n\ge5$. Equality would force $k=1$ at the attachment and $k=2$ at the four other vertices. Remove the single triangle at the attachment and its tip. Its two neighbours are now adjacent on a four-edge boundary, both with a single triangle. This is impossible since the triangle on their common edge would need two distinct third vertices. Thus $n\ge6$, proving the claim.
+
+\topic{roofheading}{522. The cost of a backward step}
+
+\noindent Suppose the upper walk is simple, still with no pores. Develop the annulus, orienting the upper boundary to have displacement $Pe$. Label the directions by $0,\pm1,\pm2,3$ in units of $\pi/3$ from $e$, with $3$ denoting $-e$. Adjacent headings change by at most one cyclically. The losses in horizontal projection from one are $0,1/2,3/2,2$ at absolute headings $0,1,2,3$. Their sum is $h-P$.
+
+\head{If zero is absent.}
+Positive projection and vertical balance require both signs of nonhorizontal headings. To pass between the signs without zero the walk must visit $2,3,-2$. Hence $P\le h/2-1-1-3/2$ and $h\ge P+6$. If both zero and $3$ occur, passage in each direction uses at least one edge of each absolute heading 1 and 2. The loss is at least $2+2(1/2+3/2)=6$.
+
+\head{An excursion to absolute heading two.}
+It remains to consider the case with a zero but no $3$. Suppose $+2$ occurs, reversing the sign convention if necessary. Consider a stretch from zero back to zero containing $+2$ and no intermediate zero. It stays on the positive side. Before the first $+2$ there are two consecutive changes of heading in one direction, possibly with straight joins between them. After the last $+2$ there are two in the opposite direction. One of these pairs consists of two sharp sectors, since the two kinds of nonzero turn correspond to $k=2,4$. By Section 519 there are at least two straight joins between these sharp sectors. Thus on one side of the excursion there are at least three $+1$ edges and on the other there is at least one.
+
+There are now at least five positive vertical contributions. Balancing them requires at least five negative ones, all with the same absolute vertical component $b$. The loss is at least
+\[
+                      4(1/2)+3/2+5(1/2)=6 .
+\]
+The case of $-2$ gives the same result. This proves the threshold for a backward step independently of the number of intermediate levels.
+
+\topic{rooflast}{523. What remains at arbitrary period}
+
+\head{End of the proof of CI.}
+When no backward heading occurs, the developed upper cycle consists of $e,f,-g$. The direct change between opposite oblique headings would require a turn of $120^\circ$, impossible by Section 519. Thus Section 518 applies. A partial row gives
+\[
+             E_T\ge PH_\infty+0.040>Pc(P)+0.009
+\]
+since $c(P)\le H_\infty$. Hence the half-mesh is complete. Together with Sections 520--522 this proves all three assertions of CI. \qed
+
+\head{A consequence for the unrestricted problem.}
+If $c(P)<H_\infty$, take a competitor with $E_T<PH_\infty$ and $E_T\le Pc(P)+0.009$ directly by the definition of the infimum. There is no need to assume attainment at that period. At every $P\ge3$ at least one of the following must occur.
+\begin{itemize}
+ \item A distance is below $0.99$ or strictly between $1.01$ and $1.72$.
+ \item A bounded nontriangular face occurs, with the perimeter constraints of CI.
+ \item The upper walk has at least $P+6$ sides, and either repeats a vertex or has a backward step in the developed lattice.
+\end{itemize}
+Under the wider distance rule of Section 493 one retains CF. On a triangulated band with simple boundary one can instead apply CH whenever the developed directions and spacings meet its hypotheses.
+
+\head{The remaining issue.}
+The estimates do not force an arbitrary low-energy competitor to admit the required assignment or satisfy a distance rule. In particular no uniform exclusion of large pores or long overhanging walks follows from the perimeter estimates alone. Thus the unrestricted equality $c(P)=H_\infty$ for all periods and its limiting form remain open.
+
+\head{Reproduction.}
+The integer and rational computations in \texttt{roofs.py} use \texttt{periods.py} and \texttt{holes.py} for the common crossing inventory, series and outward rounding. They include 6,525 directions through radius 60. The Lean checks cover selected scalar steps. The geometric arguments, passage to infinite sums and interpretation of the checks require independent mathematical review.
 
 \end{document}

@@ -2,7 +2,22 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 504 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 525 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Arbitrarily many incomplete layers
+
+[Theorems CG and CH, pp. 505–519](Triangular-Grids.pdf#page=505) compare a surface with the relaxed flat one at **every horizontal period**. They also cover the tilted strips of Section 503. Assume the occupied labels lie on and below a triangular lattice path with steps $e,f,-g$, the occupied triangles preserve orientation, and the displacements are summable per repeat up to translation. There is no cap on the number of incomplete layers. We need neither a completion of the missing sites nor a test on any nonunit pair.
+
+| Length of occupied unit edges | Extra condition on the path | Lower bound on $E_T-PH_\infty$ |
+| --- | --- | --- |
+| $[0.99,1.01]$ | None | $6\mathcal B+0.020M$ |
+| $[0.98,1.02]$ | At least two horizontal edges between consecutive oblique edges | $0.38\mathcal B+0.006M$ |
+
+Here $M$ counts missing horizontal neighbours on both sides, and $\mathcal B$ is the strain sum of Section 254. A partial row forces $M\ge2$ at a horizontal period. An [ellipse argument](Triangular-Grids.pdf#page=507) controls long chords across gaps using local inverses. [Paths inside the occupied set](Triangular-Grids.pdf#page=512) give the short-distance bounds. A forward development of a triangulated band gives the required labels under the hypotheses on [page 520](Triangular-Grids.pdf#page=520).
+
+[Theorem CI, pp. 521–525](Triangular-Grids.pdf#page=521) starts from the particles with $P\ge3$, $E_T\le Pc(P)+0.009$ and all distances in $[0.99,1.01]\cup[1.72,\infty)$. If the energy is below $PH_\infty$, either a bounded nontriangular face occurs or the upper walk has at least $P+6$ edges. In the latter case with no pores, a simple upper walk has a backward step in its equilateral development. An isolated pore has at least 18 sides. For pores sharing a vertex with another exposed sector, the bound remains seven.
+
+The unrestricted problem stays open. [Section 502](Triangular-Grids.pdf#page=504) now takes a near minimizer directly from the infimum. The argument applies even when the prescribed orientation has no known minimizer at that period.
 
 ## What holds at every horizontal period?
 
@@ -279,7 +294,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirty-six Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The thirty-seven Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -318,6 +333,7 @@ python -B depth.py
 python -B probe.py
 python -B rim.py
 python -B periods.py
+python -B roofs.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -328,7 +344,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[periods.py](periods.py) checks the prices for 6,525 directions, the long-range bounds, partial-row geometry and the hexagon inequalities in Parts XXXVIII–XL. The 19 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 459.
+[roofs.py](roofs.py) checks the two cones, the chord lengths, variance and transfer sums, missing and blocked pairs, and the isolated pore count in Parts XLI–XLIII. The 18 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 477.
+
+[periods.py](periods.py) checks the prices for 6,525 directions, the long-range bounds, partial-row geometry and the hexagon inequalities in Parts XXXVIII–XL. The 19 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XL to 459.
 
 [rim.py](rim.py) checks the six rotation certificates, triangle inequalities, shell estimates, two 94-pivot forms, clipped fan prices and the 17-site test in Parts XXXVI and XXXVII. Coefficients are included. Floating point proposes angle centres which are verified by rational cosine enclosures. The 17 new [Lean lemmas](SurfaceBounds.lean) bring the total through Part XXXVII to 440.
 
@@ -453,7 +471,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XL.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLIII.
 
 ## Results retained from version 1
 

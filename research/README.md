@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Parts XLI–XLIII, pp. 505–525](2026-12-25/Triangular-Grids.pdf#page=505) compare multilayer surfaces with the flat equilibrium using oriented unit triangles. An ellipse inside two cones gives the long-distance estimate. The contact-graph alternative uses a separate distance rule and allows degree-three corners at isolated pores. [Arithmetic checks](2026-12-25/roofs.py)
+
 [Parts XXXVIII–XL, pp. 487–504](2026-12-25/Triangular-Grids.pdf#page=487) give estimates independent of the horizontal period. The deletion theorem uses the two-percent interval on a complete mesh. The results starting from particles use a separate distance gap and give necessary face or boundary defects for any strict drop. [Arithmetic checks](2026-12-25/periods.py)
 
 [Parts XXXVI and XXXVII, pp. 472–486](2026-12-25/Triangular-Grids.pdf#page=472) use opposite chord directions and a reduction of the boundary triangulation. At deficit four a second optimizer must have total weight above $1.12$. On a complete mesh it must have more than $1.50$ on four consecutive rows. [Arithmetic checks](2026-12-25/rim.py)

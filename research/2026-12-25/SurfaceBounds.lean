@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XL. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XLIII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2302,6 +2302,86 @@ theorem period_omitted {m k a : ℝ} (p : |k| ≤ m)
     3*a ≤ 2*m+|k| ∧ (2*1.02+0.02)*a ≤ 2*1.02*m+0.02*|k| := by
   constructor <;> linarith [le_abs_self k]
 
+
+/-- Part XLI. Ellipse clearance and the two cones. -/
+theorem roof_reflect {u v d r : ℝ} (a : r^2*d^2 < 4*u*v) :
+    d^2*(1+r^2) < d^2-(u-v)^2+(u+v)^2 := by linarith
+
+theorem roof_compact {e r : ℝ} (h : 2*e < (1-e)*r^2) :
+    1+e < (1-e)*(1+r^2) := by linarith
+
+theorem roof_spacing {n a s : ℝ} (h : 1 ≤ n) (f : a ≤ n/2)
+    (p : s ≤ 1.7322) (q : 0 ≤ a) :
+    s*a-0.35*(a+2*(n-1)) ≤ 0.696 := by
+  linarith [mul_le_mul_of_nonneg_right p q]
+
+theorem roof_cone {c q t s u v r : ℝ}
+    (h : (s*q^2-t^2/s+r*(1+v^2))/2 + u*t < c*q)
+    (g : (r-1/(2*s))*v*t ≤ u*t) :
+    r*(1+2*t*v+v^2)/2 < c*q-s*q^2/2+t*(t+v)/(2*s) := by
+  have w : t*(t+v)/(2*s) = (t^2/s)/2+1/(2*s)*v*t := by ring
+  rw [w]
+  linarith
+
+theorem roof_project {a b e h d : ℝ} (p : 0 < d) (q : d ≤ h)
+    (u : a ≤ 1+e) (v : (1-e)*(1+d^2)-a-(1+e)*d^2 ≤ b) :
+    d*(1+e)-2*e*(1+d^2)*h ≤ d*a+h*b := by
+  linarith [mul_le_mul_of_nonneg_left v (p.le.trans q),
+    mul_le_mul_of_nonneg_left u (sub_nonneg.mpr q)]
+
+theorem roof_narrow :
+    (1+0.0335-2*0.0335*(1+0.8^2)*1.5/0.8)/1.0167 -
+       2*0.7*(0.116+0.173*0.25/0.75) > (0.57 : ℝ) := by norm_num
+
+theorem roof_wide :
+    (1+5/3*0.0404-2*(5/3*0.0404)*(1+0.335^2)*0.61/0.335)/1.0332 -
+       2*0.275*(0.229+0.297*0.2/0.8) > (0.60 : ℝ) := by norm_num
+
+/-- Part XLII. Gaps and the balance in doubled units. -/
+theorem roof_path {j k t : ℤ} (a : 0 ≤ j) (b : 0 ≤ k)
+    (h : t = max 0 (1+(j-2-2*k)/5)) :
+    j < 2+2*k+5*t ∧ (t = 0 ∨ (0 < t ∧ t < j)) := by omega
+
+theorem roof_gap {j k t a b : ℝ} (u : 0.5+2.5*(k+t) ≤ a)
+    (v : 0.5+2.5*t ≤ b) (w : a+1+b ≤ j+k/2) :
+    2+2*k+5*t ≤ j := by linarith
+
+theorem roof_stress {m t d : ℝ} (p : 2*d = m-t) (h : 0 ≤ t) :
+    2*0.247*(1.02*4*0.02*d+0.02*4*1.02*d)+0.02*t ≤
+      2*0.247*(1.02*2*0.02*m+0.02*2*1.02*m) := by linarith
+
+theorem roof_two {m t d : ℝ} (p : d = m-t) (q : 0 ≤ t) (h : 0 ≤ m) :
+    2*(2*1.06091/64-1.061^2/4096)*(d+t)-25.48*0.0202/256*d ≥
+    0.0637*m := by linarith
+
+theorem roof_three {m t d : ℝ} (p : m-t ≤ d) (q : 0 ≤ t) (h : 0 ≤ m) :
+    (2*1.06091/729-1.061^2/729^2)*(2*d+3*t)-0.866/729*d ≥
+    0.0046*m := by linarith
+
+theorem roof_first {b m : ℝ} (p : 0 ≤ b) (q : 0 ≤ m) :
+    (70-19.031-9.216-29.238)*b+(0.996-0.499-0.076-0.019-0.046-0.314)*m ≥
+    2*(6*b+0.020*m) := by linarith
+
+theorem roof_second {b m : ℝ} (p : 0 ≤ b) (q : 0 ≤ m) :
+    (70-15.367-12.624-41.241)*b+
+    (0.996+0.0637+0.0046-0.508-0.127-0.016-0.111-0.290)*m ≥
+    2*(0.38*b+0.006*m) := by linarith
+
+/-- Part XLIII. Boundary walks. -/
+theorem roof_disk {a n : ℤ} (p : 1 ≤ a) (q : 6 ≤ 3-a+(n-1))
+    (v : n ≤ 5) : n = 5 ∧ a = 1 := by omega
+
+theorem roof_noeast {p h a b c : ℤ} (u : 3 ≤ p) (v : h ≤ p+5)
+    (f : 2*p = h-2*a-2*b-3*c) (x : 1 ≤ a) (y : 1 ≤ b)
+    (z : 1 ≤ c) : False := by omega
+
+theorem roof_turns {a b c d : ℤ} (q : 4 ≤ a) (r : 1 ≤ c)
+    (s : 0 ≤ d) (t : a+c = b+d) :
+    12 ≤ a+b+3*c+3*d := by omega
+
+theorem roof_cut {h p n q : ℤ} (a : 6 ≤ n) (b : p ≤ q)
+    (u : q+n ≤ h) : p+6 ≤ h := by omega
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2783,3 +2863,21 @@ end SurfaceBounds
 #print axioms SurfaceBounds.period_winding
 #print axioms SurfaceBounds.period_obstruction
 #print axioms SurfaceBounds.period_omitted
+#print axioms SurfaceBounds.roof_reflect
+#print axioms SurfaceBounds.roof_compact
+#print axioms SurfaceBounds.roof_spacing
+#print axioms SurfaceBounds.roof_cone
+#print axioms SurfaceBounds.roof_project
+#print axioms SurfaceBounds.roof_narrow
+#print axioms SurfaceBounds.roof_wide
+#print axioms SurfaceBounds.roof_path
+#print axioms SurfaceBounds.roof_gap
+#print axioms SurfaceBounds.roof_stress
+#print axioms SurfaceBounds.roof_two
+#print axioms SurfaceBounds.roof_three
+#print axioms SurfaceBounds.roof_first
+#print axioms SurfaceBounds.roof_second
+#print axioms SurfaceBounds.roof_disk
+#print axioms SurfaceBounds.roof_noeast
+#print axioms SurfaceBounds.roof_turns
+#print axioms SurfaceBounds.roof_cut
