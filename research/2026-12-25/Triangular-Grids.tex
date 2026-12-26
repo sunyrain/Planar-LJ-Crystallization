@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXXV.} Vacancies (p.~254), increments (p.~276), distances (p.~292), period four (p.~321), heights (p.~342), boundary walks (p.~366), pairs of surfaces (p.~385), energy gaps (p.~398), local tests (pp.~412, 426), depth and films (pp.~434, 447). For the shorter observation and smaller films see pp.~451, 459 and 465.
+\head{Parts XIV--XXXVII.} Vacancies (p.~254), increments (p.~276), distances (p.~292), period four (p.~321), heights (p.~342), boundary walks (p.~366), pairs of surfaces (p.~385), energy gaps (p.~398), local tests (pp.~412, 426), depth and films (pp.~434, 447). Shallow tests and smaller films (pp.~451, 459, 465), four rows and boundary reduction (pp.~472, 480).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -12773,5 +12773,371 @@ For each $m=4,\ldots,7$ use $F$ at $n=76$ or $2327$, respectively, selecting jus
 
 \head{Transfer.}
 The films constructed from any second optimizer in Section 468 preserve the top through depth $14.05$ by Section 466, hence the span by BF and BW. Section 465 gives separation at least $0.88$ across the join since $1-2(0.053)>0.88$. Only rows zero through $s<P$ are added below the upper part. This proves the claim by the same bracket and compactness arguments.
+
+\topic{rimstart}{470. Part XXXVI. A test on four consecutive rows}
+
+\noindent We return to deficit four. The two main costs in Section 430 are compared separately there. Here we keep the displacement differences along all chords through length five in a single quadratic form. A horizontal slide between two rows lengthens some of these chords. The estimate for their attraction will retain this sign.
+
+\head{Theorem CA.}
+Take a complete triangular half-mesh of period four in the plane, oriented and embedded with the prescribed labelling at depth, as in Section 412. Allow the two tails of Section 157. Assume all unit edges in the labelling have physical lengths in $[0.88,1.31]$. Let $W_j$ be the sum of the prices of Section 197 on the forty edges in rows $j$ through $j+3$ per repeat, with the uppermost row indexed by zero. Then
+\[
+ \boxed{\qquad \sup_{j\ge0} W_j\le 1.50\quad\Longrightarrow\quad
+           E_T\ge4H_\infty+0.15B .\qquad}
+\]
+Here $B$ is the sum of squared nominal longitudinal differences from the primitive profile. Equality in $E_T\ge4H_\infty$ requires that profile up to translation. There is no ceiling on the total weight in this theorem.
+
+\head{Scope.}
+On a complete mesh the hypothesis covers the three-row test of BQ and the bound $0.70$ on every triple. The two overlapping triples contain every edge of the four rows. The separate test on individual lengths in BR remains useful.
+
+\head{Unspecified graph.}
+In Part XXXVII we will prove that for the original short graph with $m=4$ and separation greater than $0.88$, the total bound $U\le1.12$ suffices even without assuming a mesh. We will also identify the first failure of the mesh construction when $1.12<U\le1.50$.
+
+\head{Verification.}
+The file \texttt{rim.py} checks the finite inequalities in both parts. The two large matrices have size $94$ after fixing translation. Geometry enters in the angular identities, in the way chords are counted and in the change of the upper boundary in Part XXXVII.
+
+\topic{rimangle}{471. Recovering the rotations in four rows}
+
+\noindent Number the vertices as in Section 414 with one further row, using labels $4k+i$, $0\le i,k<4$. Each horizontal has positive forward projection since $3(1.31)<4$. The rotation lifts of Section 414 still work. Indeed all angles lie in $(0,2\pi/3)$ by the cosine rule using $1-1.31^2/(2(0.88)^2)>-1/2$. Each triangle uses its actual orientation.
+
+\head{Keeping the closure inside the estimate.}
+Write $H$ for the largest absolute horizontal rotation in these four rows. Put
+\[
+        G(r)=\max_{|t|\le0.54}|t-1.03r\sin t| .
+\]
+This function is convex in $r$. The absolute derivative in $t$ of the expression inside the absolute value is at most one up to $\pi/2$ in either direction. The sum of $r_i\sin\theta_i$ is zero on each horizontal row. Thus for its sum of rotations $M_k$,
+\[
+                |M_k|\le\sum_{i\text{ on row }k}G(r_i)
+                                     +4(H-0.54)_+ .
+\]
+This lets each horizontal edge pay for the error in the row identity with its own length.
+
+\head{The coefficients.}
+Use the $24$ faces, the order of Section 414, the angle deviations $D_{tf}$ and a target edge $e$. As in Section 425 the coefficients in \texttt{TABLE} satisfy
+\[
+ \begin{aligned}
+ \sum_{t,f} c_{tf}D_{tf}
+   &=\sigma\Big(\theta_e-\sum_k z_kM_k\Big),
+     &4\sum_k z_k&=1,\quad z_k\ge0,\\
+ \sum_{t_f=i}p_{tf}&=0,
+     &\sum_{t_f=i}a_{tf}&=\lambda,\quad a_{tf}\ge0 .
+ \end{aligned}
+\]
+The share $a_{tf}$ of a price can now differ on the two incident faces. The three triples in each stored row are $c,p,a$ in that order. They and $\lambda,z$ use millionths. Check the first equality by comparing the coefficients of each rotation under $D_{tf}=\theta_{t_{f+1}}-\theta_{t_{f-1}}$. Only these identities and the inequalities on triangles will be needed from the numerical choice of coefficients.
+
+\topic{rimtable}{472. The six rotation bounds}
+
+\noindent If edge $i$ is horizontal on row $k$, put $g_i=z_k/n_i$ with $n_i$ its number of incident faces in the patch. Put $g_i=0$ otherwise. Form
+\[
+ F_t=\sum_{f=0}^2\left[c_{tf}D_{tf}+p_{tf}(r_i-1)
+                       -a_{tf}w(r_i)+g_iG(r_i)\right],\qquad i=t_f .
+\]
+It follows from Section 471 that
+\[
+       \sigma\theta_e\le1.50\lambda+\sum_t\sup F_t+(H-0.54)_+ .
+\]
+The first two terms together have the following upper bounds in millionths.
+\begin{center}
+\begin{tabular}{@{}crrr@{\qquad}crrr@{}}\toprule
+Edge & Sign & Bound & Splits & Edge & Sign & Bound & Splits\\\midrule
+$(0,1)$& 1&502685&13191&$(0,4)$&$-1$&401422&14716\\
+$(4,5)$& 1&380470&13119&$(4,8)$& 1&399534&14963\\
+$(0,4)$& 1&395147&15819&$(4,8)$&$-1$&386965&14773\\\bottomrule
+\end{tabular}
+\end{center}
+Reflecting in either axis and translating in labels gives the remaining choices. A reflection reverses the sign. In particular $H\le0.502685+(H-0.54)_+$ implies $H<0.505$. Applying the estimates to all patches gives
+\[
+   |\theta_e|<
+   \begin{cases}
+       0.505 & \text{top horizontal},\\
+       0.385 & \text{other horizontal},\\
+       0.405 & \text{diagonal}.
+   \end{cases}
+\]
+
+\head{Enclosing the suprema.}
+Use Sections 426--427 on $[0.88,1.31]$, now with $a_{tf}$ in place of $\lambda/n_i$ and stopping tolerance $50$ millionths. In the curvature proof the sine still exceeds $0.63$ and the cosine second derivative bound becomes $1.58$, so $|\phi''|<8$ still holds. The term $G$ needs no interpolation allowance in the length by convexity. At a corner take the $28$ arguments $j/50$ from $0$ to $0.54$. Bound the sine by the Taylor polynomials through degrees eleven and thirteen, rounding $1.03\sin(j/50)$ outwards to billionths. Add $37$ millionths for linear interpolation of both signs, since $1.03(1.31)(0.54)/(8\cdot50^2)<0.000037$.
+
+\topic{rimtriangle}{473. Two estimates on a single triangle}
+
+\noindent Denote its physical side lengths by $a,b',c$ and let $h$ be the altitude to $c$. First we use
+\[
+       h+0.09\big(w(a)+w(b')+w(c)/2\big)\ \ge\ 0.727 .
+\]
+For the second estimate take $c$ to be the side with horizontal label. Let $F$ be the gradient from the nominal triangle to the physical one. Write $P=w(a)+w(b')+w(c)$. Then the smaller eigenvalue of the symmetric part satisfies
+\[
+          \lambda_{\min}(\operatorname{sym}F)
+                   \ge\max(0.620,\ 0.755-0.11P).
+\]
+Indeed use the smaller singular value of Section 428 and subtract at most
+\[
+                    \big(c(0.505)^2+(a+b')(0.405)^2\big)/6
+\]
+by the average of the three complex ratios as there.
+
+\head{Verification in \texttt{triangles}.}
+Put $x=a^2,y=(b')^2,z=c^2$. The two squared quantities tested before the rotation correction are
+\[
+   (x+y)/2-z/4-\frac{(x-y)^2}{4z},\qquad
+   \frac{x+y+z-\sqrt{2((x-y)^2+(y-z)^2+(z-x)^2)}}3 .
+\]
+Both are concave in these three variables by convexity of a squared linear form divided by a positive variable and convexity of the norm.
+
+Begin with $[0.88,1.31]^3$. Round the three prices down individually as in Section 411. Discard a box if their sum exceeds $1.50$. Otherwise use these lower bounds and the largest lengths for the rotation correction. Compare at all corners after moving the allowances to the right and squaring the nonnegative part. Bisect a first widest side on failure, at the integer part of its midpoint in millionths. The altitude test accepts $1095$ boxes and discards eight. The metric test accepts $1190$ and discards $59$.
+
+\head{A compression bound.}
+We will also use $r\ge0.937-0.05w(r)$. Check below one with intervals of width $10^{-5}$ using their left endpoints and minimum prices.
+
+\topic{rimdistances}{474. Which chords can contract the most?}
+
+\noindent Write $d$ for the squared nominal length in this part only. Here are our lower bounds $\rho$ on physical length divided by nominal length, and upper bounds $C$ on the loss coefficients of Section 419.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$d$ & 3 & 4 horizontal & 4 diagonal & 7 & 9 & $\ge12$\\\midrule
+$\rho$ & .76 & .78 & .82 & .672 & .78 & .62\\
+$C$ & 170 & 175 & 152 & 305 & 190 & 425\\\bottomrule
+\end{tabular}
+\end{center}
+
+At $d=3$ sum the two altitudes to the shared edge, with its price counted once. The five edges are distinct modulo the period and lie in a single patch. Thus the physical chord is at least $2(0.727)-0.09(1.50)>0.76\sqrt3$. At $d=4,9$ there are two or three collinear nominal steps. Their average physical length is at least $0.937-0.05(1.50)/2$ by Section 473. Project along their nominal direction using $1-\theta^2/2$ with Section 472. For $d\ge12$ integrate the bound $0.62$ of Section 473 along the nominal chord.
+
+\head{Four triangles at $d=7$.}
+Up to lattice symmetry the vector is twice one unit direction plus an adjacent one. In their coordinates the segment runs from $(0,0)$ to $(2,1)$. It crosses the lines $x+y=1,x=1,x+y=2$ at fractions $1/3,1/2,2/3$. Thus its four triangles receive fractions $1/3,1/6,1/6,1/3$. An edge is used for at most half of the time. Indeed only consecutive triangles share an edge. The vertices are the six grid points of the $2$ by $1$ parallelogram, of diameter $\sqrt7<4$ and within four rows in every orientation. Consequently the integral of $P$ is at most $1.50/2$. Integrating the second estimate of Section 473 gives the ratio $0.755-0.11(0.75)>0.672$.
+
+\head{Remainders.}
+All these distances exceed $1.31$. With $s=n_*\cdot D_pv$ as in Section 419 the doubled remainder is at least $-Cd^{-4}s^2$. Use the same formula with $J_6,J_{12}$, dropping the negative term only in the last column. When $s\ge0$ we may use $90$ in every column by $84(1.061)<90$ and the comparison starting at the primitive length.
+
+\topic{rimcredit}{475. An expansion forced by horizontal slip}
+
+\noindent The improvement for $s\ge0$ is at least $(C-90)d^{-4}(s_+)^2$. At $d=4$ horizontally the four projections come in opposite pairs by periodicity, so we may simply replace $175$ by $133$ since $175+90\le2(133)$.
+
+\head{Two directions between the same rows.}
+For a downward jump of $k$ rows use both nominal horizontal offsets $\pm h/2$. Write $(X,Y)$ for the difference of the two row means of $v$, using downward vertical coordinate for $Y$. Let $y$ denote the primitive vertical jump and $R^2=h^2/4+y^2$. The two averages of the four projections are $b'\pm a$, where
+\[
+                        a=hX/(2R),\qquad b'=yY/R .
+\]
+Convexity of the squared positive part, followed by $|a|\le(|a|+b')_++|b'|$, gives for $0<t<1$
+\[
+   \sum_{\text{eight chords}}(s_+)^2
+          \ge 4(|a|+b')_+^2\ge4\left(ta^2-\frac{t}{1-t}(b')^2\right).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.94,every node/.style={font=\small}]
+ \foreach \x in {0,1,2,3,4} \fill[navy] (\x,0) circle (1.7pt);
+ \foreach \x in {0.5,1.5,2.5,3.5}{
+  \draw[muted,dashed] (\x,-.86)--(\x+.29,-.86);
+  \fill[sea] (\x+.29,-.86) circle (1.7pt);}
+ \draw[rust,thick] (2,0)--(.79,-.86);
+ \draw[sea,thick] (2,0)--(3.79,-.86);
+ \draw[navy,->,thick] (1.5,-1.29)--(2.79,-1.29);
+ \node[anchor=west,align=left] at (4.45,-.55) {Two offsets at $k=1$, $h=3$\\Pure horizontal slip\\gives opposite projections.};
+\end{tikzpicture}
+\end{center}
+For $(k,h,t)=(1,3,0.84),(2,2,0.60),(2,4,0.60)$ multiply by $(C-90)d^{-4}$ and sum at each $k$. Use $y\le0.867k+0.00548$. The improvement over the signed-square bound for each pair of rows is at least
+\[
+        k=1:\quad 2.45X^2-5.4Y^2,\qquad
+        k=2:\quad 0.25X^2-1.4Y^2 .
+\]
+All other improvements can be omitted. This argument uses a full repeat even for the chords with $h=4$, whose two nominal endpoints on the lower row differ by a period.
+
+\topic{rimshort}{476. Short edges and the remaining long chords}
+
+\noindent Use the short-edge notation of Sections 417 and 429. The doubled remainder is at least $K(n_*\cdot D_ev)^2-\beta |D_ev|^2$ with the following choices. The column $C_s$ concerns only radial extension. The last two columns give $g b_e-p|D_ev|^2$ as a lower bound in nominal coordinates.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Edge & $a\le$ & $|\eta|\le$ & $m_0$ & $C_s$ & $K$ & $\beta$ & $g$ & $p$\\\midrule
+Top horizontal &1&.505&.78&17.9&20.4&2.55&20.4&2.55\\
+Other horizontal &1&.385&.78&17.9&19.6&1.76&19.6&1.76\\
+First diagonals &1.00405&.408&.45&16.17&17.5&1.39&17.4&1.42\\
+Other diagonals &1.00083&.406&.78&17.54&19.35&1.85&19.25&1.88\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{All length ceilings are $1.31$.}
+The angle allowances include the primitive rotations of Section 429. Use the endpoint comparison there for $C_s$ and $V'(a)\ge-m_0$. For $t<0$ in Section 417 use the same square completion with coefficient $78$. For $t\ge r(1-\cos\eta)$ use $K\le C_s+\beta$. In the intermediate case we need $r/a\le78/(78-K)$. This follows from $r\cos\eta\le a$ and $78-K\le78(1-|\eta|^2/2)$, including for the first diagonals. In all lines
+\[
+                 m_0+\frac{78K}{78-K}\frac{|\eta|^2}4<\beta .
+\]
+For the nominal columns use Section 430.
+
+\head{Changes of direction on longer chords.}
+Through length five we use
+\[
+        s^2\le1.01(n\cdot D_pv)^2+0.00104|D_pv|^2
+\]
+by $|n-n_*|<0.0032$. For horizontal chords use the nominal projection exactly. Beyond length five the shell sum in Section 419 is at most
+\[
+ z'=0.188-\sum_{d=3,4,9,12,16,25}3d^{-3}
+             -\sum_{d=7,13,19,21}6d^{-3}<0.001492 .
+\]
+The remaining loss is below $0.22B$ for $B>0$ by $425z'(1+0.0032\cdot2.26)^2/3<0.22$, using Sections 44 and 416.
+
+\topic{rimlarge}{477. Two matrices for all the displacements}
+
+\head{The comparison to check.}
+Take the nominal lower bounds on unit edges in Section 476. Subtract $0.52 b_e$ on each of them. For $1<d\le25$ subtract $Cd^{-4}$ times the upper estimate of $s^2$ there, with $C=133$ at $d=4$ horizontally and the other entries as in Section 474. Add the two corrections of Section 475 on each pair of rows at the indicated gap. We claim the resulting quadratic form is nonnegative.
+
+\head{Patches of twelve rows.}
+Use patches starting at rows $0,7,14,\ldots$ and including the next eleven rows. Consecutive patches overlap in five rows. Every term belongs to at least one patch since a jump of six rows has length at least $6b>5$. Halve a term in each patch when both rows lie in an overlap, including the case of two sites on one row.
+
+\head{Reproduction in \texttt{band}.}
+Use the two coordinates of Section 416, with vertical axis upward. For a chord with horizontal offset $h/2$ and downward jump $k$, its nominal projected square on the stored displacement difference $(x,y)$ is $(hx-ky)^2/(4d)$, and the full square is $x^2+y^2/3$. Take $0\le k\le5$, $|h|\le10$, $h\equiv k\bmod 2$, $0<h^2+3k^2\le100$, with $h>0$ at $k=0$. Use all four starts per row. For the mean terms divide the squared difference of row sums by $16$, also dividing the vertical square by three.
+
+Fix the displacement of the first site. For each of the two resulting rational matrices, the first patch and a later one, clear the denominators by their least common multiple. The integer elimination in Section 453 gives $94$ positive pivots in each. Summing proves the claim.
+
+\head{Conclusion.}
+Restoring the short term and paying for the tail leaves at least $(0.52-0.22)B$ in doubled units. The linear terms cancel by equilibrium, and summability holds as in Section 420 by the distance bounds of Section 474. The rigidity estimate $A\le5.08B$ shows that $B=0$ requires a translation. This proves CA. \qed
+
+\topic{rimgraph}{478. Part XXXVII. Removing vertices from the upper walk}
+
+\noindent When the deficit is four the original short graph triangulates a band, but its indexing might still fail. We give a separate test for this possibility. We use the prices of Section 197 throughout.
+
+\head{Theorem CB.}
+Let $m=4$ for the graph of Section 326 without enlargement. Assume separation greater than $0.88$, horizontal period four and either tail condition of Section 157. Then
+\[
+ \boxed{\qquad U\le1.12\quad\Longrightarrow\quad
+  \text{complete half-mesh},\qquad E_T\ge4H_\infty+0.15B .\qquad}
+\]
+For $U\le1.50$ the graph can always be reduced to a complete half-mesh by successively removing upper vertices incident to just two triangles. If any removal is needed then, in the original graph, at most seventeen vertices carry price greater than $1.12$ on the edges between them.
+
+\head{Convention for the reductions.}
+Cut sufficiently far down. By Section 327 there is a single component, both bounding walks have four steps and every intervening face is triangular. The upper walk is simple and advances strictly to the right in the appropriate orientation by $3(1.31)<4$. Use the same argument on any four-step winding walk in the band. A winding closed walk with fewer than four edges is impossible.
+
+When removing a vertex we remove its entire orbit, retaining the other vertices and edges as a triangulation. We never need to recompute the short graph or to assume a lower energy after removal. All the geometry below uses a triangulated cylinder with four-step boundaries, lengths in $[0.88,1.31]$, price at most $1.50$ and a regular lower end. The arguments apply to every intermediate triangulation.
+
+\head{Outline.}
+There is room for at most one interior vertex with fewer than six neighbours. Unless some upper vertex can be removed, the period rules out even this one. Reversing the final removal would create five triangles at a specified vertex of a complete mesh. A local angle estimate will then give the price of those triangles together with nearby edges.
+
+\topic{rimfive}{479. At most one vertex of positive angular defect}
+
+\noindent At a vertex with a full fan let the spokes be the edges to the vertex, with the other edges of the triangles called opposite. Use a reduced price on a spoke of length $r$ and on an opposite edge, respectively,
+\[
+   w_-(r)={\bf1}_{r<1}\min(0.445,w(r)),\qquad
+   w_+(r)={\bf1}_{r>1}w(r).
+\]
+For an angle $\phi$ between sides $a,b'$ opposite $c$,
+\[
+   \phi-\pi/3\le 0.023+
+                  0.95\big(w_+(c)+(w_-(a)+w_-(b'))/2\big).
+\]
+Indeed $\cos\phi\ge1-c^2/(2ab')$. It suffices to decrease each incident side to at most one and raise the opposite side to at least one in this expression. The test of Section 411 on these clipped intervals with the indicated price cap accepts $7115$ boxes in \texttt{positive\_fan}. For the reverse sign the second line of Section 411 with the ordinary prices holds down to $0.88$ by $2932$ boxes.
+
+\head{Consequences.}
+Each fan uses distinct edges modulo the period by diameter. Four or fewer triangles at an interior vertex would need excess at least $2\pi/3$, impossible at total price $1.50$. Five require reduced price greater than $0.98$ since $0.95(0.98)+5(0.023)<1.047$. At a vertex of degree at least seven, seven consecutive triangles require ordinary price above $0.98$ by $0.85(0.98)+7(0.030)<1.047$.
+
+\head{Two vertices of degree five.}
+The two reduced prices could overlap only on an edge serving the same role for both. A common spoke joins the centres and costs at most $0.445$ in this count. A shared opposite edge with positive charge has length greater than one. Each endpoint angle beside this edge in either face is acute by $1+0.88^2>1.31^2$. Thus the two triangles form a convex quadrilateral and the segment joining the two centres crosses that edge. For a fixed pair of lifted centres there can be at most one such edge. Indeed this segment runs through the interiors of the two incident faces apart from the crossing and the endpoints.
+
+\topic{rimlifts}{480. Two possible lifts and the angle sum on the cylinder}
+
+\head{Counting overlap across the period.}
+For adjacent centres a shared opposite edge is impossible. The joining segment in that lift is already an edge, and any other lift has distance at least $4-1.31>2(1.31)$. For nonadjacent centres there is no shared spoke. With at most one shared charged opposite edge the total price must exceed $2(0.98)-0.445>1.50$. Here $w(r)\le0.445$ for $1\le r\le1.31$ by the formula.
+
+If there are two shared opposite edges, fix one centre and use the two distinct lifts of the other. Write $a,b'$ for the distances to those lifts. Then $a+b'\ge4$. The sum of squared side lengths over both quadrilaterals is at least
+\[
+                   a^2+(b')^2+2\ge10
+\]
+by the quadrilateral identity. All eight sides are distinct modulo the period. In fact two neighbours of the fixed centre cannot be different lifts of the same orbit by diameter. A common neighbour of the two lifts of the other centre would be within $1.31$ of both, also impossible. Each side joins one of the centres to a common neighbour.
+
+The extension prices on the eight sides are disjoint from the reduced price of the fixed centre. Here all four of its own sides are spokes and the other centre is not a neighbour. By Section 360 or the interval test in \texttt{positive\_fan},
+\[
+             w_+(r)\ge0.56(r^2-1)-0.011 .
+\]
+These sides alone therefore add at least $0.56(10-8)-8(0.011)$ to more than $0.98$, again impossible. This proves the assertion of Section 479.
+
+\head{If no upper vertex has two faces.}
+One face would shorten the winding walk by its third edge. Thus each upper vertex has $k\ge3$ incident triangles. The boundary contribution in Euler's formula is $3-k$, and the bottom contributes zero. Each interior site contributes six minus its degree. The sum is zero. Either all counts are regular, giving the mesh by Section 328, or there is exactly one interior vertex of degree five. In this case either one interior degree is seven or one upper vertex has four faces, with all other counts regular.
+
+\topic{rimturn}{481. A pair of opposite defects cannot change the period}
+
+\noindent Consider first degrees five and seven together, so all the upper vertices have three faces. The two fans share an edge modulo the period since each costs more than $0.98$ and $U\le1.50$. Thus their centres can be joined by one or two steps. For a common edge take an endpoint, which is either the centre itself or its neighbour, and shorten the path if possible.
+
+\head{Development along paths.}
+Give each triangle its equilateral metric of side one. Away from the two exceptional vertices this metric is flat. Continue any oriented triangular chart along a loop by unfolding the triangles. The resulting isometry depends only on the homotopy class avoiding the two vertices. This follows by covering a deformation by small flat charts with fixed isometries on their overlaps. A circuit about a vertex of degree five or seven acts as a rotation about its developed centre through one sixth of a turn, in opposite senses for the two degrees. This follows by unfolding the five or seven sectors.
+
+Take a small disk neighbourhood of the joining arc in the interior, using an arbitrarily small detour inside the band if its intermediate vertex is on the rim. The two developed centres in a chart continued along the arc have distance in $(0,2]$. For two steps the rays at the intermediate vertex are distinct among the six equilateral directions, also when that vertex is on the three-face rim. An interior detour there unfolds the same sector. Thus the two centres do not coincide.
+
+\head{Two computations around that disk.}
+Its boundary loop gives the product of the two rotations, by running along the joining arc and circling each end once. The product is a translation whose length is the distance between the two developed centres, since $2\sin(\pi/6)=1$.
+
+On the other hand the remaining cylinder with this disk removed has three boundary components. Take their three loops at a common base point using disjoint connecting paths. Their product is trivial, as seen by cutting to a disk along the paths. Both original boundary walks develop straight with four unit steps. After transport into a common chart their translations are each four times a lattice unit vector, since the transitions preserve the triangular lattice. Hence the third translation has length either zero or at least four. This contradicts the preceding computation.
+
+\topic{rimdisk}{482. Moving up from the regular end}
+
+\noindent It remains to exclude just one site of degree five, all other interior degrees six and all upper counts at least three. Begin with a complete horizontal cycle in the lower regular region. Until meeting the upper boundary, maintain a four-edge winding cycle with exactly three triangles at each vertex on its lower side.
+
+\head{One row upwards.}
+Each of its edges has a triangle above. At each vertex the two tips of the adjacent triangles agree if there are two triangles above, and are joined by one edge if there are three. These are the only possibilities by the interior degrees. The path of tips winds once since each sector replaces its part of the old path across triangles. It has at most four edges. It must have exactly four, so all sectors have three triangles above. The new cycle is simple and disjoint from the old one. Indeed a tip on the old cycle would give a chord between opposite vertices, shortening the winding walk. The other possible lifts of adjacent vertices are too far away. The intervening triangles supply exactly three faces below at each new vertex. This proves the induction.
+
+\head{The first contact.}
+It occurs after finitely many steps in the finite band. If the two boundary cycles do not agree, take a disk between consecutive common vertices where their paths differ. When there is only one common vertex, use two successive lifts of it as the endpoints. Such a disk exists because both cycles are graphs over the horizontal coordinate. At the internal vertices of the upper path there are at least three triangles inside this disk. At internal vertices of the lower path there are three, except possibly two at the single degree-five site.
+
+For a triangulated disk the sum of $3-k$ on the boundary and six minus the degree inside is six. The two endpoints contribute at most four together, and all other vertices together at most one, since the single defect can occur only once. Indeed the interior and the open paths project injectively into the cylinder. This is a contradiction. Hence the cycles agree and all rows up to the top are regular, excluding the single defect. Together with Section 481 this proves the mesh assertion whenever no two-face upper vertex exists.
+
+\topic{rimcap}{483. The first addition to the recovered mesh}
+
+\head{Reduction and termination.}
+At a two-face upper vertex delete its two triangles and the vertex in every period. If its neighbours on the walk are $L,R$ and the common tip is $P$, the replacement is the path $L,P,R$. It is again a four-edge winding cycle and has no repetitions. The new region is still a triangulated band. The three deleted edges only decrease the total price. No vertex in a fixed deep regular row or below it can be the first one removed there, since its three triangles below are still present. Thus the process terminates after finitely many removals. The terminal band is a complete mesh by Sections 480--482.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+ \foreach \x in {-2,-1,0,1}{
+  \draw[sea] (\x,0)--(\x+.5,-.866)--(\x+1,0);
+  \draw[navy,thick] (\x,0)--(\x+1,0);
+  \fill[navy] (\x,0) circle (1.5pt);}
+ \draw[sea] (-1.5,-.866)--(1.5,-.866);
+ \fill[navy] (2,0) circle (1.5pt);
+ \fill[rust!12] (-1,0)--(0,.83)--(1,0)--cycle;
+ \draw[rust,thick] (-1,0)--(0,.83)--(1,0) (0,.83)--(0,0);
+ \fill[rust] (0,.83) circle (1.7pt);
+ \node[above] at (0,.83) {$16$};
+ \node[above left] at (-1,0) {$3$};
+ \node[above right] at (1,0) {$1$};
+ \node[below] at (0,0) {$0$};
+ \node[right,align=left] at (2.25,0) {First addition in reverse order\\Five triangles at site $0$\\Labels only, lengths schematic};
+\end{tikzpicture}
+\end{center}
+
+\head{The angle test.}
+If any vertex was removed, restore the last one. Number the top four rows of the terminal mesh as in Section 471 with $P=0$ and the new site $16$. The extra faces have opposite-edge lists
+\[
+ ((1,16),(0,16),(0,1)),\quad ((3,16),(0,3),(0,16)).
+\]
+All five triangles at zero have angle sum $2\pi$ there. Hence the sum of their deviations there is $\pi/3$. Denote the total price on the forty mesh edges and the three new edges by $W_*$.
+
+\head{Certificate.}
+In \texttt{CAP} the same three triples per face as in Section 471 give
+\[
+            \pi/3\le0.457542 W_*+0.532925 .
+\]
+Indeed subtract the five target angle coefficients from the $c$ entries. The two new faces have zero coefficients left. The remaining sum cancels in the mesh rotations. Check the length and price identities as in Section 471, with $\lambda=0.457542$ and all $g_i=0$. The sum of the $26$ upper bounds in Section 472 takes $15\,705$ splits. Thus $W_*>1.12$ on seventeen original vertices. This proves CB by CA. \qed
+
+\topic{rimresult}{484. What is still possible at deficit four?}
+
+\noindent Take the original graph and $E_T\le4c(4)+10^{-5}$ as in BC. No separation beyond the original admissibility condition is needed here since BC supplies the strict bound $0.88$.
+
+\head{A gap in the total price.}
+If $m=4$, then
+\[
+                  \boxed{\qquad U<0.022\quad\text{or}\quad U>1.12 .\qquad}
+\]
+Indeed if $U\le1.12$, CB gives a full mesh with $B\le10^{-5}/0.15$. By Section 416 all displacement differences on unit bonds are below $0.019$ in norm. Including the primitive correction leaves the lengths in $[0.93,1.07]$. Apply the last estimate of Section 420 to get
+\[
+                  \sqrt U\le0.086+19.8\sqrt{10^{-5}/0.15}<\sqrt{0.55}.
+\]
+Now Section 421 gives $U<0.022$. The same small-price conclusion holds directly under the hypotheses of CA in this energy window.
+
+\head{Local alternatives.}
+Any optimizer of deficit four other than the primitive profile up to translation must have $U>1.12$, even at equal tension. More precisely,
+\begin{itemize}
+\item on a complete mesh some four consecutive rows carry more than $1.50$ on forty edges per repeat,
+\item without a complete mesh, if $U\le1.50$, the upper walk has a two-face vertex and the seventeen-site configuration of Section 483 occurs.
+\end{itemize}
+The latter configuration may be exposed only after several removals. Its edges already occur in the given graph. The same alternatives apply below $4H_\infty$ within $10^{-5}$ of the optimum per repeat. The earlier test in Section 431 still constrains the location of an exceptional length.
+
+\head{A common row.}
+On a complete mesh all four-row intervals with price greater than $1.50$ intersect pairwise since $U<2.223$ by BL. Thus they contain a common row and there are at most four starting indices. Each interval lies within depth $507$. Indeed it must meet the upper side of the cut in BX, since the induced weight below is less than $0.113$. Any two of its vertices are connected modulo the period by at most three diagonal and two horizontal steps, so use $500+5(1.31)<507$.
+
+\head{Comparison with the exterior.}
+For every allowed rigid placement, BJ gives $S^2\le4(5.155502-4(0.445)-U)(3.3808)$ as in Section 431. Thus the strict upper bound on $S$ becomes $5.523$, and on a complete mesh it becomes $5.037$, under the preceding alternatives. A proof that no surface satisfies the remaining conditions is still needed. Deficits five through seven and the finite comparison in BZ remain open.
 
 \end{document}

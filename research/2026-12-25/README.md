@@ -2,7 +2,7 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 471 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 486 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## How could period four lower the tension?
 
@@ -11,11 +11,19 @@ If $c(4)<H_\infty$, every realizing surface must pass all six of these necessary
 * The four highest orbits have a vertical span $0.10<d<1.10$. From highest to lowest, their three successive height gaps are strictly below $0.70$, $0.74$ and $0.84$, respectively.
 * All distances in the planar lift are strictly above $0.88$.
 * Some pair in the planar lift has distance $r<0.98$ or $1.02<r<1.72$. This pair need not lie at the top.
-* On the original short graph of [Section 326](Triangular-Grids.pdf#page=328), the deficit and total edge weight satisfy $4\le m\le7$ and $U+0.445(m-4)<2.223$. At $m=4$ one set of at most twelve vertices within two steps of one of them must carry more than $0.70$ of weight and contain a graph edge outside $[0.93,1.07]$. For $m=5,6,7$ we need $U\ge0.13$.
-* Every placement of a rigid exterior half-crystal at cross distances at least $0.855$ has comparison sum $S<6.016$ at $m=4$. For $m=5,6,7$ the respective strict bounds are $6.155,5.644,5.083$.
+* On the original short graph of [Section 326](Triangular-Grids.pdf#page=328), the deficit and total edge weight satisfy $4\le m\le7$ and $U+0.445(m-4)<2.223$. At $m=4$ we need $U>1.12$ and one set of at most twelve vertices within two steps of one of them must carry more than $0.70$ of weight and contain a graph edge outside $[0.93,1.07]$. For $m=5,6,7$ we need $U\ge0.13$.
+* Every placement of a rigid exterior half-crystal at cross distances at least $0.855$ has comparison sum $S<5.523$ at $m=4$, strengthened to $S<5.037$ on a complete mesh. For $m=5,6,7$ the respective strict bounds are $6.155,5.644,5.083$.
 * The squared length errors in the upper fourteen spacings satisfy $Q_{14}>0.001$, as defined below.
 
 The same conclusion holds below $4H_\infty$ within $10^{-5}$ of the free infimum per repeat. Whether a lower value can be attained remains open.
+
+## Deficit four and the first change to a complete mesh
+
+[Theorem CA, pp. 472–479](Triangular-Grids.pdf#page=472) applies on an embedded complete half-mesh with all nominal unit edges of length in $[0.88,1.31]$. In any four consecutive rows sum the weights of the 40 edges per repeat. If every such sum is at most $1.50$, then $E_T\ge4H_\infty+0.15B$, with equality at the primitive tension only for the primitive profile up to translation. This allows unbounded total weight across examples. The proof distinguishes expansion from contraction for long chords. Horizontal slip between two rows forces expansion in one direction when the mean vertical gap stays fixed.
+
+[Theorem CB, pp. 480–485](Triangular-Grids.pdf#page=480) assumes $m=4$ and separation above $0.88$. **No mesh labelling is required.** A total weight $U\le1.12$ suffices for the same conclusion. Up to $U=1.50$, successively removing upper vertices with two incident triangles always yields a complete mesh. If any removal is needed, reversing the last one exhibits 17 original vertices carrying weight above $1.12$. The removals here change the triangulation for analysis. The price estimate applies to edges present in the original surface.
+
+[Section 484, p. 486](Triangular-Grids.pdf#page=486) rules out $0.022\le U\le1.12$ at deficit four within $10^{-5}$ of the optimum per repeat. Any distinct optimizer, including one tied at the primitive tension, must have $U>1.12$. On a complete mesh some four-row sum must exceed $1.50$. All such intervals contain a common row and lie within depth 507. Large local weights, the remaining boundary geometries and deficits five through seven are still open.
 
 ## A finite test for the unrestricted period-four problem
 
@@ -260,7 +268,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirty-four Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The thirty-five Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -297,6 +305,7 @@ python -B elastic.py
 python -B coupled.py
 python -B depth.py
 python -B probe.py
+python -B rim.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -307,7 +316,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[probe.py](probe.py) checks the constants in Parts XXXIII to XXXV. It verifies 31 three-row forms, the 24-row and nine-row estimates, the cost of transferring each deletion, the slab and film recurrences and both triangle counts. The 24 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 423.
+[rim.py](rim.py) checks the six rotation certificates, triangle inequalities, shell estimates, two 94-pivot forms, clipped fan prices and the 17-site test in Parts XXXVI and XXXVII. Coefficients are included. Floating point proposes angle centres which are verified by rational cosine enclosures. The 17 new [Lean lemmas](SurfaceBounds.lean) bring the total to 440.
+
+[probe.py](probe.py) checks the constants in Parts XXXIII to XXXV. It verifies 31 three-row forms, the 24-row and nine-row estimates, the cost of transferring each deletion, the slab and film recurrences and both triangle counts. The 24 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XXXV to 423.
 
 [coupled.py](coupled.py) checks the six angle and length certificates and all 48 five-row combinations in Part XXX. Each matrix has 38 positive pivots. The angle centres proposed in floating point are enclosed by rational cosine bounds. [depth.py](depth.py) checks the slab, shell sums, replacement costs, film iteration and shallow test in Parts XXXI and XXXII using integers and rational arithmetic. Through Part XXXII there are 399 [Lean lemmas](SurfaceBounds.lean). These cover selected steps. The geometry, compactness argument and full theorems require independent review.
 
@@ -428,7 +439,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XXXV.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XXXVII.
 
 ## Results retained from version 1
 

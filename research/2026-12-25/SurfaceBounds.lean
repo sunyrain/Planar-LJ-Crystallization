@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXXV. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXXVII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2135,6 +2135,86 @@ theorem probe_count_gap {f u h x : ℝ}
   have b : 0.433*f-4*h ≤ x := by linarith
   nlinarith [mul_nonneg (sub_nonneg.mpr b) (show 0 ≤ x+(0.433*f-4*h) by linarith)]
 
+
+/-- Part XXXVI. Four-row rotations and a distinction between expansion and
+compression in the long chords. -/
+theorem rim_absorb {x y : ℝ} (p : y < 0.54)
+    (q : x ≤ y + max (x - 0.54) 0) : x ≤ y := by
+  rcases le_total (x-0.54) 0 with h | h
+  · rwa [max_eq_right h, add_zero] at q
+  · rw [max_eq_left h] at q
+    linarith
+
+theorem rim_rotations {x y : ℝ} (p : y ≤ 0.502685)
+    (q : x ≤ y + max (x - 0.54) 0) : x < 0.505 := by
+  have r := rim_absorb (by linarith : y < 0.54) q
+  linarith
+
+theorem rim_metric {a b c d t : ℝ}
+    (p : a+b+ c+d ≤ 0.75) (q : t ≥ 0.755 - 0.11*(a+b+c+d)) :
+    t > 0.672 := by linarith
+
+theorem rim_altitude {p q a b : ℝ}
+    (h : p + q ≤ 1.50) (x : a + 0.09*p ≥ 0.727)
+    (y : b + 0.09*q ≥ 0.727) : 0.76*1.733 < a+b := by linarith
+
+theorem rim_turn_case {r a : ℝ}
+    (p : 0 ≤ r) (q : r*(1-0.408^2/2) ≤ a) :
+    (78-17.5)*r ≤ 78*a := by linarith
+
+theorem rim_horizontal_pair {s p q : ℝ}
+    (a : p ≥ -175*s^2) (b : q ≥ -90*s^2) : p+q ≥ -2*133*s^2 := by
+  linarith [sq_nonneg s]
+
+theorem rim_expansion_credit {x y t u : ℝ}
+    (l : 0 ≤ t) (r : t < 1) (b : |x|+y ≤ u) :
+    t*x^2 - t/(1-t)*y^2 ≤ u^2 := by
+  have p : |x| ≤ u-y := by linarith
+  have q : x^2 ≤ (u-y)^2 := by
+    rw [← sq_abs x]
+    nlinarith [abs_nonneg x]
+  have v := mul_le_mul_of_nonneg_left q l
+  have s : t*(u-y)^2 - t/(1-t)*y^2 ≤ u^2 := by
+    rw [div_mul_eq_mul_div]
+    have f : 0 < 1-t := by linarith
+    rw [sub_le_comm, le_div_iff₀ f]
+    nlinarith [sq_nonneg ((1-t)*u + t*y)]
+  linarith
+
+theorem rim_first_shift {x y : ℝ} (h : 0 ≤ x) (g : 0 ≤ y) :
+    2.45*x-5.4*y ≤ 4*80/81*(0.84*0.747*x-5.25*0.254*y) := by
+  linarith
+
+theorem rim_patch {a b c d : ℝ} (s : a+b ≥ 0.52*d)
+    (p : c ≥ -0.22*d) : a+b+c ≥ 2*0.15*d := by linarith
+
+/-- Part XXXVII. The cost of a fivefold vertex and the boundary test. -/
+theorem rim_five {a u : ℝ} (h : 1.047 ≤ a)
+    (t : a ≤ 0.95*u + 5*0.023) : 0.98 < u := by linarith
+
+theorem rim_two_five {a b u : ℝ} (h : 0.98 < a)
+    (q : 0.98 < b) (p : a+b ≤ u+0.445) : 1.50 < u := by linarith
+
+theorem rim_two_lifts {a b s : ℝ} (q : 4 ≤ a+b)
+    (t : a^2+b^2+2 ≤ s) : 10 ≤ s := by
+  nlinarith [sq_nonneg (a-b)]
+
+theorem rim_arms {s w : ℝ} (p : 10 ≤ s)
+    (q : 0.56*(s-8)-8*0.011 ≤ w) : 1.50 < 0.98+w := by linarith
+
+theorem rim_pair_count {v b f : ℤ} (q : b ≥ 0)
+    (h : v+b = f) (s : f ≤ 1) : v ≤ 1 ∧ (v = 1 → b = 0) := by omega
+
+theorem rim_disk {u l k : ℤ} (p : u ≤ 0)
+    (q : l ≤ 1) (r : k ≤ 4) : u+l+k < 6 := by omega
+
+theorem rim_tip {x u : ℝ} (h : 1.047 ≤ x)
+    (p : x ≤ 0.457542*u + 0.532925) : 1.12 < u := by linarith
+
+theorem rim_exterior {s r : ℝ}
+    (u : r ≤ 5.155502 - 4*0.445 - 1.12) (p : s^2 ≤ 4*r*3.3808) :
+    s < 5.523 := by nlinarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2580,3 +2660,20 @@ end SurfaceBounds
 #print axioms SurfaceBounds.probe_faces
 #print axioms SurfaceBounds.probe_area_cost
 #print axioms SurfaceBounds.probe_count_gap
+#print axioms SurfaceBounds.rim_absorb
+#print axioms SurfaceBounds.rim_rotations
+#print axioms SurfaceBounds.rim_metric
+#print axioms SurfaceBounds.rim_altitude
+#print axioms SurfaceBounds.rim_turn_case
+#print axioms SurfaceBounds.rim_horizontal_pair
+#print axioms SurfaceBounds.rim_expansion_credit
+#print axioms SurfaceBounds.rim_first_shift
+#print axioms SurfaceBounds.rim_patch
+#print axioms SurfaceBounds.rim_five
+#print axioms SurfaceBounds.rim_two_five
+#print axioms SurfaceBounds.rim_two_lifts
+#print axioms SurfaceBounds.rim_arms
+#print axioms SurfaceBounds.rim_pair_count
+#print axioms SurfaceBounds.rim_disk
+#print axioms SurfaceBounds.rim_tip
+#print axioms SurfaceBounds.rim_exterior
