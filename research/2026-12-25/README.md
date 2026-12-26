@@ -2,7 +2,17 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 584 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 600 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Four extra sides at every horizontal period
+
+[Theorem CV, pp. 585–600](Triangular-Grids.pdf#page=585) treats all integers $P\ge3$. Use either deep lattice tail of Section 157, a total gap $E_T-Pc(P)\le10^{-5}$ and no pores in the contact graph. Require each pair up to distance $1.22$ in the lift to have length in $[0.98,1.02]$. Count both sides of a bridge in the upper walk length $h$.
+
+If $h\le P+4$, the contacts recover the complete triangular half-mesh and $E_T\ge PH_\infty+13\mathcal B$. This settles the short chord in CU and the remaining low-degree cases. The previous sufficient noncontact threshold at this length was $1.61$.
+
+[Theorem CW](Triangular-Grids.pdf#page=586) retains a cost of at least $0.108$ per rise for any forward core satisfying CK with at most three incomplete levels. Three successive rises with no others cost at least $0.822$. The [angular estimate](Triangular-Grids.pdf#page=592) adds five zero sums around interior sites to cancel edge errors. For the pair of tips this gives $E_T-PH_\infty>0.046$ even when the four-step chord is allowed down to $1.22$. The [four cuts](Triangular-Grids.pdf#page=588) and the [attached blocks](Triangular-Grids.pdf#page=596) exhaust the new cases.
+
+The distance test, pores and longer upper walks remain obstacles to the unrestricted equality $c(P)=H_\infty$.
 
 ## Short upper walks at all horizontal periods
 
@@ -339,7 +349,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The forty-one Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The forty-two Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -383,6 +393,7 @@ python -B corners.py
 python -B relocation.py
 python -B coordination.py
 python -B tips.py
+python -B notch.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -393,7 +404,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[tips.py](tips.py) checks the path projections, leaf angles, force-adjusted single deletion and common angle boxes for the pair in Part XLIX. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 553.
+[notch.py](notch.py) checks Part L, including the window counts, angular linearization, chord bounds, upper words and attachment prices. The 22 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 575.
+
+[tips.py](tips.py) checks the path projections, leaf angles, force-adjusted single deletion and common angle boxes for the pair in Part XLIX. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLIX to 553.
 
 [coordination.py](coordination.py) checks the seven comparisons, exterior sums, detours, degree charges and boundary estimates of Part XLVIII. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLVIII to 533.
 
@@ -528,7 +541,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLIX.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to L.
 
 ## Results retained from version 1
 

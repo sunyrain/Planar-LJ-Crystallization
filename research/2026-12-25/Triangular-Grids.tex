@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XLIX.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), layers and corners (pp.~505--544), separation (p.~545), six neighbours (p.~556), short walks (p.~572).
+\head{Parts XIV--L.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), layers (pp.~505--544), separation (p.~545), six neighbours (p.~556), short walks (pp.~572, 585).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -15776,5 +15776,467 @@ Since $2|e_*|>6.76424$, this gives a contradiction under \eqref{eq:tiprule}. Thi
 For $P\ge3$ take a hypothetical surface below $PH_\infty$ within $10^{-5}$ of the infimum per repeat. If every pair up to $1.22$ is a contact and there are no pores, its upper walk needs at least $P+4$ sides. At equality it has a site with at most two contacts or the short chord in CU. If noncontacts are at least $1.61$ it needs at least $P+5$ sides. The estimates do not establish the distance condition itself, or rule out general pores and longer walks.
 
 The program \texttt{tips.py} verifies the bounds, including the interval sums. The Lean file checks selected scalar arguments. The interpretation of paths, the variational comparisons and the geometric reductions still require mathematical review.
+
+\topic{notchresults}{583. Part L. Four extra sides at every period}
+
+\head{Theorem CV.}
+Let the horizontal period be any integer $P\ge3$. Use the particles and either tail of Section 570. Suppose that
+\[
+ E_T-Pc(P)\le10^{-5},\qquad
+ \ell\in[0.98,1.02]\cup(1.22,\infty)
+                  \quad\hbox{for all pairs in the lift}.
+\]
+Draw all contacts in the first interval. Assume there are no pores. If the upper face walk has length $h\le P+4$, counting both sides of a bridge, the contacts recover the complete triangular half-mesh. With its labels,
+\[
+                       E_T\ge PH_\infty+13\mathcal B .
+\]
+In particular the upper walk then has length $P$. No minimum degree or further test on a chord is required.
+
+\head{Why the short chord can be allowed.}
+Theorem CT deals with $h\le P+3$. At $P+4$ the notch of CU could have considerable attraction between its two sides. We charge the cost of the remaining steps after removing the two tips. Five full turns inside the crystal also give zero sums of angular errors. Adding them with suitable weights cancels part of the error on each of several short chords. Both savings will be used.
+
+\head{Comparison rule.}
+Write $D$ for the lost attraction on removing $s$ whole orbits as in Section 571. If the remaining surface has energy at least $PH_\infty+G$, then
+\begin{equation}
+             10^{-5}\ \ge\ E_T-PH_\infty
+                    \ \ge\ G+s|e_*|-D .
+ \label{eq:notchdeletion}
+\end{equation}
+Indeed $c(P)\le H_\infty$ and deleting the orbits preserves the prescribed tail. We use $|e_*|>3.38212$. We need the small gap only on the original surface. In particular the remaining surface need not minimize any energy.
+
+\head{Where the margin comes from.}
+For the simple cycles with a backward step, the following are bounds in ordinary energy units. The last column is a lower bound on $G+s|e_*|-D$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Removed portion & $s$ & Lower $G$ & Upper $D$ & Margin\\ \midrule
+One tip &1&0.555&3.87&0.067\\
+Two successive tips &2&0.822&7.54&0.046\\
+A cap &2&0&6.40&0.364\\
+Opposed tips &2&0.444&7.14&0.068\\ \bottomrule
+\end{tabular}
+\end{center}
+For the second row, deletion alone with this upper bound on $D$ would give a negative margin. The three successive rises of the core give the necessary additional term.
+
+\head{Road map.}
+Sections 584--585 give the step costs. Sections 586--593 treat a simple boundary, including vertices of degree two. Sections 594--598 treat the excursions based at a repeated vertex. All counting of sites takes place in the lift.
+
+\topic{notchband}{584. The cost of three incomplete levels}
+
+\head{Theorem CW.}
+Use the hypotheses of CK with sites at levels $n\ge0$ and every level $n\ge3$ complete. Put $q=M/2$. This equals the number of rising steps and also the number of falling steps per period of the reduced boundary. Indeed in coordinates $ie+nf$ each column starts at a height $b_i$. Every rising step changes the column by one and decreases the level by one. A falling step leaves the column index fixed. A fall immediately followed by a rise is excluded. Thus the negative variation of $b_i$ counts the rises, and Section 513 gives the claim.
+
+Let $W$ be the sum of the two window costs of Section 534, including the axial terms, with the rounding of Section 535. Then
+\begin{equation}
+       2(E_T-PH_\infty)\ge6.8\mathcal B+0.413M-W .
+ \label{eq:notchband}
+\end{equation}
+In particular $W\le0.305M$ by Section 535 and we can take $G=0.108q$ in \eqref{eq:notchdeletion} for such a core.
+
+\head{Proof.}
+In Section 525 shift the two points down by only three levels. The cost is at most $6bM_0<5.40$, giving $\ell\ge0.78r-5.40$. Use this bound in Sections 528 and 532, in particular the ratio $0.69$ for $r>60$. For the terms outside the windows, Section 533 now has starting levels in $[0,3-m]$. Thus for $u\ge1$, $m=k+u$, use
+\[
+             A_u=(j-u)_+\min(1,(4-m)_+/m).
+\]
+Keep the old prices inside the windows. The variance coefficients in millionths are bounded by $26626737,62512$ in the order $\mathcal B,M$. The blocked cost outside the windows is at most $0.028324M$.
+
+In Section 536 the remaining coefficients are therefore at least
+\begin{align*}
+ 70-23.928-12.624-26.627&>6.8,\\
+ 0.996-0.127-0.348-0.016-0.063-0.029&=0.413.
+\end{align*}
+This proves \eqref{eq:notchband}. \qed
+
+\topic{notchwindows}{585. Accounting for the actual rises}
+
+\noindent Use directions $0,1,5$ of Section 572 for a horizontal step, a fall and a rise. For certain cores the following improvements suffice. A word gives the cyclic order after ignoring horizontal steps. In the second column the first $p$ gaps between its letters must have length zero. Other gaps are arbitrary subject to reduction. Bounds on $W/M$ are rounded up in millionths.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}\toprule
+Word & $p$ & Lists of gaps & $10^6 W/M$\\ \midrule
+5511 & 0 & 5832 &233111\\
+5511 & 1 & 648  &190209\\
+555111 & 1 &52488 &181721\\
+551511 & 1 &46656 &227249\\
+551151 & 1 &46656 &225520\\
+555111 & 2 &5832  &138870\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\head{Why finite lists suffice.}
+A gap from $1$ to $5$ must be positive. Truncate every gap to eight horizontal steps. After each of eight consecutive horizontal steps, the new column has the same entry level. Another such step inserts a constant window of length nine. That window costs zero, and all nonconstant windows retain their multiplicities. This works also after reflection. A retained period shorter than three can only come from an original period shorter than three.
+
+\head{Computation.}
+Begin immediately before the initial rise. In the right coordinates record the level at entry to each column, before running down any steps $1$. The steps $0,5$ end a column. For the reflected list record the levels immediately before the steps $0,1$ and reverse their order. Indeed these are the entry levels on traversing in reverse after reflection. Take the sum over cyclic windows on both lists and divide by the word length $2q=M$.
+
+\head{Consequences.}
+At $q=2$ and height range two the cyclic order is $5511$, so $G=0.358$ suffices, increasing to $0.444$ for adjacent rises. At $q=3$ with two adjacent rises the three middle orders exhaust the possibilities, giving $G=0.555$. Three successive rises give $G=0.822$. These follow from Section 584 with rates $0.234,0.191,0.228,0.139$, respectively.
+
+\topic{notchwalk}{586. A simple upper cycle at loss four}
+
+\noindent Assume $h=P+4$ and the cycle is simple. Develop from depth as in Section 567. Use the headings of Section 572, traversing to the right with the material below. Each change of heading in units of $60^\circ$ is in $\{-1,0,1,2\}$, since it equals $3-k$ for $k$ incident triangles. Two successive changes of $2$ are impossible by Section 569. The sum of the changes is zero. Indeed the sum of $3-k$ on the two boundaries is zero by counting triangle corners and using Euler's formula on the annulus. Interior degrees are six and the lower boundary has $k=3$.
+
+\head{The four lists.}
+A forward path has height range at most four, so Section 567 and CK exclude it. Reflect horizontally and reverse the traversal if necessary. The following exhaust the paths with a backward edge. In the last line $p\ge0$, $t\ge1$, and exponents count repetitions.
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Case & Required string & Other oblique steps & Count\\ \midrule
+One tip & $540$ & one $5$, three $1$ & 360\\
+Two tips in succession & $05450$ & three $1$ & 36\\
+A cap & $05451$ & two $1$ & 18\\
+Opposed tips & $54\,0^{p+2}\,21\,0^t$ & none & 2\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\head{Verification.}
+Start at a backward heading. List all strings of nonzero headings of total weight eight, using weights $1,3,4,3,1$ on $1,2,3,4,5$. These are twice the losses of Section 567. Require zero total vertical displacement. Insert gaps of zero, one or two horizontals after each letter, where two represents any length at least two. Check the turn conditions above. Discard length below seven only if no gap can be lengthened. No word containing $3$ can start there and pass. It remains to start at $4$, since reflection interchanges $2$ and $4$. The counts are for these ordered lists of truncated gaps. No realizability of the surviving lists is assumed.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.06,every node/.style={font=\small}]
+\foreach \x/\y/\labeltext in {0/0/One tip,5/0/Two successive tips,0/-3.7/A cap,5/-3.7/Opposed tips}{
+ \begin{scope}[shift={(\x,\y)}]
+ \node[navy,anchor=west] at (-1,3.15) {\labeltext};
+ \fill[rust!12] (0,1.732)--(.5,.866)--(1,1.732)--cycle;
+ \draw[sea,very thick] (-1,0)--(0,0)--(.5,.866);
+ \draw[rust,thick] (.5,.866)--(0,1.732);
+ \draw[sea,dashed,thick] (.5,.866)--(1,1.732);
+ \fill[rust] (0,1.732) circle(2pt);
+ \end{scope}
+}
+\draw[rust,thick] (0,1.732)--(1,1.732);
+\draw[sea,very thick] (1,1.732)--(2,1.732);
+\fill[rust!12] (5,1.732)--(5.5,2.598)--(6.5,2.598)--(6,1.732)--cycle;
+\draw[rust,thick] (5,1.732)--(5.5,2.598)--(6.5,2.598);
+\draw[muted] (5,1.732)--(6,1.732)--(5.5,2.598);
+\draw[sea,dashed,thick] (6,1.732)--(6.5,2.598);
+\fill[rust] (5.5,2.598) circle(2pt);
+\draw[sea,very thick] (6.5,2.598)--(7.5,2.598);
+\begin{scope}[shift={(0,-3.7)}]
+\fill[rust!12] (0,1.732)--(.5,2.598)--(1,1.732)--cycle;
+\draw[rust,thick] (0,1.732)--(.5,2.598)--(1,1.732);
+\draw[muted] (0,1.732)--(1,1.732);
+\draw[sea,very thick] (1,1.732)--(2,1.732);
+\fill[rust] (.5,2.598) circle(2pt);
+\fill[rust!12] (6,1.732)--(7,1.732)--(6.5,.866)--cycle;
+\draw[rust,thick] (5,1.732)--(7,1.732)--(6.5,.866);
+\draw[sea,dashed,thick] (6,1.732)--(6.5,.866);
+\draw[sea,very thick] (6.5,.866)--(7,0)--(8,0);
+\fill[rust] (7,1.732) circle(2pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\noindent The dots mark the removed sites. Dashed edges enter the new boundary. The last drawing takes $p=0$. All positions are nominal.
+
+\topic{notchcut}{587. Four cuts to forward cores}
+
+\head{Notation.}
+Near the backward step $4$ put
+\[
+ B=(0,3),\quad C=(1,2),\quad X=(0,1),\quad
+ E=(2,1),\quad Y=(1,0),\quad H=(3,0).
+\]
+These are nominal positions. The steps $BC,CX$ have headings $5,4$. In all four cases there is a triangle $CXE$.
+
+\head{One tip.}
+Remove $X$, replacing $CXE$ on the boundary by $CE$. This changes the word $540$ to $55$ and leaves three rises and three falls. The two contacts at $X$ are exactly $C,E$.
+
+\head{Two successive tips.}
+Here the boundary uses $CXYH$. The fans at $X,Y$ consist of two triangles each. Section 578 applies locally since only falls and horizontal steps remain from $H$ to the next $BC$, with a horizontal immediately before $B$. In particular $E$ is interior. Remove $X,Y$ and replace the three triangles by $CE,EH$ on the boundary. The core has three successive rises. This is the case of CU, now including the short chord.
+
+\head{A cap.}
+Here the boundary uses $CXYE$. The last two steps $51$ bound a single triangle at $Y$. Remove $Y$ and then the resulting one-triangle tip $X$. The replacement is $CE$. There are two successive rises in the remaining boundary. Only $C,E$ touch $X$ in the core and only $E$ touches $Y$ there.
+
+\head{Opposed tips.}
+Remove both one-triangle tips at the joins $40,02$. The edges replacing them have headings $5,1$. The resulting cyclic order is $55\,0^p\,11\,0^t$. When $p=0$ the two ears share a single vertex.
+
+\head{Why the cuts suffice.}
+An ear removal shortens a simple boundary by one side and loses one triangle at each neighbouring vertex. Its base is already an edge. The two-tip cut through the interior point $E$ leaves three triangles there. Thus the cores are simple triangulated annuli with no five-triangle boundary fan. Their developments run forward and agree with the original on all surviving triangles. Section 518 gives downward closure and every required unit edge. Sections 584--585 now apply.
+
+\topic{notchangle}{588. Linearizing a triangle angle}
+
+\noindent If the adjacent sides of a triangle are $x,y$ and the opposite side is $z$, all in $[0.98,1.02]$, its angle $\gamma$ satisfies, in radians,
+\begin{equation}
+ \left|\gamma-\frac{\pi}{3}-
+                     \frac{2z-x-y}{\sqrt3}\right|<0.0014 .
+ \label{eq:notchangle}
+\end{equation}
+
+\head{Grid check.}
+Let $c=(x^2+y^2-z^2)/(2xy)$. At the $9^3$ triples of mesh $0.005$ let $v=(2z-x-y)/1.732051$. For $s=\pm1$ put $w=v+s(0.00128)$. The rational checks give $|w|<0.05$ and
+\[
+ s\left(c-\frac{1-w^2/2-1.732051(w-w^3/6)}2\right)>10^{-6}.
+\]
+The cubic is the Taylor expansion of $\cos(\pi/3+w)$ with the indicated replacement of $\sqrt3$. The two replacements of $\sqrt3$ together change the cosine estimate by less than $0.06\cdot10^{-6}$, using $1.732050<\sqrt3<1.732051$ and $|2z-x-y|\le0.08$. The remaining Taylor error is at most $0.05^4/24$. Monotonicity gives the desired angle estimate with $0.00128$ at the grid points.
+
+\head{Interpolation.}
+Each first and each pure second derivative of $c$ has magnitude below $1.1$. For instance $c_x=1/(2y)-(y^2-z^2)/(2x^2y)$ and $c_{xx}=(y^2-z^2)/(x^3y)$. Use $|y^2-z^2|\le0.08$. Also $\sin\gamma>0.80$ by Section 309. Each pure second derivative of the angular error therefore has magnitude below
+\[
+                  1.1/0.80+1.1^2/0.80^3<5.
+\]
+Linear interpolation in one variable costs at most $5(0.005)^2/8$ by the interpolation remainder. Applying it successively in three variables adds less than $0.0014-0.00128$. This proves \eqref{eq:notchangle}.
+
+\head{Use of shared lengths.}
+Write each side as $1+s_e$. We keep a single variable $s_e$ on an edge throughout a sum of angles. Its coefficient may receive contributions of opposite signs at different vertices.
+
+\topic{notchlinear}{589. A projection with full turns added}
+
+\noindent Take a directed path along the edge of the material, allowing a subpath with its filled fans on the same side. Use consecutive nominal steps $(x_i,y_i)$ of Section 572 and total displacement $(d_x,d_y)$ of nominal length $r$. Set
+\[
+ p_i=d_x x_i+3d_y y_i,\qquad u_i=d_x y_i-d_y x_i .
+\]
+Then $p_i/(4r),\sqrt3 u_i/(4r)$ are the cosine and sine relative to the direction of the nominal chord. Align one physical step with its nominal heading. Denote the angular errors of all steps by $\delta_i$ lifted successively from this frame.
+
+\head{First variation.}
+Project the physical chord in the nominal direction and multiply by $4r$. The constant term is $4r^2$ and the linear part is
+\[
+ \sum_i p_i s_i-\sqrt3\sum_i u_i\delta_i
+      =\sum_i p_i s_i+\sqrt3\sum_j w_j\Delta_j,
+ \qquad w_j=-\sum_{i\le j}u_i .
+\]
+Here $\Delta_j$ is the sum of triangle angle errors in the filled fan after step $j$, so $\delta_{j+1}-\delta_j=-\Delta_j$. Use $\sum_i u_i=0$. At any complete interior fan $\Delta=0$ exactly. We can add such terms with any weights before applying \eqref{eq:notchangle}.
+
+For a weighted fan insert $(2,-1,-1)$ times its weight on the opposite and two adjacent edges of each triangle. Add the direct coefficients $p_i$ and call the resulting array $C$. With $n_j$ triangles per fan, including the added ones, the linear loss is at most
+\[
+       0.02\sum_e|C_e|+0.0014\sqrt3\sum_j n_j|w_j| .
+\]
+
+\head{Nonlinear remainder.}
+For each step take the intervening fans from the aligned step, with weight one and no direct coefficients. Call their array $D$ and triangle count $n$. By Section 572 and \eqref{eq:notchangle},
+\[
+ |\delta_i|\le t_i=\min(0.048n,\,0.02\|D\|_1/\sqrt3+0.0014n).
+\]
+Add $0.08rt_i+(p_i)_+t_i^2/2+\sqrt3|u_i|t_i^3/6$ per step by the Lipschitz bound for the length correction and the sine and cosine remainders. Minimize this last sum over the aligned step. Subtract both losses divided by $4r$ from $r$.
+
+\topic{notchstars}{590. Five full turns below the notch}
+
+\noindent Use the chain
+\[
+                          N,M,L,A,B,C,X,Y
+\]
+of Sections 578--579, with $A=(-2,3)$. Stop at $X$ for one tip. Use a subpath only if the sites in question are present. For the starts $M,N$ add the full turns at
+\[
+             (-4,3),\quad(-3,4),\quad(-1,4),\quad(1,4),\quad(2,3)
+\]
+each with weight $-d_x$ in Section 589.
+\begin{center}
+\begin{tikzpicture}[scale=1.13]
+\foreach \i in {-2,-1,0,1,2}{
+ \draw[muted] (\i,-2.598)--++(-.5,-.866) (\i,-2.598)--++(.5,-.866);
+}
+\draw[muted] (-3,-2.598)--(2,-2.598) (-2.5,-3.464)--(2.5,-3.464);
+\draw[muted] (-2.5,-1.732)--(-1.5,-1.732)--(-2,-2.598)--(-2.5,-1.732);
+\draw[muted] (-2,-.866)--(-2.5,-1.732)--(-3,-2.598);
+\draw[muted] (.5,-1.732)--(1.5,-1.732)--(1,-2.598)--(.5,-1.732);
+\draw[muted] (0,-.866)--(1,-.866)--(.5,-1.732) (.5,0)--(1,-.866)--(1.5,-1.732);
+\draw[sea,very thick] (-2.5,0)--(-2,-.866)--(-1.5,-1.732)--(-1,-2.598)--(0,-2.598)--(.5,-1.732)--(0,-.866)--(.5,0);
+\draw[rust,dashed,thick] (-2,-.866)--(0,-.866);
+\foreach \x/\y in {-2/-2.598,-1.5/-3.464,-.5/-3.464,.5/-3.464,1/-2.598}{
+ \fill[rust] (\x,\y) circle(2.4pt);}
+\foreach \x/\y/\l in {-2.5/0/N,-2/-.866/M,-1.5/-1.732/L,-1/-2.598/A,.5/0/Y}{
+ \fill[navy] (\x,\y) circle (1.5pt) node[above right] {$\l$};}
+\fill[navy] (0,-2.598) circle (1.5pt) node[above left] {$B$};
+\fill[navy] (.5,-1.732) circle (1.5pt) node[left] {$C$};
+\fill[navy] (0,-.866) circle (1.5pt) node[above left] {$X$};
+\node[anchor=west,muted,text width=6.4cm,align=left] at (2.4,-1.8)
+{\small The dashed chord joins $M$ to $X$. The five marked interior vertices provide zero sums. Only part of the lower mesh is shown.};
+\end{tikzpicture}
+\end{center}
+When $M$ is present the leftmost full turn uses $(-5,2),L$ above it, both descendants of $M$. The rightmost uses $C,(3,2)$ below $E$ in the drawing. All other needed neighbours are in the complete rows. The filled fans along the chain have $3,3,4,4,4,2$ triangles at $M,L,A,B,C,X$, respectively, whenever used. Indeed the left steps follow by descent and the missing positions above $AB$. Sections 591--592 give the precise ranges.
+
+\head{Lower distances.}
+Round square roots down to millionths, increasing by one unit for upper bounds. Use Section 588 for $\sqrt3$. The table gives lower millionths. A dash needs no improvement.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}\toprule
+End & From $A$ & From $L$ & From $M$ & From $N$\\ \midrule
+$X$ &1682578 & --- &1357474 &1846714\\
+$Y$ & --- &1997704 &1737551 &1852080\\ \bottomrule
+\end{tabular}
+\end{center}
+In particular we can leave $|LX|$ at $1.22$ throughout.
+
+\topic{notchone}{591. Comparing the single tip}
+
+\head{Path convention.}
+In all the remaining lists use the cutoff, projections, range test and paths of Sections 571--573. Also allow two descents from a starting site and the candidate to any common level between the deeper of the two and the first full row, when they finish at the same site or one horizontal edge apart. Here each descent may use any number of steps including zero. Join the ends and reverse the second descent. These shortcuts are available by downward closure. Omit words with immediate reversal. Use all lower bounds together, charge $\phi$ as in Section 580, and omit core contacts counted separately.
+
+\head{Levels relative to $X$.}
+Translate Section 587 so $X=(0,0)$, $C=(1,1)$, $E=(2,0)$, $B=(0,2)$. The deepest boundary level $m$ is two or three. Every occupied level is at least $m-3$ in downward coordinates. At level $n<2$ require
+\[
+                     x\le n-4\quad\hbox{or}\quad x\ge 2-n.
+\]
+Indeed $BCE$ consists of rises, and $B$ is approached by a horizontal or a rise. In either case $(-1,1)$ lies outside. If $m=3$ replace the left alternative by $x\le n-6$. Otherwise $L=(-3,1)$ is present by descent and forces the fall $LA$ followed by $AB$. From a preceding visit to level three to $B$ there is only one rise available, so no such fall is possible.
+
+\head{Lists.}
+Use anchor $(0,2)$ or $(1,3)$ with bound $1.02m$. Start with words $1,0$ to $C,E$. At $m=3$ add $1223$ followed by $3-n$ steps $4$ to $(-4,2),(-5,1),(-6,0)$, and use $123$ to $A$. For $(5,-1),(5,1),(6,0),(6,2),(4,2),(2,2)$ add $005,010,0105,0110,011,11$. The needed intermediate sites are descendants of $C,E$ or the candidate, or lie on complete rows. Use $1.673$ at $(3,1)$ by the two altitudes. Use Section 590 rounded down to hundredths for $A,M,N$ when present. The latter two require $m=2$.
+
+The noncontact sums inside the disk are at most $1.765107,1.805785$, respectively. Including the two contacts, exterior and self-images gives $D<3.87$. This contradicts \eqref{eq:notchdeletion} with $G=0.555$.
+
+\topic{notchpair}{592. The pair and the cap}
+
+\head{Two successive tips.}
+The core and paths in Sections 579--580 apply. Use the shortcuts of Section 591 and Section 590 rounded down to hundredths. There is no angle-box test on $LX$. The two upper sums for interactions with the core, excluding contacts and the exterior, are
+\[
+                       1.732693,\qquad 0.692430.
+\]
+They bound the two lists separately. With the five contacts, the exterior and the translated copies of Section 582 this gives
+\[
+                 D\le5+2.425123+0.101954+0.006055<7.54.
+\]
+The three consecutive rises give $G=0.822$, so \eqref{eq:notchdeletion} fails by more than $0.046$.
+
+\head{A cap.}
+Keep the same coordinates. Now the core goes from $B$ to $C,E$ and then runs horizontally or falls, until the next pair of rises. Use only $n\ge1$ and again at height $j=3-n>0$ require
+\[
+                       x\le-2-j\quad\hbox{or}\quad x\ge j .
+\]
+Indeed $AB$ is horizontal, the two rises follow and the left estimate is unchanged. If $M$ is present so is $L$ and both steps to $A$ are forced. The path ending at $Y$ still turns through two triangles at $X$.
+
+Start the lists of Section 580 only via $C,E$. There is no $H$. Drop all special words from $Y$ starting with $0$, and the altitude bound from $Y$ at its relative $(3,1)$. Keep that from $Y$ to $C$ since the triangles on $XE$ remain on opposite sides in the original configuration. The only core contact of $Y$ is $E$. Use the same shortcuts and table as above.
+
+\head{Copies in the shorter period.}
+The inner sums are at most $1.538409,0.581673$. There are four contacts counting $XY$. Now $P\ge3$ suffices. The two cross terms at one repeat have distances at least $1.98$, and at two or more repeats all are exterior. Thus
+\[
+               D\le4+2.120082+0.101954+2\phi(1.98)<6.40.
+\]
+This already contradicts \eqref{eq:notchdeletion} with $G=0$.
+
+\topic{notchopposed}{593. Two opposed ears}
+
+\head{Interactions with the core.}
+For each tip the remaining geometry is exactly that of Section 576, reflecting at the second. The two tips together leave the forward path $55\,0^p\,11\,0^t$. Use Section 577 for each tip with its own axis. On the original surface use Section 571 with parameter $t=0.00007$ and displacement $0.98t$. The second derivative estimate still holds at this larger parameter. Indeed Section 214 gives $(59/5)(1-t)^{-14}<12$ all the way to $10^{-4}$, and here $\alpha/0.98^6<1.20$. Hence
+\[
+          0.98 |F_X|\le 1/7+
+             6(156(1.20)^2+84(1.20))\,0.00007<0.30 .
+\]
+Use the same bound elsewhere in this part. Thus each list including the allowance for force, self-images and the exterior costs at most
+\[
+            2.303654+0.736121+T_{0.34}+\phi(3)+
+                         0.34(0.30)/0.98\le3.227454 .
+\]
+Here the exterior covers all contributions at distances at least $3.5$ with their respective force terms. Count the attraction between two tips only once, using both force terms in the inner list.
+
+\head{The tip across the opening.}
+From $X$ to a left copy of the other tip the word is $12\,3^j\,45$ with $j=t,t+P,\ldots$. The middle portion is on the complete row through $B$. The same word works from the other tip in its reflected frame. For either side $j\ge10$ is exterior by $0.78j-4(1.02)>3.5$. For $1\le j\le9$ the upper projection of Section 577 is nonpositive on the left. Section 572 gives distance at least $2.25$ for $j\ge4$, and at least $3.5$ for $j\ge7$. Hence at most $\phi(1.22)+\phi(2.25)$ is needed.
+
+\head{The other direction.}
+To the first right copy the word is $0^{p+2}$, of length at least two steps, giving distance at least $1.949$ for $p+2\le9$. Use $12\,0^j\,45$ for the later copies with $j=p+2+P,\ldots$. For $5\le j\le9$ the distance is at least $3.24$, and $j\ge6$ is exterior. Thus add $\phi(r)+0.68V'(r)$ at $r=1.949,3.24$.
+
+The combined cross charge is at most $0.678213$. Hence $D<7.14$, excluded by $G=0.444$. This completes the simple-cycle proof.
+
+\topic{notchblocks}{594. What can hang from a repeated vertex?}
+
+\noindent Suppose the upper walk is nonsimple. Use the block decomposition of Section 521. The block containing the bottom has a simple winding boundary. Its lift develops from the bottom and its boundary has at least $P$ sides. The rest of the walk consists of excursions attached at cut vertices, with at most four sides in all. A bridge uses two sides, and a block with a cycle uses at least three. Thus only the following cases can occur.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Excursions & Sides of the core beyond $P$ & Orbits removed\\ \midrule
+One bridge &2&1\\
+Two bridges &0&2\\
+A triangle &1&2\\
+A disk of perimeter four &0& ---\\ \bottomrule
+\end{tabular}
+\end{center}
+The cores have no pores. The same five-triangle bound as in Section 565 applies. In fact the two extreme neighbours of a four- or five-triangle fan cannot close a contact triangle across an attachment. Such an edge would trap the excursion in an empty face. A gap containing a separate ray also needs two gaps greater than $73^\circ$ when those rays lie in different blocks. Section 567 therefore gives a forward core, with $q$ equal to the middle column above.
+
+\head{A disk.}
+At the root of a disk there are two gaps separating its rays from the winding block's rays. Each exceeds $73^\circ$ since otherwise the two adjacent neighbours across it would be joined by a contact away from the root. On a flat core there are three triangles below and at least one in the disk. This gives $4(57.42)+2(73)>360$ degrees, ruling out perimeter four.
+
+A disk of perimeter three is a single empty contact triangle. At its root the same angle argument allows at most two triangles of the core. Consequently the root lies above the first complete row, since a site on that row has the two horizontal edges and its two descending edges. Each of the other two vertices of the triangle has just this root as a core contact.
+
+\head{Bridges.}
+Two bridges may be separate or consecutive. In the latter case write the chain as $O,X,Y$ with $O$ on the flat core. Only $X$ has a core contact. We first price the interactions with the core for an orbit attached directly at $O$.
+
+\topic{notchattach}{595. A direct attachment in a band}
+
+\head{Setting the frame.}
+Put the core site $O$ at the origin. The attached site $X$ has just $O$ as a core contact, and possibly another contact outside the core. Let $m$ be the level of the first complete row and $d$ the height range of the core boundary. Use all levels $n\ge m-d$, with $0\le m\le d\le2$. As in Section 574 take the right descending ray at $60^\circ$. Reflect if needed, choosing the side of the true exterior bisector of the two descending rays towards the right ray. This gives
+\[
+             268^\circ\le\theta=\arg OX\le347^\circ .
+\]
+Indeed gaps from $OX$ to all core rays exceed $73^\circ$ by the absence of further core contacts. For $m=0$ both horizontal neighbours are present and we may stop at $294^\circ$. No upper neighbour of $O$ can then be present, since four filled triangles leave less than $146^\circ$.
+
+\head{Candidate test.}
+Use Section 591 with anchor $(m\bmod 2,m)$ at distance at most $1.02(m+1)$ from $X$, and the empty initial word at $O$. This anchor is a descendant of $O$. Skip $O$ itself. A candidate $(x,n)$ forces all its descendants, including itself. In particular every unit neighbour $(u,v)$ of $O$ with
+\[
+                     v\ge n,\qquad |u-x|\le v-n
+\]
+must be present. For $m=0$ discard a candidate forcing an upper neighbour. Test each of these forced rays against the one-degree intervals of $\theta$. For heading $i=0,\ldots,5$ the available angular errors in degrees are
+\[
+                         (2.75,0,2.75,5.5,8.25,5.5).
+\]
+These follow from the sector between that ray and the right descending ray through the solid. Discard an interval for this candidate if some forced ray has gap at most $73^\circ$ throughout, even allowing for both angular uncertainties.
+
+\head{Distances.}
+Use Section 575 with its first-heading error replaced by the corresponding entry above, including words starting on an upper ray. Maximize over frames and axes every five degrees. Use also the chord from $O$ less $1.02$ and the noncontact bound $1.22$. The extra three-point estimate of Section 575 is unnecessary here.
+
+\topic{notchcomponent}{596. An optional force on a bridge}
+
+\noindent The following upper bounds in millionths include one contact at $O$, the self-images and the exterior for each site, with force corrections where indicated. They exclude interactions with other removed orbits inside the disk.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}\toprule
+$m$ & $d$ & Upper bound & Treatment\\ \midrule
+0 & 0 &2061010 & no force\\
+1 & 1 &3422134 & no force\\
+1 & 1 &2300785 & no force, $\theta\le305^\circ$\\
+0 & 2 &3355719 & no force\\
+1 & 2 &3617000 & force allowed\\
+2 & 2 &2919225 & force allowed\\ \bottomrule
+\end{tabular}
+\end{center}
+In the line restricted to $305^\circ$ use the last closed interval ending there. The line $(0,2)$ also covers $(0,1)$ by including the extra level of candidates.
+
+\head{Force rule.}
+Use the last two lines only for a single bridge with no other removed site. For intervals starting below $318^\circ$ use the unweighted rule of Section 571. Otherwise use $\lambda=0.34$ with the axis at $210^\circ$. The projection of $XO$ on this axis is positive. For its unit direction use the largest possible value of $-\cos(\theta-210^\circ)$ on the interval, multiplied by $V'(1.02)$ for the force bound. Include $\lambda(0.30)/0.98$ by Section 593.
+
+To obtain an upper projection for another site, take each path of Section 595 from $O$. For every heading add the first-heading uncertainty of that section to the accumulated error of Section 572. Project each step from above, subtract a lower projection of $OX$, then take the minimum over the paths. Use Section 577 at this projection with interval width $0.005$ for the negative case. There round $\phi(t)$ up and a lower bound for $V'(u)/u$ down to millionths before multiplying by the negative component. Include $T_\lambda$ and $\phi(3)$.
+
+\head{One bridge.}
+Here $q=2$. The boundary is nonflat, so $d=1$ or $2$. For $d=1$ the loss is at most $3.43$ and $G=0.216$. For $d=2$ it is at most $3.70$ and $G=0.358$. Both contradict \eqref{eq:notchdeletion}.
+
+\topic{notchexcursions}{597. Removing two attached sites}
+
+\head{An attached triangle.}
+Here $m=d=q=1$. Apply Section 596 in a separately reflected frame for each of the two sites $X,Y$. One of them has $\theta\le305^\circ$. In fact the opening between the two descending rays through the exterior is at most $360^\circ-57.42^\circ$. Both $OX,OY$ lie at angular distances greater than $73^\circ$ from its ends. They cut out the angle of the attached triangle, between $57.42^\circ$ and $62.75^\circ$, within this opening.
+
+Each distance from the bisector is at most $78.5^\circ$. If the two rays are on the same side, the nearer distance is at most $78.5^\circ-57.42^\circ$. If they straddle it, the nearer distance is at most $62.75^\circ/2$. In either reflected frame the true bisector is within $1.375^\circ$ of $270^\circ$. This proves the assertion.
+
+Thus, counting the mutual contact once and including the two possible cross terms at a single repeat,
+\[
+                  D\le3.43+2.32+1+2\phi(1.98)<6.821 .
+\]
+Since $G=0.108$, this is impossible.
+
+\head{Two separate bridges.}
+The core is flat. By the first line of Section 596 each attached site costs at most $2.07$ apart from the inner cross terms. At most three copies of one site can lie in the open disk of radius $3.5$ about the other, since $P\ge3$. These are noncontacts. Consequently
+\[
+                     D\le2(2.07)+3\phi(1.22)<5.76 .
+\]
+
+\head{A chain.}
+In $O,X,Y$ the bound $2.07$ still applies at $X$. There is the contact $XY$ and again a cost at most $2\phi(1.98)$ for the inner cross terms with other repeats. There is no core contact at $Y$. The interior of the flat core costs at most $1.271268$ from $Y$. Indeed the last-crossing proof of Section 568 uses only separation, the free side and the complete core for the interior bound $1.67$. Section 566 then applies. We finish with the exposed row.
+
+\topic{notchend}{598. The last row and the remaining problem}
+
+\head{Counting along the row.}
+Order the sites of the exposed row in the disk of radius $3.5$ about $Y$ by increasing distance. The first three together cost at most $3\phi(1.22)$. For the $(j+1)$-st, the first $j+1$ sites span at least $j$ unit edges along the row. The two extreme sites are at least $0.78j$ apart by Section 525. Thus $j\ge9$ is impossible.
+
+For a span $l$ from three to eight steps also use Section 572 on $0^l$. The successive lower bounds in millionths are
+\[
+        2919714,\ 3859356,\ 4798998,\ 5688978,\ 6578958,\ 7400854 .
+\]
+They are increasing. At the $(j+1)$-st site take half the bound at $l=j$, since both extremes lie within its radius. The resulting row sum is at most $1.885390$. Even rounding this to two and allowing $0.054$ for the exterior and self-images at $Y$ gives
+\[
+              D<2.07+1+0.071+1.271268+2+0.054<6.764 .
+\]
+This is incompatible with \eqref{eq:notchdeletion}. The cases of Section 594 are exhausted. Together with Section 593 and CT this proves CV. \qed
+
+\head{Consequence for arbitrary periods.}
+With the tail and gap hypotheses of CV, a competitor below $PH_\infty$ must have at least one of the following properties.
+\begin{itemize}
+ \item There is a pair of length at most $1.22$ outside $[0.98,1.02]$.
+ \item The contact graph has a pore.
+ \item Its upper face walk has at least $P+5$ sides.
+\end{itemize}
+This conclusion leaves the equality $c(P)=H_\infty$ open in general. Even a forward path can have height range five at the next length. The lower bound of CW uses the three-level restriction on the remaining core.
+
+\head{Checks.}
+The program \texttt{notch.py} verifies the discrete bounds using the arithmetic of \texttt{corners.py} and \texttt{tips.py}. The Lean file checks selected scalar steps. The correspondence between paths and particles, the angular argument, the comparisons and the full proof require independent mathematical review.
 
 \end{document}

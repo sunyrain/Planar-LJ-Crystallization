@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Part L, pp. 585–600](2026-12-25/Triangular-Grids.pdf#page=585) treats four extra sides without the additional $1.61$ noncontact condition. The short-edge test up to $1.22$, the deep lattice tail, near minimality and the absence of pores are retained. [Arithmetic checks](2026-12-25/notch.py)
+
 [Part XLIX, pp. 572–584](2026-12-25/Triangular-Grids.pdf#page=572) removes the single attachment and the first backward step left in CS. The next backward step at minimum degree three requires a short chord across three consecutive concave corners. [Arithmetic checks](2026-12-25/tips.py)
 
 [Part XLVIII, pp. 556–571](2026-12-25/Triangular-Grids.pdf#page=556) averages seven local comparisons, constructs a degree-six subgraph preserving connectivity at each cutoff, and shortens the distance test for upper walks with at most two extra sides. [Arithmetic checks](2026-12-25/coordination.py)

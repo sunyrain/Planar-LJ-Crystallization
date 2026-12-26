@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XLIX. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to L. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2686,6 +2686,87 @@ theorem tip_bridge {e a : ℝ} (h : e ≤ 3.316926) (p : 3.38212 ≤ a) :
 theorem tip_pore {p h : ℕ} (a : p+3 ≤ h) (b : h ≠ p+3)
     (c : h ≠ p+4) : p+5 ≤ h := by omega
 
+/-- Part L. Window prices and comparisons at excess four. -/
+theorem notch_attachment {u v : ℝ}
+    (a : 73 < u) (b : 73 < v) : 360 < 4*57.42+u+v := by linarith
+
+theorem notch_credit {d x m w t : ℝ}
+    (p : 2*d ≥ 70*x + 0.996*m -
+      (23.928*x + 0.348*m + 0.127*m + 12.624*x + 0.016*m +
+       26.627*x + 0.063*m + 0.029*m + t))
+    (q : t ≤ w*m) (r : 0 ≤ x) :
+    6.8*x + (0.413-w)*m ≤ 2*d := by linarith
+
+theorem notch_charge {q v d t : ℝ} (a : 0 ≤ q) (b : 0 ≤ t)
+    (p : 6.8*t+(0.413-v)*(2*q) ≤ 2*d) (c : v ≤ 0.228) :
+    0.185*q ≤ d := by
+  nlinarith [mul_nonneg a (sub_nonneg.mpr c)]
+
+theorem notch_angular {u v w s e : ℝ}
+    (a : u ≤ 0.00128) (b : v ≤ 5*0.005^2/8)
+    (c : w ≤ 5*0.005^2/8) (d : s ≤ 5*0.005^2/8)
+    (p : e ≤ u+v+w+s) : e < 0.0014 := by linarith
+
+theorem notch_sides (x y z : ℝ) :
+    (2*x-y-z)+(2*y-z-x)+(2*z-x-y) = 0 := by ring
+
+theorem notch_rotation (a b c u v w t : ℝ) (p : a+b+c=0) :
+    a*(u-t)+b*(v-t)+c*(w-t) = a*u+b*v+c*w := by
+  linarith [congrArg (fun x : ℝ => x*t) p]
+
+theorem notch_cancel (a b c u v w : ℝ) (p : a+b+c=0) :
+    a*u+b*v+c*w = -a*(v-u)-(a+b)*(w-v) := by
+  linarith [congrArg (fun x : ℝ => x*w) p]
+
+theorem notch_star (u v w x y z p q : ℝ)
+    (h : u+v+w+x+y+z=0) : p+q*(u+v+w+x+y+z) = p := by rw [h]; ring
+
+theorem notch_chord {p s e a : ℝ} (r : p ≤ s+e)
+    (t : e ≤ 0.02*a) : p-0.02*a ≤ s := by linarith
+
+theorem notch_force {v : ℝ}
+    (p : 0.00007*v ≤ 0.00001+6*(156*1.20^2+84*1.20)*0.00007^2) :
+    v < 0.30 := by linarith
+
+theorem notch_range {j d : ℝ} (p : 10 ≤ j) (r : 0.78*j ≤ d + 4*1.02) :
+    3.5 < d := by linarith
+
+theorem notch_opposed {x y z : ℝ} (p : x ≤ 3.227454)
+    (q : y ≤ 3.227454) (r : z ≤ 0.678213) :
+    x+y+z < 7.14 := by linarith
+
+theorem notch_one {d e a : ℝ} (p : 3.38212 < a) (c : d ≤ 3.87)
+    (q : 0.555 ≤ e) : 0.00001 < e+a-d := by linarith
+
+theorem notch_pair {d e a : ℝ} (p : 3.38212 < a) (c : d ≤ 7.54)
+    (q : 0.822 ≤ e) : 0.00001 < e+2*a-d := by linarith
+
+theorem notch_both {d e a : ℝ} (p : 3.38212 < a) (c : d ≤ 7.14)
+    (q : 0.444 ≤ e) : 0.00001 < e+2*a-d := by linarith
+
+theorem notch_low {d e a : ℝ} (p : 3.38212 < a) (c : d ≤ 3.43)
+    (q : 0.216 ≤ e) : 0.00001 < e+a-d := by linarith
+
+theorem notch_high {d e a : ℝ} (p : 3.38212 < a) (c : d ≤ 3.70)
+    (q : 0.358 ≤ e) : 0.00001 < e+a-d := by linarith
+
+theorem notch_arc {u v : ℝ} (p : u ≤ 78.5) (q : 57.42 ≤ u-v) :
+    v ≤ 21.08 := by linarith
+
+theorem notch_triangle {x y z e a : ℝ} (p : 3.38212 < a)
+    (c : x ≤ 3.43) (r : y ≤ 2.32) (s : z ≤ 1.071)
+    (q : 0.108 ≤ e) : 0.00001 < e+2*a-(x+y+z) := by linarith
+
+theorem notch_pendant {d a : ℝ} (p : 3.38212 < a)
+    (q : d ≤ 2.07+1+1.271268+2+0.054+0.071) :
+    0.00001 < 2*a-d := by linarith
+
+theorem notch_two_leaves {d a : ℝ} (p : 3.38212 < a)
+    (q : d ≤ 2*2.07+3*0.54) : 0.00001 < 2*a-d := by linarith
+
+theorem notch_length {h p : ℕ} (a : p+3 < h) (b : h ≠ p+4) :
+    p+5 ≤ h := by omega
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -3261,3 +3342,25 @@ end SurfaceBounds
 #print axioms SurfaceBounds.tip_ear_cost
 #print axioms SurfaceBounds.tip_bridge
 #print axioms SurfaceBounds.tip_pore
+#print axioms SurfaceBounds.notch_attachment
+#print axioms SurfaceBounds.notch_credit
+#print axioms SurfaceBounds.notch_charge
+#print axioms SurfaceBounds.notch_angular
+#print axioms SurfaceBounds.notch_sides
+#print axioms SurfaceBounds.notch_rotation
+#print axioms SurfaceBounds.notch_cancel
+#print axioms SurfaceBounds.notch_star
+#print axioms SurfaceBounds.notch_chord
+#print axioms SurfaceBounds.notch_force
+#print axioms SurfaceBounds.notch_range
+#print axioms SurfaceBounds.notch_opposed
+#print axioms SurfaceBounds.notch_one
+#print axioms SurfaceBounds.notch_pair
+#print axioms SurfaceBounds.notch_both
+#print axioms SurfaceBounds.notch_low
+#print axioms SurfaceBounds.notch_high
+#print axioms SurfaceBounds.notch_arc
+#print axioms SurfaceBounds.notch_triangle
+#print axioms SurfaceBounds.notch_pendant
+#print axioms SurfaceBounds.notch_two_leaves
+#print axioms SurfaceBounds.notch_length
