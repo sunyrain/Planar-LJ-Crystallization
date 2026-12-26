@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Parts XXXIII–XXXV, pp. 451–471](2026-12-25/Triangular-Grids.pdf#page=451) reduce the observation depth from 3000 to 14 and find a complete triangular mesh before depth 500. The [film bounds and count limits](2026-12-25/Triangular-Grids.pdf#page=465) make the period-four test smaller. A global energy bound is still needed. [Exact checks](2026-12-25/probe.py)
+
 [Part XXXII, pp. 447–450](2026-12-25/Triangular-Grids.pdf#page=447) gives a finite film criterion for uniqueness of the primitive optimizer at period four. A closed condition on the squared length errors of all short pairs separates any other optimizer. [What remains to be decided](2026-12-25/README.md)
 
 [Part XXXI, pp. 434–446](2026-12-25/Triangular-Grids.pdf#page=434) locates a complete lower mesh in every nearly minimizing period-four surface. Repeating a comparison with a perfect half-crystal gives finite film errors at explicit heights. [Constants](2026-12-25/depth.py)

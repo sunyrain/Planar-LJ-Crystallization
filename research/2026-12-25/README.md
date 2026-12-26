@@ -2,36 +2,45 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 450 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 471 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## How could period four lower the tension?
 
-If $c(4)<H_\infty$, every realizing surface must pass all five of these necessary conditions. Use the optimal triangular spacing as the unit.
+If $c(4)<H_\infty$, every realizing surface must pass all six of these necessary conditions. Use the optimal triangular spacing as the unit.
 
 * The four highest orbits have a vertical span $0.10<d<1.10$. From highest to lowest, their three successive height gaps are strictly below $0.70$, $0.74$ and $0.84$, respectively.
 * All distances in the planar lift are strictly above $0.88$.
 * Some pair in the planar lift has distance $r<0.98$ or $1.02<r<1.72$. This pair need not lie at the top.
 * On the original short graph of [Section 326](Triangular-Grids.pdf#page=328), the deficit and total edge weight satisfy $4\le m\le7$ and $U+0.445(m-4)<2.223$. At $m=4$ one set of at most twelve vertices within two steps of one of them must carry more than $0.70$ of weight and contain a graph edge outside $[0.93,1.07]$. For $m=5,6,7$ we need $U\ge0.13$.
 * Every placement of a rigid exterior half-crystal at cross distances at least $0.855$ has comparison sum $S<6.016$ at $m=4$. For $m=5,6,7$ the respective strict bounds are $6.155,5.644,5.083$.
+* The squared length errors in the upper fourteen spacings satisfy $Q_{14}>0.001$, as defined below.
 
 The same conclusion holds below $4H_\infty$ within $10^{-5}$ of the free infimum per repeat. Whether a lower value can be attained remains open.
 
 ## A finite test for the unrestricted period-four problem
 
-[Theorem BV, pp. 447–450](Triangular-Grids.pdf#page=447) gives a necessary and sufficient condition for $c(4)=H_\infty$ **and uniqueness** up to translation. Use a fixed perfect lower half-crystal, with all added atoms at heights at most $L$. Over one repeat sum $(r-1)^2$ on **all** unordered pairs of length at most $1.31$ whose two endpoints lie within depth $3000$ of the highest atom. Include blocked pairs. Write $D_L$ for the minimum total energy per repeat with this sum at least $1/2500$.
+[Theorem BW, pp. 451–458](Triangular-Grids.pdf#page=451) measures the upper fourteen spacings. Fix a highest atom at depth zero. Write $Q_{14}$ for the sum of $(r-1)^2$ on **all** unordered pairs of length $r\le1.31$ with both endpoints at depths in $[0,14]$, counted once per repeat, including blocked pairs. Within $10^{-5}$ of the minimum per repeat, $Q_{14}\le0.001$ forces $Q_{14}<0.00031$, $d<0.10$ and $E_T\ge4H_\infty$. Thus even a second optimizer tied at the primitive tension must have $Q_{14}>0.001$. The proof continues three recovered rows with a perfect crystal and transfers a comparison deleting up to six orbits back to the original surface.
 
-| Film height $L$ | Allowance $\tau$ per repeat |
-|---:|---:|
-| 8000 | $4\cdot10^{-6}$ |
-| 13000 | $4\cdot10^{-11}$ |
-| 18000 | $4\cdot10^{-14}$ |
-| $3000+P$ for integers $P>66000$ | $10^{12}P^{-7}$ |
+[Theorem BX, pp. 459–464](Triangular-Grids.pdf#page=459) finds a horizontal cut before depth 500 for every such near minimizer. Below it the short graph is the complete triangular half-lattice with weight below $0.113$. Displacements may persist at every depth. [Theorems BY and BZ, pp. 465–470](Triangular-Grids.pdf#page=465) use this geometry to reduce the film heights in [BV](Triangular-Grids.pdf#page=448).
 
-* If one row of this table gives $D_L>4H_\infty+\tau$, the primitive profile is the unique optimizer up to translation. Conversely, uniqueness implies this test succeeds at every sufficiently large listed height.
-* A strict drop occurs exactly when some listed height gives $D_L<4H_\infty$. Coexistence at the primitive tension would keep $D_L$ in the closed interval between the two thresholds at every listed height.
-* **Neither deciding inequality has been verified.** Even the first height can involve up to 55,740 added atoms per repeat by packing. The positions are continuous and the energy retains the entire interaction tail.
+Fix a perfect lower half-crystal. Write $D^{14}_L$ for the minimum energy **per repeat** for films with all added atoms above that substrate at heights at most $L$ and $Q_{14}\ge0.001$. The allowance $\tau$ is four times the bound per length in BY. The final column gives an optional limit on added atoms per repeat.
 
-[BT and BU, pp. 434–446](Triangular-Grids.pdf#page=434) justify the finite comparison. Within $10^{-5}$ of the optimum per repeat there is a cut at depth less than 3000 below which the short graph is the complete triangular half-lattice with weight below $0.113$. The displacements may continue at every depth. [Repeated cuts](Triangular-Grids.pdf#page=443) bound the finite film error and preserve the observation region. [Compactness](Triangular-Grids.pdf#page=449) gives the converse implication.
+| Height $L$ | Allowance $\tau$ per repeat | Added atoms |
+|---:|---:|---:|
+| 600 | $0.036$ | 2774 |
+| 700 | $0.01$ | 3222 |
+| 1000 | $1.6\cdot10^{-6}$ | 4566 |
+| 1200 | $1.2\cdot10^{-8}$ | 5514 |
+| 1500 | $2.4\cdot10^{-10}$ | 6526 |
+| 1600 | $4\cdot10^{-11}$ | 7206 |
+| 2000 | $4.8\cdot10^{-13}$ | 9146 |
+| 2500 | $4\cdot10^{-14}$ | 11426 |
+| $500+P$ for integers $P>18150$ | $10^8 P^{-7}$ | $2326+4P$ |
+
+* If a single row gives $D^{14}_L>4H_\infty+\tau$, then $c(4)=H_\infty$ and the primitive profile is the unique optimizer up to translation. Conversely, this conclusion implies the test succeeds at all sufficiently large listed heights by [compactness](Triangular-Grids.pdf#page=449).
+* A strict drop occurs exactly when some listed height gives $D^{14}_L<4H_\infty$. Coexistence at the primitive tension would keep $D^{14}_L$ in the closed interval between the two thresholds at every listed height.
+* [Section 469, p. 471](Triangular-Grids.pdf#page=471) proves the test still works with the indicated count limits, separation at least $0.88$, $0.10\le d\le1.10$ and depth at least $14.05$ for the 76th highest orbit. The proof bounds the total area of triangles touching a chosen set of upper atoms. At most 75 orbits enter the observation under these restrictions.
+* **Neither deciding inequality has been verified.** The continuous minimization includes the deeper layers, the full substrate and the periodic images.
 
 [BS, pp. 426–433](Triangular-Grids.pdf#page=426) puts the exceptional length and the high weight in the **same region** at $m=4$. A strict improvement requires an interior fan of weight greater than $0.98$ or a complete mesh with a three-row sum above $0.70$, with an edge outside $[0.93,1.07]$ in that very fan or triple. If neither occurs then $E_T\ge4H_\infty+0.47B$. [Section 431](Triangular-Grids.pdf#page=433) excludes $0.022\le U\le0.70$ at $m=4$ within $10^{-5}$ of the optimum per repeat.
 
@@ -251,7 +260,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirty-three Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The thirty-four Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -287,6 +296,7 @@ python -B seven.py
 python -B elastic.py
 python -B coupled.py
 python -B depth.py
+python -B probe.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -297,7 +307,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[coupled.py](coupled.py) checks the six angle and length certificates and all 48 five-row combinations in Part XXX. Each matrix has 38 positive pivots. The angle centres proposed in floating point are enclosed by rational cosine bounds. [depth.py](depth.py) checks the slab, shell sums, replacement costs, film iteration and shallow test in Parts XXXI and XXXII using integers and rational arithmetic. The 27 new [Lean lemmas](SurfaceBounds.lean) bring the total to 399. These cover selected steps. The geometry, compactness argument and full theorems require independent review.
+[probe.py](probe.py) checks the constants in Parts XXXIII to XXXV. It verifies 31 three-row forms, the 24-row and nine-row estimates, the cost of transferring each deletion, the slab and film recurrences and both triangle counts. The 24 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 423.
+
+[coupled.py](coupled.py) checks the six angle and length certificates and all 48 five-row combinations in Part XXX. Each matrix has 38 positive pivots. The angle centres proposed in floating point are enclosed by rational cosine bounds. [depth.py](depth.py) checks the slab, shell sums, replacement costs, film iteration and shallow test in Parts XXXI and XXXII using integers and rational arithmetic. Through Part XXXII there are 399 [Lean lemmas](SurfaceBounds.lean). These cover selected steps. The geometry, compactness argument and full theorems require independent review.
 
 [elastic.py](elastic.py) checks Part XXIX with integers and rational numbers. Its four fan tests accept 8,848, 2,979, 57,779 and 1,120 boxes. The angle expansion needs 14 boxes. The four signed linear identities give upper bounds 337225, 235971, 223032 and 238450 in millionths. Four rigidity tests each have 38 positive pivots. The final test checks the multipliers and energy estimates for seven percent. The 19 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XXIX to 372. They cover selected steps of BP and BQ. The geometric arguments and the full theorems still require independent review.
 
@@ -416,7 +428,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XXXII.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XXXV.
 
 ## Results retained from version 1
 

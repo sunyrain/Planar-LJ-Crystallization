@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXXII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXXV. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2023,6 +2023,118 @@ theorem shallow_lower {h c f t : ℝ} (p : c = h ∨ f ≤ c+t) :
   · exact min_le_left _ _
   · exact le_trans (min_le_right _ _) (by linarith)
 
+
+/-- Part XXXIII. Short pairs within depth fourteen. -/
+theorem probe_lengths {r : ℝ} (h : (r-1)^2 ≤ 0.001) :
+    0.968 < r ∧ r < 1.032 := by
+  constructor <;> linarith [sq_nonneg (r-0.968), sq_nonneg (r-1.032)]
+
+theorem probe_charge {u q : ℝ} (h : q ≤ 0.001)
+    (p : 0.968^8*u ≤ 36*q) : u < 0.047 := by linarith
+
+theorem probe_ripple (a b : ℝ) : 4*a*b ≤ (a+b)^2 := by
+  linarith [sq_nonneg (a-b)]
+
+theorem probe_centre {x y : ℝ} (r : y ≤ 0.53)
+    (h : x ≤ y/2+0.867/2) : x < 0.70 := by linarith
+
+theorem probe_contraction {x : ℝ}
+    (p : x ≤ 0.03163 + 2.49*0.49*x/2)
+    (q : x ≤ 0.03163 + 1.73*x^2) : x < 0.034 := by
+  have h : x ≤ 0.082 := by linarith
+  by_contra! k
+  linarith [mul_nonneg (sub_nonneg.mpr k) (sub_nonneg.mpr h)]
+
+theorem probe_short {x y z : ℝ} (h : 0 ≤ x) (p : x ≤ 0.034)
+    (q : y ≤ 1.383*x) (r : z^2 ≤ 0.84*x^2) :
+    y < 0.048 ∧ z < 0.032 := by
+  constructor
+  · linarith
+  · nlinarith
+
+theorem probe_insert {w : ℝ}
+    (h : 0.968^8*w ≤ 36*(0.034*(1.123+1.30*0.032/2))^2) :
+    0.047+w < 0.13 := by linarith
+
+theorem probe_delete {e f g l : ℝ} (h : 0.055 ≤ g) (p : l ≤ 0.035005)
+    (r : g-l ≤ e-f) : f + 0.00001 < e := by linarith
+
+theorem probe_gap {q a b : ℝ} (h : q ≤ 0.0143+b+0.0083*a)
+    (p : a ≤ 0.00713) (r : b ≤ 0.00317) (u : 0 ≤ q) :
+    q^2 < 0.00031 := by
+  have v : q ≤ 0.01753 := by linarith
+  nlinarith
+
+/-- Part XXXIV. Cost of a cut and the depth budget. -/
+theorem probe_vertical {x y : ℝ}
+    (q : x^2 + y^2 ≤ 0.867*22.13) :
+    1.415*1.042*0.083*(x+y) < 22.13-0.53-24*0.867 := by
+  have k : (x+y)^2 ≤ 2*0.867*22.13 := by linarith [sq_nonneg (x-y)]
+  have b : x+y < 6.2 := by nlinarith [sq_nonneg (x+y-6.2)]
+  linarith
+
+theorem probe_derivative {v : ℝ} (h : 0 ≤ v) :
+    1 + 2.083*v ≤ (1+1.042*v)^2 := by nlinarith
+
+theorem probe_seam_price {b w j : ℝ} (p : 0 ≤ w)
+    (r : 9*j ≤ 280*b)
+    (s : 36*(1-2.26*0.075)^2*b ≤ 1.083^8*w) :
+    j ≤ 2.4*w := by linarith
+
+theorem probe_displacement {s w : ℝ} (p : 112*s^2 ≤ 2.4*w)
+    (r : w ≤ 0.13) : s < 0.053 := by nlinarith
+
+theorem probe_cut_cost {t w : ℝ} (h : t ≤ 2.4*w+0.05) (p : w ≤ 0.13) :
+    t < 0.445 := by linarith
+
+theorem probe_budget {u w t : ℝ} (p : u ≤ 2.4*w+0.05)
+    (q : t ≤ u) : 2.4*t+(t-0.05) ≤ 2.4*(u+w) := by linarith
+
+theorem probe_two_slabs {u w : ℝ} (p : 0.445 ≤ u) (q : w ≤ 2*0.13) :
+    w ≤ u := by linarith
+
+/-- Part XXXV. The simultaneous comparison at a variable depth. -/
+theorem probe_mean {h j x : ℝ} (p : h ≤ 2.64*0.068*x)
+    (r : j ≤ 112*h+150*0.114*0.35*x) (q : 0 ≤ x) : j ≤ 27*x := by
+  linarith
+
+theorem probe_recurrence {f t e v w : ℝ} (p : f+t ≤ e+v+w)
+    {a b : ℝ} (q : v ≤ 27*a) (r : w ≤ 10*b) :
+    f+t ≤ e+27*a+10*b := by linarith
+
+theorem probe_scale {p a : ℝ} (q : 18150 ≤ p) (r : 0.7*p ≤ a) :
+    12705 ≤ a := by linarith
+
+theorem probe_coefficient {t u : ℝ} (h : 0 ≤ u)
+    (p : t ≤ (6.2/900*(10/7)^7+6/10000*6^4)*u) : t ≤ u := by linarith
+
+theorem probe_alternative {h f t c : ℝ} (p : c ≤ h) (r : f ≤ c+t)
+    (q : h+t < f) : False := by linarith
+
+/-- Count faces even when deleting the top splits the graph. -/
+theorem probe_faces {v n m j f g : ℤ}
+    (p : 1 ≤ j) (q : f ≤ 2*(v-n)-8-3*(j-1)+(j-1))
+    (r : 2*v-4-m ≤ (m-4)+f+g) : 2*n+8-2*m ≤ g := by omega
+
+theorem probe_area_cost {a r : ℝ} (p : 0.88 ≤ r) (q : r ≤ 1)
+    (s : 4*(4-r^2)*a^2 ≤ (2-r^2)^2) : a < 0.35 := by
+  have l : (0.88:ℝ)^2 ≤ r^2 := by nlinarith
+  have h : r^2 ≤ 1 := by nlinarith
+  by_contra! t
+  have b : 0.35^2 ≤ a^2 := by nlinarith
+  have u : 4*(4-r^2)*0.35^2 ≤ 4*(4-r^2)*a^2 :=
+    mul_le_mul_of_nonneg_left b (by linarith)
+  nlinarith [(show 0 ≤ (r^2-0.88^2)*(1-r^2) from
+    mul_nonneg (by linarith) (by linarith))]
+
+theorem probe_count_gap {f u h x : ℝ}
+    (p : 0 < 0.433*f-4*h)
+    (q : 0.35^2*6*f*u/36 < (0.433*f-4*h)^2)
+    (s : x^2 ≤ 0.35^2*6*f*u/36) : 4*h < 0.433*f-x := by
+  by_contra! t
+  have b : 0.433*f-4*h ≤ x := by linarith
+  nlinarith [mul_nonneg (sub_nonneg.mpr b) (show 0 ≤ x+(0.433*f-4*h) by linarith)]
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2444,3 +2556,27 @@ end SurfaceBounds
 #print axioms SurfaceBounds.shallow_primitive
 #print axioms SurfaceBounds.shallow_pack
 #print axioms SurfaceBounds.shallow_lower
+#print axioms SurfaceBounds.probe_lengths
+#print axioms SurfaceBounds.probe_charge
+#print axioms SurfaceBounds.probe_ripple
+#print axioms SurfaceBounds.probe_centre
+#print axioms SurfaceBounds.probe_contraction
+#print axioms SurfaceBounds.probe_short
+#print axioms SurfaceBounds.probe_insert
+#print axioms SurfaceBounds.probe_delete
+#print axioms SurfaceBounds.probe_gap
+#print axioms SurfaceBounds.probe_vertical
+#print axioms SurfaceBounds.probe_derivative
+#print axioms SurfaceBounds.probe_seam_price
+#print axioms SurfaceBounds.probe_displacement
+#print axioms SurfaceBounds.probe_cut_cost
+#print axioms SurfaceBounds.probe_budget
+#print axioms SurfaceBounds.probe_two_slabs
+#print axioms SurfaceBounds.probe_mean
+#print axioms SurfaceBounds.probe_recurrence
+#print axioms SurfaceBounds.probe_scale
+#print axioms SurfaceBounds.probe_coefficient
+#print axioms SurfaceBounds.probe_alternative
+#print axioms SurfaceBounds.probe_faces
+#print axioms SurfaceBounds.probe_area_cost
+#print axioms SurfaceBounds.probe_count_gap
