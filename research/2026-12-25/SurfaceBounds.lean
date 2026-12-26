@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXVI. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXVII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1737,6 +1737,41 @@ theorem opposed_clearance {l x y v : ℝ}
   nlinarith [mul_nonneg (sub_nonneg.mpr b) (show 0 ≤ x+l by linarith),
     mul_nonneg (sub_nonneg.mpr d) (show 0 ≤ y+v by linarith)]
 
+/-- Part XXVII. At deficit eight all short pairs must be edges. -/
+theorem last_block {a c r : ℝ} (p : 0.916 ≤ a) (q : a ≤ c)
+    (h : a^2+c^2 ≤ r^2) (b : r^2 ≤ 1.31^2) : a < 0.927 ∧ c < 0.937 := by
+  constructor <;> nlinarith [mul_nonneg (sub_nonneg.mpr q)
+    (show 0 ≤ c+a by linarith)]
+
+theorem last_weight {w p q : ℝ} (h : p + q ≤ w) (a : 0.31 ≤ p) (b : 0.24 ≤ q) :
+    0.443 < w := by linarith
+
+theorem last_compare {s u e : ℝ} (p : s ≤ 2*(e-8*0.445-u)) (q : e ≤ 5.155502) :
+    s+2*u < 3.191010 := by linarith
+
+theorem last_deletion {a b : ℝ} (p : a < 1.75) (q : b ≤ 1.626702) :
+    0.00001 < 3.38159-a-b := by linarith
+
+theorem last_deeper {a b : ℝ} (p : a < 2.05) (q : b ≤ 1.328) :
+    0.00001 < 3.38159-a-b := by linarith
+
+theorem last_new_site {a b c d y : ℝ}
+    (p : c ≤ d) (q : y+d-(a+b) < 0.855) :
+    y < 0.855+a+b-c := by linarith
+
+theorem last_initial {h z : ℝ} (p : h < 0.70) (q : 2*z-h < 0.855) :
+    z < 0.7775 := by linarith
+
+theorem last_nearest {t x l : ℝ} (p : l ≤ t) (q : t ≤ 2)
+    (h : 4-t = x) : 2 ≤ x ∧ x ≤ 4-l := by constructor <;> linarith
+
+theorem last_bill {s u v w : ℝ}
+    (a : v ≤ s) (b : w ≤ u) (c : 3191010 ≤ 1000000*(v+2*w)) :
+    3.191010 ≤ s+2*u := by linarith
+
+theorem last_seven {m : ℤ} (p : m ≤ 8) (q : m ≠ 8) : m ≤ 7 := by
+  omega
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2085,3 +2120,14 @@ end SurfaceBounds
 #print axioms SurfaceBounds.opposed_obstruction
 #print axioms SurfaceBounds.opposed_third
 #print axioms SurfaceBounds.opposed_clearance
+
+#print axioms SurfaceBounds.last_block
+#print axioms SurfaceBounds.last_weight
+#print axioms SurfaceBounds.last_compare
+#print axioms SurfaceBounds.last_deletion
+#print axioms SurfaceBounds.last_deeper
+#print axioms SurfaceBounds.last_new_site
+#print axioms SurfaceBounds.last_initial
+#print axioms SurfaceBounds.last_nearest
+#print axioms SurfaceBounds.last_bill
+#print axioms SurfaceBounds.last_seven

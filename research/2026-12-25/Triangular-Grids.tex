@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXVI.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373) and two free surfaces (p.~385).
+\head{Parts XIV--XXVII.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373) and two free surfaces (pp.~385, 392).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -10568,5 +10568,161 @@ Strict upper bound for $S$ & $6.625$ & $6.155$ & $5.644$ & $5.254$ & $4.646$\\\b
 \end{tabular}
 \end{center}
 The unrestricted period-four equality remains open.
+
+\topic{lastmain}{390. Part XXVII. Excluding deficit eight}
+
+\noindent In Section 389 we used only the four highest sites. We can look deeper without assuming the presence of an entire row at any chosen height. If the listed sites do not attract one of their number strongly enough, another site must occur within a specified depth. The restriction on sums of two sites gives a second way to force such a site.
+
+\head{Theorem BM.}
+Consider a finite reconstruction or summable relaxation at horizontal period four as in Section 340. Then
+\[
+          \boxed{\qquad E_T\le4c(4)+10^{-5}
+                           \quad\Longrightarrow\quad 4\le m\le7 .\qquad}
+\]
+Here $m$ is the deficit of the original short graph in Section 326. The proof uses a finite check with at most seven orbits at a time.
+
+\head{Reduction to a test on the listed sites.}
+By BL it remains to consider $m=8$. Then
+\[
+             U<0.443,\qquad \text{separation}>0.916,\qquad g_1+2g_2<0.855 .
+\]
+In BJ take $Z$ to be a half-turn of $X$ followed by a translation, or a reflection in a horizontal line followed by a translation. In both cases $R(Z)=R(X)$. Every placement of clearance at least $0.855$ must therefore satisfy
+\[
+          S(X,Z)+2U \le 2E_T-16(0.445)<3.191004 .
+\]
+We will find a placement and finite lower bounds reaching $3.191010$.
+
+\head{Every short pair is available for the weight.}
+A pair at distance at most $1.31$ with a third site in its diameter disk would have two witness legs of lengths $a\le c$ with $a^2+c^2\le1.31^2$. Thus $a<0.927$ and $c<0.937$, using $a>0.916$. Both legs are graph edges by separation, with distinct orbits by diameter. But their weights exceed $0.31$ and $0.24$, respectively. Use monotonicity on either side of $0.93$, checking $w(0.927)>0.31$, the left limit at $0.93$ above $0.24$ and $w(0.937)>0.24$. This exceeds the available weight.
+
+\topic{lastsites}{391. When a further orbit is necessary}
+
+\noindent Index the orbits from zero by nondecreasing depth $h_i$ below the highest one, and write $x_i$ for their abscissas modulo four. Break ties arbitrarily. Suppose the first $n$ sites have been listed. We will need upper bounds on $h_n$, the depth of the next orbit.
+
+\head{A missing witness.}
+For a pair $i,j$ among the first three, suppose no two listed orbits outside the pair have a sum of positions within $0.855$ of its sum, using the cylinder distance and allowing repetition. By Section 387 at least one unlisted witness is required. Its partner has depth at least $h_k$ for $k=3-i-j$, the remaining index in the first three. The vertical distance alone gives
+\[
+                          h_n<0.855+h_i+h_j-h_k .
+\]
+In particular a depth already reached by the list can make such an extension impossible.
+
+\head{A missing attraction.}
+For a listed orbit $j$, let $P_j$ bound its attraction from all the other listed orbits including their translates. Then
+\[
+       \begin{array}{lll}
+         P_j<1.75 &\Longrightarrow& h_n<h_j+1.10,\\
+         P_j<2.05 &\Longrightarrow& h_n<h_j+1.16 .
+       \end{array}
+\]
+Otherwise the remaining attraction is at most $1.626702$ by Section 355 or $1.328$ by Section 345, respectively. These are bounds for arbitrary lower sets at separation $0.88$. In either case the total from other orbits is below $3.38159-10^{-5}$. Deleting orbit $j$ saves more than $10^{-5}$ by Section 348, a contradiction.
+
+\head{Bounding $P_j$.}
+For each other listed orbit let $[l,u]\subset[0,2]$ enclose the absolute horizontal gap to its nearest image, and let $v$ be a lower bound on the absolute depth difference. Bound the attraction of this orbit by $1.005$ or the smaller value
+\[
+       p_*(\sqrt{l^2+v^2})+p_*(\sqrt{(4-u)^2+v^2})+0.00106 .
+\]
+Use either $p_*(r)=2.122/\max(1,r)^6$ or the sharper $p$ of Section 347. Both follow by counting the first two images and the two remaining rays.
+
+\topic{lasttable}{392. Integer bounds for an interval of distances}
+
+\noindent Use units $10^{-4}$ for coordinates and $10^{-6}$ for all scores. In this part $T_*=10000$ and $P_*=40000$. For squared distance in physical units use the bin
+\[
+                     k=\lfloor 10^4 r^2\rfloor .
+\]
+We describe the tables of \texttt{deficit.c}. All divisions of positive integers in the implementation round down.
+
+\head{Lower estimates.}
+For $7310\le k<240000$ bound $10^6\alpha/r^6$ by
+\[
+ L=\left\lfloor\frac{1060911\cdot10^{12}}{(k+1)^3}\right\rfloor ,
+ \qquad J=1+\left\lfloor\frac{1060912\cdot10^{12}}{k^3}\right\rfloor .
+\]
+Taking $b'=\max(|L-10^6|,|J-10^6|)$ gives $999999-\lfloor (b')^2/10^6\rfloor$ as lower bound for the scaled attraction. For $k<17161$ also put
+\[
+ \begin{split}
+ d&=\max(0,\lfloor\sqrt{10^6 k}\rfloor-10^5,
+                        99999-\lfloor\sqrt{10^6(k+1)}\rfloor),\\
+ Q_c(k)&=\left\lfloor\frac{10^4}{(k+1)^2}
+                     \left\lfloor\frac{c d^2\,10^8}{(k+1)^2}\right\rfloor
+             \right\rfloor .
+ \end{split}
+\]
+Here $d\le10^5|r-1|$, so $Q_c$ bounds the scaled $c(r-1)^2/r^8$ below.
+
+Add $Q_{36}-445000$ to the attraction for $k<17161$ to bound $\psi$. Replace negative values by zero. As in Section 389 take the minorant with peak index $11236$, putting zero beyond the table. For $w$ use $Q_{32}$ below $8649$ and $Q_{36}$ from there through $17160$. Below $10000$ take cumulative minima starting at $7744$, and above $10000$ take them backwards from $17160$.
+
+\head{Upper estimates.}
+For the first choice of $p_*$ in Section 391 use $\lfloor 2122\cdot10^{15}/\max(k,10000)^3\rfloor+1$. For the sharper one use $10^6$ through $10200$. Above this index let $z=\min(J,10^6)$ and take $1+\lfloor z(2\cdot10^6-z)/10^6\rfloor$. At these distances $r\ge1.01$, so the bound follows by monotonicity in $z$.
+
+\topic{lasttest}{393. Testing the original surface against a copy}
+
+\noindent In coordinate units take the top orbit at $(0,0)$, with listed coordinates $(X_i,-H_i)$. Each variable ranges over a closed interval with integer endpoints. For an allowed placement use one of
+\[
+              (x,y)\longmapsto (t-x,z-y),\qquad
+              (x,y)\longmapsto (t+x,z-y).
+\]
+Choose the same map for the whole solid.
+
+\head{Weight and separation.}
+For a pair $i>j$ in the list form the minimum and maximum of the absolute horizontal gap modulo $P_*$ by testing endpoints and multiples of $P_*/2$ as in Section 388. For depths take the nonnegative part of $H_i^--H_j^+$ and the upper bound $H_i^+-H_j^-$. Discard boxes where even the maximum squared distance cannot exceed $9160^2$. For the others let $a,b'$ be the two endpoint bin indices from Section 392, dividing squared lengths in coordinate units by $T_*$ and rounding down.
+
+For $b'<10000$ count the weight minorant at $b'$. For $a>10000$ and $b'<17161$ count it at $a$. Otherwise count zero. Section 390 ensures that the resulting sum $W$ is a lower bound on $10^6 U$. Each pair can contribute only one short image because $2(1.31)<4$. Discard if $W\ge443000$.
+
+\head{Cross sum.}
+For the two maps use respectively the periodic absolute ranges of $t-X_i-X_j$ and $t-X_i+X_j$. With the first map count unordered pairs of different indices twice. With the second use all ordered pairs. Include $i=j$ once for each index. For each pair let $[l,u]$ be the resulting horizontal range and $[c,d]$ the range of the sum of depths. Put
+\[
+        z_0=\max\big(0,8550-H_{n-1}^-,\
+                   \max_{l<8550}(1+\lfloor\sqrt{8550^2-l^2}\rfloor-c)\big).
+\]
+As in Section 388 test $z=z_0,z_0+1000,z_0+2000$. All three placements are separated. Use the same two-image bounds with $4000$ replaced by $P_*$, using the squared-distance bins here. Stop on reaching a total of $3191010$ including $2W$. The other images and unlisted sites have nonnegative cross terms.
+
+\topic{lastcover}{394. Subdivision and extensions of a list}
+
+\noindent Start with three orbits. By reflection take $X_1$ in $[0,20000]$. All later abscissas start in $[0,40000]$. Use $0\le H_1\le7000$, $0\le H_2\le7775$ by BF and $2H_2-H_1<8550$. The fourth site's depth, when needed, is at most $11000$ by BF.
+
+\head{At each visit.}
+Tighten the depth intervals by order and $2H_2-H_1<8550$ as in Section 389. Check emptiness, separation and weight. Next start an upper bound $L$ on the next depth at a sentinel one above the cap in the table below. For each pair among the first three test all listed witnesses of Section 391, allowing equal witness indices. If even the lower distances of the two sums are all at least $8550$, decrease $L$ by taking the minimum with
+\[
+                           8550+H_i^++H_j^+-H_k^- .
+\]
+Use the horizontal range modulo $P_*$ and the distance between the depth sum intervals for the lower distances. Discard if $L\le H_{n-1}^-$. The sentinel alone cannot cause a discard since all listed depths are within the cap.
+
+\head{Search order.}
+Let $v$ be the widest coordinate interval. Try Section 393 when $v\le6000$ for $n\le4$ or within the indicated width for $n\ge5$. Use shifts on a grid of step $625$ if $v\le700$, otherwise $2500$, coarsened to $5000$ for mode 2 at $v>1800$. Use $0\le t<P_*$ for the first map and $0\le t\le P_*/2$ for the second.
+\begin{center}
+\begin{tabular}{@{}crrrrcl@{}}\toprule
+Mode & Cap & Test width & Add width & Max sites & $j$ for $P_j$ & Bound\\\midrule
+0 & 12100 & 1500 & 650 & 7 & $0,1,2$ & first\\
+1 & 15000 & 1500 & 650 & 7 & all & first\\
+2 & 15000 & 8000 & 400 & 6 & $0,1,2$ & sharper\\\bottomrule
+\end{tabular}
+\end{center}
+
+At three sites add the fourth if $v\le1500$. At four or more, within the add width and below the site limit, tighten $L$ also using $P_j<1.75$ from Section 391. In mode 2 also use $P_j<2.05$. If $L$ is within the cap add the next site with depth in $[H_{n-1}^-,L]$. Recurse after any addition. Otherwise bisect as in Section 389, failing at unit width. No choice of order permits an unresolved box to pass.
+
+\topic{lastfinish}{395. Closing the case of deficit eight}
+
+\head{Initial intervals.}
+The file \texttt{deficit.c} partitions $X_1$ into intervals $[625j,625(j+1)]$ for $0\le j<32$. Use mode 0 except at $j=20,21,22$. There subdivide $X_2$ into eight equal parts indexed from zero and use mode 1. Within this last group, if $j=21$ or $22$ and the $X_2$ index is five, further divide $H_1$ into four equal parts and use mode 2. This gives $59$ initial boxes. The table of Section 394 changes the effort spent on each type of box. All tests give valid bounds independently of these subdivisions.
+
+\head{Reproduction.}
+Compile as C11 with assertions enabled. With no arguments the program checks the whole cover. An optional index $j$ checks its part alone. The counts for the complete cover are
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}\toprule
+Operation & Count & Placement proved with & Count\\\midrule
+Visits & $83\,666\,900$ & Three orbits & $387$\\
+Discards & $18\,344\,348$ & Four orbits & $1\,799\,123$\\
+Bisections & $40\,364\,155$ & Five orbits & $10\,381\,622$\\
+Extensions & $2\,938\,531$ & Six orbits & $9\,769\,807$\\
+& & Seven orbits & $68\,927$\\\bottomrule
+\end{tabular}
+\end{center}
+The $22\,019\,866$ successful placements and all discards sum to the number of bisections plus $59$. Thus every surviving case contradicts Section 390. This proves BM. \qed
+
+\head{Integer ranges.}
+For the field table the scaled cubic denominators are at most $240000^3$. For the weight correction $d\le31000$, so the first numerator is at most $36\cdot31000^2\cdot10^8$. The next multiplication by $10^4$ occurs only after division by at least $7311^2$. All fit signed $64$ bits. The two squared components are added in this precision. Stored horizontal squares are at most $40000^2$ and the sums of scores for at most $49$ ordered pairs fit signed $32$ bits.
+
+\head{Remaining cases.}
+If $c(4)<H_\infty$, any realizing surface must satisfy $4\le m\le7$ and $U+0.445(m-4)<2.223$. In the range $U<0.13$ only $m=7$ remains by BH and BI. At larger weights the lower deficits remain possible. We have not proved the unrestricted equality.
 
 \end{document}

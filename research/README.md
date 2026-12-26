@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Part XXVII, pp. 392–397](2026-12-25/Triangular-Grids.pdf#page=392) rules out deficit eight by retaining up to seven sites and comparing with a copy of the surface. Together with BH and BI this leaves only $m=7$ for a possible improvement at $U<0.13$. Higher weights still require separate study. [Proof and run counts](2026-12-25/Triangular-Grids.pdf#page=397) · [C11 check](2026-12-25/deficit.c)
+
 [Part XXVI, pp. 385–391](2026-12-25/Triangular-Grids.pdf#page=385) gives the two free surfaces separate weights in the positive kernel. Near the period-four infimum, comparing with a half-turned copy of the same surface gives $m\le8$ and $U+0.445(m-4)<2.223$. At deficit eight we need $U<0.443$ and $g_1+2g_2<0.855$. [Shared orbits](2026-12-25/Triangular-Grids.pdf#page=388) · [Bounds](2026-12-25/opposed.py) · [Finite cover](2026-12-25/summits.py)
 
 [Part XXV, pp. 373–384](2026-12-25/Triangular-Grids.pdf#page=373) gives a gap above $4H_\infty$ of more than $0.037$ per repeat at deficit six, separation at least $0.855$ and $U<0.13$. The proof controls the angle at a quadrilateral by its diagonal, opens a pentagon along the rim and classifies the [six-step walks](2026-12-25/Triangular-Grids.pdf#page=380). [Checks](2026-12-25/six.py)
