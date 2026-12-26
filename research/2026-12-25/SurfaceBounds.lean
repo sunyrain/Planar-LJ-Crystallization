@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXI. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXIII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1490,6 +1490,95 @@ theorem crest_span {q e j p : ℝ}
     (h : q ≤ 1.328) (g : 3.38212 ≤ e) (k : j ≤ 0.00053)
     (m : p ≤ 2*1.005) : 0.001 < e-j-q-p := by linarith
 
+/- Parts XXII and XXIII. Scalar implications independent of the integer scans. -/
+
+theorem joint_tilt {I T f F k μ : ℝ}
+    (h : I - μ*f ≤ T) (q : f ≤ k*F) (p : 0 ≤ μ) : I ≤ T+μ*k*F := by
+  linarith [mul_le_mul_of_nonneg_left q p]
+
+theorem joint_delete {I k e j : ℝ}
+    (h : I ≤ k*3.38159-0.001) (p : 0 < k) (q : 3.38212 < e) (s : j ≤ 0.00053) :
+    0.001 < k*(e-j)-I := by
+  linarith [mul_lt_mul_of_pos_left (show (3.38159:ℝ) < e-j by linarith) p]
+
+theorem joint_two {I : ℝ} (h : I ≤ 3.241224+2.505586+1.005) :
+    I < 6.76218 := by linarith
+
+theorem joint_first {I G : ℝ}
+    (p : I-0.025*G ≤ 2.853018+0.497001) (q : G ≤ 0.78) :
+    I < 3.37 := by linarith
+
+theorem joint_loss {r x y : ℝ} (h : r^2=x^2+y^2) (a : r ≤ 1.31) (l : 0.84 ≤ r)
+    (b : 0.84 ≤ y) : 0.28 < r-x := by
+  by_contra! g
+  have t : r-0.28 ≤ x := by linarith
+  have u : (r-0.28)^2 ≤ x^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr t) (show 0 ≤ x+(r-0.28) by linarith)]
+  nlinarith
+
+theorem joint_stretch {s U V : ℝ}
+    (a : 0.56 ≤ s) (b : 1.1*s-4*0.02 ≤ V) (c : U+V < 3.017) :
+    U < 2.572 := by linarith
+
+theorem joint_collective {f : ℝ}
+    (h : 3*0.000015*f-3*14400*0.000015^2 ≤ 0.00001) : f < 0.44 := by linarith
+
+theorem joint_charge {a b C : ℝ} (h : a+b ≤ 3*0.015*C) (p : C < 2.572) :
+    (a+b)/3 < 0.03858 := by linarith
+
+theorem joint_triple {I A : ℝ}
+    (q : I ≤ 3*(2.297502+0.260742+0.082159+0.012*0.44)+3*0.015*2.572) (p : A ≤ 2.084) :
+    I+A < 3*3.38159-0.001 := by linarith
+
+theorem joint_local_force {f : ℝ}
+    (p : 0.000145*f-472*0.000145^2 ≤ 0.00001) : f < 0.14 := by linarith
+
+theorem joint_summit {I : ℝ} (q : I ≤ 1.626702+1.005+0.742) :
+    I < 3.38 := by linarith
+
+theorem rim_phase {x s W : ℝ} (a : x ≤ 1.708*(s/6+0.012)^2)
+    (p : s^2 = W) : 3.2*x ≤ 0.20*W+0.004 ∧ 3.532*x ≤ 0.22*W+0.004 := by
+  constructor
+  · nlinarith [sq_nonneg (s-0.22), sq_nonneg (s-0.24)]
+  · nlinarith [sq_nonneg (s-0.22), sq_nonneg (s-0.24)]
+
+theorem rim_first_placement {E S k W U Y : ℝ}
+    (a : 0.445*k+U+S+4*1.4586+0.57*4*0.007-10.2*(Y+4*0.007^2)
+      -(0.20*W+0.004) ≤ E)
+    (q : E ≤ 6.756342) (p : Y ≤ 0.10^2) : 0.445*k+U-0.20*W+S < 1.014 := by
+  linarith
+
+theorem rim_shared {c T : ℝ} (a : 0.755 ≤ c)
+    (p : 2*(0.1864-0.0075)-0.503*(2*0.007+2*0.075) ≤ T) :
+    1.014 < c+T := by linarith
+
+theorem rim_one_square {U T : ℝ}
+    (a : 0.445+0.72*U+T < 1.014)
+    (b : 3*(0.1864-0.0075)-0.503*(3*0.007+0.075) ≤ T) :
+    U < 0.113 := by linarith
+
+theorem rim_triangles {U T : ℝ}
+    (a : 0.72*U+T < 1.014)
+    (b : 4*(0.1864-0.0075)-0.503*(4*0.007) ≤ T) :
+    U < 0.435 := by linarith
+
+theorem rim_five_faces {z U : ℝ}
+    (p : z^2 ≤ (5*0.193^2+4*0.322^2+2*0.381^2)*U) (q : U ≤ 0.13) :
+    z < 21*3.1415/180 := by nlinarith
+
+theorem rim_stress {U W T X Y : ℝ}
+    (a : U ≤ -4*0.001326+0.00005+4*(1.4594-1.4586)+10.532*Y+3.532*X+T)
+    (b : 3.532*X ≤ 0.22*W+0.004) (c : Y ≤ 0.10^2) :
+    0.78*W+(U-W)-T < 0.108 := by linarith
+
+theorem rim_strain {A L : ℝ} (p : 0.166*13.7*A ≤ 0.166*0.108+8*L*0.0015)
+    (q : L ≤ 0.192) : A < 0.095^2 := by linarith
+
+theorem rim_inverse {δ : ℝ} (p : δ ≤ 1.10*0.095+1.45*δ^2)
+    (q : δ ≤ 0.556) : δ < 0.15 := by
+  by_contra! h
+  nlinarith [mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr q)]
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1773,3 +1862,24 @@ end SurfaceBounds
 #print axioms SurfaceBounds.crest_triple
 #print axioms SurfaceBounds.crest_tall
 #print axioms SurfaceBounds.crest_span
+
+#print axioms SurfaceBounds.joint_tilt
+#print axioms SurfaceBounds.joint_delete
+#print axioms SurfaceBounds.joint_two
+#print axioms SurfaceBounds.joint_first
+#print axioms SurfaceBounds.joint_loss
+#print axioms SurfaceBounds.joint_stretch
+#print axioms SurfaceBounds.joint_collective
+#print axioms SurfaceBounds.joint_charge
+#print axioms SurfaceBounds.joint_triple
+#print axioms SurfaceBounds.joint_local_force
+#print axioms SurfaceBounds.joint_summit
+#print axioms SurfaceBounds.rim_phase
+#print axioms SurfaceBounds.rim_first_placement
+#print axioms SurfaceBounds.rim_shared
+#print axioms SurfaceBounds.rim_one_square
+#print axioms SurfaceBounds.rim_triangles
+#print axioms SurfaceBounds.rim_five_faces
+#print axioms SurfaceBounds.rim_stress
+#print axioms SurfaceBounds.rim_strain
+#print axioms SurfaceBounds.rim_inverse
