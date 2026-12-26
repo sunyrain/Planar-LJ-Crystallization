@@ -1772,6 +1772,65 @@ theorem last_bill {s u v w : ℝ}
 theorem last_seven {m : ℤ} (p : m ≤ 8) (q : m ≠ 8) : m ≤ 7 := by
   omega
 
+
+/-- Part XXVIII. Projection of a four-step arc and a common chord. -/
+theorem seven_chord {v e loss : ℝ} (p : v ≥ 1.732-loss-0.22*e^2)
+    (q : loss ≤ 0.612) (r : e^2 ≤ 0.267^2) : 1.10 < v := by linarith
+
+theorem seven_square {d : ℝ} (p : 0 ≤ d)
+    (q : d^2 ≤ 3 + 2*2.237*0.083 + 0.083^2) : d < 1.84 := by
+  nlinarith
+
+theorem seven_polygon {e t : ℤ} (h : e ≤ 2) (q : 0 ≤ t)
+    (p : 60-39*e+60*t < 42) : t = 0 := by omega
+
+theorem seven_disk {x y z : ℤ} (p : x ≤ 4) (q : y ≤ 2) (r : z ≤ -1) :
+    x+y+z < 6 := by omega
+
+theorem seven_rim {s u e h : ℝ} (p : s ≤ 2*(e-7*0.445-u))
+    (q : 4.20 ≤ s+2*u) (a : h ≤ 1.288873) :
+    4*h+0.055 < e := by linarith
+
+theorem seven_direction {x y : ℝ} (p : 0 ≤ y) (q : y ≤ 0.998*x)
+    (s : x^2 ≤ y^2 + x^2*(3/1024)) : x = 0 := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr q) (show 0 ≤ 0.998*x+y by linarith)]
+
+theorem seven_extra {c : ℝ} (p : c ≤ 0.375800+0.032882+0.00106) :
+    c < 0.410 := by linarith
+
+theorem seven_first {e : ℝ} (p : 0.01577+3*(0.178-0.099)+2*(0.194-0.150) ≤ e) :
+    0.34 < e := by linarith
+
+theorem seven_second {y e : ℝ} (p : 0.34 ≤ y)
+    (q : y+0.02618+2*(0.465-0.271) ≤ e) : 0.75 < e := by linarith
+
+theorem seven_table {y c : ℝ}
+    (p : (0 ≤ y ∧ c ≤ 1.03) ∨ (0.015 ≤ y ∧ c ≤ 3.31) ∨
+         (0.187 ≤ y ∧ c ≤ 3.11) ∨ (0.194 ≤ y ∧ c ≤ 3.52) ∨
+         (0.865 ≤ y ∧ c ≤ 3.93) ∨ (0.36 ≤ y ∧ c ≤ 3.63) ∨
+         (0.75 ≤ y ∧ c ≤ 4.04)) : 0.055 < 3.38159+y-c := by
+  rcases p with h|h|h|h|h|h|h <;> rcases h with ⟨a,b⟩ <;> linarith
+
+theorem seven_higher {e h s u m : ℝ} (p : e ≤ 4*h+0.015)
+    (q : h ≤ 1.288873) (a : 8 ≤ m) (b : s ≤ 2*(e-0.445*m-u)) :
+    s+2*u < 3.223 := by linarith
+
+theorem seven_next {p a : ℝ} (q : p < 2.27) (r : a ≤ 1.1100928) :
+    0.00001 < 3.38159-p-a := by linarith
+
+theorem seven_preserve {m d : ℤ} (p : 8 ≤ m) (q : 0 ≤ d) :
+    5 ≤ m-3+d := by omega
+
+theorem seven_descent {e y h : ℝ} (p : e ≤ 4*h+0.015)
+    (q : 0.00001 < e-y) : y < 4*h+0.015 := by linarith
+
+theorem seven_profile {u : ℝ} (h : u ≤ 8*36*0.00466*0.00548) :
+    u < 0.00736 := by linarith
+
+theorem seven_exterior {s : ℝ}
+    (p : s^2 ≤ 4*(5.155502-7*0.445-0.13)*3.3808) :
+    s < 5.083 := by nlinarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2131,3 +2190,19 @@ end SurfaceBounds
 #print axioms SurfaceBounds.last_nearest
 #print axioms SurfaceBounds.last_bill
 #print axioms SurfaceBounds.last_seven
+#print axioms SurfaceBounds.seven_chord
+#print axioms SurfaceBounds.seven_square
+#print axioms SurfaceBounds.seven_polygon
+#print axioms SurfaceBounds.seven_disk
+#print axioms SurfaceBounds.seven_rim
+#print axioms SurfaceBounds.seven_direction
+#print axioms SurfaceBounds.seven_extra
+#print axioms SurfaceBounds.seven_first
+#print axioms SurfaceBounds.seven_second
+#print axioms SurfaceBounds.seven_table
+#print axioms SurfaceBounds.seven_higher
+#print axioms SurfaceBounds.seven_next
+#print axioms SurfaceBounds.seven_preserve
+#print axioms SurfaceBounds.seven_descent
+#print axioms SurfaceBounds.seven_profile
+#print axioms SurfaceBounds.seven_exterior

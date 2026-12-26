@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXVII.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373) and two free surfaces (pp.~385, 392).
+\head{Parts XIV--XXVIII.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373), two free surfaces (pp.~385, 392) and the gap at small weight (p.~398).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -10724,5 +10724,376 @@ For the field table the scaled cubic denominators are at most $240000^3$. For th
 
 \head{Remaining cases.}
 If $c(4)<H_\infty$, any realizing surface must satisfy $4\le m\le7$ and $U+0.445(m-4)<2.223$. In the range $U<0.13$ only $m=7$ remains by BH and BI. At larger weights the lower deficits remain possible. We have not proved the unrestricted equality.
+
+\topic{lowresult}{396. Part XXVIII. A gap at small total edge weight}
+
+\noindent We can now minimize over a class specified by one sum of length penalties. No assignment to a lattice is part of the hypothesis. We first treat deficit seven and then remove the restriction on the deficit altogether.
+
+\head{Theorem BN.}
+Take a finite reconstruction or summable relaxation of Section 157 with horizontal period four and separation at least $0.855$. Use the original short graph of Section 326. Write $m=3n-e-4$ for its deficit and $U$ for the sum of the edge weights of Section 197 per repeat. Then
+\[
+                  m=7,\quad U<0.13
+                 \quad\Longrightarrow\quad E_T>4H_\infty+0.055 .
+\]
+
+\head{Theorem BO.}
+In the same setting suppose only that $U<0.13$. Then $m\ge4$ and
+\[
+ \boxed{\quad
+ \begin{aligned}
+   m=4&\quad\Longrightarrow\quad E_T\ge4H_\infty+B,\\
+   m\ge5&\quad\Longrightarrow\quad E_T>4H_\infty+0.015 .
+ \end{aligned}\quad}
+\]
+Here $B$ is the nonnegative quantity of BA. The infimum of $E_T/4$ in the indicated class is $H_\infty$. The primitive equilibrium up to translation is the unique minimizer among summable relaxations. Neither theorem assumes proximity to the free infimum, bounds on the forces or any restriction on the heights of the top sites.
+
+\head{Two uses of deletion.}
+At deficit seven we prove that either a four-edge rim gives a large comparison sum or there is an orbit with at most two contacts. After removing it we know the geometry from BH and BI. We estimate the cost of putting it back, keeping the energy already spent on the remaining surface.
+
+At every higher deficit, a surface in the claimed gap would admit deletion of one orbit with a definite energy decrease. Deletion preserves the weight constraint and cannot jump from these deficits directly to four. This permits descent even though the surfaces encountered need not be nearly optimal among unrestricted competitors.
+
+\head{Finite calculations.}
+The checks use \texttt{seven.py} and two new options of \texttt{deficit.c}. Sections 397--407 prove BN. Sections 408--409 give the descent and the proof of BO. As in Section 372 write $l=0.945$, $u=1.083$. All short edges have lengths in $(l,u)$, and every pair within $1.31$ is joined. The graph after deleting any finite set of orbits is therefore the induced graph. In particular the weight cannot increase.
+
+\topic{lowrim}{397. Facing two copies of a four-edge rim}
+
+\noindent Take $m=7$. We may suppose every vertex has degree at least three. Otherwise proceed directly to the deletion in Section 402. The short graph is connected. Indeed any component outside the bottom component would have at least four vertices and add at least six to the deficit by the spherical edge bound, in addition to at least four from the bottom component. Here and below take the lower cut in the complete tail.
+
+The upper walk has length $4\le h\le7$ by Section 327. It is simple. A repetition would split off a nonwinding walk of length two or three, since a winding walk needs four steps. An immediate reversal gives a leaf. A three-cycle bounds an empty triangle by Section 372. At an intermediate site of the excursion the two successive edges bound the triangle on one side and the upper face on the other, giving degree two.
+
+\head{The four-edge case.}
+Orient the rim from left to right, starting at its highest vertex. Each horizontal increment is positive since $3u<4$. The horizontal period is four, the length is below $4.14$ by Section 375 and the height span $D$ satisfies $16+4D^2<4.14^2$ by summing vectors with absolute vertical components. Thus $D<0.54$. Every other site lies below the rim and at depth greater than $0.77$ below its highest point. Indeed at the site's abscissa take the nearer endpoint in horizontal projection of the segment above it. The vertical separation exceeds $\sqrt{l^2-(u/2)^2}>0.77$, with the sign forced by the span.
+
+\head{An integer cover.}
+Use Section 393's half-turn with just these four orbits in cyclic order, at height $z\ge4000$ in its units. Any omitted term has vertical clearance greater than $0.4+0.77$. Write the abscissas and depths as $X_i,H_i$, with $X_0=H_0=0$. Start with
+\[
+ X_1\in[8560,10830],\quad X_2\in[18820,21180],\quad
+ X_3\in[29170,31440],\qquad 0\le H_i\le5400 .
+\]
+Indeed a path of $j$ steps has length at most $j+\sqrt j(0.083)$ by Section 367. Use reflection to impose $H_1\le H_3$.
+
+Discard strict violations of this order. On each consecutive edge use the minimum and maximum absolute coordinate differences, taking $X_4=40000,H_4=0$. Discard if the length cannot lie in $(l,u)$ or the lower weights of Section 392 sum to at least $0.13$. Use these four weights alone in the comparison.
+
+\topic{lowturns}{398. The longer rims}
+
+\head{Finishing the cover.}
+For each shift use the least height given by the ten clearance bounds of Section 393 and the floor $4000$. Try also higher levels through an additional $2000$. For maximum coordinate width above $750$ use shifts $5000,15000,25000,35000$ and height step $1000$. Otherwise try the odd multiples below $40000$ of $5000,2500,1250,625$ with height step $500$. Count the first two horizontal images of each pair as in Section 393. Stop at a lower bound $4.20$ for $S+2U$, otherwise bisect as in Section 389. Unit width with no certificate would be a failure.
+
+The option \texttt{rim} gives $2\,319\,849$ visits, $496\,325$ discards, $663\,600$ successful placements and $1\,159\,924$ splits. By BJ and equality of the two copies' residuals,
+\[
+            E_T\ge7(0.445)+(S+2U)/2\ge5.215>4H_\infty+0.055 .
+\]
+This argument allows any arrangement of the faces below the rim.
+
+\head{Seven rim edges.}
+All faces between the caps are triangles. Develop as in Section 366. With degrees at least three, each rim vertex has two to four triangles by Section 372. Hence the cyclic increments in the six directions of Section 378 are only $-1,0,1$. There is no seven-step word with these increments and sum $(8,0)$ in the doubled horizontal and row coordinates. In \texttt{geometry} keep the cumulative sum and first and last direction, adding each permitted step and testing the last turn back to the first.
+
+\head{Six rim edges.}
+There is one quadrilateral. Its four vertices are on the rim by Section 373. Their cyclic order agrees up to reversal by capping below, as in Section 374. If all intervening arcs have at most two edges, each quadrilateral side follows the corresponding lift since $3u<4$. The face would wind. Thus one arc uses three steps, and the other three each use one. The latter are sides of the face itself, forcing a vertex of degree two.
+
+\head{Five rim edges.}
+There are two quadrilaterals or one pentagon, with simple boundaries by Section 372. Neither the rim nor a pentagon has a chord in the graph, even on the cylinder. A chord would close two successive edges to a three-cycle. The middle site would have the empty triangle on one side and the original face on the other. This would give degree two. Thus adjacency among common vertices of two such five-cycles agrees in both.
+
+\topic{lowquads}{399. Quadrilaterals and the pentagon angles}
+
+\head{Two quadrilaterals.}
+Each must have at least two vertices inside the rim. Indeed if three corners are on the rim, three consecutive corners of the face give two successive rim edges by the absence of chords, forcing degree two. Every interior corner is common to both quadrilaterals by Section 373.
+
+A diagonal has length below $1.63$. Its square is bounded by the sum of squared side lengths minus $1.31^2$, at most
+\[
+                  4+4(0.083)+0.083^2-1.31^2
+\]
+by Section 367. Thus two shared vertices lift consistently in both faces, since $2(1.63)<4$. They must form a common side. A side cannot be a diagonal of the other face by length, and a common diagonal would lie inside both faces by convexity. The two faces are on opposite sides of their common side and have no third common vertex.
+
+The opposite sides are therefore disjoint rim edges. The boundary of the union passes through the four rim vertices in their cyclic order up to reversal. One intervening rim arc has length one. Its endpoints are joined through one end of the common side by a two-step path along the union boundary. The three-cycle gives an empty triangle. At this shared interior vertex the two quadrilaterals and this triangle exhaust the sectors between the three rays. Each quadrilateral angle is less than $138^\circ$ by the other three angles, and the triangle angle is below $74^\circ$ by Section 372. They cannot sum to $360^\circ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0);
+  \coordinate (X) at (.5,-.866); \coordinate (Y) at (.5,-1.86);
+  \fill[sea!9] (-1,-.43)--(A)--(X)--(Y)--cycle;
+  \fill[sea!9] (B)--(2,-.43)--(Y)--(X)--cycle;
+  \fill[rust!10] (A)--(B)--(X)--cycle;
+  \draw[thick,navy] (-1,-.43)--(A)--(B)--(2,-.43);
+  \draw[sea,thick] (-1,-.43)--(Y)--(2,-.43) (A)--(X)--(B) (X)--(Y);
+  \foreach \p in {A,B,X,Y}{\fill[navy] (\p) circle (1.5pt);}
+  \node[above] at (A) {$A$}; \node[above] at (B) {$B$};
+  \node[right] at (X) {$X$}; \node[below] at (Y) {$Y$};
+  \node[anchor=west,text width=8.6cm,align=left,muted] at (2.6,-.85)
+    {\small Incidence only. The intervening rim edge $AB$ closes the path $AXB$. The triangle and the two quadrilaterals on the shared edge $XY$ leave no sector at $X$ for any further face.};
+\end{tikzpicture}
+\end{center}
+
+\head{A pentagon.}
+Let $e$ count its corners on the rim. Three successive vertices of the pentagon cannot all be on the rim by the chord observation. Hence $e\le3$, with one common edge and one isolated common vertex if $e=3$. At an interior corner let $t_v$ count the incident triangles, all consecutive, and put
+\[
+                  d=\sum_{\rm interior\ corners}(4-t_v)\ge0 .
+\]
+We claim that $e=0$ is impossible, that $d=0$ for $e=1,2$, and that $d\le1$ for $e=3$.
+
+Use $360^\circ-60^\circ t_v$ as the reference angle at an interior corner and $81^\circ$ at a rim corner. The sum of the reference angles exceeds $540^\circ$ by $(60-39e+60d)$ degrees. To control the total reduction, count each triangle at all its selected corners together.
+\topic{lowpent}{400. The number of contacts with the rim}
+
+\head{The sum of the angular errors.}
+Work in radians. A triangle at just one selected interior corner contributes an angular excess bounded as in Section 328, with coefficient square sum $A=0.28^2+2(0.12)^2$. At two selected corners the combined excess is the deficit at the third, with square sum at most $0.193^2+2(0.161)^2<A$ by Section 361. Three corners of the pentagon cannot form a triangle since there are no chords.
+
+At a rim corner the pentagon angle is bounded below by $81^\circ$ less $0.22$ times the sum of the square roots of the two edge weights. Indeed the other endpoints are farther apart than $1.31$ by the chord test, so the smaller angle satisfies the estimate of Section 361. A reflex angle also satisfies it.
+
+Each edge occurs in at most two of these estimates. A pentagon edge has only one neighbouring triangle, and if both endpoints are on the rim this triangle has no selected interior corner. Other edges have at most two neighbouring triangles. Thus if the reference sum exceeds the angle sum the square of the required reduction is bounded by
+\[
+   \left((60-39e+60d)\frac{\pi}{180}\right)^2
+      \le 2U\big[(4(5-e)-d)A+2e(0.22)^2\big] .
+\]
+For $e=0,1,2,3$ this fails respectively at $d=0,1,1,2$ and hence for all larger $d$. This proves the claim of Section 399.
+
+\head{No separated contacts.}
+If there are two nonadjacent common vertices, or three common vertices, use the disk decomposition of Section 376. In the first case both regions between successive contacts are nondegenerate. Each arc has two or three edges and there are no shared edges. The region away from the bottom cap is a triangulated disk. Its two endpoints contribute at most four to the required sum $\sum(3-t_v^{\rm disk})=6$. There are at most two intermediate rim vertices, each contributing at most one by the degree assumption. There is at least one intermediate pentagon site, and each contributes $-1$ since $d=0$. This is impossible.
+
+With three common vertices one edge coincides. Both other regions use two steps on each boundary. The nondegenerate disk away from the cap now has one intermediate rim site and one intermediate pentagon site. The latter has at least three triangles since $d\le1$. The sum is again at most five.
+
+\topic{lowchord}{401. A four-step chord longer than an edge}
+
+\noindent For one common vertex or one common edge, four consecutive pentagon sides have three intermediate interior corners, each with four triangles. The endpoints are joined by the fifth side. We show that the four-step chord exceeds $1.10$.
+
+\head{No repeated opposite side.}
+At each of the three corners consider its fan of four triangles. No edge can occur as an opposite side in two fans, even up to translation. Otherwise let $P,Q$ be the two opposite vertices in the lift about that side. By Section 368 and the squared diagonal inequality applied to the four outer edges and the shared side,
+\[
+  1.625<|P-Q|\le\sqrt{3+2\sqrt5(0.083)+0.083^2}<1.84 .
+\]
+Here the five edges are distinct modulo the period by diameter. The shorter route in the pentagon has length at most $2+\sqrt2(0.083)<2.118$, so the lifts agree. The two corners cannot be successive. They therefore flank the middle of the three interior corners.
+
+There are at most two common neighbours of $P,Q$. Indeed all such neighbours have projections on their line in an interval of width at most $(u^2-l^2)/1.31<0.215$, by subtracting squared distances. Their heights on either side are at most $\sqrt{u^2-0.655^2}$. The resulting rectangle on one side has diameter less than $l$. The middle corner must thus be one of the two endpoints of the repeated side. But the two triangles at that endpoint already connect the two pentagon rays through the other endpoint and fill the sector outside the face. This gives two triangles there, a contradiction.
+
+\head{Projection.}
+Traverse the arc with the triangular material on the right. Its three signed turns are $\pi/3$ plus the angular excesses of the fans. Write $E_1,E_2,E_3$ for their positive parts, each below $0.267$ by Section 372. Project on the bisector of the middle two step directions. The two end steps together contribute at least $-u(E_1+E_2+E_3)$. Indeed their signed deviations up to reversal are $\pi/2$ plus an end error and half the middle error. By Section 372 all these deviations lie in $(0,\pi)$.
+
+If $c_1,c_2$ are the positive compressions $(1-r)_+$ of the middle steps, their projected sum is at least
+\[
+            \sqrt3-\frac{\sqrt3}{2}(c_1+c_2)
+                        -\tfrac12 E_2-0.22E_2^2 .
+\]
+Use $2\cos(\pi/6+E_2/2)$ and Taylor's formula with the cosine bounded above by $\sqrt3/2$ on this interval.
+
+\topic{lowcharge}{402. Combining the three turns}
+
+\noindent The short-side bounds of Section 328 for a positive angular excess can use just extension on the opposite edge and compression on the incident edges. This follows by clipping toward one on the other side of each interval, since all comparison triangles are acute. Thus even if a side opposite a fan corner is radial in another fan it is charged for only one sign.
+
+\head{One use of each length error.}
+Put $c=1.083$, $d=1.583$, $a=0.145$ and $Q=0.28^2+0.24^2$. The three fan bounds in the projection carry multipliers $c,d,c$. Add a coefficient at most $a$ on each middle side for its compression since $\sqrt3/12<a$. The squared coefficient sum is at most
+\[
+       J=4Q(2c^2+d^2)
+                  +2\big[a^2+2a(0.12)(c+d)\big] .
+\]
+Indeed there are four distinct opposite edges per fan by Section 401 and the fan diameter. Among radial edges only the two middle sides can occur at two corners, since any additional such edge would be a pentagon chord. In a single fan the three interior rays have coefficient $0.24$ and the two end rays $0.12$. At a common ray use $(0.12(c+d))^2\le2(0.12)^2(c^2+d^2)$ before adding its compression charge. This accounts for the allowance of four squared coefficients $0.24^2$ per fan.
+
+Thus the entire loss apart from the quadratic term is at most $\sqrt{JU}<0.612$. The chord is longer than
+\[
+                      1.732-0.612-0.22(0.267)^2>1.10 .
+\]
+This excludes the last pentagon and finishes the case of minimum degree at least three.
+
+\head{A site with at most two contacts.}
+If such an orbit exists choose one and write $Y$ for the result of deleting it. If its degree is $d_0$, then
+\[
+                  m(Y)=7-3+d_0=4+d_0,\qquad U(Y)\le U .
+\]
+No edge connects an orbit to itself. The surface $Y$ is one of those classified in BH and BI. We will bound the attraction of the removed atom using the complete rows in $Y$ and, in two of the estimates, the three consecutive tips immediately above them. We call the resulting set of rows, with or without these tips, the core. The tip positions refer to graph labels throughout.
+
+\topic{lowcentre}{403. Centre the three rows at their mean displacement}
+
+\noindent For the core take the highest three complete rows and include the tips if using the three-tip core. Use rows $i=0,-1,-2$ at nominal coordinates $(j+(i\bmod2)/2,ib)$ for $j=0,1,2,3$, with $b=\sqrt3/2$. The optional tips are at $(1/2,b),(3/2,b),(5/2,b)$. The mean displacement on row zero will be taken as the origin of the displacements. The following radii bound their Euclidean norms.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+& Rows $0,-1$ & Row $-2$ & Tips\\\midrule
+Complete rows alone & $0.080$ & $0.105$ & \\
+Three tips included & $0.080$ & $0.105$ & $0.105$\\\bottomrule
+\end{tabular}
+\end{center}
+For row $-i$ with $i\ge2$ the bound becomes $0.105+0.122(i-2)$ by following ascending edges to row $-2$ and applying Section 367. This bound is relative to the same translation for all rows.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.10]
+  \foreach \h in {0,-1,-2}{
+    \pgfmathsetmacro{\x}{.5*mod(abs(\h),2)}
+    \foreach \j in {0,...,3}{
+      \draw[muted!75] (\x+\j,\h*.866)--++(1,0);
+      \ifnum\h>-2 \draw[muted!65] (\x+\j-.5,\h*.866-.866)--++(.5,.866)--++(.5,-.866);\fi
+    }}
+  \foreach \j in {0,1,2}{
+    \draw[sea,thick] (\j,0)--++(.5,.866)--++(.5,-.866);
+    \fill[sea] (\j+.5,.866) circle(1.6pt);}
+  \draw[sea,thick] (.5,.866)--(2.5,.866);
+  \foreach \j in {0,...,3}{
+    \fill[navy] (\j,0) circle(1.8pt);
+    \fill[muted] (\j+.5,-.866) circle(1.55pt);
+    \fill[muted] (\j,-1.732) circle(1.55pt);}
+  \draw[navy] (4,0) circle(1.8pt);
+  \node[anchor=west,text width=7cm,align=left,muted] at (5,-.4)
+     {\small The patch with three tips in nominal coordinates. The four filled points of row zero determine the mean. The open point repeats the first one in the next period.};
+\end{tikzpicture}
+\end{center}
+
+\head{A finite inverse.}
+Build the matrix $M$ of Section 338 on all nominal unit edges of this patch. For horizontal difference $h/2$ in the nearest lift and row difference $k$, the measurement is half the sum of $h$ times the first stored difference and $k$ times the second. Pin the first site as in that section. We obtain $28$ rows and $22$ columns or $36$ rows and $28$ columns. The function \texttt{linear} checks positive pivots for $M^\top M$ and exact recovery by $G=(M^\top M)^{-1}M^\top$.
+
+For a target vector, take its two stored differences, or its two coordinates after subtraction of the mean, composed with $G$. Denote these rows by $x,y$. Given upper bounds $\delta_j$ on the edge vector errors, let $r=px+qy$ for a direction $(p,\sqrt3q)$. With $r_j^\pm=\max(0,\pm r_j)$ the projection on this unnormalised direction is at most
+\[
+     \sqrt{0.13\sum_j\big[(0.230r_j^+)^2+(0.167r_j^-)^2\big]}
+                   +\tfrac12\sum_j r_j^-\delta_j^2 .
+\]
+Indeed the length bounds use $u^4/6<0.230$ for extension and $1/6<0.167$ for compression. The correction has the sign of Section 339.
+
+\topic{lowround}{404. From displacement bounds to a bound on attraction}
+
+\head{Rounding the projections.}
+Use the integer boundary of $|p|\le16$, $|q|\le10$. Scale any target direction to hit the rectangle in physical coordinates, then round along its side. The norm before rounding is at least $16$, the rounding error at most $\sqrt3/2$ and the cosine above $0.998$. Divide each projection bound by $0.998\sqrt{p^2+3q^2}$ and round the maximum up to thousandths. The program takes an integer common denominator of $x,y$, uses an upper integer square root for the first term and rounds the final quotient upwards by squaring before the integer square root.
+
+Start with the bounds $0.144,0.122$ of Section 367 on the complete rows, $0.25$ on the tip legs and $0.50$ between successive tips by their two legs to a common site. For rows alone use these bounds directly. With tips update all edge bounds simultaneously five times, retaining the smaller of the old and new bounds. Now use the centred coordinates as targets. This proves the radii in Section 403.
+
+\head{One further atom.}
+Place the removed atom at $(x,y)$ in the translated coordinates. It lies above the highest complete row. Indeed it cannot be in any triangle of the complete mesh, by separation and Section 372. Within the lift the triangles extend down to the regular tail and cover the region below the top chain. At the nearer endpoint in abscissa of the segment below the atom the vertical gap exceeds $0.77$, as in Section 397, and the row is within $0.08$ of height zero. Thus $y>0.60$. If $y\ge3$ the distance to every core site exceeds two. The disk bound of Section 369 with radius $0.45$ gives total attraction below one.
+
+\head{Finite list.}
+On $0\le x\le4$, $0.60\le y\le3$ use the coordinates of Section 403 for $-7\le i\le0$ and $-7\le j\le10$. Include $i=1$ with $j\not\equiv3\bmod4$ in this range for the three-tip core. Omitted sites are at distance above $6.6$. Indeed for $i=-k$, $k\ge8$, use the vertical clearance $0.60+0.866k-0.105-0.122(k-2)$. For the retained levels and omitted columns use $7.5-0.105-5(0.122)$ in horizontal distance. Hence the total omitted attraction is below $0.004$ by Section 369.
+
+\topic{lowbound}{405. How much can the removed orbit recover?}
+
+\head{The calculation in \texttt{envelope}.}
+In thousandths use nominal heights $866i$, increasing the radii by one for rounding. Tile the rectangle of Section 404 by closed squares of side $80$. For a square of half-width $s$ and a listed nominal point let $a,b'$ be the absolute coordinate differences from the centre, and $\rho$ the increased error radius. Enclose the actual distance by
+\[
+  L=\left\lfloor\sqrt{(a-s)_+^2+(b'-s)_+^2}\right\rfloor-\rho,\quad
+  D=1+\left\lfloor\sqrt{(a+s)^2+(b'+s)^2}\right\rfloor+\rho .
+\]
+Discard if $D\le945$, or if $D\le1310$ and $L\ge1083$. Count forced contacts by $D\le1310$ and possible contacts by $L<1083$. For a cap of $k$ contacts with the core, omit a square with more than $k$ forced contacts.
+
+For each point use $f(L)=\texttt{score}(\max(1310,L),0)$ from \texttt{six.py}, in millionths. This bounds the noncontact attraction. For a contact it gives $375800$, so add $625000$ times the smaller of $k$ and the possible count. Include $4000$ for the tail. This bounds the whole attraction from the core, including all relative period shifts. The self-images of the removed orbit are accounted for in Section 348.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Core & Squares visited & $k=0$ & $k=1$ & $k=2$\\\midrule
+Complete rows & $2620$ & $1.024697$ & $2.072072$ & $2.697839$\\
+With three tips & $2500$ & $1.267402$ & $2.504196$ & $3.216902$\\\bottomrule
+\end{tabular}
+\end{center}
+Quarter each square down to $s=5$ unless discarded or already bounded for all three caps by earlier maxima. For the counts, take $x$ first in the outer loop and visit the negative half before the positive on each axis.
+
+\head{Orbits outside the core.}
+Charge $1.005$ for each orbit with a contact by Section 347. Without a contact the first image has distance above $1.31$ and the second at least two. Thus the charge in millionths is at most $375800+32882+1060<410000$.
+
+\topic{lowsharper}{406. A better estimate for three tips}
+
+\noindent We need a lower bound on the cost already incurred by $Y$. Section 370's estimate loses accuracy at three consecutive tips. We can now use Section 403's common translation to reduce the error at all larger offsets.
+
+\head{Attractions at nominal distance greater than two.}
+Take a site in layer $a=1$ or $2$ above a first complete row, with three consecutive first-layer tips. For $a=2$ use only sites with two first-layer supports as in Section 381. For a complete row $i$ levels below the chosen site write $r$ for the nominal distance to one of its sites. The physical distance is at least
+\[
+             r-\eta_a-0.122(i-a-2)_+,\qquad
+                     \eta_1=0.210,\quad\eta_2=0.750 .
+\]
+Indeed allow $0.105$ each for the first-layer tip and the top three complete rows. A second-layer site uses an additional leg with vector error at most $0.54$ by Section 381. For lower rows use Section 403.
+
+On $2<r\le8$ sum $2.122$ times this lower bound to power $-6$ as in Section 369, with $i\ge a$. For $r>8$ use $i\le2r/\sqrt3$ and thus the distance bound
+\[
+         \min\{8-\eta_a,\ 0.859(8)-\eta_a+0.122(a+2)\}.
+\]
+Use the disk estimate of Section 369 outside this radius. The function \texttt{remote} gives the following upper bounds in millionths.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Layer & Terms & Sum & Disk tail & Allowed total\\\midrule
+First & $105$ & $96117$ & $2799$ & $99000$\\
+Second & $93$ & $267164$ & $3639$ & $271000$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Two ends and two layers.}
+The two exposed end distances of Section 368 are at least $\sqrt3-0.105-0.080>1.547$, giving attraction below $0.150$ each. For the three-tip core alone the saving in Section 370 now exceeds
+\[
+               0.01577+3(0.178-0.099)+2(0.194-0.150)>0.34 .
+\]
+With two supported second-layer sites, apply Section 382 with their improved tail. The total saving exceeds $0.34+0.02618+2(0.465-0.271)>0.75$.
+
+\topic{lowlist}{407. The complete deletion table}
+
+\noindent Let $Y$ be as in Section 402, with $d_0$ contacts lost. Write $G_Y$ for a lower bound on $E_T(Y)-4H_\infty$. In Section 405 round the two rows up to $(1.03,2.08,2.70)$ and $(1.27,2.51,3.22)$, respectively. Use $A_k$ for entry $k$ of the chosen row starting at zero. For $n'$ orbits outside the core in $Y$, the total attraction from $Y$ to the deleted orbit is at most
+\[
+     C=\max_{0\le j\le\min(n',d_0)}
+                  \{ A_{d_0-j}+1.005j+0.410(n'-j)\}.
+\]
+One can use an upper bound on $n'$ since unused orbits only increase this bound. By Section 348 the original gap exceeds $G_Y+3.38159-C$.
+
+\begin{center}
+\begin{tabular}{@{}lrrrccc@{}}\toprule
+Form of $Y$ & $d_0$ & Tips in core & $n'$ & $C$ & $G_Y$ & Gap above\\\midrule
+Complete & 0 & 0 & 0 & 1.030 & 0 & 2.35159\\
+Partial row & 1 & 0 & 3 & 3.310 & 0.015 & 0.08659\\
+Leaf & 2 & 0 & 1 & 3.110 & 0.187 & 0.45859\\
+Separated tips & 2 & 0 & 2 & 3.520 & 0.194 & 0.05559\\
+Two tips, one above & 2 & 0 & 3 & 3.930 & 0.865 & 0.31659\\
+Three tips, one extra & 2 & 3 & 1 & 3.630 & 0.360 & 0.11159\\
+Three tips, two above & 2 & 3 & 2 & 4.040 & 0.750 & 0.09159\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Exhaustion.}
+The first two rows are BH. For $m(Y)=6$ use Sections 372--378 and 382 of BI. A leaf and the separated tips use their respective savings over the complete mesh. Two tips supporting a single site give $0.35018+0.51559>0.865$. For three tips with a single extra site there are two possibilities. In the pentagon case deleting $W$ saves more than $0.02159$, while a supported site saves more than $0.51559$. In both cases what remains gives the $0.34$ of Section 406. The last row uses that section directly.
+
+Every line gives a gap above $0.055$. Together with Section 398 this proves BN, with all physical positions measured before deletion and with both tail conditions allowed. \qed
+
+\topic{lowhigher}{408. Descent without force estimates}
+
+\noindent To prove BO, suppose $m\ge8$ and $E_T\le4H_\infty+0.015$ with $U<0.13$. We claim that deleting some single orbit lowers $E_T$ by more than $10^{-5}$. Suppose no such deletion is available. By Section 348 each orbit must receive attraction greater than $3.38158$ from the other orbits. We derive the height bounds required below directly from this fact.
+
+\head{Two band estimates.}
+In Sections 345--346 increase the horizontal separation constraint between vertical bins to
+\[
+           d_{jk}=\left\lfloor
+        \frac{\sqrt{1890^2-((|j-k|+1)b')^2}}{a}\right\rfloor
+\]
+in their units of $1/2000$, since the actual separation exceeds $0.945$. Keep the weights, mesh sizes, rounding and tail disks of radius $0.44$ unchanged. At $g=1.10$ every lower site has distance greater than $1.31$ since an edge could have length at most $1.083$. Thus clip the minimum distance in the attraction bound from below at $1.31$, also allowing the value there if the entire box is nearer. At $g=0.70$ use the original attraction bound. The function \texttt{packing} gives the following totals at scale $10^7$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$g$ & First band & Second band & Tail & All bands and tail\\\midrule
+$0.70$ & $26338562$ & $3936128$ & $75823$ & $31314884$\\
+$1.10$ & $9398257$ & $1194146$ & $75823$ & $11100928$\\\bottomrule
+\end{tabular}
+\end{center}
+Consequently the second orbit is less than $0.70$ below the highest one. The fourth is less than $1.10$ below it, since two further orbits contribute at most $2(1.005)$. For any list as in Section 391, if $P_j<2.27$ then the next site must occur at depth less than $h_j+1.10$, since $2.27+1.1100928<3.38158$.
+
+\head{Shared orbits.}
+We now have
+\[
+          2R(X)+2U\le2\big[4(1.288873)+0.015-8(0.445)\big]<3.223 .
+\]
+This contradicts Section 387's bound $2R(X)>3.50318$ whenever two orbits can be shared. For the two-orbit test in that section, separation suffices. Hence the missing witness condition of Section 391 holds, and in particular $2h_2-h_1<0.855$ with numbering from zero.
+
+\topic{lowfinish}{409. The uniform gap and the constrained infimum}
+
+\head{The comparison at larger deficits.}
+Run the compiled program with argument \texttt{low} with the first three sites and initial bounds of Section 394, justified by Section 408. Use one starting box per horizontal interval of Section 395. Use mode 0 with the following changes.
+\begin{itemize}
+\item Require separation above $9450$ and lower weight sum below $130000$ in the units of Sections 392--393. Stop at $3223000$ for the cross sum including $2W$.
+\item Use depth cap $16500$. From four through six listed sites use add width $550$ and Section 391's sharper attraction bound for every listed orbit. For $P_j<2.27$ use the depth test of Section 408. Keep the missing witness test in every box.
+\end{itemize}
+The same integer ranges as in Section 395 suffice since squared distances are computed in signed $64$ bits, the field is zero beyond its table and the pair count is unchanged. At most seven sites are needed.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}\toprule
+Operation & Count & Placement proved with & Count\\\midrule
+Visits & $97\,741\,828$ & Three sites & $4$\\
+Discards & $31\,223\,214$ & Four sites & $890\,610$\\
+Bisections & $47\,191\,835$ & Five sites & $9\,999\,152$\\
+Extensions & $3\,358\,126$ & Six sites & $5\,077\,961$\\
+& & Seven sites & $926$\\\bottomrule
+\end{tabular}
+\end{center}
+Every successful placement contradicts $S+2U\le2R(X)+2U<3.223$ by BJ. This proves the claimed deletion.
+
+\head{Termination.}
+Each such deletion leaves deficit $m-3+\deg v\ge5$ and preserves the hypotheses on the tail, separation and weight. While the deficit is at least eight the deletion can be repeated. This must stop since $E_T\ge0.445m$ by BJ and each step saves more than $10^{-5}$. At deficit five, six or seven the assumed energy is impossible by BH, BI and BN. At four use BH directly.
+
+\head{Attainment.}
+In the primitive profile the horizontal edges have unit length. Each of the eight diagonals across gap $i$ has length between one and $1+g_i$. Section 137 gives $U\le8(36)\sum_i g_i^2<8(36)(0.00466)(0.00548)<0.00736$. The first moment there gives summable displacements. Truncating the gap sequence gives finite reconstructions in the same class with converging energy. This proves BO. \qed
+
+\head{Open case.}
+Any strict improvement at period four requires $U\ge0.13$. For a minimizer below the primitive tension, BM still allows $m=4,5,6,7$. At seven the exterior bound of Section 389 improves to $S<5.083$ by BJ. The unrestricted equality remains open.
 
 \end{document}

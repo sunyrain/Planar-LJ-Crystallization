@@ -6,7 +6,9 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
-[Part XXVII, pp. 392–397](2026-12-25/Triangular-Grids.pdf#page=392) rules out deficit eight by retaining up to seven sites and comparing with a copy of the surface. Together with BH and BI this leaves only $m=7$ for a possible improvement at $U<0.13$. Higher weights still require separate study. [Proof and run counts](2026-12-25/Triangular-Grids.pdf#page=397) · [C11 check](2026-12-25/deficit.c)
+[Part XXVIII, pp. 398–411](2026-12-25/Triangular-Grids.pdf#page=398) proves a uniform period-four energy gap above the primitive profile for $m\ge5$ under $U<0.13$, with no near-optimality or height assumption. In this weight range the infimum equals $H_\infty$ and only the primitive equilibrium up to translation attains it. [Position and energy bounds](2026-12-25/seven.py) · [Rim and descent checks](2026-12-25/deficit.c) · [Reproduction](2026-12-25/README.md)
+
+[Part XXVII, pp. 392–397](2026-12-25/Triangular-Grids.pdf#page=392) rules out deficit eight by retaining up to seven sites and comparing with a copy of the surface. Combining this with Part XXVIII leaves $4\le m\le7$ and $U\ge0.13$ for a possible minimizing counterexample. [Proof and run counts](2026-12-25/Triangular-Grids.pdf#page=397) · [C11 check](2026-12-25/deficit.c)
 
 [Part XXVI, pp. 385–391](2026-12-25/Triangular-Grids.pdf#page=385) gives the two free surfaces separate weights in the positive kernel. Near the period-four infimum, comparing with a half-turned copy of the same surface gives $m\le8$ and $U+0.445(m-4)<2.223$. At deficit eight we need $U<0.443$ and $g_1+2g_2<0.855$. [Shared orbits](2026-12-25/Triangular-Grids.pdf#page=388) · [Bounds](2026-12-25/opposed.py) · [Finite cover](2026-12-25/summits.py)
 
