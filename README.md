@@ -8,6 +8,8 @@
 
 [Theorem AE, p. 194](research/2026-12-25/Triangular-Grids.pdf#page=194) rules out period doubling for the free horizontal surface. The only optimal surface of period two is the relaxed period-one profile up to translation, even allowing arbitrary off-lattice reconstructions. [Theorem AF](research/2026-12-25/Triangular-Grids.pdf#page=195) preserves every layer transition over the perfect substrate at this period.
 
+[Theorems CC–CF, pp. 487–504](research/2026-12-25/Triangular-Grids.pdf#page=487) treat every horizontal period. Arbitrary vacancies in a complete two-percent mesh no longer require a boundary chord test. With a separate distance gap, a single partial layer costs at least $0.010$ per repeat, and near minimizers have no six-sided holes. The unrestricted comparison remains open. [Checks](research/2026-12-25/periods.py)
+
 [Theorems CA and CB, pp. 472–486](research/2026-12-25/Triangular-Grids.pdf#page=472) rule out total edge weight between $0.022$ and $1.12$ inclusive at deficit four within $10^{-5}$ of the period-four optimum per repeat. On a complete mesh a second optimizer would need four consecutive rows carrying more than $1.50$ of weight. The unrestricted period-four comparison remains open. [Checks](research/2026-12-25/rim.py)
 
 [Theorems BW–BZ, pp. 451–471](research/2026-12-25/Triangular-Grids.pdf#page=451) separate any second period-four optimizer by a measurement on at most 75 orbits within fourteen spacings of the top. A [finite comparison at height 1000](research/2026-12-25/Triangular-Grids.pdf#page=465) can use at most 4566 added atoms per repeat with an allowance of $1.6\cdot10^{-6}$. The global comparison remains open. [Arithmetic checks](research/2026-12-25/probe.py)

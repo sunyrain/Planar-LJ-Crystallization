@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Parts XXXVIII–XL, pp. 487–504](2026-12-25/Triangular-Grids.pdf#page=487) give estimates independent of the horizontal period. The deletion theorem uses the two-percent interval on a complete mesh. The results starting from particles use a separate distance gap and give necessary face or boundary defects for any strict drop. [Arithmetic checks](2026-12-25/periods.py)
+
 [Parts XXXVI and XXXVII, pp. 472–486](2026-12-25/Triangular-Grids.pdf#page=472) use opposite chord directions and a reduction of the boundary triangulation. At deficit four a second optimizer must have total weight above $1.12$. On a complete mesh it must have more than $1.50$ on four consecutive rows. [Arithmetic checks](2026-12-25/rim.py)
 
 [Parts XXXIII–XXXV, pp. 451–471](2026-12-25/Triangular-Grids.pdf#page=451) reduce the observation depth from 3000 to 14 and find a complete triangular mesh before depth 500. The [film bounds and count limits](2026-12-25/Triangular-Grids.pdf#page=465) make the period-four test smaller. A global energy bound is still needed. [Exact checks](2026-12-25/probe.py)

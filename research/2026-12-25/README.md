@@ -2,7 +2,18 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 486 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 504 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## What holds at every horizontal period?
+
+Let $H_\infty$ be the relaxed period-one tension, $P$ the horizontal repeat and $E_T$ the excess per repeat. All estimates below are uniform in $P$. They apply to specified classes of surfaces. **The unrestricted comparison $c(P)=H_\infty$ remains open.**
+
+* [Theorem CC, pp. 487–494](Triangular-Grids.pdf#page=487) allows any finite set of deletions per repeat from a separated complete half-mesh with summable tail and unit-edge lengths in $[0.98,1.02]$. The extra boundary test of Section 305 is removed for every $P$. With ranks reset after deletion,
+  $$E_T\ge PH_\infty+1.30\mathcal B+0.020M+0.11(N+N').$$
+  Here $\mathcal B$ measures the squared strains, $M$ counts missing horizontal neighbours on both sides, and $N,N'$ count missing neighbours in the two descending directions.
+* [Theorem CD](Triangular-Grids.pdf#page=487) uses just occupied labels. The additional distance test has physical radius 4096. On intact rectangles the test starts only at label distance 16. It also covers tilted strips with the constants on page 487.
+* [Theorem CE, pp. 495–499](Triangular-Grids.pdf#page=495) starts with particles, without a prescribed indexing above the tail. Suppose all distances in the lift lie in $[0.98,1.02]\cup[1.72,\infty)$. If all particles left after recovering complete rows are tips of triangles on the last row, then $E_T\ge PH_\infty+1.30\mathcal B+0.005M$. There can be arbitrarily many runs of these tips. A partial row costs at least $0.010$ per repeat.
+* [Theorem CF, pp. 500–504](Triangular-Grids.pdf#page=500) uses the same distance rule, $P\ge3$ and $E_T\le Pc(P)+0.009$. Every bounded nontriangular face has at least seven sides. A surface below $PH_\infty$ must have a particle beyond the first incomplete layer and either such a face or an upper face walk with at least $P+2$ sides. One step uses insertion at the centroid of a distorted empty hexagon, saving more than $0.30$ per repeat.
 
 ## How could period four lower the tension?
 
@@ -268,7 +279,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirty-five Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The thirty-six Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -306,6 +317,7 @@ python -B coupled.py
 python -B depth.py
 python -B probe.py
 python -B rim.py
+python -B periods.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -316,7 +328,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[rim.py](rim.py) checks the six rotation certificates, triangle inequalities, shell estimates, two 94-pivot forms, clipped fan prices and the 17-site test in Parts XXXVI and XXXVII. Coefficients are included. Floating point proposes angle centres which are verified by rational cosine enclosures. The 17 new [Lean lemmas](SurfaceBounds.lean) bring the total to 440.
+[periods.py](periods.py) checks the prices for 6,525 directions, the long-range bounds, partial-row geometry and the hexagon inequalities in Parts XXXVIII–XL. The 19 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 459.
+
+[rim.py](rim.py) checks the six rotation certificates, triangle inequalities, shell estimates, two 94-pivot forms, clipped fan prices and the 17-site test in Parts XXXVI and XXXVII. Coefficients are included. Floating point proposes angle centres which are verified by rational cosine enclosures. The 17 new [Lean lemmas](SurfaceBounds.lean) bring the total through Part XXXVII to 440.
 
 [probe.py](probe.py) checks the constants in Parts XXXIII to XXXV. It verifies 31 three-row forms, the 24-row and nine-row estimates, the cost of transferring each deletion, the slab and film recurrences and both triangle counts. The 24 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XXXV to 423.
 
@@ -439,7 +453,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XXXVII.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XL.
 
 ## Results retained from version 1
 

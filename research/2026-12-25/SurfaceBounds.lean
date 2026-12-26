@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXXVII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XL. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2215,6 +2215,93 @@ theorem rim_exterior {s r : ℝ}
     (u : r ≤ 5.155502 - 4*0.445 - 1.12) (p : s^2 ≤ 4*r*3.3808) :
     s < 5.523 := by nlinarith
 
+
+/-- Part XXXVIII. Quadratic bounds for changes of rank. -/
+theorem period_rank {x y : ℝ} :
+    (x+y)^2 ≤ 1.16*x^2 + (1+1/0.16)*y^2 := by
+  nlinarith [sq_nonneg (0.16*x-y)]
+
+theorem period_tail_rank {x y : ℝ} :
+    (x+y)^2 ≤ 2*x^2 + 2*y^2 := by
+  nlinarith [sq_nonneg (x-y)]
+
+theorem period_trace {r : ℝ} (hr : 60 ≤ r) :
+    1.767*r/6 + 3*0.007 + 6/4 < 0.320*r := by linarith
+
+theorem period_covariance {x y : ℝ} (p : 0 ≤ x) (q : x ≤ y) (r : y ≤ 1) :
+    (x*(1-y))^2 ≤ x*(1-x)*(y*(1-y)) := by
+  have h := mul_nonneg (mul_nonneg p (sub_nonneg.mpr r)) (sub_nonneg.mpr q)
+  nlinarith
+
+theorem period_weights {w t : ℝ} (a : 0 ≤ w) (b : w ≤ 1)
+    (c : w ≤ t) : w^2 ≤ t := by nlinarith
+
+theorem period_shear {k m : ℝ} (p : |k| ≤ m) :
+    0.221*m-0.181*m-0.020*|k|-0.022*k+0.038*|k|-0.011*|k| ≥ 2*0.012*m := by
+  linarith [le_abs_self k, abs_nonneg k]
+
+theorem period_pair {n t : ℝ} (p : 0 ≤ n) (q : n ≤ t) :
+    (1.992-0.040-1.800-0.276-0.016-0.098-0.753)*n+
+    (1.992-0.550)*t ≥ 2*0.11*(n+t) := by linarith
+
+theorem period_unit {b : ℝ} (p : 0 ≤ b) :
+    (70-15.367-12.624-39.380)*b ≥ 2*1.301*b := by linarith
+
+theorem period_finite {b m n t : ℝ}
+    (u : 0 ≤ n) (v : n ≤ t) :
+    1.301*b+0.012*m+0.11*(n+t)-(0.001*b+0.002*m+0.050*n+0.002*t) ≥
+    1.30*b+0.010*m+0.08*(n+t) := by linarith
+
+/-- Part XXXIX. The exterior path and the loss at an incomplete row. -/
+theorem period_flanks {s r v x : ℝ} (p : 0 < s) (q : s ≤ 1.02)
+    (a : 1.72 ≤ r) (b : |v| ≤ 1.02) (h : 2*s*x = r^2-v^2) :
+    0.94 < x := by
+  have w := abs_le.mp b
+  by_contra! y
+  nlinarith [mul_le_mul_of_nonneg_left y p.le, w.1, w.2]
+
+theorem period_patch {r d x : ℝ} (p : 16 ≤ r) (q : d ≤ 2*r)
+    (t : x^2 ≤ 2*d*0.867) : |x| < r/2 := by
+  by_contra! h
+  have z := pow_le_pow_left₀ (by linarith : 0 ≤ r/2) h 2
+  rw [sq_abs] at z
+  nlinarith
+
+theorem period_caps {m : ℝ} (p : 0 ≤ m) :
+    (0.221-0.1741-0.0341-0.0013)*m ≥ 2*0.005*m := by linarith
+
+theorem period_terrace {m e c h : ℝ} (p : 2 ≤ m)
+    (q : h+0.005*m ≤ e) (u : c ≤ h) (v : e ≤ c+0.009) : False := by linarith
+
+/-- Part XL. Empty faces and winding walks. -/
+theorem period_six {t : ℝ} (p : 2*3.14159 ≤ 5*1.136+t) :
+    0.60 < t := by linarith
+
+theorem period_arm {x y z : ℝ} (p : 0 ≤ x) (q : 0 ≤ y) (r : 0 ≤ z) :
+    -2.08*x-1.73*y+0.98*1.35*(0.52*(x+y)+0.72*(x+2*y+z)) ≥
+    -0.44*x := by linarith
+
+theorem period_centroid {x y : ℝ} (p : 0.939-0.04*0.44/3 ≤ x)
+    (q : x ≤ 1.10) (r : |y| ≤ 0.22) :
+    0.933^2 < x^2+y^2 ∧ x^2+y^2 < 1.13^2 := by
+  have s := abs_le.mp r
+  constructor
+  · nlinarith [sq_nonneg y]
+  · nlinarith [s.1, s.2]
+
+theorem period_winding {a b c d k : ℤ} (p : 0 ≤ a) (q : 0 ≤ b)
+    (r : 0 ≤ c) (s : 0 ≤ d) (t : 0 ≤ k) (u : a+c = b+d)
+    (v : a+b+3*c+3*d+4*k ≤ 2) :
+    c = 0 ∧ d = 0 ∧ k = 0 ∧ a = b ∧ a ≤ 1 := by omega
+
+theorem period_obstruction {p h m : ℤ} (q : p ≤ h) (r : h ≤ m)
+    (s : m ≤ p+1) : h = p ∨ h = p+1 := by omega
+
+theorem period_omitted {m k a : ℝ} (p : |k| ≤ m)
+    (r : 2*a = m+k) :
+    3*a ≤ 2*m+|k| ∧ (2*1.02+0.02)*a ≤ 2*1.02*m+0.02*|k| := by
+  constructor <;> linarith [le_abs_self k]
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2677,3 +2764,22 @@ end SurfaceBounds
 #print axioms SurfaceBounds.rim_disk
 #print axioms SurfaceBounds.rim_tip
 #print axioms SurfaceBounds.rim_exterior
+#print axioms SurfaceBounds.period_rank
+#print axioms SurfaceBounds.period_tail_rank
+#print axioms SurfaceBounds.period_trace
+#print axioms SurfaceBounds.period_covariance
+#print axioms SurfaceBounds.period_weights
+#print axioms SurfaceBounds.period_shear
+#print axioms SurfaceBounds.period_pair
+#print axioms SurfaceBounds.period_unit
+#print axioms SurfaceBounds.period_finite
+#print axioms SurfaceBounds.period_flanks
+#print axioms SurfaceBounds.period_patch
+#print axioms SurfaceBounds.period_caps
+#print axioms SurfaceBounds.period_terrace
+#print axioms SurfaceBounds.period_six
+#print axioms SurfaceBounds.period_arm
+#print axioms SurfaceBounds.period_centroid
+#print axioms SurfaceBounds.period_winding
+#print axioms SurfaceBounds.period_obstruction
+#print axioms SurfaceBounds.period_omitted

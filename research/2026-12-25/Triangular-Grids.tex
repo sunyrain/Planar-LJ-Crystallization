@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXXVII.} Vacancies (p.~254), increments (p.~276), distances (p.~292), period four (p.~321), heights (p.~342), boundary walks (p.~366), pairs of surfaces (p.~385), energy gaps (p.~398), local tests (pp.~412, 426), depth and films (pp.~434, 447). Shallow tests and smaller films (pp.~451, 459, 465), four rows and boundary reduction (pp.~472, 480).
+\head{Parts XIV--XL.} Vacancies and local tests (pp.~254, 276, 292), period four (p.~321), heights (p.~342), boundary walks (p.~366), pairs of surfaces (p.~385), energy gaps (p.~398), local estimates (pp.~412, 426), films and cuts (pp.~434, 447, 451, 459, 465), boundary reduction (p.~472). All periods with holes, terraces and face tests (pp.~487, 495, 500).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -13139,5 +13139,474 @@ On a complete mesh all four-row intervals with price greater than $1.50$ interse
 
 \head{Comparison with the exterior.}
 For every allowed rigid placement, BJ gives $S^2\le4(5.155502-4(0.445)-U)(3.3808)$ as in Section 431. Thus the strict upper bound on $S$ becomes $5.523$, and on a complete mesh it becomes $5.037$, under the preceding alternatives. A proof that no surface satisfies the remaining conditions is still needed. Deficits five through seven and the finite comparison in BZ remain open.
+
+\topic{periodresult}{485. Part XXXVIII. Vacancies at every period}
+
+\noindent A full mesh with two percent bond tolerance has a useful stability property even if one keeps an arbitrary subset of it. The boundary test of Section 305 can be dropped at \emph{every} horizontal period. We then dispense with the completion under a separate test on occupied sites. Sections 493 and 498 treat two questions where the indexing is itself unknown.
+
+\head{Theorem CC. Deletion without a boundary test.}
+Use the full mesh in AW, with horizontal period $P\ge1$, separation at least $0.855$, summable tail and lengths in $[0.98,1.02]$ on the nominal unit edges. Delete any finite number of orbits. For the remaining labels $X$, use $M,N,N'$ and $\mathcal B$ of Sections 252 and 254, with the convention of AP, including the new ranks. Then
+\begin{equation}
+ \boxed{\quad E_T(X)\ge PH_\infty+1.30\mathcal B+0.020M+0.11(N+N').\quad}
+ \label{eq:everyhole}
+\end{equation}
+In particular equality at $PH_\infty$ requires the period-one profile up to translation. Deletion of entire rows from the top is permitted. The number of vacancies need not be bounded as a function of $P$.
+
+\head{Theorem CD. A test on occupied sites.}
+Use AP, allowing $P>|K|/2$ and either sign of $K$. Choose $N\le N'$ as there. Keep the same unit interval on occupied edges. For a nonunit pair let $r$ be its label distance and $\ell$ its physical distance. For $\ell<4096$ use Section 255 to decide which of these bounds is required.
+\begin{align*}
+ \text{blocked}\quad &\ell^2/r^2\ge c_r^2:=\max(0.578^2,0.93-r^2/400),\\
+ \text{good},\ r\ge16\quad &\ell/r\ge0.578 .
+\end{align*}
+Good steps shorter than 16 need no test. Then
+\[
+ E_T(X)\ge PH_\infty+1.30\mathcal B+0.010M+0.08(N+N').
+\]
+If the tests are imposed at all physical distances, use $0.012,0.11$ for the last two coefficients, improving $0.012$ to $0.020$ when $K=0$.
+
+\head{Strategy.}
+A blocked rectangle can be expensive if a pair across it approaches much too closely. A uniform price based on the lowest ratio $0.578$ would lose the whole estimate. We retain a different price at each radius and account for the positions of the crossings on the longer intact segments.
+
+\topic{periodstress}{486. Three savings in the comparison}
+
+\noindent All accounts until the final division are in doubled energy. Use the AP comparison of Sections 254--267, test II. A missing unit endpoint is still assigned $w=0$. The initial credits and the cost of changing profiles give at least
+\[
+ 70\mathcal B+0.996M+1.992(N+N')-0.020|K|-0.040N .
+\]
+Indeed the change of rank multiplicity is bounded by $|K|/2+N$ in Section 254. In particular there is no $M$ loss here at zero tilt. Keep the nonunit missing credits separately. Section 260 costs at most $0.153M+0.276N$.
+
+\head{Row stress.}
+Use $H=0.247$ and $H_1=0.216$ in Sections 261--265. The former follows directly from Section 261. For the latter use the improved perturbation there also in the first moment for $r^2=3$. Each change starting at $n$ is supported on levels at most $n+k$, so its moment costs $k(0.008+kA)J_p$ as in Section 144 with the \emph{new} $J_p$. In the bound $0.320392$ replace the three old terms by these three, giving less than $0.216$.
+
+\head{Counting the omitted starts.}
+A missing positive horizontal step removes at most two candidates for $Q$ in Section 261. The same statement holds for $f$. Thus
+\[
+ |X\setminus Q|\le2D_e+2N=M+K+2N .
+\]
+For use with either tilt sign one must account for the term $K$. The two types of horizontal failure enter the stress with different signs. The next page keeps the extra loss at most $0.011|K|$.
+
+\head{The local angle.}
+At a retained start the three lower triangles share the same comparison gap. Section 303 therefore bounds the turn along the row by $C$ times the sum of their three norms, also on a reflected patch. The squared coefficient in Section 264 drops from $16C^2$ to $9C^2$. In the mixed term with $\eta$ use $3CK_0$ in place of $4CK_0$. No lifted angle is summed along an open row.
+
+\topic{periodends}{487. The sign at a missing horizontal edge}
+
+\noindent Put $\delta=0.02$, $h=1.02$. Use $A_x,D_x$ from Section 263, with both zero for a missing horizontal edge. In Section 265 it is enough to know
+\[
+ \left|\sum_X\xi_{n_x}A_x\right|\le L,\qquad
+                     \sum_X|\beta_{n_x}|D_x\ge-J .
+\]
+Indeed it is the sum of $A_x-D_x=1-C_x$ with nonnegative weights that needs an upper bound. For the second sum the cumulative weights are nonnegative as well.
+
+\head{First and second omissions.}
+If the first horizontal edge at $x$ is missing then $A_x=D_x=0$. With successor values set to zero at a chain end, the absolute $A$ difference is at most $\delta$, and $D_x-D'\ge-\delta$ by $D'\le\delta$. If the second horizontal edge is missing the corresponding costs are $2\delta,2h$. Each case occurs at most $D_e$ times. Since $2D_e=M+K$ and $|K|\le M$,
+\[
+ 3D_e\le2M+|K|,\qquad
+ (2h+\delta)D_e\le2hM+\delta|K| .
+\]
+The other omissions occur at most $2N$ times. Thus the last terms of $L,J$ in Section 265 may be taken to be
+\[
+ 2\delta H(M+2N)+\delta H|K|,\qquad
+ 2hH(M+2N)+\delta H|K|
+\]
+respectively. This argument keeps the same projection identity on $Q$ and the same horizontal variation bound on its level sets.
+
+\head{Total stress.}
+Write $T_0=0.0243,\ d_*=0.00477,\ h_0=4T_0d_*$. Use $Z=\mathcal B+2h_0(M+N)$ and
+\[
+ R=0.503(9C^2)+0.51(4C^2)+3CK_0+1.011(2C),
+ \qquad C=1.62,\quad K_0=1.95 .
+\]
+Substitution in \eqref{eq:recoverlength} gives a loss at most
+\[
+        15.367\mathcal B+0.508M+1.800N+0.011|K| .
+\]
+Here the last coefficient covers $2H\delta(1+2\delta)$. Thus in the horizontal case the two omitted starts have been counted using only the failures in one direction.
+
+\topic{periodrank}{488. Squaring the error in a change of rank}
+
+\noindent Use $\mathcal L=M+N$, $d=0.00406$ and $h_2=2dd_*$. Fix a good step and one possible triangle offset in its rectangle, using $J_p$ of Section 258. We use two comparisons of its side evaluations with the proxy values $t^\circ$ of Section 262.
+
+\head{Small shifts.}
+The horizontal side has no change. Every diagonal correction belongs to $[0,d]$. By the AP paths of Section 262 the absolute changes on either diagonal sum to at most $d_*J_p\mathcal L$. Hence, summing over starts with this offset,
+\[
+ \sum\|t-t^\circ\|^2\le h_2 J_p\mathcal L,\qquad
+ \sum \sigma_T^2\le
+ \min\{\mathcal B+h_0J_p\mathcal L,\ 2\mathcal B+2h_2J_p\mathcal L\}.
+\]
+Indeed the proxy triples sum in square to at most $\mathcal B$. The first choice on the right is the original comparison of the squares. The second uses the square of the difference itself, which is useful on long chords.
+
+\head{The directional mean.}
+On $1<r\le60$ take the flat times in the angular argument of Section 265. For the nominal unit direction $q_0$, put $\lambda=(\lambda_a(q_0))_{a=e,f,g}$. Use $|\lambda|=1$ and
+\[
+ (\lambda\cdot t)^2\le1.16(\lambda\cdot t^\circ)^2+
+                         (1+1/0.16)\|t-t^\circ\|^2 .
+\]
+The nominal times sum to one. The proxy part still gets the full angular averaging of Section 235. For changes in direction and time use the first comparison of squares, as in Section 266. With $f_p=0.033+2\sum_i\eta_i$ this gives
+\begin{align*}
+ \sum_{\rm good} r^{-6}m^2\le{}&
+      1.16\,\frac{0.188}3\mathcal B\\
+ &+\sum_{1<r\le60}r^{-6}\left[f_p(\mathcal B+h_0J_p\mathcal L)
+                  +(1+1/0.16)h_2J_p\mathcal L\right]\\
+ &+4.85\sum_{r>60}r^{-5}(\mathcal B+h_0J_p\mathcal L).
+\end{align*}
+In the last sum take $J_p=|j|+1$. Multiplication by 156 costs at most $12.624\mathcal B+0.016\mathcal L$.
+
+\topic{periodtrace}{489. Using the positions of the crossings}
+
+\noindent Consider a good step with $r>60$. Use the actual crossing times $s_i$ on its comparison segment, counted with multiplicity, and the three family speeds $d=k,|j|,|j+k|$. At a crossing in a family of speed $d$ set $w_i=\min(1,bd/r+0.014)$ as in Section 236. We claim
+\begin{equation}
+                   \sum_i s_i(1-s_i)w_i^2\le0.320r .
+ \label{eq:periodtrace}
+\end{equation}
+
+\head{One family.}
+For $d>0$ there is one crossing of each strictly intermediate level $m$, within $0.007/d$ of $m/d$, by the coordinate bounds and convexity or concavity in Section 266. Since $s(1-s)$ is 1-Lipschitz, their unweighted sum is at most
+\[
+    \sum_{m=1}^{d-1}\frac md\left(1-\frac md\right)+0.007
+       \le d/6+0.007 .
+\]
+There are at most two additional crossings per family, including the treatment of constant coordinates there. Use $1/4$ for these. Since $\sum d^2=2r^2$ and $\sum d\le2(1.155)r$, the three families together contribute at most
+\[
+    \frac{2b+2(1.155)(0.014)}{6}\,r+3(0.007)+6/4 < 0.320r .
+\]
+Here $w_i^2\le bd/r+0.014$. Crossings through a vertex are understood by the same limiting convention as in Section 149.
+
+\head{Variance.}
+Every covariance entry in Section 149 is bounded by the geometric mean of its diagonal entries. Apply Section 236 to the jumps and then Cauchy--Schwarz to obtain
+\[
+ v\le 5.94\left(\sum_i w_i^2s_i(1-s_i)\right)
+            \sum_{i}(\sigma_{T_i}^2+\sigma_{T'_i}^2).
+\]
+Each visited triangle occurs at most twice. The inventory of at most $4.85r$ possible triangles is independent of the start. Use the second comparison of Section 488 on this inventory. Thus
+\[
+       \sum_{\rm good\ starts} v\le
+      2(5.94)(0.320)(4.85)r^2(2\mathcal B+2h_2J_p\mathcal L).
+\]
+The factor $0.320$ is important when the physical chord may be short.
+
+\topic{periodvariance}{490. Paying for all intact rectangles}
+
+\noindent Write $a=0.919$, $y_0=0.329$, and $Z=Z_p^{\rm cross}$ from Section 266. On $1<r\le60$ in \emph{any} good rectangle the nominal segment estimate of Section 302 gives
+\begin{equation}
+         \ell^2/r^2\ge1-\epsilon-0.0092Z,\qquad
+                     \epsilon=(5/3)0.0404 .
+ \label{eq:periodnominal}
+\end{equation}
+This estimate uses only the triangles of the rectangle. Their common orientation may be negative. The inverse bound for their pairwise means is unchanged after reflection. With the upper enclosures for $Z$ in \texttt{holes.py}, two finite checks in \texttt{periods.py} give
+\[
+ 1-\epsilon-0.0092Z\ge0.578^2\quad (r<16),\qquad
+ \max(0.578^2,1-\epsilon-0.0092Z)\ge c_r^2\quad (r\le60).
+\]
+All 6,525 directions up to radius 60 are included.
+
+\head{Clipping the attraction.}
+At $r\ge16$ on good steps first replace $V(\ell)$ by $\max(V(\ell),V(0.578r))$. Any increase must be deducted later. The resulting potential may use $y\ge y_0$ in the lower estimate of Section 257 since $0.578^2>1.007^2y_0$. More precisely use $y$ raised to the cutoff if necessary. It stays at most $x$ since $x\ge a$, and its difference from $x$ is at most $v$. Thus for Section 233 one may use
+\[
+ Y_p=\max(y_0,a-0.0092Z)\quad(r\le60),\qquad Y_p=y_0\quad(r>60).
+\]
+
+\head{The sum.}
+For $r\le60$ charge $2(5.94)ZS(Y_p)r^{-6}(\mathcal B+h_0J_p\mathcal L)$ as in Section 266. Beyond 60 multiply the final bound of Section 489 by $S(y_0)r^{-6}$. With $J_p\le1.155r+1$ in the tail, Section 149 gives a total variance cost at most
+\[
+                   39.380\mathcal B+0.098\mathcal L .
+\]
+This includes at most $3.958\mathcal B+0.021\mathcal L$ from beyond 60. No common rotation has been assigned to separate pieces of the surface.
+
+\topic{periodprices}{491. The cost of a missing rectangle}
+
+\noindent At an occupied end of a blocked step replace $V(\ell)$ by $\max(V(\ell),V(c_rr))$, again keeping track of any increase. The argument of Section 259 gives a cost $r^{-6}F(c_r^2)$ in doubled units, with
+\[
+ F(z)=0.008+25.48(5/3)(0.0202)+4(1.061)(z^{-3}-1).
+\]
+Indeed for the linear term use $T_i^{-1}q$, of length at most one, and $2cr_*^2\le25.48r^{-6}$ in Section 139. The absolute sum of the three evaluations' coefficients is at most $5/3$ by Section 231. At a missing end only $F(1)<0.866$ is needed. The credit $2\phi(r)>4r^{-6}$ there more than pays it, subject to the horizontal flux below.
+
+\head{Counting occupied ends only.}
+In Section 258, through radius 60, remove the last edge leading to the specified endpoint from the list of possible failures in the tree. Even if the edge has descendants it cannot be the first failure when its child is present. With $w,l$ as there, the counts are bounded by
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Direction & Bound\\\midrule
+$k=0$ & $(j-1)D_e+(j+1)N$\\
+$k>0,\ j\ge0$ & $wD_e+((w+1)k-1)N$\\
+$k>0,\ j\le-k$ & $wC_e+((w+1)k-1)N'$\\
+$-k<j<0$ & $\tfrac12[w(2+l)-1]N+\tfrac12[l(2+w)-1]N'$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row average the two trees. Beyond radius 60 use Section 258 unchanged. In the middle two rows of the table reflection pairs the horizontal counts. In the first use $D_e=(M+K)/2$.
+
+\head{Summed price.}
+At zero tilt the upper bounds for the coefficients of $(M,N,N')$ in millionths are $(180878,752482,549160)$. At nonzero tilt add at most $0.022|K|$ by summing $(j-1)F(c_j^2)/(2j^6)$ through 60. These estimates charge only pairs with occupied ends.
+
+\topic{periodbalance}{492. Recovering the tilt and removing the tests}
+
+\head{Missing horizontal ends.}
+For each $j\ge2$, the remaining credit after the signed term of Section 254 is at least
+\[
+ \phi(j)(C_{je}+D_{je})-F(1)j^{-6}D_{je}
+                 \ge j|K|(\phi(j)-F(1)j^{-6}).
+\]
+Keep just $j=2$, giving more than $0.038|K|$ for nonzero tilt.
+
+\head{Balance before clipping errors.}
+After transfer, stress, mean and variance, the coefficients of $\mathcal B,M$ in doubled units are at least $2.629,0.221$, with the tilt kept separately. Subtract $0.181M$ and at most
+\[
+ (0.020+0.011+0.022-0.038)|K|=0.015|K| .
+\]
+Use $|K|\le M$. For $N$ paired with one $N'$ the remainder is at least
+\[
+ 3.984-0.040-1.800-0.276-0.016-0.098-0.753-0.550=0.451 .
+\]
+The remaining $N'$ have coefficient at least $1.992-0.550$. Divide by two. This proves the all-distance form of CD. For the finite test only clipping errors at $\ell\ge4096$ remain. They are bounded by \eqref{eq:longdeficit}, since both thresholds are lower than those of test II in Section 255 and all cutoff lengths exceed the potential minimum. The proof of that tail estimate requires only the unit interval. Deducting it proves CD. \qed
+
+\head{Proof of CC.}
+On the full mesh all chords have ratio above $0.578$ by Section 301. Through radius 60 use \eqref{eq:periodnominal} on the full mesh, also for pairs that will later have blocked rectangles. By Section 490 these pass the blocked test too. The distances do not change on deletion. This proves \eqref{eq:everyhole}. If $M=N=N'=0$ the labels form a full half-plane, and AW gives the stated equality condition. \qed
+
+\head{Square cells.}
+In Section 253 one may instead impose the unit interval of CD and $\ell\ge c_r r$ on all nonunit pairs with $\ell<4096$. This last rule is independent of the status of a rectangle. The seam proof of Sections 268 and 273 applies with $\gamma=0.010$, giving horizontal tension $H_\infty$ and the directional lower bound $H_\infty|\nu_y|+(0.010/b)|\nu_x|$ in that class.
+
+\topic{periodtips}{493. Part XXXIX. The first incomplete layer}
+
+\noindent We now start with particles and \emph{no} labels above the given tail. Take an arbitrary horizontal integer period $P\ge1$ and either tail condition of Section 157. In the planar lift assume the distance rule
+\begin{equation}
+           [l,u]\cup[D,\infty),\qquad
+           l=0.98,\quad u=1.02,\quad D=1.72 .
+ \label{eq:periodrule}
+\end{equation}
+Call a pair in the first interval a contact. Start with complete rows at depth. Mark an edge of the current row when it has a contact triangle above it, meaning opposite its lower triangle. Continue through fully marked rows by taking their upper tips, and stop at the first row with at least one unmarked edge.
+
+\head{Theorem CE.}
+Suppose every particle outside the complete rows at this stop is one of the upper tips of the marked edges. Then the construction gives an injective indexing and
+\begin{equation}
+      \boxed{\qquad E_T\ge PH_\infty+1.30\mathcal B+0.005 M .\qquad}
+ \label{eq:oneupper}
+\end{equation}
+Here $M$ is twice the number of runs of marks per repeat, zero when no edges are marked. The strain uses the recovered labels and ranks as in CC. In particular $E_T\le Pc(P)+0.009$ forces a full half-mesh under these hypotheses. There is no prescribed direction for a single edge of the stopping row.
+
+\begin{center}
+\begin{tikzpicture}[x=.88cm,y=1cm]
+ \foreach \i in {0,...,12}{
+   \draw[muted] (\i,0)--(\i+.5,-.866)--(\i+1,0);
+   \draw[navy,thick] (\i,0)--(\i+1,0);}
+ \draw[muted] (.5,-.866)--(12.5,-.866);
+ \foreach \i in {0,1,2,4,5,9,10,11}{
+   \draw[sea,thick] (\i,0)--(\i+.5,.866)--(\i+1,0);
+   \fill[sea] (\i+.5,.866) circle (2pt);}
+ \draw[sea,thick] (.5,.866)--(2.5,.866) (4.5,.866)--(5.5,.866) (9.5,.866)--(11.5,.866);
+ \draw[rust,dashed] (2.5,.866)--(4.5,.866) (5.5,.866)--(9.5,.866);
+ \foreach \i in {0,...,13} \fill[navy] (\i,0) circle (1.5pt);
+\end{tikzpicture}
+
+\parbox{.91\linewidth}{\small\color{muted}Recovered labels in one repeat. Both dashed chords have missing intermediate labels. No positions will be assigned to these labels. Each end of a green run contributes one to $M$.}
+\end{center}
+
+\head{Why a separate argument?}
+A row of missing tips cannot simply be filled by erecting equilateral triangles. The new horizontal lengths might fall outside the two percent interval. Instead we bound interactions across the gaps directly.
+
+\topic{periodpath}{494. Distinct tips without an assumption on the period}
+
+\noindent Inductively suppose the rows through the current row already form an embedded half-mesh. This holds at depth. Adjacent candidate tips sharing a base vertex are distinct contacts. Indeed the remaining angle after five triangles is between $360^\circ-5(62.72^\circ)$ and $360^\circ-5(57.42^\circ)$ by Section 309, so it is positive and the distance is below $D$. Uniqueness of a tip on a given side follows from separation.
+
+\head{Starting at one tip.}
+Use nominal coordinates $p=je+kf$ relative to it, with $k$ increasing downwards. At $k=0$ take $j>0$ and require the other tip present. At $k>0$ the target is in a complete row. Write $s=|p|^2$. Each tip is within $0.90$ of its physical base midpoint, by the median formula $u^2-l^2/4<0.90^2$. Section 301 applies to the full lower mesh including fractional points. Thus the distance to the target is at least
+\[
+ L(j,k)=0.578\sqrt{(j+k/2)^2+\tfrac34(k-1)_+^2}
+                       -\begin{cases}0.90&k>0,\\1.80&k=0.\end{cases}
+\]
+For $r=\sqrt s\ge5$ this exceeds $u$, using $\sqrt{(j+k/2)^2+3(k-1)^2/4}\ge r-b$ when $k>0$.
+
+\head{Short paths on the two sides.}
+For $j\le-k$ at $k>0$ reflect and replace $j$ by $-j-k$. With $j\ge0$ the following words use exponents for repetition.
+\[
+           f\,e^j f^{k-1}\quad(k>0),\qquad
+           f\,e^{j-1}(-g)\quad(k=0,\ j\ge2).
+\]
+The minus sign on $g$ gives the last rise. They use only the specified tips and complete rows. A straight continuation turns by at most $3(0.048)=0.144$ from the three intervening triangles. This includes the straight continuation of $f$ from a tip, via its base triangle and two lower ones. Each change of letter has signed turn within $0.192$ of its nominal turn. At the first or last corner use four triangles on the filled side. At an internal $e$ to $f$ change use just two, giving error at most $0.096$.
+
+\topic{periodangles}{495. Two estimates for the same path}
+
+\noindent Represent the letters $f,e,-g$ by $1,0,-1$ respectively. For two positions $i<m$ let $a$ be the absolute difference of their letters and $v$ the number of changes between the positions. First bound the angle between the actual vectors by
+\[
+          1.048a+0.144(m-i-v)+0.192v .
+\]
+In the square of their vector sum over the path, start with $l^2$ per letter. For each pair add $2l^2$ times the cosine of the angle bound if that cosine is nonnegative, and $2u^2$ times it otherwise, always capping the angle at $\pi$ first. Denote this lower estimate by $W$.
+
+\head{No extra contacts.}
+For the 16 paths with $1<s<25$ and $j\ge0$, $W>u^2$ by direct substitution. In the middle region $-k<j<0$ the downward rectangle on $f,g$ is complete, using the starting triangle and the lower mesh. Section 490 applies to the chord directly since these triangles have consistent orientations, even before checking the tip against distant labels. Its length is at least $r\sqrt{1-\epsilon-0.0092Z}>u$ for $1<s<25$, as checked in \texttt{periods.py}. Thus all nonunit pairs just considered are distinct noncontacts and have distance at least $D$.
+
+When every edge is marked this yields the next embedded half-mesh by Section 231. Its mean height rises by more than $0.77$ since the base vectors average to $(1,0)$ and each side from a left end differs from the upward $60^\circ$ rotation of the base by at most $0.04+1.02(0.048)$. Height is bounded above. This proves termination and the indexing asserted in CE.
+
+\head{A sharper $W$.}
+For a change at an end, the two-step chord is at least $D$ by the preceding check. Thus the unsigned turn is below $1.143<\pi/3+0.096$ by $2u^2(1+\cos(1.143))<D^2$ and the cosine rule. An internal change already obeys the latter bound. For different letters $a=v$ and we can replace $0.192v$ above by $0.096v$. For equal letters replace it by $0.144v$. Indeed two changes returning to the original letter have opposite nominal turns and total error at most $0.192+0.096$. Use this sharpened $W$ below.
+
+\topic{periodlocal}{496. Where can a long chord fail?}
+
+\noindent All starts in the complete lower rows satisfy the full estimates. For starts in the partial row we will need an estimate local in the horizontal direction. In the following argument $h=j+k/2$, $r\ge16$. If every upper label in the interval
+\[
+      [\min(0,h)-0.75r-1,\ \max(0,h)+0.75r+1]
+\]
+relative to the upper start is present, then the physical chord has length at least $0.578r$.
+
+\head{Localizing Section 301.}
+Depth is measured from the partial row. The quarter-scale proof of Sections 256 and 301 uses points at depths at most $2r$. Their horizontal coordinates are within $r/4$ of one of the two original coordinates, by the half-lengths of the bars. For a point of depth $d$ the open nominal disk of radius $d$ meets the first slab only at horizontal offsets of magnitude at most
+\[
+                \sqrt{2bd}\le\sqrt{4br}<r/2 .
+\]
+Allow one more unit for incident vertices. Hence all triangles needed on these disks exist. All straight upper estimates on the bars, the verticals, the initial displaced chord and their connecting segments also use present triangles, by convexity of the horizontal interval. The physical interpolation is injective by Section 231.
+
+The ray proof of \eqref{eq:interiorchord} therefore applies to each comparison that uses a lower bound. Indeed each image of a depth disk covers the concentric image disk of radius $\sqrt{1-\epsilon}\,d$ about the image point. A short chord between two such points can be lifted in the union of the images, since the inverses agree there. The same projection and convergent sum of vertical steps as in Section 301 now give the claimed ratio. This uses the entire chord length $r$, including its depth difference.
+
+\head{Counting exceptions.}
+The upper row has $M/2$ missing positive horizontal steps and the same number in the reverse direction. Starting from an occupied label, failure of the interval test requires one such step in the appropriate direction. Counting possible offsets of the first failure separately to left and right gives at most
+\[
+               (|h|/2+0.75r+1)M
+\]
+starts per repeat. The argument also covers an interval spanning several periods.
+
+\topic{periodsum}{497. The price of every break in the row}
+
+\noindent Use Sections 486--490. Here $K=N=N'=0$. Before the blocked prices and clipping errors we have $2.629\mathcal B+0.221M$ in doubled units. For blocked steps take their actual potentials. Missing endpoints are covered by Section 491.
+
+\head{Blocked through radius 60.}
+The middle rectangles are complete. On the two sides use $w=\max(j,-j-k)$ for $k>0$. A blocked step costs at most
+\[
+       s^{-3}F(\min(1,Q/s)),\qquad
+       Q=\max\{D^2,L(j,k)_+^2,W\},
+\]
+using the reflected word for $W$ when needed and dropping $W$ at $s\ge256$. Its count is at most $\max(1,w)M/2$ since only the top row can fail. For $k=0$ use $(j-1)M/2$ at occupied ends. For $j=2,k=0$ raise $Q$ to at least $1.88^2$. Indeed the two tips flank one missing label, so in coordinates on that unmarked base each projects beyond the midpoint by at least $(D^2-u^2)/(2u)>0.94$ on its own side, as in Section 310. The sum is less than $0.1741M$ when $M>0$.
+
+\head{Good steps.}
+Below radius 16 there is no clipping. For $16\le r\le60$ multiply the count of Section 496 by
+\[
+             4.244[L(j,k)^{-6}-(0.578r)^{-6}]_+ .
+\]
+Here $L$ is positive. Summing over all directions including the middle ones costs at most $0.0341M$.
+
+\head{Beyond 60.}
+A blocked step from the top fails the interval test, since its horizontal extent there is at most $|h|+k/2+1\le |h|+0.75r+1$ on the far side and $k/2+1$ on the other. Now $L\ge0.578r-1.80\ge0.548r$. For both blocked prices and good clipping use $4.244(0.548r)^{-6}$ once per exceptional start. The count is at most $1.267rM$, so Section 149 gives a total below $0.0013M$ for $M>0$.
+
+Since $0.221-0.1741-0.0341-0.0013>0.010$, division by two proves \eqref{eq:oneupper}. Any partial row costs at least $0.010$ per repeat and $c(P)\le H_\infty$. This finishes CE. \qed
+
+\topic{periodface}{498. Part XL. A test on the contact graph}
+
+\noindent Retain \eqref{eq:periodrule} and the horizontal setting of CE. Assume
+\[
+                    E_T\le Pc(P)+0.009 .
+\]
+Use the graph of all contacts. Cut at a sufficiently deep complete row as in Section 327. The upper face walk is the one at the free end of the cylinder, counting both sides of a bridge. Denote its length in edges by $h$. Interior faces exclude both ends.
+
+\head{Theorem CF.}
+At every integer $P\ge3$, a surface satisfying these hypotheses has at least one of the following properties.
+\begin{itemize}
+ \item The contacts give the complete half-mesh and $E_T\ge PH_\infty+4.3\mathcal B$ as in AW.
+ \item There is an interior face with at least seven edge sides.
+ \item The upper walk has at least $P+2$ edge sides.
+\end{itemize}
+In fact every nontriangular interior face has at least seven sides. The threshold on the walk concerns its projection in the \emph{developed lattice}. The crude bound using just its physical length is $h\ge P/1.02$.
+
+\head{Contact geometry.}
+By Sections 307--308 the graph is connected and before the bottom cut each vertex has at least three contacts. Indeed an improvement by more than $0.03$ would contradict the hypothesis, using truncation as in Section 306. The deep rows keep the truncated graph connected. Contacts are embedded and their triangles empty as in Section 309. At $P\ge3$ the quotient graph is simple since $2u<P$.
+
+A bounded face in the lift has oriented exterior turns summing to $2\pi$ when traversed with its interior on the left. This also holds at a repeated vertex by taking a parallel walk just inside the face, rounding the corners. For a nontriangular face each turn is at most $T=1.136$ radians. Indeed, for an interior angle below $\pi$ the two neighbours cannot be contacts, since the resulting empty triangle would be the face. The two-step distance is therefore at least $D$, and $2u^2(1+\cos T)<D^2$. Thus at least six turns are necessary. With exactly six they are all positive since $5T<2\pi$. This gives a strictly convex hexagon. For example each directed edge has all the other vertices strictly to its left, by summing normal increments as the direction turns once.
+
+\topic{periodhex}{499. A centre for a distorted hexagon}
+
+\noindent We will insert at the mean of the six vertices. To estimate its distance from a chosen vertex $v$, follow two arms of three edges from $v$ to the opposite vertex. Use the inward bisector for the first coordinate and measure angles towards each arm's own side. Let $a$ be the half-angle at $v$. On either arm let $b',c'$ be the next two directions, obtained by successively subtracting the turns. Write the three lengths as $x_i=u-\delta_i$, $0\le\delta_i\le0.04$.
+
+\head{Using the closing condition.}
+Each turn between edges of lengths $x,y$ is at most
+\[
+ \arccos\frac{D^2-x^2-y^2}{2xy}\le T-1.35(2u-x-y).
+\]
+Indeed the partial derivative in $x$ of the arccosine is at least $(D^2+l^2-u^2)/(2u^3)>1.35$ and similarly in $y$. Consequently
+\[
+ b'\ge a-T+1.35(\delta_1+\delta_2),\qquad
+ c'\ge a-2T+1.35(\delta_1+2\delta_2+\delta_3).
+\]
+The six turns sum to $2\pi$, with turn $\pi-2a$ at $v$. Bounding the others by $T$ gives
+\[
+ 1.002\le a\le1.270,\quad
+ -0.134\le b'\le4T-\pi-a\le0.401,\quad
+ -1.270\le c'\le3T-\pi-a\le-0.735.
+\]
+The two signed transverse sums
+\[
+                     Y=x_1\sin a+x_2\sin b'+x_3\sin c'
+\]
+add to zero because the arms end at the same point and use opposite transverse axes.
+
+\head{Improving the first angle.}
+If $a>T$, each $Y$ is at least $u(\sin a+\sin(a-T)+\sin(a-2T))$. Indeed shortening the first two edges loses at most $\delta_1+\delta_2$, recovered by increasing the second angle since $1.35l\cos(0.401)>1$. Shortening the third edge helps since $c'<0$, and the sine is increasing throughout. The last displayed sum of sines is $(1+2\cos T)\sin(a-T)>0$. This contradicts closure. Hence $a\le T$.
+
+\topic{periodinsert}{500. A strict gain from filling the face}
+
+\noindent The vector from $v$ to the mean has coefficients $(2.5,1.5,0.5)/6$ on each arm, using the opposite vertex with half weight on each. To bound its first component from below add $0.85Y/6$ on each arm. These additions cancel. Write
+\[
+ A(t)=2.5\cos t+0.85\sin t,\quad B(t)=1.5\cos t+0.85\sin t,\quad
+ C(t)=0.5\cos t+0.85\sin t .
+\]
+At lengths $u$ and directions $a,a-T,a-2T$ the two arms together give
+\[
+              u[A(a)+B(a-T)+C(a-2T)]/3>0.939 .
+\]
+Check the endpoints $1.002,T$. The sum is a sinusoid positive at both ends of an interval shorter than $\pi$, hence positive and concave there.
+
+\head{Cost of the changes.}
+On the ranges of Section 499, $A\le2.08$, $B\le1.73$ and $C<0$. The slope of $C$ exceeds $0.72$ by concavity of its positive derivative and the endpoints. The average slope of $B$ from $a-T\le0$ to $b'$ exceeds $0.52$. On the negative portion $B'\ge0.85$ since $B>0$. On $[0,0.401]$ use concavity of $B'$ and $(B'(0)+B'(0.401))/2>0.52$. Before division by six, each arm therefore changes by at least
+\[
+ -2.08\delta_1-1.73\delta_2+
+ 1.35l[0.52(\delta_1+\delta_2)+0.72(\delta_1+2\delta_2+\delta_3)]
+ \ge-0.44\delta_1 .
+\]
+The first component exceeds $0.933$ and is below $u(2.5(0.54)+1.5+0.5(0.75))/3<1.10$. The transverse component is below $0.22$ in magnitude by $[2.5(0.04)+2(u(0.535)+0.04)]/6$, comparing the arms.
+
+\head{Insertion.}
+All six radii lie in $[0.933,1.13]$. A segment to any other particle closer than $0.933$ would cross a face edge, impossible by the endpoint variance argument of Section 231 since $u^2/2<0.933^2$. Insert the orbit. Other interactions including images help, and $6m(0.933,1.13)-3.385>0.30$ with $m$ from Section 311. This proves the assertion about faces.
+
+\topic{periodunfold}{501. One extra edge in a winding walk}
+
+\noindent Suppose all interior faces are triangles and $h\le P+1$. Extract from the upper walk a simple winding cycle of length $q\le h$. Indeed splitting at repeated vertices gives simple cycles and possible backtracks. The total winding is one up to sign, so some simple cycle is essential. Take the cut sufficiently deep that this cycle is disjoint from the bottom. Between it and the bottom is a triangulated annulus. Each interior vertex there has degree six by the angle bounds of Section 309.
+
+\head{Developing the annulus.}
+Give every triangle its equilateral metric and develop in the lift from the complete rows at depth. Six triangles about each interior vertex make continuation independent of the path as in Section 199. A generator acts by translation through $Pe$, by the deep indexing. Orient the upper cycle to have this displacement. Thus $q\ge P$. If it were shorter than the entire walk, at least two further steps would be needed for the omitted closed walks, since there are no loops. Hence $q=h$ and the upper walk itself is simple.
+
+Each step in the development loses $0,1/2,3/2$ or $2$ in horizontal projection relative to one. Their total loss is at most one. Consequently all steps point right, with at most one upward and one downward diagonal. If either diagonal occurs the other must also occur. The developed path is a graph and bounds at most one partially occupied row over complete rows.
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=1cm]
+ \foreach \i in {0,...,13} {
+  \draw[muted] (\i,0)--(\i+.5,-.866)--(\i+1,0);
+  \fill[navy] (\i,0) circle(1.25pt);}
+ \draw[muted] (.5,-.866)--(13.5,-.866);
+ \draw[navy] (0,0)--(14,0);
+ \foreach \i in {3,...,9} {\draw[navy] (\i,0)--(\i+.5,.866)--(\i+1,0);}
+ \draw[sea,very thick] (0,0)--(3,0)--(3.5,.866)--(9.5,.866)--(10,0)--(14,0);
+ \draw[rust,thick] (3,0)--(3.5,.866) (9.5,.866)--(10,0);
+ \foreach \i in {3,...,9} \fill[sea] (\i+.5,.866) circle(1.4pt);
+\end{tikzpicture}
+
+\parbox{.91\linewidth}{\small\color{muted}One possible development. The two slanted steps in red account for all of the loss in horizontal projection, independently of the width of the upper run.}
+\end{center}
+
+\topic{periodlimit}{502. Passing from the developed band to the surface}
+
+\head{Why development is one-to-one.}
+If necessary extend the bottom further down by complete rows. In the developed cylinder the two boundary graphs now enclose an ordinary band of elementary triangles. Count how often each elementary triangle is covered by developed faces, modulo $Pe$. Across an edge the difference of the counts is exactly the signed boundary multiplicity, because interior sides cancel with opposite orientations. These differences determine the counts since they vanish far below the band. They therefore coincide with the indicator of the band. In particular no triangles overlap.
+
+At an interior vertex the full fan covers all six sectors. Along either boundary there is just one boundary preimage since the path is simple in the development. An additional interior preimage would cover sectors outside. This proves bijectivity, including on edges. As the physical upper face walk is already this cycle there are no further edges or vertices above it, by connectivity and the face decomposition.
+
+\head{Conclusion of CF.}
+The recovered indexing agrees with the tail. A complete band gives AW. In the other case the top row is partial. Its contacts and the rows below are exactly those of CE, hence $M\ge2$ and the energy is at least $PH_\infty+0.010$. Since $c(P)\le H_\infty$, this contradicts the assumed accuracy. \qed
+
+\head{A necessary alternative at every period.}
+If $c(P)<H_\infty$, take a realizing surface as in Section 157. For $P\ge3$ at least one of the following must occur.
+\begin{itemize}
+ \item Some distance is below $0.98$ or strictly between $1.02$ and $1.72$.
+ \item With the distance rule in force, there is a particle beyond the tips at the first incomplete row, and either a bounded face of at least seven sides or an upper walk of at least $P+2$ sides.
+\end{itemize}
+The same holds for the indicated near minimizers strictly below $PH_\infty$. These statements concern any horizontal repeat, with constants independent of its size. The admissible assignment in CD, the distance rule and the geometry beyond the first incomplete row have not been established for arbitrary minimizers. In particular we have not proved $h(0,1)=H_\infty$ without restrictions.
+
+\head{Checks.}
+The integer and rational checks in \texttt{periods.py} use the crossing inventory of \texttt{holes.py}, outward rounding and alternating sine and cosine series. The Lean file checks selected scalar deductions. The geometric constructions and infinite sums still require mathematical review.
 
 \end{document}
