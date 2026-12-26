@@ -2,7 +2,20 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 544 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 555 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Separation before labelling
+
+[Theorems CM and CN, pp. 545–553](Triangular-Grids.pdf#page=545) use the original Lennard–Jones potential. The periodic statement covers every horizontal integer period $P\ge1$ with the tail of Section 157. The finite one covers all populations $n\ge2$. Both are independent of a contact rule. The tolerance is on the total energy gap per repeat or per cluster.
+
+| Tolerance | Minimum distance if $E_T-Pc(P)$ is within tolerance | Minimum distance if $E(X)-F_n$ is within tolerance |
+| --- | --- | --- |
+| $10^{-5}$ | $>0.880$ | $>0.868$ |
+| $10^{-7}$ | $>0.881$ | $>0.869$ |
+
+Remove one endpoint of a closest pair and move the other 11% of the way towards it. [Average the two choices](Triangular-Grids.pdf#page=547) and include the force on the survivor. The resulting cancellation controls the far field. The two lists can share a charge for atoms close to both endpoints. A separate interval check counts the images that move together. The [final comparison](Triangular-Grids.pdf#page=553) also gives a lower bound on the energy gap in terms of the number of disjoint close pairs. The finite bounds put the original free minimizers above the $0.855$ threshold of the joint paper's kernel estimate.
+
+[Theorem CO, pp. 554–555](Triangular-Grids.pdf#page=554) gives a connected plane graph on the periodic lift with degree at most seven and at most six neighbours in the repulsive range. At tolerance $10^{-7}$ the respective cutoffs are $r<1.140$ and $r\le1.015$ for the two degree bounds. The full distance condition of CL and the unrestricted equality $c(P)=H_\infty$ remain open.
 
 ## Two percent with shorter terraces
 
@@ -309,7 +322,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirty-eight Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The thirty-nine Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -350,6 +363,7 @@ python -B rim.py
 python -B periods.py
 python -B roofs.py
 python -B corners.py
+python -B relocation.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -360,7 +374,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[corners.py](corners.py) checks the angular and stress estimates, both path counts, the finite graph and the nine-site insertion in Parts XLIV–XLVI. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 497.
+[relocation.py](relocation.py) checks the orbit correction, radial credits, angular packing, deletion thresholds and degree bounds in Part XLVII. The 16 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 513.
+
+[corners.py](corners.py) checks the angular and stress estimates, both path counts, the finite graph and the nine-site insertion in Parts XLIV–XLVI. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLVI to 497.
 
 [roofs.py](roofs.py) checks the two cones, the chord lengths, variance and transfer sums, missing and blocked pairs, and the isolated pore count in Parts XLI–XLIII. The 18 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLIII to 477.
 
@@ -489,7 +505,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLVI.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLVII.
 
 ## Results retained from version 1
 

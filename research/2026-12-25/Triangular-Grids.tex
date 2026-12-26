@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XLVI.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces and energy gaps (pp.~385, 398), local estimates (pp.~412, 426), films and cuts (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), many layers (pp.~505, 512, 520), shorter terraces and corners (pp.~526, 534, 539).
+\head{Parts XIV--XLVII.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces and gaps (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), many layers (pp.~505, 512, 520), corners (pp.~526, 534, 539). Closest pairs and connectivity (p.~545).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -14641,5 +14641,364 @@ In the third line the four levels form the band specified on page 526. For parti
 
 \head{Checks.}
 The program \texttt{corners.py} uses the rational bounds of \texttt{roofs.py}, \texttt{periods.py} and \texttt{holes.py}. It includes the finite graph, the crossing sums, the insertion disk and the final scalar margins. The companion Lean file checks selected identities and inequalities. In particular the finite graph verifies an inequality for every legal transition. Its interpretation in terms of the particle energy and the geometric arguments still require independent review.
+
+\topic{relocateresult}{543. Part XLVII. Moving the survivor of a closest pair}
+
+\noindent Can a local change give a distance estimate before we have identified a single triangle? A deletion can leave a large repulsive force on the surviving neighbour. We use the relaxation of that neighbour in the same comparison. In particular the resulting estimate is independent of the period and of the number of particles in a free cluster.
+
+\head{Two energy gaps.}
+For a horizontal integer period $P\ge1$ take a finite reconstruction or a relaxation with the summable lattice tail of Section 157. Use the planar lift for distances. For a finite set of $n\ge2$ free particles use $F_n$ of Section 1. Write
+\[
+       g_{\rm per}=E_T-Pc(P),\qquad g_{\rm fin}=E(X)-F_n.
+\]
+Both gaps are nonnegative, including for particles closer than $0.855$ in the periodic problem by Section 214. Assume distinct particles. No labelling above the tail, contact rule or attainment of $c(P)$ is required. The tolerances below are on total energy per repeat or per cluster.
+
+\head{Theorem CM. Every horizontal period.}
+If $g_{\rm per}\le\eta$, every distance is strictly greater than the entry in the periodic column.
+
+\head{Theorem CN. Every finite population.}
+If $g_{\rm fin}\le\eta$, every distance is strictly greater than the entry in the finite column.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+$\eta$ & Periodic & Finite\\ \midrule
+$10^{-5}$ & $0.880$ & $0.868$\\
+$10^{-7}$ & $0.881$ & $0.869$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\head{Why these particular scales matter.}
+At the larger tolerance the periodic bound already rules out seven neighbours in the repulsive range of the potential. The finite bound puts the original particles above the separation needed by the bulk kernel of \cite[Lemma 2]{v4}. For an exact free minimizer the preliminary edits of \cite[Lemma 3]{v4} can therefore be omitted. That lemma is still useful for arbitrary sequences with energy bounded only on the surface scale.
+
+The proof also gives a count of disjoint close pairs in Section 551. Section 552 uses small translations to produce a connected plane graph at both tolerances. These results leave a gap to the distance hypothesis of CL.
+
+\topic{relocatemove}{544. Energy decrease and a directional force}
+
+\noindent Suppose a closest pair $A,B$ has distance $s$ at or below the relevant entry in Section 543. In the periodic problem a minimum in this range is attained by the tail assumption. Write $\beta=\alpha s^{-6}$ and use $1.06091<\alpha<1.061$. We will decrease the appropriate gap by more than $\eta$ by editing at most two particles or two orbits. For a finite set the comparison after a deletion uses the new count. Put $F_1=0$.
+
+\head{The allowance for a deletion.}
+Write $\phi=-V$. If the loss in total attraction is $D$, the decrease of the gap is $|e_*|-D$ in the periodic problem and $F_{n-1}-F_n-D$ for a cluster. We have
+\[
+       |e_*|>3.38212,\qquad
+       F_{n-1}-F_n>2+127/4608\quad(n\ge4)
+\]
+by Section 348 and the binding comparison in \cite[Lemma 3]{v4}. For $n=2,3$ simply delete one endpoint. The pair itself has $\phi(s)<0$ since $2(0.869)^6<\alpha$, there is at most one other attraction bounded by one, and the respective allowances are one and two.
+
+\head{Initial separation.}
+For periodic $s\le0.855$ use Section 214. For finite $s\le0.838$ and $n\ge4$, write $U$ for the potential row at $A$ and $\dot U$ for its derivative on $A+t(A-B)$. If $U>-2+10^{-5}$ delete $A$. Otherwise apply the closest-pair bound of Section 214,
+\[
+ U\ge\beta(1.72\beta-5.8656)+0.06\dot U .
+\]
+Here $\beta>3.06$. Take $t=10^{-5}$. The move saves more than $10^{-5}$ since
+\[
+ \beta(1.72\beta-5.8656)+2-t>
+              0.06[1+6t(156\beta^2+84\beta)] .
+\]
+Check the difference and its derivative at $3.06$, with positive quadratic coefficient.
+
+\head{Force error in the remaining range.}
+Now $\beta<3.08$. The absolute second derivative of a row for a move $ts$ in any unit direction is at most $12(156\beta^2+84\beta)<21000$ in the parameter $t$, for $0\le t\le3\cdot10^{-5}$. Use Section 214 and $(59/5)(1-t)^{-14}<12$. If no such move saves more than $\eta$, the force $F$ at either endpoint satisfies
+\[
+   0.11s|F|\le0.11(\eta/t+10500t)<
+       \begin{cases}0.072&(\eta=10^{-5},\ t=3\cdot10^{-5}),\\
+                     0.008&(\eta=10^{-7},\ t=3\cdot10^{-6}).\end{cases}
+\]
+Self-image forces cancel. All moves here are allowed by Section 214.
+
+\topic{relocateaverage}{545. Averaging two ways to remove an endpoint}
+
+\noindent Put $p=0.11$ and $e=(B-A)/s$. In one trial remove $B$ and move $A$ to $A+ps e$. In the other interchange $A,B$. All distances from a moving particle to an unchanged particle are at least $(1-p)s>0$. Write $\overline D$ for the mean loss of attraction. Use the mean force component
+\[
+                f=\tfrac12(F_A\cdot e-F_B\cdot e).
+\]
+We estimate $\overline D+ps f$. Section 544 then gives an upper bound on $\overline D$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.15]
+\foreach \v/\x/\z in {0/0/.11,2.65/1/.89}{
+ \begin{scope}[xshift=\v cm]
+  \draw[muted,dashed] (0,0)--(1,0);
+  \fill[navy] (\x,0) circle(1.3pt);
+  \draw[rust] (1-\x,0) circle(1.7pt);
+  \draw[rust] (1-\x-.045,-.045)--(1-\x+.045,.045);
+  \draw[sea,thick,->] (\x,0)--(\z,0);
+  \fill[sea] (\z,0) circle(1pt);
+  \node[below] at (0,-.035) {\small $A$};
+  \node[below] at (1,-.035) {\small $B$};
+  \fill[navy] (.37,1.02) circle(1.3pt) node[above] {\small $Z$};
+  \draw[muted,dashed] (0,0)--(.37,1.02)--(1,0);
+  \draw[sea] (\z,0)--(.37,1.02);
+ \end{scope}}
+\end{tikzpicture}
+
+\parbox{.9\linewidth}{\small Each trial removes a different endpoint. The green segment is the new interaction with the same particle $Z$. The displacement is eleven percent of the original separation.}
+\end{center}
+
+\head{One list for each endpoint.}
+Divide coordinates by $s$ about $A$ with $B$ at $(1,0)$. For any other particle $Z$ put $r=|Z|$, $x=r^2$, $h=2Z\cdot e$ in the rotated frame and $y=x+1-h$. Both $x,y\ge1$. In units of $\beta$ define
+\[
+ a(x)=2x^{-3}-\beta x^{-6},\quad v=x+p^2-ph,\qquad
+ W(x,h)=2a(x)-a(v)-ph\,a'(x).
+\]
+Thus $a(v)$ is the new attraction and $-ph\,a'(x)$ is the force contribution. The closest pair itself gives
+\[
+                        J=2-\beta+12p(1-\beta).
+\]
+Write $S_A$ for the sum of $W$ over this list and define $S_B$ by reversal. In a finite cluster
+\[
+             (\overline D+ps f)/\beta=J+(S_A+S_B)/2 .
+\]
+Indeed each original attraction to $Z$ disappears in one trial and changes in the other. In the lift, include all other images of both endpoints in the lists. The right side is then an upper bound, as we next prove.
+
+\topic{relocateimages}{546. What moves with an orbit}
+
+\noindent Interactions with every orbit distinct from the two being edited give exactly the same average as in Section 545. The two edited orbits are distinct since $P\ge1>s$. We account for all their remaining interactions, including those within a single orbit.
+
+\head{Two opposite images.}
+For $d=mP$, $m=1,2,\ldots$, write $H(t)$ for the sum of attractions at the two vectors
+\[
+                     (\pm d,0)+t(B-A).
+\]
+Use physical energy units temporarily. The actual loss at these images is $H(0)/2+H(1)$. Indeed one self-image series disappears and all interactions between the two orbits disappear. In the lists of Section 545 the attraction part instead gives
+\[
+                  2H(0)+2H(1)-H(p)-H(1-p).
+\]
+The force terms are already exact since opposite self images cancel. It suffices to show
+\[
+             3H(0)+2H(1)-2H(p)-2H(1-p)\ge0 .
+\]
+
+\head{Interval check.}
+Divide by $\alpha/d^6$. The two terms of each $H(t)$ now have the form
+\[
+       2u^{-3}-b'u^{-6},\qquad
+       u=1+t^2 z\pm2t h',\quad
+       z=s^2/d^2,\quad h'=|(B-A)_1|/d,\quad b'=\alpha/d^6 .
+\]
+For $d=1$, nearest separation gives $h'\le1/2$ by the image on the nearer side. Use $z$ from $0.7310$ to $0.7762$ by $0.0001$, $h'$ from zero to $0.5$ by $0.001$, and $1.06091\le b'\le1.061$.
+
+For all $d\ge2$ use $0\le b'\le0.01657813$. Enclose $s/d$ from zero to $0.441$ by $0.001$ and the absolute cosine with the period from zero to one by $0.01$. Multiply to get $h'$ and round the squared ratio outwards in units of $10^{-4}$ for $z$.
+
+Use the upper $b'$ for a lower bound and take the smaller endpoint value by concavity in $u^{-3}$. For an upper bound take the lower $b'$ and include the maximum $1/b'$ if $u^3=b'$ occurs. At zero coefficient use monotonicity. The lower bounds for the displayed difference after division exceed $1.48$ and $3.27$, respectively. Absolute convergence allows summation over $m$.
+
+\topic{relocatedisk}{547. A radial bound after the move}
+
+\noindent From now on all estimates are in the scaled coordinates of Section 545 and in units of $\beta$. Use $2.26894\le\beta\le3.08$, $R=1.85$ and $L=2.006$. The sum of $W$ is absolutely convergent. A useful cancellation is that the coefficient of the force was chosen to be the displacement itself.
+
+\head{The exterior.}
+If $r\ge R$, $a$ is convex between $x$ and $v$ since $24(R-p)^6>42(3.08)$. The tangent inequality gives
+\[
+ W\le a(x)-p^2 a'(x)
+     \le r^{-6}\big(2+6p^2r^{-2}-\beta r^{-6}\big)\le Lr^{-6}.
+\]
+For the last step maximize the cubic in $r^{-2}$, using $4(6p^2)^3<27(2.26894)(L-2)^2$.
+
+Centre disjoint open disks of radius $1/2$ on the sites. On the part at radius $t\ge w=R-1/2$ use the positive decreasing density
+\[
+               \frac{4L}{\pi}\psi(t),\qquad
+               \psi(t)=t^{-6}-\tfrac34 t^{-8}.
+\]
+A whole disk at radius $r\ge R$ has mass at least $Lr^{-6}$, by the disk calculation of \cite[Appendix H]{v4}. Here are the constants. Put $u=1/(4r^2)$. The disk means of the two inverse powers, divided by their central values, are
+\[
+ \frac{1+u/2}{(1-u)^4},\qquad
+ \frac{1+2u+u^2/3}{(1-u)^6}.
+\]
+Expand the conjugate inverse powers as in Section 307 and integrate radially, dividing the term of order $u^k$ by $k+1$. The required inequality is
+\[
+ (9/2-6u+4u^2-u^3)(1-u)^2\ge3(1+2u+u^2/3).
+\]
+Check the largest $u$ by monotonicity.
+
+\head{Mass already taken.}
+Let $C(r)$ be the mass in a disk centred at radius $r$, counting only $t\ge w$. Its value depends solely on $r$. The whole exterior has mass $T=2Lw^{-4}(1-1/(2w^2))$. The fixed neighbour occupies a disk of mass $C(1)$. Hence
+\[
+     S_A\le T-C(1)+\sum_{1\le r<R}\big(W(x,h)-C(r)\big),
+\]
+where the sum omits that neighbour. The same bound holds at $B$.
+
+\topic{relocatelens}{548. Sharing a particle between the two lists}
+
+\noindent In the scaled plane consider the lens where both distances to $A,B$ are at most $1.32$. A particle there belongs to both short sums of Section 547. In each of the two lists replace its residual reward by
+\[
+ \frac12\left[
+ W(x,x+1-y)+W(y,y+1-x)-C(\sqrt x)-C(\sqrt y)\right] .
+\]
+This preserves the sum of the two lists before taking any maxima. The two radii in this formula refer to the same physical particle. Outside the lens retain $W(x,h)-C(r)$. In both regions negative rewards can now be dropped.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.36]
+ \begin{scope}
+ \clip (0,0) circle (1.32);
+ \fill[sea!14] (1,0) circle (1.32);
+ \end{scope}
+ \draw[sea] (0,0) circle (1.32) (1,0) circle (1.32);
+ \draw[muted,dashed] (0,0) circle(1.85) (1,0) circle(1.85);
+ \draw[navy,thick] (0,0)--(1,0);
+ \draw[muted] (0,0)--(.41,1.01)--(1,0);
+ \foreach \x/\y/\l in {0/0/A,1/0/B}{\fill[navy] (\x,\y) circle(1.4pt) node[below] {$\l$};}
+ \fill[rust] (.41,1.01) circle(1.4pt) node[above] {$Z$};
+ \node[align=left,text width=6.05cm,right,muted] at (3.08,0)
+ {\small Both lists include $Z$ at the original radii. The shaded region marks the exchange of rewards. The dashed circles bound the two short sums. Separation still excludes points within unit distance of either endpoint.};
+\end{tikzpicture}
+\end{center}
+
+\head{Lower bounds for disk credits.}
+For a radial interval $[a,b]$ in the short list, integrate on intervals $[u,v]$ of width $0.001$ in $[w,w+1]$. Retain those with $u\ge b-0.499$ and $v\le a+0.499$. At the four pairs of endpoints take the minimum of
+\[
+              \frac{1/4-(t-r)^2}{tr}.
+\]
+This is a lower bound throughout by separate concavity after clearing the positive denominator. Let $z$ be its square root rounded down at scale $Q=10^8$. The half-angle of the disk is at least $2\arcsin(z/2)\ge z+z^3/24$. Thus a lower contribution is
+\[
+      (z+z^3/24)\,\frac{8L}{\pi}\,\psi(v)\frac{v^2-u^2}{2}.
+\]
+Round the two factors down at scales $Q,Q^2$ respectively, using $3.141593$ for $\pi$ in the denominator. Round their summed products down at scale $Q$. With the same rule on $[1,1]$ we obtain $Q(T-C(1))\le85873245$.
+
+\topic{relocateboxes}{549. Bounding a whole angular and radial box}
+
+\noindent Use $225$ radial intervals. In thousandths the successive ranges are $[1000,1280]$, $[1280,1400]$, $[1400,1550]$, $[1550,1850]$ with widths $2,4,6,10$. Use $1440$ angular bins around the circle starting on the ray to the fixed neighbour. Enclose the cosines on the first quadrant using the series through degree $30$ at $3.141593$ times the fraction of $\pi$, adding $0.0000011$ for the upper bound as in \texttt{intrinsic.py}. Reflect to cover the circle.
+
+\head{Two enclosures.}
+In a radial interval $[a,b]$ and cosine interval $[c,d]$, intersect
+\[
+          [a^2+1-2ad,b^2+1-2bc]\quad\text{with}\quad [1,\infty)
+\]
+to enclose $y$, using monotonicity in $r\ge1$. Discard empty boxes. In the lens intersect this range with each possible second radial band in squared units. Evaluate Section 548 on the full product of the two squared bands. Outside the lens use $x\in[a^2,b^2]$ and enclose $h$ by the four corners of $2r\cos\theta$. Cap the upper end by $b^2$, or by $b^2+1-1.32^2$ if the first band is inside the lens radius. Use both rules whenever necessary, including common endpoints.
+
+\head{Interpolation.}
+For a lower bound $-K$ on a pure second derivative add $K\delta^2/8$ to the vertex maximum for that variable of width $\delta$. This follows by convexity after adding $K$ times the squared variable divided by two. Apply successively to the two variables before subtracting the constant credit bounds.
+
+For $W(x,h)$ we may use $K_x=750/a^{10}$, $K_h=1/a^{10}$. Indeed $v\ge0.87x$ since $b^2/a^2\le1.022$, and
+\[
+       -130/x^8\le a''(x)\le24/x^5,\qquad |a'''(x)|\le1035/x^6
+       \quad(x\ge1).
+\]
+Here the function $a(\cdot)$ is that of Section 545. Use $|h|\le3.70$ in $2a''(x)-a''(v)-ph\,a'''(x)$.
+
+In the lens $v\ge0.89x$ and $|x+1-y|\le x$. For $W(x,x+1-y)$ the two lower second derivative bounds are
+\[
+         -(260+24/0.89^5+2p(24)+p(1035)),\qquad -1.
+\]
+The mixed contribution $-2p a''(x)$ uses its upper bound. On averaging with the reversed term one can take $K=220$ in either variable. Round each of the three terms of $QW$ upwards using integer division and likewise round up the interpolation costs.
+
+\topic{relocatesweep}{550. One angular sweep for all populations}
+
+\noindent Let $q_{ij}$ be the resulting nonnegative upper reward in units of $1/Q$ for angular bin $i$ and radial band $j$. Use the greater of the two bounds when both types of box occur. For each two bands $j,k$ find the largest integer $d_{jk}$ for which all four endpoint pairs satisfy
+\[
+       r^2+t^2-2rt\cos(2\pi d_{jk}/1440)<1,\qquad
+                              0\le d_{jk}\le720 .
+\]
+Use a lower cosine bound in the test. Separate convexity extends it to all radii in those bands. The least resulting integer is $89$. Separation therefore permits at most one point per angular bin. Two occupied indices in increasing order differ by at least $d_{jk}$, since a smaller integer difference would put their angles at most $d_{jk}$ bins apart.
+
+\head{Recurrence.}
+Keep only points of positive reward. In the first $i$ angular bins let $D_{ij}$ bound the sum of a list ending in band $j$, allowing also the empty list. Start at $D_{0j}=0$. If $q_{ij}=0$ keep $D_{i-1,j}$. Otherwise take
+\[
+ D_{ij}=\max\left\{D_{i-1,j},\quad
+        q_{ij}+\max\big(\{0\}\cup\{D_{i-d_{jk},k}:d_{jk}\le i\}\big)\right\}.
+\]
+Only the last previous point was used. Dropping other constraints, including across the angular seam, leaves an upper bound. The maximum $D$ of the final row is checked by \texttt{relocation.py}.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+$10^5\beta$ & $D$ & Upper bound on $Q(T-C(1))$\\ \midrule
+226894 & 256782514 & 85873245\\
+246354 & 234574823 & 85873245\\
+308000 & 188808569 & 85873245\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\head{Continuum of closest lengths.}
+At each node use $J+(85873245+D)/Q$. Join these three values by straight lines to define $B(\beta)$. The expression $J+(S_A+S_B)/2$ on any fixed normalized configuration is affine in $\beta$. At the nodes the geometry is unchanged, so interpolation gives the bound $B(\beta)$ throughout. This does not vary the physical period in a competitor. Section 546 is applied at the actual $\beta$ only. Each line has negative slope and $\beta B(\beta)$ has negative right derivative at each left endpoint. It is therefore decreasing on the entire interval.
+
+\topic{relocateclose}{551. Paying for a deletion and counting close pairs}
+
+\noindent For each distance threshold $s_*$, insert the lower bound $\beta_*$ for $\alpha/s_*^6$ from the table. By Sections 545--550, for $s\le s_*$ in the remaining range we have
+\[
+      \overline D\le \beta B(\beta)+p s|f|
+                   \le \beta_*B(\beta_*)+p s|f| .
+\]
+The figures in the fourth column are upper bounds rounded up to millionths.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Comparison & $s_*$ & $\beta_*$ & $\beta_*B(\beta_*)$ & Force cost & $\eta$\\ \midrule
+Periodic & .881 & 2.26894 & 3.363969 & .008 & $10^{-7}$\\
+Periodic & .880 & 2.28440 & 3.264652 & .072 & $10^{-5}$\\
+Finite & .869 & 2.46354 & 1.993172 & .008 & $10^{-7}$\\
+Finite & .868 & 2.48060 & 1.877376 & .072 & $10^{-5}$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+In each row the last three entries sum to less than the deletion allowance of Section 544. At least one of the two trials has loss no greater than the mean. This proves strict descent of the gap by more than $\eta$, including the earlier cases settled by a single move or deletion. Since both gaps are nonnegative, CM and CN follow. \qed
+
+\head{A count without near minimality.}
+For any row of the table take $m>0$ disjoint pairs at distance at most $s_*$. In a strip require all $2m$ orbits to be distinct, allowing any relative translations of the pairs. Then the corresponding initial gap satisfies
+\[
+                             g>\eta\lceil m/2\rceil .
+\]
+Indeed, while one of the original pairs is untouched, some closest pair is still at or below the threshold. Use the descent just proved at such a closest pair, allowing the number of particles to change. Each operation touches at most two of the listed pairs, and the lower bound zero holds after every operation. No comparison need preserve an imposed separation wall. For the finite count a singleton has gap zero.
+
+\head{Finite ground states.}
+In particular the short graph estimate in the proof of \cite[Lemma 2]{v4} applies directly to every free minimizer. With $G$ the graph of Section 154 and $w$ as in Section 197,
+\[
+           F_n-ne_*\ge 0.445(3n-\#G)+\sum_{e\in G}w(|e|).
+\]
+The same bound holds with the actual energy on the left under CN. There is no preceding displacement or change of population in this inequality.
+
+\topic{relocatecut}{552. A connected plane graph before indexing}
+
+\head{Theorem CO.}
+Take the hypotheses of CM or CN. Join all pairs at distance strictly less than $r_0$, using the whole lift in the periodic case. With the following cutoffs the graph is connected and plane:
+\[
+ \begin{array}{c|cc}
+     \eta & 10^{-7} & 10^{-5}\\ \hline
+     r_0 &1.140&1.147
+ \end{array}
+\]
+Its degree is at most seven in the periodic case and at most eight in the finite case. In the periodic case there are at most six neighbours even in the closed disk of radius $1.015$ at the smaller tolerance, or $1.010$ at the larger one.
+
+\head{Translating a disconnected part.}
+Suppose it is disconnected. In the lift take $Y$ to be all components outside the one containing the deep connected lattice tail. The latter is invariant under the period. Thus $Y$ is nonempty with finitely many orbits. In the finite case take any component. Write $r$ for the least distance between the parts. It is attained and $r\ge r_0$.
+
+For $r\ge1.72$ the periodic case follows from Section 307, which uses separation at least $0.855$ and this lower bound on cross distances. In the finite case maximize the total cross attraction over translations of $Y$ keeping every cross distance at least $1.72$. A maximum exists since the attraction is positive and tends to zero at infinity. The least distance there must equal $1.72$, by strict subharmonicity in the interior. The circle comparison of Section 307 now saves more than $0.03$, with no preceding loss. All these comparisons preserve the relevant energy lower bound.
+
+\head{The smaller disk.}
+For $r_0\le r<1.72$ take translations of radius $a=0.004$ or $0.008$ in the two columns, respectively. All cross attractions are subharmonic on the disk since
+\[
+     \Delta\phi(u)=72\alpha u^{-8}(1-2\alpha u^{-6})>0
+                         \qquad(u\ge r_0-a).
+\]
+For a nearest cross pair this Laplacian is greater than $m=0.30$ or $0.70$, respectively, throughout the disk. Check $r_0-a$ and $1.72+a$, since there is only one critical point, a maximum. Subtract $m|v|^2/4$ from this attraction as a function of translation $v$ and use the mean inequality. The circle average gains at least $ma^2/4>\eta$. The sum is legitimate by the convergence in Section 307. This contradicts near optimality in both cases.
+
+\topic{relocatescope}{553. Six neighbours and the remaining distance problem}
+
+\head{Planarity and degree.}
+Since $1.147^2<2(0.868)^2$, the diameter disk of every edge in CO is empty, including its boundary except for the endpoints. Indeed a third site in the disk would have squared distances to the endpoints summing to at most the squared length of the edge. This proves planarity by Section 154.
+
+With $k$ neighbours in a disk of radius $b'$ two directions have angular gap at most $2\pi/k$. For each line below let $a'$ be the proved separation bound. At all four corners of $[a',b']^2$ we have
+\[
+            x^2+y^2-2xy\cos(2\pi/k)<(a')^2 .
+\]
+By separate convexity $k$ neighbours are therefore impossible.
+\begin{center}
+\begin{tabular}{@{}llccc@{}}\toprule
+Setting & Tolerance & $a'$ & $b'$ & $k$ excluded\\ \midrule
+Periodic & $10^{-5}$ & .880 & 1.147 & 8\\
+Finite & $10^{-5}$ & .868 & 1.147 & 9\\
+Periodic & $10^{-7}$ & .881 & 1.015 & 7\\
+Periodic & $10^{-5}$ & .880 & 1.010 & 7\\
+Finite & $10^{-7}$ & .869 & 1.001 & 7\\
+Finite & $10^{-5}$ & .868 & 1.000 & 7\\
+Finite & exact & .869 & 1.134 & 8\\ \bottomrule
+\end{tabular}
+\end{center}
+This finishes CO. In particular the periodic graph on the repulsive range $u<\alpha^{1/6}<1.010$ has maximum degree six. For an exact finite minimizer one may take the cutoff $1.134$ by the trace argument of Section 160 on the two parts of any cut. This gives a connected plane graph of degree at most seven for that case as well. \qed
+
+\head{What remains at every period.}
+If $c(P)<H_\infty$, take a finite reconstruction with $E_T<PH_\infty$ and $g_{\rm per}\le10^{-7}$. Its separation exceeds $0.881$ and CO applies. For $P\ge3$, if there is no distance in
+\[
+                      (0.881,0.98)\ \cup\ (1.02,1.72),
+\]
+then CL requires a pore or an upper walk with at least $P+5$ sides. The two graphs in CO, one connected and one of degree at most six, need not yet coincide. Neither the full distance rule nor $c(P)=H_\infty$ has been established in general.
+
+\head{Verification.}
+The program \texttt{relocation.py} checks the intervals, disk credits, recurrences and final margins in integer and rational arithmetic. The Lean file checks selected algebraic steps. The geometric and variational arguments remain subject to mathematical review.
 
 \end{document}

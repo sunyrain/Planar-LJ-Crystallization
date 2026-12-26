@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XLVI. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XLVII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2470,6 +2470,68 @@ theorem corner_winding {a b c d : ℤ} (q : 3 ≤ a) (r : 1 ≤ c)
 theorem corner_exclude {m e c h : ℝ} (p : 2 ≤ m)
     (q : h+0.010*m ≤ e) (u : c ≤ h) (v : e ≤ c+0.009) : False := by linarith
 
+/-- Part XLVII. Deleting one site and moving the other. -/
+theorem relocate_identity (a b c d r : ℝ) :
+    ((r+a+b-c)+(r+b+a-d))/2 = r+((2*a-c)+(2*b-d))/2 := by ring
+
+theorem relocate_shift (r c : ℝ) :
+    r^2+0.11^2-0.11*(2*r*c) =
+      (1-0.11)*r^2+0.11*(r^2+1-2*r*c)-0.11*(1-0.11) := by ring
+
+theorem relocate_images {a b c d : ℝ}
+    (p : 0 ≤ 3*a+2*b-2*c-2*d) :
+    a/2+b ≤ 2*a+2*b-c-d := by linarith
+
+theorem relocate_disk (r t : ℝ) :
+    2*r*t-(r^2+t^2-1/4) = 1/4-(t-r)^2 := by ring
+
+theorem relocate_force {v : ℝ}
+    (p : 0.00003*v ≤ 0.00001+10500*0.00003^2) :
+    0.11*v < 0.072 := by linarith
+
+theorem relocate_force_fine {v : ℝ}
+    (p : 0.000003*v ≤ 0.0000001+10500*0.000003^2) :
+    0.11*v < 0.008 := by linarith
+
+theorem relocate_tangent {a b c h : ℝ}
+    (p : a+c*(0.11^2-0.11*h) ≤ b) :
+    2*a-b-0.11*h*c ≤ a-0.11^2*c := by linarith
+
+theorem relocate_half {a b x y : ℝ}
+    (p : a ≤ x) (q : b ≤ y) : (a+b)/2 ≤ (x+y)/2 := by linarith
+
+theorem relocate_gap {x y i j d : ℝ} (p : i ≤ x)
+    (q : y ≤ j+1) (h : d < y-x) : d-1 < j-i := by linarith
+
+theorem relocate_chord {x a b : ℝ} (p : a ≤ x) (q : x ≤ b) :
+    0 ≤ (x-a)*(b-x) ∧ (x-a)*(b-x) ≤ (b-a)^2/4 := by
+  constructor
+  · exact mul_nonneg (sub_nonneg.mpr p) (sub_nonneg.mpr q)
+  · nlinarith [sq_nonneg (2*x-a-b)]
+
+theorem relocate_decrease {x y a b : ℝ}
+    (p : 0 ≤ b) (r : x ≤ y) (t : a ≤ 2*b*x) :
+    y*(a-b*y) ≤ x*(a-b*x) := by
+  have h : a ≤ b*(x+y) := by nlinarith [mul_le_mul_of_nonneg_left r p]
+  nlinarith [mul_nonneg (sub_nonneg.mpr r) (sub_nonneg.mpr h)]
+
+theorem relocate_pair {x y b : ℝ} (p : (x+y)/2 ≤ b) :
+    x ≤ b ∨ y ≤ b := by
+  by_cases h : x ≤ b
+  · exact Or.inl h
+  · exact Or.inr (by linarith)
+
+theorem relocate_period : (3.365:ℝ)+0.008+0.00001 < 3.38212 ∧
+    (3.265:ℝ)+0.072+0.00001 < 3.38212 := by norm_num
+
+theorem relocate_finite : (1.994:ℝ)+0.008+0.00001 < 2+127/4608 ∧
+    (1.878:ℝ)+0.072+0.00001 < 2+127/4608 := by norm_num
+
+theorem relocate_count {k m : ℕ} (p : m ≤ 2*k) : (m+1)/2 ≤ k := by omega
+
+theorem relocate_cut {a b c : ℝ} (p : a-c ≤ 0.00001)
+    (q : c ≤ b) (r : 0.00001 < a-b) : False := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2989,3 +3051,19 @@ end SurfaceBounds
 #print axioms SurfaceBounds.corner_perimeter
 #print axioms SurfaceBounds.corner_winding
 #print axioms SurfaceBounds.corner_exclude
+#print axioms SurfaceBounds.relocate_identity
+#print axioms SurfaceBounds.relocate_shift
+#print axioms SurfaceBounds.relocate_images
+#print axioms SurfaceBounds.relocate_disk
+#print axioms SurfaceBounds.relocate_force
+#print axioms SurfaceBounds.relocate_force_fine
+#print axioms SurfaceBounds.relocate_tangent
+#print axioms SurfaceBounds.relocate_half
+#print axioms SurfaceBounds.relocate_gap
+#print axioms SurfaceBounds.relocate_chord
+#print axioms SurfaceBounds.relocate_decrease
+#print axioms SurfaceBounds.relocate_pair
+#print axioms SurfaceBounds.relocate_period
+#print axioms SurfaceBounds.relocate_finite
+#print axioms SurfaceBounds.relocate_count
+#print axioms SurfaceBounds.relocate_cut
