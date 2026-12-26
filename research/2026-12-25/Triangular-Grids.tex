@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XI.} We compute $1.2888727119<H_\infty<1.2888727121$ at period one, prove existence at all dyadic periods and give a pair test within $4.5$ spacings (pp.~40, 159, 182).
 
-\head{Part XII.} Doubling the period leaves the tension and all layer transitions unchanged. One translation test suffices at any period (pp.~194--195, 211). The free tension remains open.
+\head{Part XII.} Doubling the period leaves the tension and all layer transitions unchanged. One translation test suffices at any period (pp.~194--195, 211). At period four the top four sites must separate in height to improve the cost (p.~224).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -6012,5 +6012,128 @@ The finite inequalities are checked in \texttt{cylinder.py} and selected algebra
 
 \head{What remains open.}
 At the first possible decrease along the dyadic periods, the period is at least four. A minimizing equilibrium would have a positive density both of disjoint short pair failures and of missed translations by two. The half-turn of Section 196 always preserves two orbits. With four top orbits it need not preserve the entire set. Controlling this loss of symmetry, or constructing a cheaper reconstruction, remains open. Theorem AG determines the horizontal value under its test but makes no assertion of a facet for the unrestricted body.
+
+
+\topic{fourlevel}{222. A height obstruction at period four}
+
+\head{Theorem AI.}
+Consider a horizontal strip of period four with separation $0.855$, either a finite reconstruction or a summable relaxation. Let $d$ be the height span of the four highest orbits. Then
+\[
+        E_T\ge4H_\infty
+ \quad\text{if}\quad
+ \begin{cases}
+  d\le10^{-9},&\text{without a force condition},\\
+  d\le0.00004,&\text{if the forces on these four orbits vanish}.
+ \end{cases}
+\]
+In either case equality requires the relaxed period-one surface up to translation. Thus a strict drop at four would have a realizing equilibrium with $d>0.00004$ by Sections 157 and 165. No horizontal phases are prescribed.
+
+\head{First take $d=0$.}
+Use the infimum $I_4$ of the energy per repeat in this level class. It is at most $4H_\infty$. Assume $E_T\le I_4+\tau$, $\tau=10^{-4}$. The four top orbits $A$ can move down together, so the vertical gap to the next orbit is below $1.02$ by Section 194. Reflect in the line of $A$ and adjoin the reflected lower portion as in Section 196. This time use a line reflection, preserving each top site.
+
+Write $r_i$ for the four cyclic gaps in $A$ and $z_i=r_i-1$. We have $\sum z_i=0$ and $0.855\le r_i\le1.435$. Every lower site is horizontally within $1.435/2$ of some top site, so the vertical gap between the lower part and its reflection is at least
+\[
+                    2\sqrt{0.855^2-(1.435/2)^2}>0.915
+\]
+in these units. Let $Y$ be the resulting two-ended crystal, $\mathcal C$ the attraction between the two open halves and $D=\Delta_4(A)-4(J(1)-e_*)$ the cost of irregular spacing on the line. From the exact energy identity and the graph bound of Sections 196--197,
+\begin{equation}
+  0.445d_G+W+D+\mathcal C
+    \le 8H_\infty+2\tau-4(J(1)-e_*)<0.914 .
+ \label{eq:fourbudget}
+\end{equation}
+For the numerical estimate sum the first fourteen terms of $J(1)$ and use $2.122\int_{14}^\infty r^{-6}\dd r$ on the tail. The remaining rational checks for this argument are in \texttt{period\_four} in \texttt{cylinder.py}.
+
+\topic{fourseam}{223. Irregular spacings on the reflecting line}
+
+\head{One-dimensional cost.}
+Put $T_n(r)=\sum_{j=1}^n(n+1-j)r^{-j}$. The remainder of $r^{-n}$ at one after subtracting the tangent and dividing by $(r-1)^2$ equals $T_n(r)$. In the gap interval of Section 222,
+\[
+ \alpha^2 T_{12}(r)-2\alpha T_6(r)
+     \ge \max\{3+36r^{-8},\ 5,\ 40\mathbf1_{\{r\le1\}}\}.
+\]
+Use 5,800 intervals of width $10^{-4}$, bounding each decreasing $T_n$ separately and using the bound 40 on the closed intervals through one. For the interaction with the $k$th successor, $k\ge2$, the distance is at least $0.855k$. Sum its Taylor estimate about $k$ over the four starts. The linear term vanishes. By Cauchy--Schwarz the sum of squares of the distance errors is at most $k^2\sum z_i^2$. The total loss from these terms is at most
+\[
+           42\alpha(0.855)^{-8}\sum_{k\ge2} k^{-6}\sum_i z_i^2
+                  <3\sum_i z_i^2
+\]
+when there is a nonzero error. Thus
+\[
+       D\ge\sum_i36z_i^2/r_i^8,\qquad
+       D\ge 2\sum_i(z_i)_+^2+37\sum_i(z_i)_-^2 .
+\]
+A positive gap error $x$ forces the sum of squares of the negative parts to be at least $x^2/3$. Since $(2+37/3)(0.26)^2>0.914$, every gap is below $1.26$.
+
+\head{The seam and the deficit.}
+A pair touching the open lower half at distance at most $0.915$ would be unblocked by separation, with a distinct reflected edge. Their cost exceeds $0.914$. Thus the legs of a blocking point off the line would both exceed $0.915$, impossible since $\sqrt2(0.915)>1.26$. All four gaps are edges. There are no crossing edges.
+
+The deficit $d_G$ is even. In the closing argument use symmetric truncations and identify two reflected deep lattice rows. Both fixed rows have four sites and four horizontal edges each. All other sites and edges occur in pairs. The closest lower level has vertical separation below $2.04$ from its reflection with horizontal offset zero. This one attraction is above $0.029$ by the endpoint values at $0.915$ and $2.04$. Hence $0.445d_G+W+D<0.885$, forcing $d_G=0$.
+
+\topic{fourfan}{224. Recovering the mesh at period four}
+
+\noindent Let $U$ be the sum of $w$ on the closed lower half, including the line at full weight. The bound on $D$ in Section 223 gives
+\[
+                 2U\le W+D<0.885,\qquad U<0.443.
+\]
+Thus all edge lengths lie in $(0.915,1.31)$, using reflection, $w(0.915)>0.467$ and $w(1.31)=0.445$. For an angle with incident lengths $a,b'$ and opposite length $c$, we have
+\[
+ \theta-\pi/3\le0.61\sqrt{w(c)}
+                   +0.158\big(\sqrt{w(a)}+\sqrt{w(b')}\big).
+\]
+
+\head{Proof of the angular estimate.}
+As in Section 199 use $f(t)=2\arcsin(t/2)$ at $t=c/\sqrt{ab'}$. First compare $f(c)$ to $f(1)$. For $1<c\le1.31$ the secant slope is bounded by the mean of the endpoint derivatives by convexity of $f'$. It is at most $(1.155+1.325)/2=1.24$, with $1.24(1.31)^4/6<0.61$. For the remaining change use $f'\le1.44$ through $1.31/0.915$ and the mean of the reciprocals as in Section 199. Here $(1/a-1)_+\le\sqrt{w(a)}/6$ also below $0.93$, since $0.93^3/\sqrt{32}<1/6$. Now $1.44(1.31)/12<0.158$.
+
+\head{Counting angles.}
+A vertex below the line has its whole fan in the closed half. A vertex on the line has a half fan summing to $\pi$. No two distinct edges of either fan coincide modulo four since the fan diameter is below $2.62$. For degree at most five below the line, or at most two faces in a half fan, the total angular excess over equilateral faces is at least $\pi/3$. Its square would be bounded by
+\[
+                5(0.61^2+0.316^2) U<(\pi/3)^2 ,
+\]
+a contradiction. Reflection and the degree sum on the torus give degree six everywhere. As in Section 199 the developed seam must use four horizontal steps since it advances $4e$. The original strip is a complete half-lattice in these labels.
+
+\topic{fourstrain}{225. Controlling rotations at period four}
+
+\head{Length errors.}
+For every pair crossing between open halves, the horizontal gap bound $1.26$ gives a vertical separation of at least $2\sqrt{0.855^2-0.63^2}>1.15$. The tangent bound in Section 200 needs only concavity of $V(\sqrt t)$, already valid at this last distance because $4(1.15)^6>7\alpha$.
+
+Subtract the identity for the flat strip. In Sections 200--201 sum over four horizontal translates instead of two. Each diagonal edge still receives $L_i$. The horizontal row sum is nonnegative since the vectors sum to $4e$. The squared coefficient bound is now $16(0.166)(0.192)+(8(0.019))^2<0.74^2$. Consequently, with $m=(1+R_*)R_*^4/6$ for a length bound $R_*$,
+\[
+ 2U\le W+D\le 8(H_\infty-H_0)+2\tau+0.74m\sqrt W ,
+ \qquad U<-0.0052+0.525m\sqrt U .
+\]
+The estimate $|r^2-1|\le m\sqrt{w(r)}$ still holds below $0.93$, since $(1+0.93)0.93^4/\sqrt{32}<1/3$ and $R_*\ge1$. Use $W\le2U$ and apply the quadratic test of Section 202 with the new constant term. Update the length bound after each column.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$R_*$ & $1.31$ & $1.21$ & $1.10$ & $1.055$\\
+Upper bound for $U$ & $0.345$ & $0.162$ & $0.062$ & $0.039$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $0.97<r<1.04$ and $m<0.398$.
+
+\head{Vector errors.}
+On the full mesh $A\le4B$ in Section 203 notation by Section 40. Indeed the two triangle sums there have factors $3/2$ and $3/8$. Integrate the determinant identity over all rows, with zero determinant integral by periodicity and convergence of the end traces to translations. Each horizontal vector has horizontal component at least $4-3(1.04)$, so its change has norm below $0.57$. Face cosines lie in $[0.36,0.65]$ and sines exceed $0.75$. As in Section 204 every vector change is below $0.57+0.04+0.21+0.04<0.90$.
+
+If the supremum $\delta$ exceeds $0.04$, it comes from off-line edges and $\delta^2\le A/2$ by reflection, which preserves also the reference labels up to the same reflection. Thus $\delta(1-\delta)\le0.398\sqrt{U}<0.09(0.91)$, proving $\delta<0.09$. Theorem J gives $I_4=4H_\infty$ by taking a minimizing sequence, hence the vector bound for the whole indicated energy window in the level class.
+
+\topic{fourheight}{226. Levelling four nearly horizontal orbits}
+
+\noindent Assume $d\le0.00004$ and $E_T\le4H_\infty$. We construct a level competitor within the preceding energy window in the two cases of Section 222.
+
+\head{Preserving separation.}
+The cyclic horizontal gaps between the four highest sites are at least $\sqrt{0.855^2-d^2}\ge0.855-d^2$ and at most $1.436$. Increase all gaps below $0.855$ to $0.855$ and subtract the total increase from a largest gap, originally at least one. Keeping one site horizontally fixed, this changes the other horizontal positions by at most $4d^2$ by taking partial sums. Raise all four to the old maximum height plus $16d^2$.
+
+Each lower atom has a top site within horizontal distance $1.436/2$, so the old maximum height is at least $0.46$ above that atom. At old horizontal distances at most one, the loss of squared horizontal distance is at most $8d^2$ and the extra vertical gain in squared distance is at least $2(0.46)16d^2$. Greater old horizontal distances remain above $0.855$. This proves separation, and every relative displacement is at most $d+24d^2\le1.01d$.
+
+\head{Energy.}
+Along straight interpolation all distances exceed $0.85$. At distances $r\ge0.85$ use
+\[
+ |V'(r)|\le100 r^{-6},\qquad \|\nabla^2 V\|\le900 r^{-6},
+ \qquad\sum_{y\ne x}|y-x|^{-6}<32
+\]
+by differentiation and the packing estimate of Section 214. Count all changed pairs from the four moved sites, overcounting by at most a factor two in absolute bounds. If $d\le10^{-9}$ the cost increase is at most $4(2d)100(32)<\tau$. If the four original forces vanish, the first variation is zero and Taylor's formula gives an upper bound $2(1.01d)^2(900)(32)<\tau$.
+
+Use Section 225 on the level competitor. Undoing the change in the same labelling leaves every unit vector change below $0.09+2d<0.10$. Theorem J proves the assertion, including uniqueness by Section 40. \qed
+
+The case of a larger height span at period four remains open. Neither this result nor Theorem AG imposes an upper bound on the first dyadic period of a possible strict decrease.
 
 \end{document}

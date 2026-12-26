@@ -2,7 +2,7 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 223 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 228 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
 
 ## Can doubling the period lower the tension?
 
@@ -17,6 +17,12 @@ The [half-turn construction](Triangular-Grids.pdf#page=198) shares the two highe
 * [Theorem AH, p. 220](Triangular-Grids.pdf#page=220) bounds the saving per repeat by $2\cdot10^7$ times the sum of the same distances truncated at one, for separation at least 0.855. For arbitrary distinct sites [p. 223](Triangular-Grids.pdf#page=223) gives $3\cdot10^{10}$. This explicit test charges even very small errors.
 
 The unrestricted horizontal tension at larger periods and the unrestricted facet remain open. All new arguments await independent review. The joint paper and the archived version of this independent paper are unchanged.
+
+## A first restriction at period four
+
+[Theorem AI, pp. 224–228](Triangular-Grids.pdf#page=224) allows arbitrary horizontal phases at separation 0.855. At period four, if the four highest orbits span at most $10^{-9}$ vertically, the lower bound is $H_\infty$. When their forces vanish, the height span can be as large as **0.00004**. Equality in either case requires the period-one equilibrium. A minimizing surface beating that value at period four would have a greater height spread.
+
+For four sites on a line, reflection across that line makes the missing-edge count even. The cost of irregular spacing pays for the line edges. Small height deviations are then treated by levelling, using the zero first variation for the stronger estimate. The function `period_four` in [cylinder.py](cylinder.py) covers 5,800 spacing intervals and the remaining scalar bounds. The geometry and limiting arguments await independent review.
 
 ## What would a cheaper surface look like?
 

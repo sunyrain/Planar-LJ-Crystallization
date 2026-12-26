@@ -1,6 +1,6 @@
 # 离格重构怎样才可能降低水平表面张力
 
-邱江杰 · 2026 年 12 月 26 日 · [223 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+邱江杰 · 2026 年 12 月 26 日 · [228 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
 
 ## 周期加倍会不会降能
 
@@ -9,6 +9,12 @@
 关键是[绕最上面两个原子的中点旋转半周](Triangular-Grids.pdf#page=198)。原表面与副本共享两条最高原子轨道，拼成一块两端都延伸到无穷远的晶体。扣除公共部分后，主论文的体相下界连一条缺边都不允许。再利用[两侧跨越公共行的吸引](Triangular-Grids.pdf#page=202)和[每行两个原子的刚性估计](Triangular-Grids.pdf#page=205)控制键向量。即使每周期能量比最优值高出 $10^{-4}$，也能恢复完整的半晶格编号。[第 216 页](Triangular-Grids.pdf#page=216)证明，间距不超过 0.855 时，删一个点或移动至多 $10^{-4}$ 就能降低超过 $10^{-4}$ 的超额能。周期情形按整条轨道操作。
 
 在固定完美基底上，[定理 AF，第 195 页](Triangular-Grids.pdf#page=195)覆盖所有高度上限 $R\ge1$。允许周期二以后，每次换层的临界值和临界点的两种最优构型都不变。若不限高度、每周期至多新增 $N$ 个原子，最优解恰好填满 $\lfloor N/2\rfloor$ 行。实际新增数为奇数时，每单位长度的能量严格高于 $H_\infty+0.00005$。
+
+## 周期四若能降能，顶层至少要起伏多少
+
+[定理 AI，第 224–228 页](Triangular-Grids.pdf#page=224)保留 0.855 的物理间距下限，允许任意水平错位。最高四条轨道的高度跨度不超过 $10^{-9}$ 时，单位长度能量至少是 $H_\infty$。若这四条轨道都受力平衡，容许的跨度增至 **0.00004**。两种情形取等号都只能是周期一松弛表面及其平移。因此，若周期四真的降能，由定理 AA 得到的最优表面必有更大的顶层起伏。
+
+证明先处理等高四点。绕公共直线反射使缺边数为偶数，水平间距不均匀的代价足以支付公共边。再把近乎等高的四点抬到同一高度，用一阶变分消失控制平衡构型的代价。[有理数核算](cylinder.py)覆盖 5,800 个行间距区间和所用常数。起伏更大的情形仍未排除。
 
 ## 任意周期只检查一种平移
 

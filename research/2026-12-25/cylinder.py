@@ -1,4 +1,4 @@
-"""Exact checks for the period-two argument in Part XII.
+"""Exact checks for the period-two and period-four arguments in Part XII.
 
 The bulk and primitive tension bounds are inputs proved in layers.py. All
 tests use integers and rationals. No optimizer or external data are used.
@@ -344,6 +344,72 @@ def block_checks():
     print("orbit segment cases",checked,"small-spacing patterns",raw)
 
 
+def period_four():
+    # J(1), the flat repeat budget and the seam clearance.
+    row=-sum(phi(F(m*m),F(m*m))[1] for m in range(1,15))-2*hi/(5*14**5)
+    assert 4*(2*H-lo*F("6.37588")/2-row)+2*eps<F(".914")
+    h=4-3*s
+    assert h==F("1.435") and 4*(s*s-(h/2)**2)>F(".915")**2
+    assert 42*hi*(sum(F(1,j**6) for j in range(2,11))+F(1,5*10**5))/s**8<3
+    def rem(r,n):
+        v=F(0)
+        for j in range(1,n+1):
+            v=(v+j)/r
+        return v
+    # (r^(-n)-1+n(r-1))/(r-1)^2 by a positive polynomial in 1/r.
+    count=0
+    for j in range(8550,14350):
+        a,b=F(j,10000),F(j+1,10000)
+        lower=lo**2*rem(b,12)-2*hi*rem(a,6)
+        assert lower>3+36/a**8 and lower>(40 if j<10000 else 5)
+        count+=1
+    assert (2+F(37,3))*F(".26")**2>F(".914")
+    assert F("1.26")**2<2*F(".915")**2
+    assert phi(F(".915")**2,F("2.04")**2)[0]>F(".029")
+    assert F(".914")-F(".029")<2*F(".443")<2*F(".445")
+    assert 36*F(".93")**6<32 and 2*s**2>F(".915")**2
+    assert 4*(s*s-F(".63")**2)>F("1.15")**2 and 4*F("1.15")**6>7*hi
+    # Angular excess in a fan of degree at most five.
+    u=F("1.31")
+    for r,m in [(1,F("1.155")),(u,F("1.325")),(u/F(".915"),F("1.44"))]:
+        assert (1-F(r)**2/4)*m*m>1
+    assert F("1.24")*u**4/6<F(".61") and F("1.44")*u/12<F(".158")
+    assert 5*F(".443")*(F(".61")**2+F(".316")**2)<(pi_lo/3)**2
+    assert 9*(1+F(".93"))**2*F(".93")**8 < 32
+    # Halve the reflected energy and keep the strict saving against flat.
+    assert 16*F(".166")*F(".192")+(8*F(".019"))**2<F(".74")**2
+    assert 4*F(".001326")-eps>F(".0052") and F(".74")**2<2*F(".525")**2
+    for rad,w,nxt in [("1.31",".345","1.21"),("1.21",".162","1.10"),
+                      ("1.10",".062","1.055"),("1.055",".039","1.04")]:
+        r,x,y=map(F,(rad,w,nxt))
+        m=(1+r)*r**4/6
+        assert x>F(".0052") and (x+F(".0052"))**2>(F(".525")*m)**2*x
+        assert charge(y)>x
+    a,r=F(".97"),F("1.04")
+    assert charge(a)>F(".039") and (1+r)*r**4/6<F(".398")
+    assert r*r+1-2*(4-3*r)<F(".57")**2
+    assert (2*a*a-r*r)/(2*r*r)>F(".36")
+    assert (2*r*r-a*a)/(2*a*a)<F(".65")
+    assert 1-F(".65")**2>F(".75")**2 and F(".86")**2<F(".75")<F(".89")**2
+    assert F(".15")**2+F(".14")**2<F(".21")**2
+    assert F(".57")+F(".04")+F(".21")+F(".04")<F(".9")
+    assert F(".398")**2*F(".039")<(F(".09")*F(".91"))**2
+    # Raising four nearly level points and redistributing the small deficits.
+    d=F(".00004")
+    assert (s-d**2)**2<s*s-d*d
+    assert s*s-(F("1.436")/2)**2>F(".46")**2
+    assert 4-3*(s-d**2)<F("1.436")
+    assert 2*F(".46")*16>2*4
+    assert d+24*d*d<F("1.01")*d and 1-4*d*d>s
+    z=F(".85")
+    assert s-F("1.01")*d>z and F(59,5)/z**6<32
+    assert 156*hi**2/z**8+84*hi/z**2<900
+    assert 2*(F("1.01")*d)**2*900*32<eps
+    assert 12*hi*(1/z+hi/z**7)<100
+    assert 8*F("1e-9")*100*32<eps and F(".09")+2*d<F(".10")
+    print("period four: row intervals",count,"reflection, angle, bootstrap and height tolerance PASS")
+
+
 def fold_examples():
     # Exact finite examples of (129). A compact truncation at four serves
     # only to give finite sums here. The proof does not truncate the tails.
@@ -399,3 +465,4 @@ if __name__ == "__main__":
     fold_examples()
     edits()
     block_checks()
+    period_four()
