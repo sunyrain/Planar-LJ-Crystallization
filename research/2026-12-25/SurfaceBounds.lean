@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXIV. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXVI. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1617,6 +1617,126 @@ theorem five_three {q : ℝ}
 theorem five_exterior {u s : ℝ}
     (h : 0.445+u+s ≤ 6.756342) (p : 0.13 ≤ u) : s < 6.182 := by linarith
 
+/-- Part XXV. The angle estimate uses the two sides shared with the fan. -/
+theorem six_corner {s : ℝ}
+    (p : s^2 ≤ 0.13*(6*0.28^2+3*0.24^2+2*0.18^2)) : s < 0.31 := by
+  nlinarith
+
+theorem six_rim {s u : ℝ} (p : s ≤ 0.60*u+4*0.0155) (q : u < 0.13) :
+    s < 0.14 := by linarith
+
+theorem six_face {e t : ℝ} (h : 5*(5-e)+2*e-t = 4) :
+    (4*(5-e)+2*e)-t = e-1 := by linarith
+
+theorem six_disk {a b c : ℝ} (p : a ≤ 2) (q : b ≤ 2) (r : c ≤ 1) :
+    a+b+c < 6 := by linarith
+
+theorem six_depth {x y : ℝ} (p : x^2+y^2 ≥ 1.31^2) (q : x^2 ≤ 0.542^2)
+    (t : -0.4 ≤ y) : 1.192 < y := by
+  by_contra! h
+  nlinarith [mul_nonneg (sub_nonneg.mpr t) (sub_nonneg.mpr h)]
+
+theorem six_projection {x y : ℝ} (h : 0 ≤ x) (p : 0.945^2 ≤ x^2+y^2)
+    (q : y^2 ≤ 0.144^2) : 0.93 < x := by nlinarith
+
+theorem six_second {d : ℝ} (h : d^2 ≤ 0.083^2+1.083*0.512^2) :
+    d < 0.54 := by nlinarith
+
+theorem six_tail {r d : ℝ} (h : 8 < r) (p : 0.859*r-0.546 ≤ d) :
+    6.32 < d := by linarith
+
+theorem six_leaf {q : ℝ} (p : q ≤ 1+2.189125+0.004) :
+    0.037 < 3.38159-q := by linarith
+
+theorem six_pentagon {q : ℝ} (p : q ≤ 2*1.005+0.089+0.989961+0.266665+0.004) :
+    0.02159 < 3.38159-q := by linarith
+
+theorem six_split {q : ℝ} (p : q ≤ 2*2.782+1.005) :
+    0.037 < 2*3.38159-q := by linarith
+
+theorem six_single {q : ℝ} (p : q ≤ 2.185+0.216+0.465) :
+    0.02159 < 3.38159-q := by linarith
+
+theorem six_double {q : ℝ} (p : q ≤ 2*(2.185+0.216+0.465)+1.005) :
+    0.02159 < 2*3.38159-q := by linarith
+
+theorem six_gap {x y z : ℝ} (p : 0.02159 ≤ x-y) (q : 0.01577 ≤ y-z) :
+    z+0.037 < x := by linarith
+
+theorem six_exterior {s u : ℝ} (p : 0.13 ≤ u) (q : 2*0.445+u+s ≤ 6.756342) :
+    s < 5.737 := by linarith
+
+theorem six_higher {s u m : ℝ} (p : 7 ≤ m) (t : 0 ≤ u)
+    (q : (m-4)*0.445+u+s ≤ 6.756342) : s < 5.422 := by linarith
+
+/-- Part XXVI. Scaling the masses of two alternating slabs separately. -/
+theorem opposed_quadratic {x y s : ℝ} (px : 0 ≤ x) (py : 0 ≤ y) (ps : 0 ≤ s)
+    (h : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → a*b*s ≤ a^2*x+b^2*y) :
+    s^2 ≤ 4*x*y := by
+  rcases py.eq_or_lt with hy | hy
+  · have q := h s (x+1) ps (by linarith)
+    rw [← hy] at q ⊢
+    nlinarith
+  · have q := h (2*y) s (by linarith) ps
+    by_contra! r
+    nlinarith [mul_pos hy (sub_pos.mpr r)]
+
+theorem opposed_short {d h : ℝ} (p : 0.88^2 ≤ d^2+h^2) (q : h ≤ 0.17) :
+    1.06^2 < d^2+(1.06-h)^2 := by nlinarith
+
+theorem opposed_tilt {d h : ℝ} (p : 0.88^2 ≤ d^2+h^2)
+    (q : 0 ≤ d) (r : 0.17 ≤ h) (t : h ≤ 0.70) :
+    1.06 < d+0.55 := by nlinarith
+
+theorem opposed_contact {e m u s : ℝ}
+    (p : 3*0.572 < s) (q : s ≤ 2*(e-0.445*m-u)) :
+    0.858 < e-0.445*m-u := by linarith
+
+theorem opposed_count {e m u : ℝ}
+    (p : e ≤ 4*1.288873+0.00001) (q : 0.858 ≤ e-0.445*m-u) (r : 0 ≤ u) :
+    m < 10 ∧ u+0.445*(m-4) < 2.518 := by constructor <;> linarith
+
+theorem opposed_nine {e u : ℝ}
+    (p : e ≤ 4*1.288873+0.00001) (q : 0.858 ≤ e-0.445*9-u) :
+    u < 0.293 := by linarith
+
+theorem opposed_exterior {r s : ℝ} (p : r ≤ 5.155502-9*0.445)
+    (q : s^2 ≤ 4*3.3808*r) : s < 3.945 := by nlinarith
+
+theorem opposed_reflection {r : ℝ} (p : 3.38159-3*0.445+0.26 ≤ 2*r) :
+    5.155502-9*0.445 < r := by linarith
+
+theorem opposed_pair {r e u : ℝ} (p : u ≤ 0.445*e)
+    (q : 2*3.38159-1.005-(6-e)*0.445-u ≤ 2*r) :
+    5.155502-9*0.445 < r := by linarith
+
+theorem opposed_depth {z t g d : ℝ} (p : g+d ≤ z) (q : g+d ≤ t)
+    (r : z+t-g < 0.855) : g+2*d < 0.855 := by linarith
+
+theorem opposed_reserve {r : ℝ}
+    (p : 3.38159-3*0.445+0.26 < 2*r ∨ 2*3.38159-6*0.445-0.59 < 2*r ∨
+      2.31 ≤ 2*r) : 1.153295 < r := by
+  rcases p with h | h | h <;> linarith
+
+theorem opposed_eight {e m u : ℝ} (p : e ≤ 5.155502)
+    (q : 1.153295 ≤ e-0.445*m-u) (r : 0 ≤ u) :
+    m < 9 ∧ u+0.445*(m-4) < 2.223 := by constructor <;> linarith
+
+theorem opposed_weight {e u : ℝ} (p : e ≤ 5.155502)
+    (q : 1.153295 ≤ e-0.445*8-u) : u < 0.443 := by linarith
+
+theorem opposed_obstruction {e u : ℝ} (p : e ≤ 5.155502)
+    (r : 0 ≤ u) : 2*(e-0.445*8-u) < 2*3.38159-6*0.445-0.59 := by linarith
+
+theorem opposed_third {h z : ℝ} (p : h < 0.4275) (q : 2*z-h < 0.855) :
+    z < 0.642 := by linarith
+
+theorem opposed_clearance {l x y v : ℝ}
+    (a : 0 ≤ l) (b : l ≤ x) (c : 0 ≤ v) (d : v ≤ y)
+    (e : 0.855^2 ≤ l^2+v^2) : 0.855^2 ≤ x^2+y^2 := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr b) (show 0 ≤ x+l by linarith),
+    mul_nonneg (sub_nonneg.mpr d) (show 0 ≤ y+v by linarith)]
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1932,3 +2052,36 @@ end SurfaceBounds
 #print axioms SurfaceBounds.five_two
 #print axioms SurfaceBounds.five_three
 #print axioms SurfaceBounds.five_exterior
+
+#print axioms SurfaceBounds.six_corner
+#print axioms SurfaceBounds.six_rim
+#print axioms SurfaceBounds.six_face
+#print axioms SurfaceBounds.six_disk
+#print axioms SurfaceBounds.six_depth
+#print axioms SurfaceBounds.six_projection
+#print axioms SurfaceBounds.six_second
+#print axioms SurfaceBounds.six_tail
+#print axioms SurfaceBounds.six_leaf
+#print axioms SurfaceBounds.six_pentagon
+#print axioms SurfaceBounds.six_split
+#print axioms SurfaceBounds.six_single
+#print axioms SurfaceBounds.six_double
+#print axioms SurfaceBounds.six_gap
+#print axioms SurfaceBounds.six_exterior
+#print axioms SurfaceBounds.six_higher
+#print axioms SurfaceBounds.opposed_quadratic
+#print axioms SurfaceBounds.opposed_short
+#print axioms SurfaceBounds.opposed_tilt
+#print axioms SurfaceBounds.opposed_contact
+#print axioms SurfaceBounds.opposed_count
+#print axioms SurfaceBounds.opposed_nine
+#print axioms SurfaceBounds.opposed_exterior
+#print axioms SurfaceBounds.opposed_reflection
+#print axioms SurfaceBounds.opposed_pair
+#print axioms SurfaceBounds.opposed_depth
+#print axioms SurfaceBounds.opposed_reserve
+#print axioms SurfaceBounds.opposed_eight
+#print axioms SurfaceBounds.opposed_weight
+#print axioms SurfaceBounds.opposed_obstruction
+#print axioms SurfaceBounds.opposed_third
+#print axioms SurfaceBounds.opposed_clearance

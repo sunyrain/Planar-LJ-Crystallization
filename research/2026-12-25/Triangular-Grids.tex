@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXIV.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360) and short boundary walks (p.~366).
+\head{Parts XIV--XXVI.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373) and two free surfaces (p.~385).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -10022,5 +10022,551 @@ This proves BH. All estimates on the graph use the regular indexing at depth. Fo
 
 \head{Remaining obstruction.}
 At deficit four or five a possible strict minimizer below the primitive tension must spend at least $0.13$ on the short edges themselves. A larger deficit is also possible under these tests. The bounds of Sections 358 and 364 do not yet prove $c(4)=H_\infty$.
+
+\topic{sixresult}{371. Part XXV. A positive gap at deficit six}
+
+\noindent A surface can have two more missing edges than the complete mesh. At small total weight there is still a way back to a complete mesh by deletion. In particular, the energy cost of these two defects together has a uniform positive lower bound.
+
+\head{Theorem BI.}
+Take a period-four finite reconstruction or a summable relaxation as in Section 157 with separation at least $0.855$. Use the original short graph, deficit and weight of Section 326. If
+\[
+                          m=6,\qquad U<0.13 ,
+\]
+then deleting one or two orbits lowers the excess per repeat by more than $0.021$ and leaves deficit four or five. Moreover,
+\[
+                       \boxed{\quad E_T>4H_\infty+0.037 .\quad}
+\]
+These conclusions require no hypothesis on heights, forces or proximity to the infimum.
+
+\head{Which surfaces remain?}
+Suppose $E_T<4H_\infty$ and $E_T\le4c(4)+10^{-5}$. By BC the separation exceeds $0.88$ and $m\le10$. Together BH and BI require
+\[
+                       m\ge7\quad\text{or}\quad U\ge0.13.
+\]
+For every placement of the exterior solid in BB, Section 327 gives
+$0.445(m-4)+U+S<6.756342$. Thus the bounds in Section 364 become
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Deficit $m$ & $4$ & $5$ & $6$ & $7$ & $8$ to $10$\\\midrule
+Strict upper bound for $S$ & $6.627$ & $6.182$ & $5.737$ & $5.422$ & $4.977$\\\bottomrule
+\end{tabular}
+\end{center}
+The height tests of Section 358 still apply. Part XXVI will remove deficit ten and sharpen the bounds on $S$.
+
+\head{Proof strategy.}
+First control each corner of a quadrilateral by the diagonal starting there. This rules out all quadrilaterals. A pentagon can only meet the upper boundary along two successive edges. The remaining triangular bands have very few possible shapes in lattice coordinates. The last step compares energies at the actual positions, including all copies of the deleted sites. The arithmetic checks and unit step enumeration are in \texttt{six.py}.
+
+\topic{sixfaces}{372. All the possible faces}
+
+\noindent Throughout the proof of BI write $l=0.945$ and $u=1.083$. As in Section 365 the short edges have lengths in $(l,u)$, the separation exceeds $l$ and every pair within $1.31$ is joined. In particular deletion induces exactly the subgraph on the remaining sites. Every three-cycle bounds an empty triangle. It lifts since $3u<4$, and a point in it would have distance at most $u/\sqrt3$ to one of its vertices, by taking the barycentric average of the three squared distances.
+
+\head{The upper walk.}
+At a sufficiently deep cut the graph is connected by Section 327. Indeed its bottom component accounts for at least four units of deficit and any other component would add at least three. Let $h$ denote the length of the upper face walk, called the rim. Orient it with the material on the right. By Euler's formula the possibilities are
+\begin{center}
+\begin{tabular}{@{}cl@{}}\toprule
+$h$ & Faces other than triangles and the two caps\\\midrule
+$4$ & Two quadrilaterals or one pentagon\\
+$5$ & One quadrilateral\\
+$6$ & None\\\bottomrule
+\end{tabular}
+\end{center}
+
+A repeated rim vertex splits off a closed walk. At least one part winds and uses at least four steps. Thus a repetition requires $h=6$ and a two-step excursion from a simple four-step rim. The immediate reversal at the end of the excursion means that its endpoint is a leaf. Deleting it removes one edge and leaves $m=4$.
+
+Every exceptional face in the table is simple. A repeated vertex on a walk of length at most five around such a face would split it into two walks of lengths two and two, or two and three. Neither winds. Retracing two edges alone cannot enclose a face, and a spur into a triangular face contradicts emptiness.
+
+\head{Angular bounds.}
+At an interior site incident only to triangles the degree is six by Section 366. In a fan of $j$ consecutive triangles the excess of the sum over $j\pi/3$ and its deficit are bounded respectively by
+\[
+       \sqrt{j(0.28^2+0.24^2)U},\qquad
+       \sqrt{j(0.193^2+0.322^2)U}
+\]
+by Sections 328 and 361. Five such triangles occupy more than $\pi$ radians. Section 365 joins the two end rays by an edge, so the remaining sector is an empty triangle. Thus at a rim vertex or a corner of an exceptional face there are at most four consecutive triangles.
+
+\topic{sixangle}{373. The diagonal from an interior corner}
+
+\noindent Each quadrilateral is convex with both diagonals longer than $1.31$ and all angles greater than $74^\circ$ by Section 361. We claim that at any interior corner there must be a second exceptional face.
+
+\head{One side of the diagonal.}
+Let $X$ be the corner, $Y$ the opposite vertex and $A$ a neighbour on the face. Put $a=XA$, $c=AY$ and $d=XY$. Then
+\[
+              \angle AXY\le 0.86+0.28\sqrt{w(c)}+0.06\sqrt{w(a)} .
+\]
+Indeed the angle decreases with $d$ for $d\ge1.31$ by the cosine rule. At $d=1.31$ it also decreases with $a$ since $a^2+c^2>d^2$. It increases with $c$. Clip to $l\le a\le1$ and $1\le c\le u$.
+
+With $d=1.31$ the altitude $H$ to $AY$ satisfies
+\[
+ H^2=\frac{a^2+d^2}2-\frac{c^2}4-\frac{(a^2-d^2)^2}{4c^2}
+ \ \ge\ \frac{l^2+d^2}2-\frac{u^2}4-\frac{(d^2-l^2)^2}4>0.90^2 .
+\]
+The derivative with respect to $c$ is $1/H$. The absolute derivative in $a$ has the additional factor $\cos\angle XAY\le(1+u^2-d^2)/(2l)$. Integrate from $a=c=1$, where the angle is $\arccos(0.655)<0.86$. Use $(c-1)_+\le u^4\sqrt{w(c)}/6$ and $(1-a)_+\le\sqrt{w(a)}/6$ to obtain the claim for this part of the corner.
+
+\head{The whole fan.}
+Suppose all the other incident faces are triangles. There are at most four. Estimate both parts of the quadrilateral angle as above, and use Section 328 on the triangles. Two legs occur in both estimates, each with coefficient $0.06+0.12=0.18$. At most three other legs have coefficient $0.24$. The six possible opposite sides have coefficient $0.28$. There are no further identifications. The diagonal exceeds $1.31$ and the union has diameter at most $3u<4$. Thus the angle needed beyond the constant terms is at least
+\[
+          2\pi/3-1.72>0.37,
+\]
+whereas the available excess is at most
+\[
+          \sqrt{0.13\big(6(0.28)^2+3(0.24)^2+2(0.18)^2\big)}<0.31 .
+\]
+This proves the claim.
+
+\topic{sixquads}{374. Why two quadrilaterals also fail}
+
+\head{One quadrilateral under a five-step rim.}
+Section 373 places all four corners on the rim. Cap the cylinder below to obtain a disk. The four corners occur in the same cyclic order up to reversal on the rim and face, since arcs joining alternating endpoints would intersect. Between successive corners the rim uses one or two steps. Each side of the face follows the same lift as the corresponding arc. A different lift would require a displacement of length at least $4-2u>u$. Following the four sides would therefore wind once, impossible for this face.
+
+\head{Two quadrilaterals under a four-step rim.}
+Neither diagonal of either face can end twice on the rim. As in Section 365, consecutive rim vertices are too close in one lift and too far in all others. Opposite rim vertices have horizontal separation at least $4-2u$ in every lift. This contradicts the squared diagonal inequality
+\[
+                   (4-2u)^2+1.31^2>4u^2 .
+\]
+Thus each face has two adjacent interior corners. Both must belong to the other quadrilateral by Section 373. They give a common side. Indeed the distance along the side is below $u$, and any two vertices on the other face are joined along it in at most two steps. The lifts agree since $3u<4$, and the corners cannot be opposite there.
+
+\head{Only the common side.}
+Place both quadrilaterals at this side in the lift. Their other vertices lie in opposite open half-planes by convexity. Even a further common vertex modulo translation is impossible. It would be one step from some shared endpoint in one quadrilateral and at most two from that endpoint in the other. Again the lifts would agree. Thus each of the other two corners on each face lies on the rim. Its side opposite the common side joins consecutive rim vertices, since $4-2u>u$, and is the rim edge itself.
+
+\head{Orientation.}
+Orient each face with its interior on the right. The two rim edges point forward, each within $47^\circ$ of the positive horizontal since its projection is at least $4-3u>u\cos47^\circ$. Opposite oriented sides of a quadrilateral here differ from antiparallel by less than $32^\circ$. Indeed each sum of two angles is between $148^\circ$ and $212^\circ$. The common side would therefore be within $47^\circ+32^\circ$ of the negative horizontal in both traversals, although these are opposite. This excludes the last quadrilateral case.
+
+\topic{sixpent}{375. How a pentagon meets the rim}
+
+\head{A sharper turn bound.}
+The four rim edges have total loss in horizontal projection less than $0.14$. Write $x=r-1$. We have
+\[
+                   x\le 0.60w(r)+0.0155 .
+\]
+Only $x>0.0155$ needs proof. By convexity $(1+x)^8\le1+10x$ up to $0.05$, and $\le1+11x$ up to $0.083$, using the chords from zero. Now
+\[
+              21.6x^2-(x-0.0155)(1+jx)>0
+\]
+for $j=10$ by the negative discriminant, and for $j=11$ at $0.05$ and thereafter by monotonicity. Thus the loss is at most $0.60U+4(0.0155)<0.14$. Each absolute turn is less than $0.775$ since otherwise the adjacent edges would lose at least $2l(1-\cos(0.775/2))>0.14$ by Section 328.
+
+A rim vertex away from the pentagon has exactly three triangles. Section 328 excludes two or fewer and Section 372 gives
+\[
+               4\pi/3-\sqrt{4(0.193^2+0.322^2)U}>\pi+0.775 .
+\]
+Every angle of the pentagon exceeds $74^\circ$. Otherwise the two other endpoints of its incident sides are within $1.31$ by the cosine rule and form an empty triangle with this vertex, occupying the corner. At a rim corner of the pentagon there are at most two triangles, since
+\[
+         74\pi/180+\pi-\sqrt{3(0.193^2+0.322^2)U}>\pi+0.775 .
+\]
+For split fans these same bounds follow by summing the coefficients on the rays, which can only decrease the sum of squares.
+
+\head{Counting triangles.}
+Let $e$ count the pentagon vertices on the rim, and $t_v$ the number of incident triangles at each pentagon vertex. Euler gives
+\[
+           \sum_{\rm interior}(6-\deg v)+\sum_{\rm boundaries}(4-\deg v)=4 .
+\]
+Indeed the single pentagon contributes twice its excess over three. The bottom boundary and all ordinary vertices contribute zero. For pentagon vertices the contributions are $5-t_v$ inside and $2-t_v$ on the rim. Equivalently,
+\[
+          \sum_{\rm inside\ pentagon\ corners}(4-t_v)
+                  +\sum_{\rm rim\ corners\ of\ pentagon}(2-t_v)=e-1 .
+\]
+All terms are nonnegative, so $e\ge1$. Also $e\ne4$. Every pair of consecutive rim vertices would have agreeing lifts on the pentagon by $3u<4$, using the shorter route of at most two sides on the pentagon. This contradicts winding.
+
+\topic{sixarc}{376. Opening the pentagon}
+
+\head{No triangular region between two contacts.}
+For $e=2$ or $3$, cap the cylinder below as in Section 374. The pentagon cuts the disk outside its own interior into regions between corresponding arcs of the two simple boundaries. To see this, each arc of the pentagon between successive contacts either coincides with a rim edge or cuts off a disk on the side away from the pentagon. The latter disk has no other contact in its rim arc, since the rest of the pentagon lies on the other side. Exactly one such disk contains the lower cap. Regard coincident edges as degenerate regions.
+
+Any other nondegenerate disk is triangulated with all interior degrees six. Hence
+\[
+                   \sum_{\rm disk\ boundary}(3-t^{\rm disk}_v)=6
+\]
+by Euler, where $t^{\rm disk}_v$ counts triangles inside this disk. Each endpoint gives at most two, since there is at least one incident triangle. Intermediate rim sites give zero, having all three triangles here. At intermediate pentagon sites all incident triangles are in the disk. Their total contribution, if any, is at most one by Section 375, since
+\[
+                     \sum (3-t_v)=\sum(4-t_v)-\#\{\text{such sites}\}
+                                      \le (e-1)-1 .
+\]
+The sum cannot reach six. Thus all contacts form one common path of $e-1$ edges, including a single vertex when $e=1$.
+
+\head{Development of the remaining triangles.}
+Remove the pentagon interior and any edges and vertices belonging only to this face and the exterior. For a single contact separate the two triangular sectors there into two boundary vertices. Equivalently, trace the new boundary along the rim and around the pentagon, keeping the material on the right and making two visits to the contact. Each sector is nonempty since the boundary edges are distinct. After this separation the triangular region is an annulus. In the capped disk the two boundary arcs now form one circle bounding the region containing the lower cap, which is then removed.
+
+All interior vertices have degree six. As in Section 366, continue equilateral triangles from depth in the lift, so the horizontal period is $(4,0)$. The signed turn along the developed upper walk at a visit with $t$ incident triangles is $(t-3)\pi/3$. We need only the end displacement here. The development need not yet be one-to-one.
+
+\topic{sixopen}{377. The pentagon leaves one site to delete}
+
+\noindent The surviving rim arc consists of $5-e$ steps in a single direction, since all intermediate rim sites are ordinary. The complementary part along the pentagon has $6-e$ steps. Its intermediate turns are determined by Section 375.
+
+\head{One or two common sites.}
+If $e=1$, all four intermediate pentagon turns are $+\pi/3$. The five steps sum to a unit vector. This cannot be the difference between $(4,0)$ and four identical unit steps in lattice directions. The possible squared lengths of that difference are $0,16,48,64$.
+
+If $e=2$, the three intermediate turns are all $+\pi/3$ except possibly one zero. The four steps then have resultant of squared length $3,7$ or $9$, obtained by summing the four unit directions. The difference between $(4,0)$ and three identical steps has squared length $1,13,37$ or $49$. Again there is no match.
+
+\head{Three common sites.}
+The middle site $W$ of the common path has no incident triangles. It uses both units on the right of Section 375's identity. Hence the two inner corners have four triangles each and the endpoints $A,B$ have two each. In the remaining triangular band, the three sides of the pentagon from $A$ to $B$ have two turns of $+\pi/3$, giving resultant of length two. The two other steps, through $C$, are parallel. Equality in the triangle inequality forces both resultants to be horizontal to the right.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+ \draw[muted] (-1,0)--(4,0);
+ \foreach \j in {-1,...,3}{\fill[navy] (\j,0) circle(1.35pt);}
+ \foreach \i in {-1,1,2}{
+   \draw[sea,thick] (\i,0)--++(.5,.866)--++(.5,-.866);
+   \fill[sea] (\i+.5,.866) circle(1.7pt);}
+ \draw[sea,thick] (1.5,.866)--(3.5,.866);
+ \draw[dashed,rust,thick] (-.5,.866)--(.5,1.12)--(1.5,.866);
+ \fill[rust] (.5,1.12) circle(1.8pt) node[above] {$W$};
+ \foreach \x/\lab in {-.5/A,1.5/B,2.5/C,3.5/A'}{
+   \fill[sea] (\x,.866) circle(1.7pt) node[above] {$\lab$};}
+ \node[below] at (0,0) {$P$}; \node[below] at (1,0) {$Q$};
+ \node[align=left,muted,right] at (4.25,.47) {\small Developed after deletion\\\small $A'=A+(4,0)$\\\small $W$ shown schematically};
+\end{tikzpicture}
+\end{center}
+
+\noindent Thus $W$ has degree two. Its deletion leaves $m=5$ with the three consecutive tips $B,C,A'$ above a complete row. Indeed the developed path is a graph over the horizontal axis, so the multiplicity argument of Section 366 applies. The two sites $P,Q$ on the exposed base edge lie between the supporting triangles of $A,B$. This describes incidence. We will bound the physical location of $W$ separately.
+
+\topic{sixwords}{378. The five triangular bands}
+
+\noindent Suppose the rim is simple with six sides. All other faces apart from the bottom cap are triangles. Develop from depth as in Section 366. Each rim site has one to four incident triangles, so the possible turns in units of $\pi/3$ are $-2,-1,0,1$.
+
+\head{Six steps.}
+Number the unit directions from zero to five counterclockwise from the positive horizontal. In coordinates $(2x,y/b)$ they are
+\[
+           (2,0),\ (1,1),\ (-1,1),\ (-2,0),\ (-1,-1),\ (1,-1).
+\]
+Keep the six-letter words of sum $(8,0)$ whose cyclic increments are in $\{4,5,0,1\}$ modulo six. There are $27$ words, all using only the directions $D$ (down-right), $E$ (right) and $U$ (up-right). Indeed a backward horizontal step would use up all projection loss and force a reversal. A backward diagonal would leave room for only the forward diagonal of opposite height change and four horizontal steps. One of its turns would be forbidden. With forward steps alone we need two of each letter and must avoid $DU$ cyclically. Up to rotation this gives exactly the following list.
+
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+ \foreach \x/\y/\name/\n/\k in {0/3.7/DDEEUU/2/1,5.7/3.7/DDEUEU/3/1,11.4/3.7/DDEUUE/3/2,2.85/0/DEDEUU/3/1,8.55/0/DEUDEU/0/0}{
+  \begin{scope}[shift={(\x,\y)}]
+   \draw[muted] (0,0)--(4,0);
+   \foreach \j in {0,...,4}{\fill[navy] (\j,0) circle(1.7pt);}
+   \ifnum\n>0
+    \foreach \j in {1,...,\n}{
+     \draw[sea,thick] (\j-1,0)--(\j-.5,.866)--(\j,0);
+     \fill[sea] (\j-.5,.866) circle(2pt);}
+    \draw[sea,thick] (.5,.866)--(\n-.5,.866);
+    \pgfmathtruncatemacro{\pos}{ifthenelse(\x==5.7,2,1)}
+    \foreach \j in {1,...,\k}{
+     \draw[rust,thick] (\pos+\j-1.5,.866)--(\pos+\j-1,1.732)--(\pos+\j-.5,.866);
+     \fill[rust] (\pos+\j-1,1.732) circle(2.2pt);}
+    \ifnum\k=2 \draw[rust,thick] (1,1.732)--(2,1.732);\fi
+   \else
+    \foreach \j in {1,3}{
+     \draw[sea,thick] (\j-1,0)--(\j-.5,.866)--(\j,0);
+     \fill[sea] (\j-.5,.866) circle(2pt);}
+   \fi
+   \node[navy] at (2,-.55) {\texttt{\name}};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\noindent The developed rim is a graph over the horizontal axis. The multiplicity argument of Section 366 therefore gives exactly the layers shown above the highest complete row. In the first four cases delete the second layer, leaving $m=5$. In the last case delete the two separated tips, leaving $m=4$. These counts also follow from removing $2k+(k-1)$ edges for $k$ sites in the second layer or four edges for the separated sites.
+
+\topic{sixrows}{379. Attractions to complete rows}
+
+\noindent By Section 367 the complete rows in each case have vector errors below $0.144$ on their top horizontal edges and below $0.122$ elsewhere. In particular each row has horizontal spacings greater than $\sqrt{0.945^2-0.144^2}>0.93$, and its height span is at most $2(0.144)=0.288$. If a point is at least $g$ above the entire top row, then it is at least $g+0.744i$ above row $i$, numbering from zero. Follow upward legs, each with vertical component at least $b-0.122>0.744$.
+
+\head{A row with noncontacts.}
+Bound attractions to all sites at distance above $1.31$ only. Use the decreasing function
+\[
+     f(x,y)=z(2-z),\qquad
+     z=\frac{1.061}{\max(1.31^2,x^2+y^2)^3},\qquad x,y\ge0
+\]
+for lower bounds $x,y$ on the absolute offsets, by Section 347. Even for an omitted contact we may include this positive bound for a zero contribution.
+
+Bracket the point horizontally by two row sites. After reflection their horizontal distances are at least $t$ and $0.93-t$ for some $0\le t\le0.465$. Use the smaller distance capped at $0.465$ for $t$. For a row with vertical clearance $y$ take
+\[
+ L(y)=\max_{a=0,\,0.005,\,\ldots,\,0.460}
+      \sum_{j=0}^7\big[f(0.93j+a,y)+f(0.93(j+1)-a-0.005,y)\big],
+\]
+rounding each summand separately up to millionths. This covers all $t$ in the indicated intervals. For $g\ge0.5$ use ten rows. The remaining sites are at distance at least $6.90$ by horizontal spacing or depth. By Section 369 their total contribution is less than
+\[
+                 \frac{1.061}{0.45^2(6.90-0.45)^4}<0.004 .
+\]
+
+\head{The leaf of Section 372.}
+Deleting it leaves the complete mesh by BH. Its edge lies in the exterior sector at the parent, with angular separation above $74^\circ$ from either rim ray, since otherwise there would be another contact. The rim rays differ from horizontal by less than $0.16$ by Section 367. The rise is at least $l\sin(74\pi/180-0.16)>0.85$, so $g=0.5$ suffices. Allow one for the parent. The total against all other orbits is at most
+\[
+              1+\sum_{i=0}^9 L(0.5+0.744i)+0.004
+                    =1+2.189125+0.004<3.194 .
+\]
+
+\topic{sixfacing}{380. The two sites beneath the pentagon}
+
+\noindent Return to the configuration of Section 377. We will delete $W$ alone. The two contacts $A,B$ contribute less than $2(1.005)$ including all their translates by Section 347. The other tip $C$ is opposite $W$ on the four-step rim. Its nearest horizontal separation is at least $4-2u=1.834$, and the second smallest is at least two. Thus its whole orbit contributes less than
+\[
+                f(1.834,0)+f(2,0)+0.00106<0.089 .
+\]
+
+\head{Locating the site of degree two.}
+By Section 367, $A$ lies to the left of $P$ by at least $l\cos(\pi/3+0.222)>0.28$. The same estimate puts $B$ to the right of $Q$. The site $W$ is within $u$ of both tips. Since $u-0.28<0.93$, its horizontal coordinate lies between those of $P$ and $Q$. By reflection suppose it is nearer horizontally to $P$, at offset $x\le u/2<0.542$. Its height relative to $P$ is at least $l\sin(\pi/3-0.222)-u>-0.4$. It has no contact with $P$. Therefore the height difference is positive and exceeds
+\[
+                     \sqrt{1.31^2-x^2}>1.192 .
+\]
+This puts it at least $0.904$ above the whole top complete row.
+
+\head{Using the same offset in both directions.}
+To bound the first row take $s=0,0.001,\ldots,0.541$ with $s\le x\le s+0.001$. Round $\sqrt{1.31^2-(s+0.001)^2}$ down to thousandths, giving $D_s$. The first site left of $P$ can rise at most $0.144$ above $P$, the others at most $0.288$. Put $d_1=0.144$, $d_j=0.288$ for $j>1$. With the rounding of Section 379 the maximum over $s$ of
+\[
+   2 f(0,0)+\sum_{j=1}^7 \big[
+     f(0.93j+s,D_s-d_j)+f(0.93(j+1)-s-0.001,D_s-0.288)\big]
+\]
+is $0.989961$. Here the first term covers $P,Q$. The next nine rows give
+$\sum_{i=1}^9 L(0.904+0.744i)=0.266665$. Adding the remaining tail and the three tips bounds the total attraction to $W$ from all other orbits by
+\[
+             2(1.005)+0.089+0.989961+0.266665+0.004<3.36 .
+\]
+
+\topic{sixsecond}{381. One layer higher}
+
+\noindent Consider a site of the second layer in Section 378. It has two contacts in the first layer. Each of their orbits contributes less than $1.005$. The only possible additional tip in the first layer is across two triangles, at distance above $1.625$ in the selected lift by Section 368. Its horizontal offset is at most $2u$ along the two edges. Thus another image is at least $4-2u=1.834$ away, with the two further rays bounded by Section 347. All first-layer orbits together contribute less than
+\[
+             2(1.005)+0.116+f(1.834,0)+0.00106<2.185 .
+\]
+
+\head{The three closest sites of the complete mesh.}
+The site directly below in nominal coordinates is across two triangles. Continuing each leg down by one straight step gives two more sites, with three incident triangles on the inward side at the intermediate tip. Thus Section 368 bounds their contribution by
+\[
+                              0.116+2(0.050)=0.216 .
+\]
+
+\head{Remaining offsets.}
+Use $(x,ib)$, $r$, $v$ and $n$ of Section 369, now with $i\ge2$ and $r>2$. Both choices for each of the first two downward steps are available. In each triangle the angular error is below $0.083\sqrt{1.30^2+2(0.82)^2}<0.145$. Start with a leg from the first layer to the complete mesh, pass through the inverted triangle to the edge joining the two first-layer contacts, and then to a leg of the second layer. By Section 367 its direction error is at most $0.222+2(0.145)=0.512$ and its vector error is below $\sqrt{0.083^2+1.083(0.512)^2}<0.54$.
+
+Use the nearest period translate to estimate displacement as in Section 369. With $0.25$ for the next step, the physical distance to the original image is at least
+\[
+                  D=r-0.79-(n-2)
+                      \begin{cases}0.144,&i=2,\\0.122,&i\ge3 .\end{cases}
+\]
+On the $93$ offsets with $2<r\le8$ the sum of $2.122D^{-6}$ is below $0.453410$ by the integer square roots of Section 369. For $r>8$, $n\le2r/\sqrt3$ gives $D>0.859r-0.546>6.32$ for $i\ge3$. At $i=2$ use $n\le3$ to get $D>6.32$ directly. The disk tail is below $0.004414$, giving less than $0.465$ in total for $r>2$.
+
+\topic{sixgap}{382. From the first deletion to a complete mesh}
+
+\noindent Let $k$ count the deleted orbits and let $Y$ denote what remains. Section 348 gives
+\[
+              E_T(X)-E_T(Y)>3.38159k-I_A-I_{A,Y}.
+\]
+As in Section 370 this uses only finiteness of the deleted set modulo the period. The constant includes the cost of self-images. All relative translations between different orbits are included in the two attraction sums.
+
+\head{The first deletion.}
+For the leaf and the middle site of the pentagon use Sections 379 and 380. For the two separated tips of Section 378, apply Section 370 with $k=1$ to each against the complete mesh. This is valid after ignoring the other tip, since all required triangles remain. Add $1.005$ for the mutual attraction by Section 347. In the remaining cases use Section 381 for each deleted site, allowing
+\[
+                           2.185+0.216+0.465=2.866
+\]
+against all lower layers. Again add $1.005$ for a pair when present.
+
+\begin{center}
+\begin{tabular}{@{}lrrrc@{}}\toprule
+Deleted sites & $k$ & $I_A+I_{A,Y}$ at most & Saving above & $m(Y)$\\\midrule
+Leaf & 1 & $3.194$ & $0.18759$ & 4\\
+Pentagon site $W$ & 1 & $3.360$ & $0.02159$ & 5\\
+Separated tips & 2 & $6.569$ & $0.19418$ & 4\\
+Second layer & 1 & $2.866$ & $0.51559$ & 5\\
+Second layer & 2 & $6.737$ & $0.02618$ & 5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Finishing the comparison.}
+Every deletion preserves separation, the tail condition and the strict upper bound on $U$ by Section 372. If $m(Y)=4$, BH gives $E_T(Y)\ge4H_\infty$. If $m(Y)=5$, Section 370 saves more than $0.01577$ by deleting the partial row. This leaves the complete mesh with deficit four. In particular the smallest guaranteed increase above $4H_\infty$ in the last comparison is at least
+\[
+                        0.02159+0.01577=0.03736 .
+\]
+This proves BI. For summable tails take the cut at regular depth as in Section 370. \qed
+
+\head{Scope of the argument.}
+The positive gap concerns exactly deficit six at $U<0.13$. For a higher deficit the face count allows additional combinations of polygons. At higher weights the angular estimates can also fail to force a complete mesh below the deleted sites. Neither question is settled by this comparison.
+
+\topic{opposedmain}{383. Part XXVI. Comparing two free surfaces}
+
+\noindent One can use a second copy of the surface under investigation in place of the rigid exterior crystal. The positive kernel also allows the two solids to carry different masses in the comparison. This will reduce the upper bound on the deficit, independently of the small-weight classification.
+
+\head{Theorem BJ.}
+Use period four with the tail assumptions of Section 157 and separation at least $0.855$. For a lower solid $X$ define
+\[
+                    R(X)=E_T(X)-0.445m(X)-U(X)
+\]
+with the original short graph of Section 326. For an upper solid $Z$ define the same quantities after a half-turn. Suppose all distances between the two solids are at least $0.855$. With the sum $S$ and function $\psi$ of Section 325 we have
+\[
+               R(X),R(Z)\ge0,\qquad
+               \boxed{\quad S(X,Z)^2\le4R(X)R(Z) .\quad}
+\]
+The surfaces can be reconstructed independently. Both positions and horizontal phases are free subject to the distance condition.
+
+\head{Theorem BK.}
+Take a lower solid $X$ as in Section 340 with $E_T\le4c(4)+10^{-5}$. Then
+\[
+         R(X)>0.858,\qquad 4\le m\le9,\qquad
+                             U+0.445(m-4)<2.518 .
+\]
+This uses the first gap in BF. With all the height bounds of BF we will obtain more.
+
+\head{Theorem BL.}
+Under the same near-optimality assumption as BK,
+\[
+          R(X)>1.153295,\qquad 4\le m\le8,\qquad U+0.445(m-4)<2.223 .
+\]
+At $m=8$ separation exceeds $0.916$, $U<0.443$ and the top gaps satisfy $g_1+2g_2<0.855$. The restriction on sums of two sites in Section 387 applies to every pair of distinct orbits.
+
+\head{Two ways of placing the copy.}
+For the first inequality in BK we translate a half-turned copy until three cross terms are known. The construction uses only the separation and first gap in BC and BF. In BL we also identify one or two orbits with their own images. The energy of the shared sites must then be counted exactly once. See \texttt{opposed.py} for scalar bounds and \texttt{summits.py} for the finite covering argument of BL.
+
+\topic{opposedslabs}{384. Two masses in the kernel comparison}
+
+\noindent First take exact tails. Build a thick slab from $X$ by joining it at depth to a half-turned copy, as in Section 341. Its upper face is $X$ and its lower face is a half-turn of $X$. Write $K_X$ for half the quadratic form of $H$ on this slab per horizontal repeat, with unit masses, including the diagonal and all horizontal images. The retained kernel estimate of Sections 197 and 341 gives
+\[
+                  0\le K_X\le 2R(X)+o(1)
+\]
+as the thickness tends to infinity. Indeed its excess tends to $2E_T(X)$, its graph deficit is $2m(X)$ and the weight is $2U(X)$. Construct the analogous slab with $Z$ as lower face. Its form $K_Z$ is at most $2R(Z)+o(1)$.
+
+\head{Alternating the slabs.}
+Place the $Z$ slab above the $X$ slab with the prescribed relative position. Above these put another $X$ slab, positioned so the second gap is a half-turn of the first. This is possible by translating that slab, since its lower face and the preceding upper face are the respective half-turns of $X,Z$. Continue by the resulting period, which may be oblique. Deep enough joins ensure all inter-slab distances exceed or equal $0.855$. Indeed the two facing portions have the prescribed separation and the more distant parts recede with the cuts.
+
+Give every site of an $X$ slab mass $a\ge0$ and every site of a $Z$ slab mass $b'\ge0$. The kernel form per double period is nonnegative by positive definiteness on large arrays as in Section 197. Here $H=O(|x|^{-6})$ by \cite[Appendix A]{v4}, so these slab sums converge absolutely. Every interaction between slabs is nonpositive, and $H\le-\psi$ there by Section 27. Retain just a finite part of the prescribed cross sum at both gaps. With $S_f$ denoting this part,
+\[
+                  2ab'S_f\le a^2 K_X+(b')^2 K_Z .
+\]
+Take the cuts to infinity and then exhaust the cross sum. For summable tails truncate first, keeping the given finite part unchanged. The cuts change neither deficit, and the energies and weights converge. Thus
+\[
+                    ab'S\le a^2R(X)+(b')^2R(Z) .
+\]
+For $R(Z)>0$ take $a=2R(Z)$ and $b'=S$. If $R(Z)=0$ let $b'$ grow with $a=1$. This proves BJ. \qed
+
+\topic{opposedcontact}{385. Three terms from a half-turn}
+
+\noindent For $Z=q-X$ the exclusions on the translation $q$ are disks about the sums $x_i+x_j$ on the horizontal cylinder. Here each $x_i$ represents an orbit. A centre from two distinct orbits gives two terms of $S$, one for each order. A centre $2x_i$ gives one. All distances use the nearest lift unless an image is specified. In any high band only finitely many centres occur, since all heights are bounded above and the sums are locally finite.
+
+\head{An exposed sum from distinct orbits.}
+By BC and BF the highest two sites can be written $A=(0,0)$ and $B=(d,-h)$, after reflection if necessary, with
+\[
+                0\le d\le2,\qquad 0\le h<0.70,\qquad d^2+h^2>0.88^2 .
+\]
+Use closed disks of radius $\rho=1.06$. We find a vertical line where the uppermost point of the union belongs to a disk coming from distinct orbits.
+
+If $h\le0.17$, take the line at $d$. The disk of $A+B$ reaches height $\rho-h$. This is at least the height reached by any doubled centre other than $2A$, and at $2A$ use
+$d^2+(\rho-h)^2>\rho^2$. A tie at $h=0$ is harmless since $A+B$ is then active.
+
+If $h>0.17$, take the line at $d+t$ where $t=\min(0.55,2-d)$. We have $d>0.53$, so $d+t>\rho$. The disk of $A+B$ reaches
+\[
+                -h+\sqrt{\rho^2-t^2}>-h+\rho-0.16>-2h+\rho .
+\]
+It therefore beats every doubled centre on this line.
+
+\head{Reaching another circle.}
+At the uppermost point take an active mixed centre. Its height lies in $[-h-0.16,-h]$. If distinct from $A+B$, its disk overlaps that of $A+B$ since $2^2+0.16^2<(2\rho)^2$. If it equals $A+B$, use the disk of $2A$ instead, by $2^2+0.70^2<(2\rho)^2$. Starting at the uppermost point, follow the boundary of the chosen mixed disk until a different centre first reaches distance $\rho$. Such a point exists by the overlap, and the initial point already works in case of a tie. No smaller distance occurs there. This gives at least three ordered contacts, including the first two from distinct orbits.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.12]
+ \coordinate (O) at (0,0);
+ \coordinate (M) at (1.45,-.32);
+ \coordinate (Q) at (0.888041,0.578778);
+ \draw[muted] (O) circle(1.06);
+ \draw[sea,thick] (M) circle(1.06);
+ \draw[dashed,muted] (M)--(1.45,1.18);
+ \draw[navy] (O)--(Q)--(M);
+ \draw[rust,very thick,->] (1.45,.74) arc (90:122.0156:1.06);
+ \foreach \p in {O,M,Q}{\fill[navy] (\p) circle(1.6pt);}
+ \node[navy,below] at (O) {$2A$};
+ \node[navy,below] at (M) {$A+B$};
+ \node[navy,above right] at (Q) {$q$};
+ \node[align=left,anchor=west,text width=7.8cm,muted] at (3,-.1) {\small Two disks in translation space, shown without other centres. The green circle counts the ordered pairs $(A,B)$ and $(B,A)$. The circle at $2A$ gives the third pair $(A,A)$ at the meeting point.};
+\end{tikzpicture}
+\end{center}
+
+\topic{opposedshared}{386. Counting shared sites once}
+
+\head{The bound from three contacts.}
+The placement of Section 385 satisfies $R(q-X)=R(X)$. We have $\psi(1.06)>0.572$ by substitution, and all other terms are nonnegative. Thus BJ and repetition of the primitive profile give
+\[
+       0.858<\tfrac12 S(X,q-X)\le R(X)
+                       <5.155502-0.445m-U .
+\]
+Here $E_T\le4H_\infty+10^{-5}<5.155502$. This proves BK. \qed
+
+\head{A common set.}
+We begin BL. Write $X=A\cup B$ with $A$ a set of $k$ orbits, $k=1$ or $2$. Let an isometry reversing the vertical direction and preserving the horizontal period up to sign take $A$ onto itself and $B$ to $B'$. Suppose all distances between $B$ and $B'$ are at least $0.855$. With $e_A,U_A$ the count and weight of edges of $G(X)$ internal to $A$, we claim
+\[
+       2R(X)\ge \Delta_4(A)-(3k-e_A)0.445-U_A+S(B,B') .
+\]
+Here $\Delta_4(A)$ is the excess over bulk of the isolated set per repeat, including self-images.
+
+Indeed the excess of $B\cup A\cup B'$ is $2E_T(X)-\Delta_4(A)+\sum_{B,B'} V$ as in Section 196. In the closure of Section 197 keep the two copies of the graph, counting edges of $A$ only once. Internal edges of $A$ agree in the two graphs since the common orbits are either fixed or interchanged. The deficit becomes $2m-3k+e_A$ and the weight $2U-U_A$. The shared set removes $k$ vertices and $e_A$ edges from the two counts, and identifying the two deep rows removes four vertices and four edges.
+
+\head{Blocked pairs.}
+Use the assignments of \cite[Lemma 2]{v4} on the retained edges. For a short pair within a copy and missing from its graph choose a blocking witness within that copy, choosing just once for a pair in $A$. Both witness legs belong to the retained graph. Even on a shared edge the shorter leg can receive at most four charges in total. Indeed the whole union is $0.855$-separated and the angular argument there allows one charge per endpoint and side. Each charged pair is distinct. An edge blocked only after joining still has the same individual bound for $V-H$.
+
+For pairs between $B$ and $B'$ use $V-H\ge V+\psi$ without any charge. Cancelling the cross potential proves the claim, with truncation as in Section 197.
+
+\topic{opposedpairs}{387. A restriction on sums of two sites}
+
+\head{One shared orbit.}
+If $g_1\ge0.4275$, reflect about the horizontal line through the highest site, sharing its orbit. The other halves have clearance at least $2g_1\ge0.855$. The second orbit contributes at least one cross term at $2g_1<1.40$ by BF. On $[0.855,1.40]$ the function $\psi$ exceeds $0.26$. Below $1.31$ bound $1-(\alpha/r^6-1)^2$ and $36(r-1)^2/r^8$ separately on intervals of width $10^{-5}$ through $0.86$ and $10^{-4}$ thereafter. Above the cut use monotonicity. Sections 348 and 386 give
+\[
+           2R(X)>3.38159-3(0.445)+0.26=2.30659 .
+\]
+
+\head{Two shared orbits.}
+Take two different orbits $i,j$. The map $p\mapsto x_i+x_j-p$ interchanges them. Suppose the remaining halves have clearance at least $0.855$. Let $F$ be the attraction between the two shared orbits, including all translations. We have
+\[
+                           F+U_A-0.445e_A<0.59 .
+\]
+Indeed if there is a graph edge of length $r$, its contribution including the correction is below $0.58$. For $0.88\le r<1.31$ bound $1-(\alpha/r^6-1)^2+36(r-1)^2/r^8-0.445$ above on intervals of width $10^{-4}$ using the separate extrema. At $1.31$ the correction vanishes. All other images together cost at most $2.122/2.69^6+0.00106$ by Section 347. Without a graph edge the distance exceeds $1.244$ even for a blocked pair by $\sqrt2(0.88)>1.244$. Thus $p(1.244)+p(2)+0.00106<0.59$ suffices. Section 386 now gives
+\[
+             2R(X)>2(3.38159)-6(0.445)-0.59=3.50318 .
+\]
+
+\head{Consequence.}
+At $m\ge8$ this last bound contradicts Section 386. For every such pair there must then be $p,q$ outside $\{i,j\}$, possibly $p=q$, with
+\[
+             \min_{n\in\Z}|x_i+x_j-x_p-x_q+(4n,0)|<0.855 .
+\]
+For the two highest orbits the vertical difference alone is at least $g_1+2g_2$. For any deficit the two shared-site comparisons prove $R(X)>1.153295$ unless both $g_1<0.4275$ and $g_1+2g_2<0.855$.
+
+\topic{opposedboxes}{388. Placing a copy using four sites}
+
+\noindent Suppose $g_1<0.4275$ and $g_1+2g_2<0.855$. We claim that just the first three or four orbits determine a placement $Z=q-X$ with clearance at least $0.855$ and $S(X,Z)\ge2.31$. The fourth depth is below $1.10$ by BF. All pair distances exceed $0.88$ by BC.
+
+\head{Units and variables.}
+For this calculation use thousandths for coordinates and millionths for contributions to $S$. Write $(X_i,-H_i)$ for the top representatives indexed from $0$, taking $X_0=H_0=0$ locally. Reflect horizontally if needed. Start with the intervals
+\[
+ X_1\in[0,2000],\quad X_2\in[0,4000],\qquad
+ H_1\in[0,428],\quad H_2\in[0,642].
+\]
+Indeed $2H_2-H_1<855$. When needed add $X_3\in[0,4000]$ and $H_3\in[0,1100]$. Denote the lower and upper bounds for depth by $H_i^-,H_i^+$. Let $n$ count the retained sites.
+
+\head{Clearance on a whole box.}
+For each horizontal shift $t=0,125,\ldots,3875$ compute the range $[l,u]$ of the distance from $X_i+X_j-t$ to $4000\Z$ for each $i\ge j$. Use both endpoints and any intervening multiples of $2000$. Write $[c,d]$ for the corresponding depth sum interval. Take $y_0$ to be the maximum of zero, $855-H_{n-1}^-$ and all
+\[
+                  1+\lfloor\sqrt{855^2-l^2}\rfloor-c
+                      \qquad (l<855).
+\]
+Each $q=(t,y)$ with $y=y_0,y_0+100,y_0+200$ guarantees the required clearance, including all omitted sites by their depths.
+
+\head{Two images.}
+For each retained pair count the two closest horizontal images. Their offsets are $a,4000-a$ with $a\in[l,u]$, even for $i=j$. The nearest distance lies between
+\[
+                     \sqrt{l^2+(c+y)^2},\qquad \sqrt{u^2+(d+y)^2} .
+\]
+The second is at least $2000$ and at most $\sqrt{(4000-l)^2+(d+y)^2}$. Count these terms twice for $i\ne j$ and once otherwise. All others have nonnegative contributions.
+
+\topic{opposedcover}{389. A finite cover for the half-turn test}
+
+\head{Table of lower bounds.}
+For integer $855\le i<4500$ bound $10^6\psi(r)$ below on $[i,i+1]$ in thousandths. Use the separate bounds of Section 387 with $1.060911<\alpha<1.060912$, taking both branches at the cut, and round down. Replace negative bounds by zero. Up to index $1060$ replace each entry by the minimum from that index through $1060$. Above $1060$ use the minimum from $1060$ through that index. Use zero beyond the table. This minorant has its minimum on any index interval at one of the two ends. Use integer square roots of Section 388's radicands as indices. For the second image only the upper index is needed.
+
+\head{Reproducing the cover.}
+In \texttt{summits.py} first propagate the lower depth bounds forward and the upper ones backward by order. Decrease $H_2^+$ to at most $\lceil(855+H_1^+)/2\rceil$ and raise $H_1^-$ to at least $2H_2^--855$. Discard empty boxes and those where a pair cannot exceed $880$ even with the maximum horizontal offset and maximum depth difference.
+
+At maximum coordinate width at most $600$ try Section 388. Accept if some placement gives at least $2310000$. If unsuccessful at three sites and width at most $70$, add the fourth site and recurse. Otherwise bisect a widest interval at the integer part of its midpoint, keeping both closed halves. Prefer the earlier site, then its horizontal coordinate. Failure to separate or certify at unit width stops the check with an error.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Visits & Excluded & Fourth site added & Three-site proofs & Four-site proofs\\\midrule
+$51975$ & $6059$ & $1252$ & $2650$ & $16653$\\\bottomrule
+\end{tabular}
+\end{center}
+Thus $2R(X)\ge S(X,q-X)\ge2.31$ in this case. Together with Section 387 this proves $R(X)>1.153295$ in all cases. Subtract from $E_T<5.155502$ to get BL, using $w(0.916)>0.443$ on a possible shortest pair at or below $0.916$. \qed
+
+\head{Combined tests.}
+If also $E_T<4H_\infty$, use $U\ge0.13$ for $m\le6$ by BH and BI. Every rigid exterior placement in BB satisfies $S^2\le4R(X)\cdot4(H_0-0.445)$ by BJ. With $H_0<1.2902$ this gives
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Deficit $m$ & $4$ & $5$ & $6$ & $7$ & $8$\\\midrule
+Strict upper bound for $S$ & $6.625$ & $6.155$ & $5.644$ & $5.254$ & $4.646$\\\bottomrule
+\end{tabular}
+\end{center}
+The unrestricted period-four equality remains open.
 
 \end{document}
