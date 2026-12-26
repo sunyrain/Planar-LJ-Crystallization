@@ -80,9 +80,9 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Parts III--XI.} We compute $1.2888727119<H_\infty<1.2888727121$ at period one, prove existence at all dyadic periods and give a pair test within $4.5$ spacings (pp.~40, 159, 182).
+\head{Parts III--XII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. We prove attainment at dyadic periods (pp.~40, 159, 194).
 
-\head{Part XII.} Doubling the period leaves the tension and all layer transitions unchanged. One translation test suffices at any period (pp.~194--195, 211). At period four the top four sites must separate in height to improve the cost (p.~224).
+\head{Part XIII.} We allow large rotations and vacancies. At period four a strict decrease requires a pair outside two distance ranges (pp.~229--230, 252).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -6135,5 +6135,660 @@ by differentiation and the packing estimate of Section 214. Count all changed pa
 Use Section 225 on the level competitor. Undoing the change in the same labelling leaves every unit vector change below $0.09+2d<0.10$. Theorem J proves the assertion, including uniqueness by Section 40. \qed
 
 The case of a larger height span at period four remains open. Neither this result nor Theorem AG imposes an upper bound on the first dyadic period of a possible strict decrease.
+
+\topic{lengthmain}{227. Part XIII. How much can the crystal turn?}
+
+\noindent We continue with an integer horizontal period $P$. The tests in Theorems J and AD compare vectors in a common frame. We first sharpen the estimate for vectors. We then give a test in which a bond can point in any direction. Finally we address how to find the mesh among the atoms. All estimates in this part use the normalized lengths of Section 39.
+
+\head{Theorem AJ. Sharp half-plane inequality.}
+For periodic $v$ vanishing at depth or summable per repeat, set
+\[
+ A=\sum_{x,a}|v(x+a)-v(x)|^2,\qquad
+ B=\sum_{x,a}|a\cdot(v(x+a)-v(x))|^2 .
+\]
+Sum on the complete triangular half-plane over the three unit steps $a=e,f,g$ of Section 44, including the top row at \emph{full} weight. Then
+\begin{equation}
+                    A\le(4+2\sqrt2)B .
+ \label{eq:bestkorn}
+\end{equation}
+The constant is best possible uniformly in the period, even on displacements vanishing below a finite depth. If the actual unit bond vectors differ from their nominal vectors by at most $0.15$, then $E_T\ge P H_J+B$ in the setting of Theorem J, with $v=u-u^J$. Here $J=L$ at fixed depth, or $J=\infty$ with a summable tail. Sections 229--230 prove both assertions.
+
+\head{Theorem AK. A test with no directions.}
+Label the particles by the full half-lattice as in Theorem I. Assume periodic displacements summable per repeat after a common translation and physical separation at least $0.855$. This includes finite reconstructions with these labels. Denote the actual and period-one equilibrium lengths of a labelled unit edge by $\ell$ and $\ell_*$. Write
+\[
+        t=\tfrac12(\ell^2-\ell_*^2),\qquad
+        \mathcal B=\sum_{\rm unit\ edges} t^2
+\]
+with each edge counted once per repeat. Then
+\begin{equation}
+ \boxed{\quad 0.99\le\ell\le1.01\ \text{on all unit edges}
+       \quad\Longrightarrow\quad E_T\ge P H_\infty+4\mathcal B .\quad}
+ \label{eq:freerot}
+\end{equation}
+Equality requires the primitive equilibrium up to translation. There is no condition on the directions or on the accumulated drift. Sections 231--237 prove this by following lengths and changes of rotation separately. Applying the vector estimate after a single choice of frame could lose large rotations in the interior.
+
+\topic{distanceonly}{228. Detecting a reconstruction from the distances}
+
+\noindent Use either a horizontal surface realizing $c(P)$ with a summable tail as in Section 157, or a finite reconstruction with $E_T-Pc(P)<10^{-9}$. The following tests use no labels, height cutoff or bound on surface roughness. All distances and neighbour counts refer to the planar lift, including periodic copies. In either test call pairs in the first interval \emph{contacts}. A pore is a bounded face of the straight contact graph in the plane other than a contact triangle. Use boundary length in edges, counted with multiplicity.
+
+\head{Theorem AL. Contacts and pores.}
+Suppose every pair distance lies in
+\[
+                 [0.99,1.01]\ \cup\ [1.72,\infty)
+\]
+and every site has at least four contacts. Suppose also that $P\le5$ or that there is no pore of boundary length at least $18$. Then the contact graph gives the full half-lattice indexing of Theorem AK. In particular $E_T\ge P H_\infty$ with equality only for the primitive equilibrium up to translation.
+
+\head{Theorem AM. Distance tests alone.}
+For $P\le4$ the same conclusions hold under the distance condition of Theorem AL alone. For any period they hold if there are no pores and every pair distance lies in
+\begin{equation}
+        [0.9959,1.0041]\ \cup\ [1.732,\infty) .
+ \label{eq:onlydist}
+\end{equation}
+Neither assertion imposes a lower bound on the contact count. The primitive equilibrium passes even \eqref{eq:onlydist} by Section 137.
+
+Thus if $c(4)<H_\infty$, each realizing surface has \emph{both} a height span exceeding $0.00004$ among its four highest orbits and a pair with distance $r$ satisfying
+\[
+              \boxed{\quad r<0.99\qquad\text{or}\qquad1.01<r<1.72 .\quad}
+\]
+Combine Theorems AA, AI and AM. The two failures need not be at the same place. The distance conclusion persists on sufficiently accurate finite approximations below $4H_\infty$. We have no exclusion of a short compressed pair or a distance in the intervening open interval.
+
+\head{Plan.}
+Sections 238--243 use the contact graph and insertions. Sections 244--246 use forces and a local insertion under \eqref{eq:onlydist}. Sections 247--248 treat the wider intervals by removing a whole group at period four. Theorem AN on page 252 allows vacancies in a rotating mesh for arbitrary competitors. The rational checks are in \texttt{intrinsic.py}.
+
+\topic{fulltrace}{229. What the boundary half-weight costs}
+
+\noindent We prove \eqref{eq:bestkorn} for finite depth first. Let
+\[
+ c=\sqrt2-1,\qquad \kappa=(1-c)/4,\qquad q=\sqrt3/(4\sqrt2).
+\]
+Use inward vertical coordinates and the affine interpolant $v$ of Section 40. Divide all sums by the period on this page. With half weight on the top row we have
+\[
+ B_w-\kappa A_w=\frac{\sqrt3}4
+ \int\big(c|\nabla v|^2+2(\operatorname{div}v)^2-2\det\nabla v\big).
+\]
+Integrals in the horizontal variable denote period averages. For boundary trace $(X,Y)$ the right side is at least
+\[
+ q\sum_{\xi}|\xi|\big(|\widehat X(\xi)|^2+|\widehat Y(\xi)|^2\big)
+                   +2q\int X'Y .
+\]
+Indeed the calculation in Section 40 holds for every $c>0$ up to minimization at fixed traces. Here $c(c+2)=1$, so at unit frequency the minimized expression there is $(u+v_0)^2/\sqrt2$. Scaling restores the factor $|\xi|$. The determinant gives the displayed signed term, with the opposite sign if a coordinate is reversed. The zero mode has nonnegative cost.
+
+\head{Linear interpolation of the nodal values.}
+Take a discrete frequency $t\in(0,\pi]$ in radians per site. Put
+\[
+ l=4\sin^2(t/2),\qquad T=l^2\sum_{j\in\Z}|t+2\pi j|^{-3}.
+\]
+At $\xi=t+2\pi j$ linear interpolation multiplies both nodal coefficients by $l/\xi^2$, by integration of the unit hat function. Thus the diagonal multiplier in the first sum is $T$. In the signed term the derivative has multiplier $\mathrm i\sin t$, since on each interval we multiply the difference of the two $X$ values by the mean of the two $Y$ values. In particular $T\ge|\sin t|$ by the triangle inequality on the same Fourier series.
+
+Restoring full weight adds $l(1-\kappa)/2$ and $-l\kappa/2$ on the diagonal of the two by two form. With $x=T/l$ and $z=|\sin t|/l$, its first entry is positive and its determinant divided by $q^2l^2$ is
+\[
+                 x^2-z^2+\frac2{\sqrt3}x-\frac13 .
+\]
+Negative frequencies are conjugate and the constant nodal mode needs no correction.
+
+\topic{fullsymbol}{230. Sharpness and the larger vector range}
+
+\noindent Up to $t=2\pi/3$, $x\ge z=\tfrac12\cot(t/2)\ge1/(2\sqrt3)$ suffices. For the rest put $u=1-t/\pi\in[0,1/3]$. Keeping the two nearest frequencies gives
+\[
+ x\ge\frac8{\pi^3}(1-5u^2/2)(1+6u^2)
+       \ge0.257(1+11u^2/6),\qquad z\le\sqrt3\,u/2 .
+\]
+Use $\cos^2(\pi u/2)\ge1-\pi^2u^2/4$, the even part of $(1-u)^{-3}$ and convexity of the tangent up to $\pi/6$. Substitution makes the determinant nonnegative, since both the constant and linear coefficients in $u^2$ are positive even with $1.154$ in place of $2/\sqrt3$. Approximation gives the result for summable displacements.
+
+\head{Sharpness.}
+Use the minimizing mode of Section 40 with the present $c$ and traces $1,-1$. Its continuous difference form vanishes while the gradient norm is positive. Cut it off smoothly at large depth, converging in $H^1$. For each cutoff sample at $(2\pi/P)$ times the lattice points. As $P\to\infty$, the piecewise affine gradients in the rescaled mesh converge in square integral by Taylor expansion. The entire boundary correction is $O(1/P)$ in unaveraged sums. Sending the cutoff to infinity proves sharpness.
+
+\head{Returning to the potential.}
+Repeat Section 45 with $A\le6.83B$, $\sqrt A\le2.614\sqrt B$. The remainder quotient there is above $27.9$ for $1\le s\le1.006^2$, $0.85^2\le t\le1.15^2$, by the same monotonicity and endpoint evaluation. The unit path bound gives injectivity and separates all longer pairs. Their final projections on their equilibrium directions exceed
+\[
+        (1-0.006^2/2-1.155\cdot0.15)r>0.826r .
+\]
+This vector test alone guarantees only $0.85$ on unit edges. Keep the $0.855$ condition separately where admissibility requires it. With $m=0.826$ the long remainder coefficient in Section 45 is below $155$. In doubled units the net coefficient on $B$ is at least
+\[
+ 27.9(1-0.078\cdot2.614)^2-0.78\cdot6.83
+          -155(0.188/3)(1+0.006\cdot2.614)^2>2 .
+\]
+This proves Theorem AJ. \qed
+
+\topic{turnmesh}{231. Lifting a chord through the interior}
+
+\noindent We begin the proof of Theorem AK. Use the inward vertical coordinate. Let $Y$ carry the \emph{nominal} half-plane to the actual particles by affine interpolation on each triangle. Put
+\[
+      \epsilon=0.0335,\qquad m_0=\sqrt{1-\epsilon},
+              \qquad M_0=\sqrt{1+\epsilon}.
+\]
+Every singular value on each triangle lies between $m_0$ and $M_0$. Indeed the squared length errors on its three directions are bounded by $0.0201$. For any unit vector $z$ the three coefficients $\lambda_a(z)$ of Section 139 have sum one, at most one is negative and none is below $-1/3$. Hence $|\,|\nabla Y z|^2-1|\le(5/3)0.0201$.
+
+\head{Why the mesh cannot fold.}
+Two disjoint unit edges cannot meet in the image. If they did, take independent random endpoints with means equal to the common point. The expected squared distance is at most $1.01^2/2<0.855^2$. No vertex can lie on another edge or inside another triangle either. Representing it as a barycentre of three vertices would give a mean squared distance at most $1.01^2/3$. These bounds follow by expanding the variance in pair distances. Thus the triangular faces have disjoint interiors, and adjacent faces have consistent orientations, positive by the tail. The map is an embedding, proper since the displacements are bounded.
+
+\head{An interior distance comparison.}
+The image distance is at most $M_0$ times the original distance. For points of depths $d_1,d_2$ and original distance $r$ we also have
+\begin{equation}
+         d_1+d_2\ge r\quad\Longrightarrow\quad
+                  |Y(B)-Y(A)|\ge m_0r .
+ \label{eq:interiorchord}
+\end{equation}
+Indeed from an interior point of depth $d$ the open disk of image radius $m_0d$ stays in the interior. Follow each ray until it first reaches the boundary. The lifted segment has length at most the image length divided by $m_0$, by the affine inverse on the faces. Properness rules out escape. If the claimed distance were smaller, the open image chord would lie in the union of the two disks. Lifting it gives a contradiction, also when one endpoint has depth zero.
+
+\topic{dyadchord}{232. A lower bound up to the free boundary}
+
+\noindent Normalize a chord $AB$ to length one by rescaling both planes. Push both endpoints inward by $h2^{-i}$ to $A_i,B_i$ for $i\ge0$, with $h=1/\sqrt2$. Put
+\[
+ D=Y(B_0)-Y(A_0),\qquad v_i=Y(A_{i+1})-Y(A_i),
+ \qquad w_i=Y(B_{i+1})-Y(B_i).
+\]
+For $d=h/2$ both crossed chords $A_0B_1,A_1B_0$ pass \eqref{eq:interiorchord}. Indeed the sum of depths is at least $3d$ plus the original depth difference in absolute value, and $8d^2=1$. Adding their squared bounds gives
+\[
+ D\cdot(w_0-v_0)\ge(1-\epsilon)(1+d^2)-|D|^2-(1+\epsilon)d^2 .
+\]
+Thus $D\cdot(D+2w_0-2v_0)\ge1-3.5\epsilon$.
+
+\head{How far can the inward direction turn?}
+Write $H=h2^{-i}$. Add a horizontal segment of length $H/\sqrt8$ at $A_{i+1}$. Use this common leg with the two vertical segments to $A_i,A_{i+2}$. Every side of the two right triangles passes \eqref{eq:interiorchord}, including the two hypotenuses. The leg ratios are $\sqrt2$ or $1/\sqrt2$. By the cosine rule the absolute image cosines at the shared vertex are bounded by
+\[
+                 C=3\epsilon/(\sqrt2(1-\epsilon)).
+\]
+The directed image steps $v_i,v_{i+1}$ have positive dot product by applying the bounds to their sum, since $9(1-\epsilon)>5(1+\epsilon)$. Their unit directions therefore differ by at most $2C$. Dividing each by its \emph{nominal} length, consecutive vectors differ by at most
+\[
+ J=\sqrt{(M_0-m_0)^2+4M_0^2 C^2}<0.1533 .
+\]
+This holds also at $B$. Since $\sum_{i\ge0}i/2^{i+1}=1$, the sum of the $v_i$ is within $hJ$ of $2v_0$. The same estimate at the other end yields
+\begin{equation}
+          |Y(B)-Y(A)|\ge(1-3.5\epsilon)/M_0-2hJ>0.65 .
+ \label{eq:globalchord}
+\end{equation}
+\begin{center}
+\begin{tikzpicture}[scale=1.1,every node/.style={font=\small}]
+ \draw[muted!55] (0,0)--(4,0);
+ \draw[navy] (0,0)--(0,-2.828)--(4,-2.828)--(4,0);
+ \draw[sea,thick] (0,-2.828)--(4,-1.414) (0,-1.414)--(4,-2.828);
+ \draw[rust,thick] (0,-2.828)--(1.414,-1.414)--(0,-.707) (0,-1.414)--(1.414,-1.414);
+ \foreach \y/\a/\b in {0/A/B,-1.414/A_1/B_1,-2.828/A_0/B_0} {
+  \fill[navy] (0,\y) circle (1.5pt) node[left] {$\a$};
+  \fill[navy] (4,\y) circle (1.5pt) node[right] {$\b$};}
+ \fill[navy] (0,-.707) circle (1.5pt) node[left] {$A_2$};
+ \fill[rust] (1.414,-1.414) circle (1.5pt);
+ \node[anchor=west,text width=6.7cm,align=left,text=muted] at (5.1,-1.414)
+ {Nominal geometry when both endpoints lie on the free edge. The two green chords control the first extrapolation. The two smaller triangles share a horizontal leg and control one change of direction.};
+\end{tikzpicture}
+\end{center}
+
+\topic{rotcost}{233. Measuring energy in the relaxed metric}
+
+\noindent Return to unscaled lengths. Use the actual equilibrium half-plane of Section 137 as reference with gaps $b_i=b+g_i^*$ and $T_i=\operatorname{diag}(1,b_i/b)$. Thus $1\le b_i/b<1.007$. Write $F=\nabla Y\,T_i^{-1}$ on a triangle,
+\[
+ E=(F^\top F-I)/2,\qquad \widehat E=T_i^\top E T_i,
+         \qquad \sigma_T^2=\sum_{\rm sides}t^2 .
+\]
+The three nominal evaluations of $\widehat E$ are $t$, so $\|\widehat E\|_{\rm F}\le(2/\sqrt3)\sigma_T$ by Section 147. In particular $|t|\le0.016$ on each edge. No estimate of $F-I$ is used.
+
+For a nominal step $p=je+kf$ as in Section 138 write $p_*$ for its equilibrium vector, $r,r_*$ for the two lengths, $q=p_*/r_*$, $c=V'(r_*)/r_*$. Average on the equilibrium segment and put
+\[
+ m=\langle q^\top E q\rangle,\quad x=1+2m,\quad
+ v=\langle|Fq|^2\rangle-|\langle Fq\rangle|^2,\quad
+ y=x-v=|p_{\rm final}|^2/r_*^2 .
+\]
+We have $x\ge a=0.953$ and $y\ge0.416$ by Sections 231--232 and $r\le r_*\le1.007r$.
+
+\head{Doubled energy differences.}
+For a unit step the lower bound is $2ct+69t^2$, since $4U''>69$ throughout the squared length range for $U(s)=V(\sqrt s)$. For $r>1$ a lower bound is
+\begin{equation}
+  2cr_*^2m-r^{-6}\big(130m^2+S(Y_0)v\big),\qquad
+  S(z)=4(1.061)\left(\frac1{az^3}+\frac1{a^2z^2}+\frac1{a^3z}\right)
+ \label{eq:secantvar}
+\end{equation}
+whenever $0<Y_0\le y$. First expand $2U(r_*^2 x)$ at $x=1$. The negative quadratic coefficient on $m$ is bounded by $96\alpha r^{-6}/a^5<130r^{-6}$. Passing from $x$ to $y$ increases the repulsive term. Factor $y^{-3}-x^{-3}$ to obtain $S$. This avoids evaluating the curvature at the smallest global chord ratio.
+
+\topic{rottrace}{234. The trace estimate with large rotations}
+
+\noindent By Sections 143--144 the sum of the linear terms in Section 233 is
+\[
+         2\sum_x\beta_{n_x}t_e(x),\qquad
+         H=\sum_n|\beta_n|<0.285 .
+\]
+Here $n_x$ is the row number. The vertical gap equation cancels both diagonal coefficients exactly, and every chart is complete. The argument there uses only the reference triangles and the three edge evaluations. Absolute summability follows also directly from summability of the displacements and the reference profile, with $r^{-6}$ summable over steps.
+
+Use the notation $\ell_x,\tau_x,\theta_x,L_x,A_x,B_x$ of Sections 145--146 and put $W_n=\sum_{i\le n}\beta_i$. On each triangle the angle error is at most $C\sigma_T$, $C=1.51$. Use the cosine rule gradient of Section 146 with lengths in $[0.99,1.01]$. It also gives
+\[
+ |L_x-\operatorname{Rot}_{\theta_x}(1/2,b_n)|\le K\sigma_{A_x},
+ \qquad K=1.84 .
+\]
+Use the shorter signed changes of horizontal angle. The change across a slab is bounded by $C(\sigma_{A_x}+\sigma_{B_x})$, and $z=\theta^--\theta_x$ along a row by $C(\sigma_{A_-}+2\sigma_{B_-}+\sigma_{A_x})$. Each is below $0.168$ in absolute value. This uses $4C\sqrt3\cdot0.016<0.168$. On each elementary parallelogram the four changes sum to a multiple of $2\pi$, hence to zero. Consequently the sum of $z$ on each row is the same as at depth, namely zero. There is no assumption that the angles themselves stay small.
+
+\head{Summation.}
+For each orientation of triangle the sum of $\sigma_T^2$ is at most $\mathcal B$. As in Sections 145--146 replace $t_e$ by $\ell_x-1$, sum downwards with $W_n$, then sum horizontally. The two rotation costs involve the squares of the preceding changes, whose sums are at most $4C^2\mathcal B$ and $16C^2\mathcal B$. The term $W_nb_nz$ vanishes on each row. Use $|(\cos z-1)/2+b_n(\sin z-z)|\le0.28z^2$. Including the radial error by Cauchy--Schwarz gives the doubled bound
+\[
+  2H\big[0.51(1+4C^2)+0.28(16C^2)+4CK\big]\mathcal B
+        <15.1\mathcal B
+\]
+for $\mathcal B>0$. At a distant truncation the last row term tends to zero.
+
+\topic{rotmeans}{235. Averaging the squared directional strains}
+
+\noindent Sum over all starts per period and over longer steps, taking one of each opposite pair. We claim
+\[
+                       \sum r^{-6}m^2\le0.073\mathcal B .
+\]
+Use Jensen on each segment. For $q_0=p/r$ the vector $z=T_i^{-1}q$ has length at most one and $|z-q_0|\le0.014$. Indeed the vertical factor in the length average for the whole chord is between $1$ and $1.007$, as is $r_*/r$. First change the vertical coordinate relative to the slab, then divide by $r_*/r$. Thus
+\[
+ |q^\top E q-q_0^\top\widehat E q_0|\le0.033\sigma_T .
+\]
+Both evaluations are bounded by $\sigma_T$ since $\sum_a\lambda_a(z)^2=|z|^4$.
+
+\head{Preserving the angular gain.}
+For $1<r\le42$ use the ordered triangle list of Section 148. Give each triangle its nominal time first. The sum of the squared nominal evaluations with these times and weights $r^{-6}$ is at most $(0.188/3)\mathcal B$. Indeed the proof of Section 44 uses only the fourth angular moment and the half time in each orientation. The three unit evaluations here are exactly the three $t$ on each triangle. On an axial chord the nominal evaluation is the value on that edge, independent of the chosen side. This remains so when the equilibrium chord runs slightly to one side, with zero nominal time on the intervening triangles.
+
+Allowing for the time errors adds at most $2\sum_i\eta_i$ times $\mathcal B$ for each step before weighting, where $\eta_i=0.007/d_i$ as in Section 148. Each fixed triangle offset sums over translates to at most $\mathcal B$. Beyond radius 42 use the full inventory $4.85r$ of Section 149. The squared norm of the nominal evaluations with actual times is therefore at most
+\[
+ \left(\frac{0.188}3+\sum_{1<r\le42}2r^{-6}\sum_i\eta_i
+                       +4.85\sum_{r>42}r^{-5}\right)\mathcal B
+                   \le0.255^2\mathcal B .
+\]
+For the $\sigma_T$ themselves use the same bound with $0.188$ in place of $0.188/3$, giving at most $0.191\mathcal B$ by Section 149. The triangle inequality gives the claim since $(0.255+0.033\cdot0.438)^2<0.073$.
+
+\topic{rotjumps}{236. Resolving jumps in the chord direction}
+
+\noindent The minimum singular value of every $F$ is at least $\sqrt a$, $a=0.953$. The same holds for the mean $\bar F$ across an edge. Indeed $F-F'$ has rank at most one, so the determinant is affine on this segment and stays positive. The adjugate is linear in dimension two. Thus $\bar F^{-1}$ is a convex combination of the inverses with weights proportional to the two determinants.
+
+\head{The jump.}
+With $C_0=5.72$, the argument in Section 147 now gives at crossing $i$
+\[
+       |(F-F')q|^2\le C_0 w_i^2(\sigma_T^2+\sigma_{T'}^2),\qquad
+       w_i=\min(1,b d_i/r+0.014).
+\]
+In fact for the slanted side $(F-F')T_i$ is the outer product of a vector and the nominal unit normal. The vector has squared norm at most $(16/3)(\sigma_T^2+\sigma_{T'}^2)/a$ by the two entries of the metric difference. Project $T_i^{-1}q$ on the normal, using Section 235. For a horizontal side use $F-F'$ directly, with $|q-q_0|\le0.014$. The two different vertical stretches cost at most the change in Section 147, and $(2.31+0.014\cdot1.64)^2<5.72a$. In the three families the nominal normal projections have absolute values $bd_i/r$ for $d_i=k,|j|,|j+k|$ respectively.
+
+\head{Variance at an individual start.}
+For $1<r\le42$ set
+\[
+ Z=\sum_i w_i(1-t_i+\eta_i)
+          \left(2\sum_{j<i} w_j(t_j+\eta_j)+w_i(t_i+\eta_i)\right)
+\]
+with the flat crossing times $t_i$ in increasing order, allowing ties. The covariance identity of Section 149 and $|t|\le0.016$ on unit edges give
+\[
+ v\le 6 C_0(0.016)^2Z,\qquad
+ Y_0=\max(0.416,a-6 C_0(0.016)^2Z)\le y .
+\]
+For the sum over starts apply Cauchy--Schwarz to the dot product at each pair of crossings. The square sum at crossing $i$ is at most $2C_0w_i^2\mathcal B$. Hence $\sum_{\rm starts}v\le2C_0 Z\mathcal B$. The upper bounds at tied times hold in either order.
+
+\topic{rotfinish}{237. The total cost of rotation}
+
+\noindent For $r>42$ use $Y_0=0.416$ and drop the normal projections in the jump estimate. The inventory and covariance bound of Section 149 give $\sum_{\rm starts}v\le C_0(4.85r)^2\mathcal B/2$. Thus in \eqref{eq:secantvar} the total coefficient of the variance loss on $\mathcal B$ is at most
+\[
+  2 C_0\sum_{1<r\le42}r^{-6}Z S(Y_0)
+    + \frac{C_0(4.85)^2}2 S(0.416)\sum_{r>42}r^{-4}<36 .
+\]
+In \texttt{intrinsic.py} we enumerate 3,201 steps and 188,544 crossings. Round $w_i$ and then $w_i(t_i+\eta_i)$ and $w_i(1-t_i+\eta_i)$ upwards in units of $10^{-8}$. This enlarges $Z$, decreasing the allowed lower bound for $y$. The finite contributions are rounded up to multiples of $10^{-12}$ after applying $S$. With the tail of Section 149 the resulting bound is $35.683384$, including at most $8.030489$ from $r>42$.
+
+\head{Conclusion.}
+With the unit gain and the stress estimate this leaves
+\[
+  2(E_T-PH_\infty)\ge
+      (69-130\cdot0.073-36-15.1)\mathcal B\ge8\mathcal B .
+\]
+All series of differences are absolutely convergent by summability and the uniform distance comparison on long chords. If $\mathcal B=0$, each triangle is congruent to its equilibrium triangle. The common orientation fixes its continuation across every side. The period fixes the rotation. This proves Theorem AK. \qed
+
+\head{A configuration outside every single small rotation range.}
+Inside a large disk deep in the solid turn each point by $\theta(r)$ around the centre, using its radius $r$. Take $\theta=\pi/2$ on the core and zero near the rim, with $|r\theta'|\le0.009$. This is possible by interpolating in $\log r$ over a sufficiently large ratio of radii. Repeat in disjoint disks at large integer period. Both the map and its inverse have derivative norm at most $1.009$, by the polar shear formula. Theorem AK applies. Horizontal bonds in the core are vertical, while those at depth stay horizontal. This example concerns the hypotheses and is not a low-energy construction.
+
+\topic{contactgraph}{238. Which vertices can occur on the boundary?}
+
+\noindent We turn to Theorems AL and AM. Their small energy tolerance rules out any finite change per repeat saving more than $10^{-9}$. For the infinite surfaces use stability as in Section 165. The contact graph is connected by Sections 160 and 179 since steps shorter than $1.20$ are contacts. It is embedded by Section 231's variance argument, and every contact triangle is a face. At depth it coincides with the triangular mesh. We can count on the cylinder or work in the lift.
+
+\head{Degree at least three, also in Theorem AM.}
+Here is a deletion estimate using only the wider intervals. The attraction at one site from all distances at least $1.72$ is less than $1.33$. For the annulus from $1.72$ to $R$ the following cumulative counts suffice.
+\begin{center}
+\small
+\begin{tabular}{@{}c|rrrrrrrrrrr@{}}
+$R$ &1.75&1.90&2.05&2.20&2.26&2.32&2.35&2.41&2.44&2.47&2.50\\
+Count at most &10&11&12&13&14&15&16&17&18&19&21
+\end{tabular}
+\end{center}
+For a listed count $k$, the squared distance at angle $2\pi/(k+1)$ is less than $0.99^2$ at all four pairs of radial endpoints. Use convexity in each variable. Thus more than $k$ sites would give a forbidden close pair. Charge the first ten sites at $1.72$ and each increment at the preceding radius, using $2(1.061)r^{-6}-(1.06091)^2r^{-12}$. Beyond $2.50$ average $2.122r^{-6}$ over the disjoint $0.495$ disks as in Section 155. This adds at most $2.122/(2\cdot0.495^2\cdot2.005^4)$.
+
+With degree at most two we would have $U(x)>-3.33$, and deletion saves more than $0.03$ since $e_*<-3.36$ and self-image interactions are negative.
+
+\head{Angles.}
+Consecutive incident edges bound sectors. Call a sector filled if it is a contact triangle and exposed otherwise. A filled angle is between $58.69^\circ$ and $61.342^\circ$. An exposed one is at least $116.74^\circ$, by the cosine rule with opposite distance at least $1.72$ for angles below $180^\circ$. The estimates below apply also at vertices incident to more than one exposed sector.
+
+\topic{sectors}{239. A possible insertion at the end of a side}
+
+\noindent At degrees at least four the entire list is as follows. A sharp sector has angle between $116.74^\circ$ and $126^\circ$. A straight sector is the remaining angle after three filled angles, differing from $180^\circ$ by at most $4.026^\circ$.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}\toprule
+Degree $d$ & Filled $t$ & $6-3d+2t$ & Exposed sectors\\\midrule
+6&6&0&None\\
+5&4&$-1$&One sharp\\
+4&3&0&One straight\\
+4&2&$-2$&Two sharp\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed seven edges cannot fit, and the bounds of Section 238 give every entry by summing angles to $360^\circ$.
+
+\head{Coordinates at a sharp sector.}
+Take a contact $BC$ with an exposed side. Use $B=(-s/2,0)$, $C=(s/2,0)$ and the upper side for that exposure. At $B$ let $BA$ be the next edge on this side, with sharp angle $\gamma$ from $BC$. At $C$ suppose the exposed angle is at least $116.74^\circ$. Propose
+\[
+                 w=(s/2-0.514,\ 0.87).
+\]
+The angle from $BC$ to $Bw$ is between $60^\circ$ and $62^\circ$ and that from $CB$ to $Cw$ between $59^\circ$ and $60^\circ$. The distances to $B,C$ lie in $[0.991,1.002]$ and $[1.01,1.011]$, respectively. Writing $A=(-X,Y)$ gives
+\[
+       0.9595\le X\le1.10,\qquad 0.80\le Y\le0.903 .
+\]
+Indeed $X=(|AC|^2-|AB|^2)/(2s)$ and $|AC|\ge1.72$. For the other bounds use $-\cos\gamma<0.589$ and $X-s/2>0.454$. Moreover
+\[
+ X+s/2\ge (1.72^2-1.01^2+s^2)/(2s)\ge1.4645 .
+\]
+The last expression before the constant decreases with $s$. The upper bound is $1.01(1+0.589)$. Hence $0.950\le|w-A|\le1.095$.
+
+\topic{clearinsert}{240. Checking the insertion disk}
+
+\noindent We verify that there are no particles in the closed disk of radius $0.90$ about $w$. A contact of $B$ in the disk would have to be within $54.5^\circ$ of $Bw$ by the cosine rule, hence strictly inside the empty sector. The same holds at $C$. Neither endpoint lies in the disk.
+
+\head{Noncontacts of the two endpoints.}
+Write $u$ for the absolute horizontal coordinate of a possible blocker and $v$ for its height. Then $u\le0.92$ and $v>0$. In fact the distance to the nearer endpoint is at least $1.72$, whereas $v\ge-0.03$ in the disk. The following check uses outward bounds on $s/2$, $X,Y$ and the proposal. For each interval $[l,r]$ of width $0.001$ from zero to $0.92$ set
+\[
+ v_-=\sqrt{D^2-\max(|b-l|,|r-a|)^2},\qquad
+ v_+=h+\sqrt{0.90^2-(l-o)_+^2}.
+\]
+Here $[a,b]$ contains $s/2$, $D$ is the noncontact threshold, $h$ the proposal height and $o$ bounds its horizontal offset from the midpoint. Use the first line now and the second in Section 246.
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+$D$ & $[a,b]$ & $h$ & $o$ & $[X_-,X_+]$ & $[Y_-,Y_+]$\\\midrule
+1.72 & $[.495,.505]$ & .870 & .019 & $[.959,1.10]$ & $[.80,.903]$\\
+1.732 & $[.4979,.5021]$ & .878 & 0 & $[.991,1.038]$ & $[.84,.89]$\\\bottomrule
+\end{tabular}
+\end{center}
+The nearer endpoint gives $v\ge v_-$ and the disk gives $v\le v_+$. Discard negative upper radicands and impossible intervals. On all remaining intervals $v_->Y_+$, $X_->r$, and
+\[
+ 1.01^2<(X_--r)^2+(v_--Y_+)^2,\qquad
+ (X_++r)^2+(v_+-Y_-)^2<D^2 .
+\]
+Rounding roots outwards to millionths leaves 338 and 314 intervals respectively in \texttt{blockers}. Thus the distance to $A$ would be forbidden for either sign of the horizontal coordinate.
+
+\head{Two consecutive sharp sectors.}
+If the next edge $CD$ at $C$ also makes a sharp sector, reflection of the coordinate bounds gives $0.96\le |w-D|\le1.115$. The four attractions exceed $0.985+0.999+0.803+0.79>3.41$. All others help, including images. Since $e_*>-3.4$, insertion saves more than $0.01$. This case is impossible.
+
+\topic{doubleinsert}{241. Two sharp sectors with one straight between}
+
+\noindent Suppose the exposed boundary walk has five successive vertices $A,B,C,D,E$, with sharp sectors at $B,D$ and a straight sector at $C$. Suppose also that the edge $BA$ has a filled triangle on its other side, and likewise for $DE$. This last condition holds if all degrees are at least four. Indeed if $AB$ lies in no triangle, the two sectors along it at $A$ must both be sharp by Section 239. The sharp sectors at $A$ and $B$ on the same side contradict Section 240.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.30,every node/.style={font=\small}]
+\fill[sea!8] (-2,0)--(-1.5,.866)--(-1,0)--cycle;
+\fill[sea!8] (-1,0)--(1,0)--(.5,-.866)--(-.5,-.866)--cycle;
+\draw[muted] (-1.5,.866)--(-2,0)--(-1,0)--(-.5,-.866)--(0,0)--(.5,-.866)--(1,0);
+\draw[muted] (-.5,-.866)--(.5,-.866);
+\draw[navy,thick] (-1.5,.866)--(-1,0)--(0,0)--(1,0)--(1.5,.866);
+\draw[sea,dashed] (-1.5,.866)--(1.5,.866)
+(-1,0)--(-.5,.866)--(0,0)--(.5,.866)--(1,0);
+\foreach \x/\y/\a/\p in {-1.5/.866/A/above,-1/0/B/below left,0/0/C/below,1/0/D/below right,1.5/.866/E/above,-2/0/G/below,-.5/-.866/X/below,.5/-.866/Y/below}
+{\fill[navy] (\x,\y) circle (1.5pt) node[\p] {$\a$};}
+\foreach \x/\a in {-.5/w,.5/w'} {\draw[rust,fill=white] (\x,.866) circle (2pt) node[above] {$\a$};}
+\node[anchor=west,text width=6.4cm,align=left,text=muted] at (2,.05) {Nominal positions. The two proposals share $C$. The extra attraction to $D,X,Y,G$ pays part of the insertion cost at $w$.};
+\end{tikzpicture}
+\end{center}
+
+Apply Section 239 on $BC$ and on $DC$, with proposals $w,w'$ each at distance $0.514$ in projection from $C$ towards the corresponding end and $0.87$ normally. Bisect the deviation from straightness. Its half is less than $0.036$ radians, so
+\[
+   0.964<2(0.514\cos(0.036)-0.87\sin(0.036))
+        \le|w-w'|\le 2(0.514+0.87\cdot0.036)<1.092 .
+\]
+For $P\ge2$ the other mutual image distances exceed $0.90$. For $P=1$ we use Section 243 directly, without the two insertions.
+
+Let $X,Y$ be the two further neighbours at $C$ from $B$ to $D$ on the filled side, and $G$ the third vertex across $BA$. These give three distinct additional sites. In particular $G$ cannot be $Y$, since $BC$ already has its unique third vertex $X$ on the filled side. The angles at $C$ from $Cw$ to $CD,CX$ are at most $126^\circ,122^\circ$. At $B$ the angle to $G$ from $Bw$ is at most $126^\circ+61.342^\circ-60^\circ<128^\circ$. The shorter angles to $D,X,Y,G$ all exceed $100^\circ$. For example, towards $G$ the lower bound is $116.74^\circ+58.69^\circ-62^\circ$. Thus the four distances exceed $1.2$ and are at most $1.81,1.78,2.022,1.83$, respectively. Per proposal the seven attractions exceed
+\[
+   0.985+0.999+0.803+0.059+0.065+0.030+0.055=2.996 .
+\]
+The mutual attraction exceeds $0.859$. The sum exceeds $6.81$, excluding this arrangement by insertion.
+
+\topic{poreturn}{242. Turns around a pore}
+
+\noindent Assume for now that the degree is at least four and $P\ge2$. Around a pore no two sharp sectors occur within two steps of each other, by Sections 240--241. Each sharp turn towards the interior of the pore is at most $63.26^\circ$, each straight turn at most $4.026^\circ$. Turns are signed, positive for interior angles less than $180^\circ$.
+
+\head{Saving at the common side.}
+For each sharp sector and each of its two incident edges subtract $0.48^\circ$ from these upper bounds once. If the edge length is below $1.0043$, the sharp angle is at least $117.22^\circ$ for one such edge and at least $117.70^\circ$ for two, using opposite distance at least $1.72$. Otherwise the adjacent straight sector has a filled triangle on that edge with angle there at most $60.862^\circ$, instead of $61.342^\circ$. Use the cosine rule at the indicated endpoints. All these deductions are disjoint by the spacing of sharp sectors.
+
+If the boundary walk has at most 17 edges, it has at most five sharp sectors. Thus its total turn is at most
+\[
+           5(63.26^\circ-0.96^\circ)+12(4.026^\circ)<360^\circ .
+\]
+This is impossible. The total turn formula also applies with repeated vertices. Indeed the connected embedded graph has no component inside the face. Following the boundary just inside the face rounds each occurrence of a vertex through the corresponding sector and gives a simple loop of total turn $360^\circ$. The same operation along a bridge uses its two sides separately.
+
+\head{Counting on the cylinder.}
+Truncate on a full row sufficiently deep, retaining that row. Cap both ends of the cylinder to count on the sphere. The graph is finite and connected since the deep row is connected. The upper and lower faces are distinct, separated by that row. All other faces lift to bounded faces, since their interiors are disks disjoint from the two caps. One may take a larger multiple of the period for this count. With $V,E,T$ the counts of vertices, edges and triangular cells and $h$ the remaining pore count,
+\begin{equation}
+      \sum_x (6-3d_x+2t_x)=6(V-E+T)=-6h .
+ \label{eq:pores}
+\end{equation}
+The bottom vertices contribute zero. In the absence of pores the table of Section 239 forces every vertex to have either a full fan or just one straight sector.
+
+\topic{exposedruns}{243. Recovering rows before an exposed corner}
+
+\noindent Start at depth, continuing full rows upward. At each vertex of the current row we have the three lower triangles between the horizontal edges. These are labels of edges, with no requirement of actual horizontality. Mark an edge of the row if it has a triangle above it. By Section 239, two marks at a vertex force a full fan. No mark forces a straight sector. One mark forces degree five and a sharp sector. Indeed an extra edge without a triangle at either extreme would require two exposed angles of at least $116.74^\circ$ on the upper side.
+
+\head{A partially marked row.}
+In both theorems a run of unmarked edges between marks has length at least three by Sections 240--241, since the two sharp vertices have degree five with a triangle on the other side of each extreme edge. The intermediate straight vertex for a run of two has its three lower triangles.
+
+In Theorem AL a run of marks between unmarked edges also has length at least three. At each end the upper apex of the marked edge must be straight by Section 240. For a single mark the two sides to that apex are exposed, with just one triangle between them, impossible at a straight vertex. For two marks the two apices are joined by the full fan between the marks. Their straight fans require a common triangle above that joining edge. At its apex both sides are exposed and each continues from a sharp sector through a straight one. Section 241 rules out sharp sectors there. A straight sector is again impossible with just one triangle between exposed sides.
+
+Thus there are no partial rows for $P\le5$ in Theorem AL, or for $P\le3$ even without the marked run estimate. For $P=1$ partial marking is impossible by periodicity alone. If only full and straight fans occur, there is no partial row at any period.
+
+\head{Completing the indexing.}
+With all edges marked the full fans give the next row and its three lower triangles, periodically. Its mean height increases by more than $0.8$. Indeed each upward side differs from the corresponding side of the equilateral triangle on its base by less than $0.06$. Use a radial error at most $0.02$ and an angle error at most $1.342^\circ$ at the left base vertex. The base vectors average to $(1,0)$. Bounded height thus terminates the construction in a row with no marks. This defines a locally bijective map of contact graphs from the labelled half-lattice. It is onto by connectivity and one-to-one by unique lifting of edge paths to a sufficiently deep vertex, which has only one preimage since only finitely many new rows were added. Apply Theorem AK. This proves Theorem AL. \qed
+
+\topic{forcefan}{244. An exposed fan of three contacts}
+
+\noindent Assume \eqref{eq:onlydist}, without a degree bound. By Section 238 there are at least three. We claim that a site of degree three with two filled sectors is impossible. Orient its middle contact along the positive horizontal axis and centre at the site. Write $l=0.9959$, $u=1.0041$. By the cosine rule the other two contacts have horizontal coordinates in $[0.4897,0.5103]$ and absolute vertical coordinates in $[0.8552,0.8767]$, one on either side. For example the horizontal lower bound uses $(2l^2-u^2)/(2l)$. The repulsion to the left is at least
+\[
+ \frac{12(1.06091)}{u^7}\left(\frac{1.06091}{u^6}-1\right)
+           (1+2\cdot0.4897/u)>0.859 .
+\]
+Only noncontacts with horizontal coordinate $x>0$ can oppose it. Section 245 bounds these contributions through $R=2.63$ by $0.723$. Here we bound the remainder.
+
+\head{A more accurate disk estimate.}
+Write $r$ for distance from the centre, $f=x_+r^{-8}$, $g=x_+r^{-10}$ and $\rho=0.4979$. On $r\ge r_0=R-\rho$, with $c=0.94$,
+\[
+ \Delta(f-cg)\ge(48-80c/r_0^2)g,\qquad \Delta g\ge0 .
+\]
+These follow by differentiation on each side and the positive jumps of the normal derivatives on $x=0$. For a disk of radius $\rho$ centred at distance at least $R$, its area average of $f-cg$ is at least the central value plus
+\[
+            (\rho^2/8)(48-80c/r_0^2)g_{\rm centre}\ge c g_{\rm centre}.
+\]
+Indeed integrate the circular mean identity for the Laplacian using subharmonicity of $g$, then average the circles. The result follows also by smoothing first on slightly smaller disks. Since the disks are disjoint and $f-cg\ge0$, the remaining attraction is at most
+\[
+ \frac{2(12.74)}{\pi\rho^2}\left(\frac1{5r_0^5}
+                             -\frac{c}{7r_0^7}\right)<0.127 .
+\]
+
+\topic{forceboxes}{245. A finite bound on the opposing force}
+
+\noindent Consider $x\ge0$, $y\ge0$ and $1.732\le r\le2.63$. In the following table coordinates are in units of $10^{-4}$ and the force bounds in millionths. The possible sites are covered by the rectangles below and their reflections. Each rectangle has diameter less than $0.9959$. The first one even has this property together with its reflection.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Horizontal interval & Vertical interval & Upper force\\\midrule
+$[19600,20300]$ & $[0,1300]$ & 102000\\
+$[14500,15400]$ & $[8100,9100]$ & 229000\\
+$[0,600]$ & $[17000,19000]$ & 8800\\
+$[600,10410]$ & $[17250,18900]$ & 51900\\
+$[0,5200]$ & $[24500,26300]$ & 3000\\
+$[19700,24800]$ & $[9000,17350]$ & 17400\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Reproducing the bounds.}
+Start with $[0,26300]^2$ split at horizontal coordinate 600. For each box reject disjoint radial ranges. Bound its distances to each of the three neighbour boxes in Section 244, including the horizontal contact on $[9959,10041]$. Reject it if any distance interval misses both intervals in \eqref{eq:onlydist}. Use squared distances, adding the two squared interval gaps for the minimum and the two greatest squared endpoint differences for the maximum.
+
+Accept a surviving box inside one table rectangle if the corresponding force bound holds on the surviving part. In physical units take $s$ the greater of $1.732^2$ and the minimum squared radius, $X$ the upper horizontal endpoint. Use
+\[
+               12(1.061)X(1-1.06091/s^3)/s^4 ,
+\]
+since the radial multiplier decreases. Otherwise split both coordinates at their integer midpoints, keeping closed intervals. In \texttt{three\_contacts} all 1,262 boxes visited are resolved or subdivided, with no unresolved leaf. The force bounds apply to possible positions, not necessarily to entire table rectangles.
+
+Thus the total through $R$ is at most $0.102+2(0.229+0.0088+0.0519+0.003+0.0174)<0.723$. With Section 244 this leaves a force above $0.009$. Moving the orbit by $10^{-6}$ in that direction saves more than $10^{-9}$ by the $4500\cdot10^{-12}$ error in Section 177. This proves the claim. The remaining degree-three cases have $6-3d+2t<0$, so \eqref{eq:pores} and Section 243 prove the assertion of Theorem AM under \eqref{eq:onlydist} in the absence of pores.
+
+\topic{singleapex}{246. A local exclusion at any period}
+
+\noindent Under \eqref{eq:onlydist}, even allowing pores, the first partial row of Section 243 cannot have an isolated mark. Suppose there is one. Call its endpoints $B,X$ and apex $C$. Both edges to $C$ are exposed on the outside. There is another contact at $C$ by Section 238. Choose the smaller of the two outside angles to the next contact, interchanging the ends if necessary, and call this contact $D$ on the $B$ side. The angle $BCD$ lies between $116.74^\circ$ and $(360^\circ-59.46^\circ)/2$, since filled angles now lie between $59.46^\circ$ and $60.55^\circ$.
+
+\head{Inserting next to the apex.}
+Use the coordinates of Section 239 with base $BC$, and $A$ the preceding site of the original row on the $B$ side. Its exposed angle $ABC$ is at most $360^\circ-4(59.46^\circ)<122.17^\circ$. With $A=(-X_A,Y_A)$ the projection formula there gives
+\[
+          0.991\le X_A\le1.038,\qquad 0.84\le Y_A\le0.89 .
+\]
+Take $w=(0,0.878)$. The two base angles of $BCw$ lie between $60^\circ$ and $61^\circ$. Hence the contact exclusion of Section 240 holds, and its second interval check excludes all blockers. Distances to $B,C$ lie in $[1.008,1.012]$ and to $A$ in $[0.991,1.04]$. At $C$ the angle to $D$ from $Cw$ lies between $55^\circ$ and $91^\circ$, giving distance in $[0.91,1.45]$.
+
+\head{Five more attractions.}
+\begin{center}
+\begin{tikzpicture}[scale=1.18,every node/.style={font=\small}]
+\draw[muted] (-2,0)--(-1.5,-.866)--(-1,0)--(-.5,-.866)--(0,0)--(.5,-.866)--(1,0)
+ (-1.5,-.866)--(.5,-.866);
+\draw[navy,thick] (-2,0)--(1,0)--(.5,.866)--(0,0);
+\draw[sea,thick] (.5,.866)--(.5,1.866);
+\draw[rust,dashed] (-1,0)--(-.5,.866)--(0,0) (-.5,.866)--(.5,.866);
+\foreach \x/\y/\a/\p in {-2/0/A'/above,-1/0/A/above left,0/0/B/below,1/0/X/above right,-1.5/-.866/L/below,-.5/-.866/G/below,.5/-.866/F/below,.5/.866/C/right,.5/1.866/D/right}
+{\fill[navy] (\x,\y) circle (1.5pt) node[\p] {$\a$};}
+\draw[rust,fill=white] (-.5,.866) circle (2pt) node[above] {$w$};
+\node[anchor=west,text width=7.4cm,align=left,text=muted] at (1.9,.45)
+{View in the frame of the row. The side with the smaller outside angle at $C$ is drawn on the left. The green edge gives a fourth attraction in addition to those at $A,B,C$.};
+\end{tikzpicture}
+\end{center}
+
+In the lower fan from $A$ to $X$ at $B$ let $G,F$ be the two lower neighbours in that order. At $A$ the lower fan from $B$ to the preceding site $A'$ starts with $G$ and then $L$. These five sites $X,G,F,A',L$ are distinct and differ from $A,B,C,D$. Indeed $A',L$ are noncontacts of $B$ by their angles at $A$. They are also noncontacts of $C$, since $|AC|\ge1.732$, $\angle BAC<64^\circ$ and each makes an angle above $118^\circ-64^\circ$ with $AC$ at $A$. The contact $D$ cannot touch $B$ since $X$ already fills the triangle at $BC$ on its other side.
+
+The angles at $B$ to $X,G$ from $Bw$ are at most $123^\circ$. The angle $BAw$ is between $58^\circ$ and $63^\circ$, so the angle to $A'$ from $Aw$ is at most $124^\circ$. All five additional distances exceed $1.2$ by these fans. For $F,L$ use the triangle inequality for the upper bounds. The five upper bounds in order are $1.78,1.78,2.045,1.84,2.045$. Total attraction exceeds
+\[
+ 2(0.999)+0.973+0.215+2(0.065)+0.053+2(0.028)>3.41 .
+\]
+Insertion is therefore profitable. Thus each block of marks in such a first partial row has length at least two. We next handle isolated marks at period four under the wider distance test.
+
+\topic{singlebridge}{247. Removing a group attached by just one contact}
+
+\noindent Now take $P=4$ under the distance test in Theorem AL alone. A partial row in Section 243 has a single mark since the unmarked run has length at least three. Write $K$ for its apex, and $X$ for all the complete rows up to and including this first partial row of marks. Both sides to $K$ are exposed. The two row vertices are sharp. If $K$ had degree at least four, each exposure at $K$ would have to be straight by Section 240. This is impossible with just one triangle between the exposed sides. Hence $K$ has degree three by Section 238.
+
+\head{The upper group.}
+Let $Y$ consist of all remaining orbits after setting aside $X$ and the orbit of $K$. It is nonempty, has no contact with $X$, and has precisely one contact per period with the orbit of $K$. Indeed the fans of $X$ are exhausted. The apex cannot contact another image of itself. Below we give the height bounds which in particular guarantee that the successive complete rows are distinct and the apex is outside them.
+
+\begin{center}
+\begin{tikzpicture}[scale=.94,every node/.style={font=\small}]
+ \foreach \j in {-2,...,1} {
+    \draw[muted!70] (\j,0)--(\j+.5,-.866)--(\j+1,0);
+    \fill[navy] (\j+.5,-.866) circle (1.65pt);}
+ \draw[muted] (-1.5,-.866)--(1.5,-.866);
+ \draw[navy] (-2,0)--(2,0) (-1,0)--(-.5,.866)--(0,0);
+ \draw[sea,line width=1.45pt] (-1,0)--(0,0);
+ \foreach \j in {-2,...,2} {\fill[navy] (\j,0) circle (1.65pt);}
+ \draw[rust,line width=1.35pt] (-.5,.866)--(-.5,1.866);
+ \fill[rust] (-.5,1.866) circle (2pt) node[right] {$D\in Y$};
+ \fill[navy] (-.5,.866) circle (1.7pt) node[right] {$K$};
+ \node[navy,anchor=west] at (2.06,-.43) {$X$};
+ \node[anchor=west,text width=7.2cm,align=left,text=muted] at (3,.55)
+ {One period of the lower rows, drawn schematically. The marked base is green. The only contact from $Y$ to the lower part is $DK$. Other sites of $Y$ are omitted.};
+\end{tikzpicture}
+\end{center}
+
+\head{The internal cost.}
+The contact graph of $Y$ is connected modulo the period, by the single attachment and connectivity of the whole graph. Write $n,e$ for its vertex and edge counts per repeat. By Sections 154 and 156,
+\[
+                       \Delta_T(Y)\ge0.445(3n-e).
+\]
+Every contact is an edge of the graph used there by separation, and there are no other edges. We claim $3n-e\ge8$.
+
+If a component contains two copies of the attached atom, it contains a path of nonzero winding. On taking $q$ consecutive copies of all representatives, all but a bounded number of copies of this atom lie in a bounded number of components. Indeed repeat that fixed path by translations, omitting copies near the ends. In a component with $m$ copies the outer walk has length at least $8(m-1)$ by projection. Section 154 and division by $q$ give $3n-e\ge8/1.01$, hence at least eight by integrality.
+
+Otherwise a lifted component contains exactly one copy of every vertex, by lifting paths from the attachment. Its degrees are at least three except at the attachment, where the degree is at least two. The outer walk has at least five edge sides. At each turn the angle on the graph side contains at least two sectors of $58.69^\circ$ each except at the attachment. If that vertex occurs twice, each occurrence uses one sector. In that case its two neighbours belong to different branches, as detailed next.
+
+\topic{cutheight}{248. Attraction to the lower rows}
+
+\noindent To finish the outer walk count, if the exceptional vertex occurs twice with degree two, both incident edges are bridges. Each remaining branch after its removal contains a cycle since it has minimum degree at least two. In particular the outer walk exceeds four sides. Otherwise at most four sides give total turn at most $121.31^\circ+3(62.62^\circ)<360^\circ$. This proves the claim by Section 154.
+
+\head{Height bounds.}
+In each complete row four successive oriented vectors sum to $(4,0)$. Successive directions differ by at most $\theta=4.026\pi/180$ from the three lower triangles. Taking the cross product with the sum bounds each vertical component by $1.01^2\theta<0.072$. The horizontal components are positive by the sum and exceed $0.98$. For two consecutive vectors together the corresponding bound is $6(1.01)^2\theta/4<0.108$, using the four cross terms with the other two. Hence the row spans less than $0.108$ vertically. Each upper apex projects between $0.47$ and $0.53$ from either end of its base, with normal height between $0.836$ and $0.9$. The sine of the base tilt has magnitude at most $0.073$. Thus the vertical rise from either end lies between $0.79$ and $0.94$. Thus distinct rows are disjoint.
+
+Normalize the highest point of $X$ to height zero. Each site of $Y$ has height at least $1.51$. Indeed on each row a site lies within $0.505$ horizontally. All these distances to $Y$ are at least $1.72$, so the vertical differences exceed $1.618$. Successive row maxima decrease by at most $0.94$ and tend to minus infinity. The top row therefore gives the assertion.
+
+\head{Summing over $X$.}
+There are at most four $Y$ sites per repeat in each height interval $[1.51+0.56i,1.51+0.56(i+1))$ since the projected spacing in that interval exceeds $0.8$. For row $j$ of $X$ put $h=1.51+0.56i+0.79j$, $f(x)=2.122/\max(1.72^2,h^2+x^2)^3$. The nearest horizontal distance is in $[l,l+0.085]$ for some $l=0,0.085,\ldots,0.425$. On either side of this nearest site each horizontal step advances by at least $0.98$. The attraction to this row is at most
+\[
+       f(l)+\sum_{k\ge1}\big[f(0.98k+l)+f(0.98k-l-0.085)\big] .
+\]
+For $i+j+k\le32$ maximize the truncated sum over $l$, counting the first term as $k=0$. Multiply by four. The tail and the interaction with the apex are evaluated on the next page.
+
+\topic{cutconclusion}{249. Completing the period-four test}
+
+\noindent For $N=i+j+k>32$ the radius is at least $0.48N$. Indeed $h\ge0.56(i+j)+1.51$ and $h^2+x^2$ controls this square by Cauchy--Schwarz with $1/0.56^2+1/0.98^2<1/0.48^2$, even after allowing the horizontal shift of $0.51$. There are at most $0.55N^2$ index triples. Thus the remaining attraction is at most
+\[
+          \frac{8(2.122)(0.55)}{0.48^6\cdot3\cdot32^3}.
+\]
+Including the finite sum in Section 248 gives at most $1.795808$.
+
+\head{Attraction to the apex orbit.}
+Each atom of $Y$ is at least $0.5$ above $K$. Count from one $K$ to the entire lift of $Y$. The one contact contributes at most one. For noncontacts use the count of Section 238 in a sector. For distances from $1.72$ to $R$ the angular span is at most $2\arccos(0.5/R)$. The following upper bounds follow by the same endpoint test, now with $k$ angular gaps for $k+1$ sites.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+$R$ &1.90&2.18&2.40&2.50\\
+Span in degrees at most&150&154&156&157\\
+Count $k$ at most&5&6&8&11\\\bottomrule
+\end{tabular}
+\end{center}
+Charge increments at the preceding radius starting at $1.72$, with $2.122r^{-6}$. Beyond $2.50$ the $0.495$ disks all lie above the horizontal line through $K$, so half the tail in Section 238 suffices. This gives at most $0.661705$ from all noncontacts. Both bounds are checked in \texttt{neck}.
+
+\head{Conclusion.}
+Removing all of $Y$ saves at least
+\[
+       8(0.445)-1.82-1-0.67>0.06 .
+\]
+The change is allowed even with an infinite lower solid, since $Y$ is finite modulo the period. This excludes the partial row. Section 243 now proves Theorem AM. \qed
+
+The test leaves the possibility of a pair outside the two allowed ranges. At a larger period a first partially marked row can also have several attachments to the upper group. The present estimate uses the single contact in an essential way.
+
+\topic{intrinsicholes}{250. Perforating a mesh with large rotations}
+
+\noindent The distance tests in Section 228 were for optimal and nearly optimal surfaces. We return to arbitrary competitors. The next comparison allows a positive density of vacancies, including surface openings. It requires the existence of a completion. There is no condition on energy or force balance.
+
+\head{Theorem AN.}
+Start from a full labelled mesh $Y$ as in Theorem AK, with lengths in $[0.99,1.01]$ and separation at least $0.855$. Remove a set $M$ of $m$ vertices per repeat, finite modulo the period, to obtain $X$. Count $N$ unit edges directed from $X$ into $M$, with directions $e$ to the right and $f,g$ down. Use the labels to define directions and count modulo the period. With the strain sum of the \emph{completed} mesh,
+\begin{equation}
+             E_T(X)\ge PH_\infty+4\mathcal B(Y)+0.9838N-0.077m .
+ \label{eq:perforation}
+\end{equation}
+In particular $E_T(X)\ge PH_\infty$, strictly if $m>0$, in each of the following cases.
+\begin{itemize}
+\item Each horizontal run of missing vertices has length at most 12. There is no bound on how many rows these vacancies reach.
+\item No missing vertex is on the nominal top row, and every run in either downward direction has length at most 25. For instance an arbitrarily long buried slit of thickness at most 25 rows is allowed.
+\item Each connected component of missing sites in the lifted unit graph avoids the top row and contains at most $1,444$ vertices. No bound on the number of components per repeat is needed.
+\end{itemize}
+
+\head{The outgoing attraction.}
+Write $\phi=-V$ and $L=|e_*|$. Use one representative of each opposite pair of lattice steps, down or to the right when horizontal. All these outgoing steps exist from every site of $Y$. Their nominal attractions sum to $L$. The three unit steps give at least $3(0.9838)$ in the actual mesh, by evaluation at the endpoints. For a longer nominal step of length $r$, Sections 231--232 place the actual length between $0.65r$ and $1.0167r$. Even the lower bound exceeds the potential minimum distance. The actual attraction is therefore at least
+\[
+        \phi(1.0167r)\ge (1.0167)^{-6}\phi(r)>0.905\phi(r).
+\]
+
+\topic{holeprice}{251. Boundary credit and the number of exceptions}
+
+\noindent With $L<3.4$ and $\phi(1)<0.9963$ the total outgoing attraction is at least
+\[
+        3(0.9838)+0.905\big(L-3\phi(1)\big)>L-0.077 .
+\]
+In passing from $Y$ to $X$ count all lost outgoing attractions from $M$. This counts every internal pair of missing sites exactly once, including periodic image interactions with the usual weight. Also count the incoming unit edges from surviving sites. These are additional lost attractions of at least $0.9838$ each. Every other incoming attraction is nonnegative. Subtracting $L$ per removed site and applying Theorem AK proves \eqref{eq:perforation}.
+
+\head{Counting entrances.}
+Every finite missing run preceded by a surviving site gives one entrance. In the first case of Section 250 this gives $N\ge m/12$. In the second case each downward direction gives at least $m/25$ since every run has a predecessor in the half-plane. Either bound suffices.
+
+In the last case take one finite lifted component of size $s$. Write $n_e,n_f,n_g$ for the numbers of lines in the three directions meeting it. Each line supplies an entrance to that component. Indeed a predecessor outside the component cannot be another missing site since it would be adjacent. Two lines of different directions meet at most once, so
+\[
+       n_en_f,\ n_fn_g,\ n_gn_e\ge s,\qquad
+       n_e+n_f+n_g\ge3\sqrt s\ge 3s/38 .
+\]
+Use one representative per translation orbit of components. Finiteness precludes a nonzero period fixing a component, so this counts without loss at the seam. Since $0.9838(3/38)>0.077$, the result follows. \qed
+
+\head{Unrestricted exceptions.}
+If $s$ atom orbits must first be deleted from an arbitrary $0.855$-separated reconstruction to reach $X$, subtract $6s$ on the right of \eqref{eq:perforation} by Section 191. Thus a strict saving $\delta$ per length requires, for every such completion,
+\[
+         6s+0.077m\ \ge\ \delta P+0.9838N+4\mathcal B(Y).
+\]
+In the three classes of Section 250 it requires $s\ge\delta P/6$. This permits holes and rotations simultaneously. The estimate can still lose on a large region of missing labels with few entrances, and the construction of a suitable completion for a general low-energy surface is open.
 
 \end{document}

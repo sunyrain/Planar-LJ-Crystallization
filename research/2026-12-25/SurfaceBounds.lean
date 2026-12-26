@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XIII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -846,6 +846,128 @@ theorem cyl_increment {X F B a C r A v L q : ℝ}
   field_simp
   linarith only [hp, hb]
 
+/-- Low frequencies of the boundary determinant, after rescaling. -/
+theorem intrinsic_low {X Z c : ℝ} (order : Z ≤ X) (hz : 0 ≤ Z)
+    (hc : 0 < c) (edge : 1/3 ≤ c*Z) :
+    0 ≤ X^2-Z^2+c*X-1/3 := by
+  linarith only [edge, mul_le_mul_of_nonneg_left order hc.le,
+    mul_nonneg (sub_nonneg.mpr order) (show 0 ≤ X+Z by linarith)]
+
+theorem intrinsic_aliases {v : ℝ} (hv : 0 ≤ v) (small : v ≤ 1/9) :
+    1+11*v/6 ≤ (1-5*v/2)*(1+6*v) := by
+  linarith only [mul_nonneg hv (sub_nonneg.mpr small)]
+
+theorem intrinsic_high {X Z v : ℝ} (hv : 0 ≤ v)
+    (hx : 0.257*(1+11*v/6) ≤ X) (hz : Z^2 ≤ 3*v/4) :
+    0 < X^2-Z^2+1.154*X-1/3 := by
+  have hp : 0 ≤ X+0.257*(1+11*v/6) := by linarith
+  linarith only [hv, hx, hz, mul_nonneg (sub_nonneg.mpr hx) hp, sq_nonneg v]
+
+theorem intrinsic_bonds :
+    (2:ℝ) < 27.9*(1-0.078*2.614)^2-0.78*6.83-
+      155*(0.188/3)*(1+0.006*2.614)^2 := by norm_num
+
+/-- The sum of the two squared cross lengths controls the extrapolation. -/
+theorem intrinsic_push {e d D W : ℝ} (h : D ≤ 1+e)
+    (cross : (1-e)*(1+d)-D-(1+e)*d ≤ W) :
+    1-(3+4*d)*e ≤ D+2*W := by linarith
+
+theorem intrinsic_descent :
+    (0.65:ℝ) < (1-3.5*0.0335)/1.0167-1.415*0.1533 := by norm_num
+
+/-- Secant of the attractive part, with x,y inverse squared lengths. -/
+theorem intrinsic_secant (x y : ℝ) :
+    y^3-x^3 = (y-x)*(y^2+y*x+x^2) := by ring
+
+theorem intrinsic_jumps :
+    ((2.31:ℝ)+0.014*1.64)^2 < 5.72*0.953 := by norm_num
+
+theorem intrinsic_trace :
+    (0.57:ℝ)*(0.51*(1+4*1.51^2)+0.28*16*1.51^2+4*1.51*1.84) < 15.1 := by
+  norm_num
+
+theorem intrinsic_metric {E B M V H : ℝ} (hb : 0 ≤ B)
+    (cost : 69*B-130*M-V-H ≤ 2*E)
+    (mean : M ≤ 0.073*B) (variance : V ≤ 36*B) (trace : H ≤ 15.1*B) :
+    4*B ≤ E := by linarith
+
+/-- Signed combinatorial curvature on the capped cylinder. -/
+theorem intrinsic_euler {v e t h d a : ℝ} (edges : d = 2*e)
+    (angles : a = 3*t) (faces : v-e+t = -h) :
+    6*v-3*d+2*a = -6*h := by linarith
+
+theorem intrinsic_turns {x n : ℝ} (small : n ≤ 17) (few : x ≤ 5) :
+    (63.26-0.96)*x+4.026*(n-x) < 360 := by linarith
+
+theorem intrinsic_two_inserts :
+    (6.81:ℝ) < 2*(0.985+0.999+0.803+0.059+0.065+0.030+0.055)+0.859 := by
+  norm_num
+
+theorem intrinsic_blocks {n a b : ℕ} (part : a+b ≤ n)
+    (gap : 3 ≤ a) (run : 3 ≤ b) : 6 ≤ n := by omega
+
+/-- Disk mean after subtracting a shorter ranged positive kernel. -/
+theorem intrinsic_disk {f g h m : ℝ} (hg : 0 ≤ g)
+    (lap : 48-80*0.94/(2.63-0.4979)^2 ≤ h)
+    (avg : f-0.94*g+0.4979^2/8*h*g ≤ m) : f ≤ m := by
+  linarith only [avg, hg, mul_le_mul_of_nonneg_right lap hg]
+
+theorem intrinsic_fan :
+    (0.102:ℝ)+2*(0.229+0.0088+0.0519+0.003+0.0174)+0.127 < 0.859-0.009 := by
+  norm_num
+
+theorem intrinsic_force {x : ℝ}
+    (taylor : x ≤ -0.009*0.000001+4500*0.000001^2) :
+    x < -0.000000001 := by linarith
+
+theorem intrinsic_apex :
+    (3.41:ℝ) < 2*0.999+0.973+0.215+2*0.065+0.053+2*0.028 := by norm_num
+
+/-- Horizontal and vertical increments in the summable cut tail. -/
+theorem intrinsic_radius {h x n : ℝ} (hn : 0 ≤ n)
+    (coords : n ≤ h/0.56+x/0.98) : (0.48*n)^2 ≤ h^2+x^2 := by
+  have hs : n^2 ≤ (h/0.56+x/0.98)^2 := by
+    linarith only [mul_nonneg (sub_nonneg.mpr coords)
+      (show 0 ≤ h/0.56+x/0.98+n by linarith)]
+  have step : n^2 ≤ (1/0.56^2+1/0.98^2)*(h^2+x^2) := by
+    calc
+      n^2 ≤ (h/0.56+x/0.98)^2 := hs
+      _ ≤ (h/0.56+x/0.98)^2 + (x/0.56-h/0.98)^2 :=
+        le_add_of_nonneg_right (sq_nonneg _)
+      _ = _ := by ring
+  have c : (1/0.56^2+1/0.98^2:ℝ) ≤ 1/0.48^2 := by norm_num
+  have d := step.trans (mul_le_mul_of_nonneg_right c (add_nonneg (sq_nonneg h) (sq_nonneg x)))
+  rw [mul_pow]
+  linarith only [d]
+
+theorem intrinsic_walk {t : ℝ} (turn : t ≤ 121.31+3*62.62) : t < 360 := by
+  linarith
+
+theorem intrinsic_index {d : ℤ} (bound : 800 ≤ 101*d) : 8 ≤ d := by omega
+
+theorem intrinsic_cut {D A X : ℝ} (cost : 8*0.445 ≤ D)
+    (apex : A ≤ 1+0.67) (rows : X ≤ 1.82) :
+    0.06 < D-A-X := by linarith
+
+/-- One representative of every opposite pair points into the half-plane. -/
+theorem intrinsic_outgoing {L a : ℝ} (bulk : L ≤ 3.4) (unit : a ≤ 0.9963) :
+    L-0.077 < 3*0.9838+0.905*(L-3*a) := by linarith
+
+theorem intrinsic_vacancy {L m N E A B : ℝ} (hm : 0 ≤ m)
+    (outgoing : L-0.077 ≤ A)
+    (cut : B+(A-L)*m+0.9838*N ≤ E) :
+    B+0.9838*N-0.077*m ≤ E := by
+  linarith only [cut, mul_le_mul_of_nonneg_right outgoing hm]
+
+theorem intrinsic_runs {m N : ℝ} (hm : 0 < m)
+    (entrances : m/12 ≤ N ∨ 2*m/25 ≤ N ∨ 3*m/38 ≤ N) :
+    0.077*m < 0.9838*N := by
+  rcases entrances with h | h | h <;> linarith
+
+theorem intrinsic_exceptions {s m N B d E : ℝ}
+    (actual : E ≤ -d) (bound : 4*B+0.9838*N-0.077*m-6*s ≤ E) :
+    d+0.9838*N+4*B ≤ 6*s+0.077*m := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -982,3 +1104,30 @@ end SurfaceBounds
 #print axioms SurfaceBounds.cyl_rectangles
 #print axioms SurfaceBounds.cyl_reserve
 #print axioms SurfaceBounds.cyl_increment
+
+#print axioms SurfaceBounds.intrinsic_low
+#print axioms SurfaceBounds.intrinsic_aliases
+#print axioms SurfaceBounds.intrinsic_high
+#print axioms SurfaceBounds.intrinsic_bonds
+#print axioms SurfaceBounds.intrinsic_push
+#print axioms SurfaceBounds.intrinsic_descent
+#print axioms SurfaceBounds.intrinsic_secant
+#print axioms SurfaceBounds.intrinsic_jumps
+#print axioms SurfaceBounds.intrinsic_trace
+#print axioms SurfaceBounds.intrinsic_metric
+#print axioms SurfaceBounds.intrinsic_euler
+#print axioms SurfaceBounds.intrinsic_turns
+#print axioms SurfaceBounds.intrinsic_two_inserts
+#print axioms SurfaceBounds.intrinsic_blocks
+#print axioms SurfaceBounds.intrinsic_disk
+#print axioms SurfaceBounds.intrinsic_fan
+#print axioms SurfaceBounds.intrinsic_force
+#print axioms SurfaceBounds.intrinsic_apex
+#print axioms SurfaceBounds.intrinsic_radius
+#print axioms SurfaceBounds.intrinsic_walk
+#print axioms SurfaceBounds.intrinsic_index
+#print axioms SurfaceBounds.intrinsic_cut
+#print axioms SurfaceBounds.intrinsic_outgoing
+#print axioms SurfaceBounds.intrinsic_vacancy
+#print axioms SurfaceBounds.intrinsic_runs
+#print axioms SurfaceBounds.intrinsic_exceptions

@@ -2,7 +2,23 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 228 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 253 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## What would have to change at period four?
+
+[Theorem AM, p. 230](Triangular-Grids.pdf#page=230) gives a necessary condition involving **distances alone**. If $c(4)<H_\infty$, a realizing surface must contain a pair at distance below $0.99$ or strictly between $1.01$ and $1.72$. This adds to the [height requirement](Triangular-Grids.pdf#page=224). Positions, heights, coordination and holes are unrestricted in this implication. The unrestricted value of $c(4)$ remains open.
+
+The [proof](Triangular-Grids.pdf#page=240) starts from the deep crystal. When only some edges of a row support an additional triangle, inserting one or two sites excludes gaps of one or two edges. At period four the only possible interruption then has an upper group [attached by one contact](Triangular-Grids.pdf#page=249). Removing that group saves more than $0.06$ per repeat even after including the entire interaction tail.
+
+### Results at any integer period
+
+* [Theorem AJ, pp. 229, 231–232](Triangular-Grids.pdf#page=229) gives the sharp constant $4+2\sqrt 2$ for the discrete half-plane inequality with full weight on surface edges. Theorem J extends to bond vector changes of $0.15$ with a smaller stability coefficient.
+* [Theorem AK, pp. 229, 233–239](Triangular-Grids.pdf#page=233) uses a complete half-lattice indexing and physical separation at least $0.855$. If all unit edge lengths are in $[0.99,1.01]$, then $E_T\ge PH_\infty+4\sum t^2$, where $t$ is half the change of squared length from the relaxed profile. It allows large rotations in the interior. The proof bounds chord shortening through the variance of the directional derivative and retains the angular average in the mean strain.
+* [Theorems AL and AM](Triangular-Grids.pdf#page=230) recover the indexing on a minimizing surface or within $10^{-9}$ of the infimum **per repeat** for finite reconstructions under the stated tests. For the wider distance ranges, at least four contacts suffice if $P\le5$ or every bounded nontriangular face has fewer than 18 sides. At any period with no such faces, the tighter ranges $[0.9959,1.0041]\cup[1.732,\infty)$ suffice without a coordination hypothesis.
+
+[Theorem AN, pp. 252–253](Triangular-Grids.pdf#page=252) allows vacancies in an arbitrarily rotated mesh satisfying Theorem AK. It suffices, for example, that each horizontal run of vacancies have length at most 12. Alternatively, away from the top row, each connected component of vacancies can contain up to 1,444 vertices in the lifted mesh. The number of such components per repeat is unrestricted. This result assumes the existence of a completion and requires no optimality of the competitor.
+
+The results in this working revision await independent mathematical review.
 
 ## Can doubling the period lower the tension?
 
@@ -132,7 +148,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The fifteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The sixteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -150,11 +166,14 @@ python -B lift.py
 python -B metric.py
 python -B films.py
 python -B cylinder.py
+python -B intrinsic.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-Part XII adds [cylinder.py](cylinder.py). It checks 267,160 boxes for deletion at the top, the attraction and angle estimates, 3,972 chord contributions with analytic tail bounds, the rigidity constants and the closest-pair gain. The 40,410 orbit segment tests, 2,048 small-spacing patterns and 24 window identities for a finite kernel are examples. The 25 additional [Lean lemmas](SurfaceBounds.lean) include the energy calculation at the shared row, the two-mode identities, the small root and the increase of the coefficient on failed pairs. All 125 lemmas have explicit axiom checks. The geometric and analytic reductions, including compactness, are outside the formal verification.
+Part XIII adds [intrinsic.py](intrinsic.py), which imports the lattice enumeration and tail formula from [metric.py](metric.py). It verifies the scalar estimates for the boundary symbol, 3,201 directions and 188,544 crossings, the exclusion disks for proposed insertions, the force enclosures and both parts of the period-four deletion bound. [SurfaceBounds.lean](SurfaceBounds.lean) adds 26 lemmas, bringing the total to 151. These checks cover selected inequalities. Mesh recovery, change of variables, infinite summation and the reduction to the finite bounds are analytic steps in the paper.
+
+Part XII adds [cylinder.py](cylinder.py). It checks 267,160 boxes for deletion at the top, the attraction and angle estimates, 3,972 chord contributions with analytic tail bounds, the rigidity constants and the closest-pair gain. The 40,410 orbit segment tests, 2,048 small-spacing patterns and 24 window identities for a finite kernel are examples. The 25 additional [Lean lemmas](SurfaceBounds.lean) include the energy calculation at the shared row, the two-mode identities, the small root and the increase of the coefficient on failed pairs. All 125 lemmas through Part XII have explicit axiom checks. The geometric and analytic reductions, including compactness, are outside the formal verification.
 
 Parts X and XI add [films.py](films.py). It checks scalar bounds for the film law, the 24 row-end cases, force and insertion margins, and the two angular estimates using 216 terminal rectangles. It also checks the lists for 5,088 oriented lattice vectors up to length 53, with 403,467 vertices counted with multiplicity. The 33 new [Lean lemmas](SurfaceBounds.lean) include the parity argument, the finite row-end classification, scalar variational identities and the final cost bounds. These checks do not formalize the compactness, geometry, infinite sums or reduction to finite estimates.
 
