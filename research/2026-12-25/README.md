@@ -2,7 +2,15 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 555 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 571 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Six neighbours at every period
+
+[Part XLVIII, pp. 556–571](Triangular-Grids.pdf#page=556) uses the total gap per repeat or per free cluster, at most $10^{-5}$. Lengths are in units of the optimal triangular spacing. For strips use the horizontal period and the tail of Section 157.
+
+* [CP](Triangular-Grids.pdf#page=556) bounds the actual number of neighbours in a closed disk by six. The radius is $1.022$ for every integer period $P\ge1$ and $1.010$ for every free population. A trial removes one of seven neighbours and moves the two adjacent sites along tangents. Averaging all seven trials controls the short sides by their mean length.
+* [CQ and CR](Triangular-Grids.pdf#page=563) retain all pairs at these radii and select longer edges to obtain a connected plane graph of maximum degree six. Its components at **every** distance cutoff agree with those for all particle pairs. The energy estimate keeps a positive cost for degrees above six in the original graph. This leaves open whether all edges below $1.147$ can be kept.
+* [CS](Triangular-Grids.pdf#page=567) considers $P\ge3$. Assume all distances up to $1.22$ lie in $[0.98,1.02]$. With no pores and at most $P+2$ sides on the upper face the contacts recover the full triangular half-mesh and $E_T\ge PH_\infty+13\mathcal B$. The threshold increases to $P+3$ at minimum degree three, automatic if noncontacts are at least $1.61$. At $1.72$ the earlier CL reaches $P+4$. The short distance test itself, pores and long walks still obstruct an unconditional proof for all periods.
 
 ## Separation before labelling
 
@@ -322,7 +330,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirty-nine Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The forty Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -364,6 +372,7 @@ python -B periods.py
 python -B roofs.py
 python -B corners.py
 python -B relocation.py
+python -B coordination.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -374,7 +383,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[relocation.py](relocation.py) checks the orbit correction, radial credits, angular packing, deletion thresholds and degree bounds in Part XLVII. The 16 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 513.
+[coordination.py](coordination.py) checks the seven comparisons, exterior sums, detours, degree charges and boundary estimates of Part XLVIII. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 533.
+
+[relocation.py](relocation.py) checks the orbit correction, radial credits, angular packing, deletion thresholds and degree bounds in Part XLVII. The 16 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLVII to 513.
 
 [corners.py](corners.py) checks the angular and stress estimates, both path counts, the finite graph and the nine-site insertion in Parts XLIV–XLVI. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLVI to 497.
 
@@ -505,7 +516,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLVII.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLVIII.
 
 ## Results retained from version 1
 

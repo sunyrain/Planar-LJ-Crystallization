@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XLVII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XLVIII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2532,6 +2532,80 @@ theorem relocate_count {k m : ℕ} (p : m ≤ 2*k) : (m+1)/2 ≤ k := by omega
 theorem relocate_cut {a b c : ℝ} (p : a-c ≤ 0.00001)
     (q : c ≤ b) (r : 0.00001 < a-b) : False := by linarith
 
+/-- Part XLVIII. Seven deletion trials, degree reduction and short walks. -/
+theorem coord_spoke (x y f : ℝ) :
+    x+2*(x-y)+f = 3*x-2*y+f := by ring
+
+theorem coord_outer (x y z u v k : ℝ)
+    (a : x-k*(u+v) ≤ y) (b : x-k*(u-v) ≤ z) :
+    3*x-y-z ≤ x+2*k*u := by linarith
+
+theorem coord_rim (x y z a b p q : ℝ) (h : a ≤ y) (i : a ≤ z)
+    (j : p ≤ 0) (k : 0.85 ≤ b) (m : 4*x-2*a+0.85*0.04*p ≤ q) :
+    4*x-y-z+0.04*p*b ≤ q := by
+  linarith [mul_le_mul_of_nonpos_right k j]
+
+theorem coord_shifts (x y : ℝ) :
+    2*x^2+2*y^2-(x-y)^2 = (x+y)^2 := by ring
+
+theorem coord_correction (x y z w : ℝ) :
+    (x-w)-((x-y)+(x-z)) = y+z-w-x := by ring
+
+theorem coord_distant {x y z p : ℝ} (a : 0 ≤ p)
+    (b : y ≤ 6*z) (c : 3*x-p*y ≤ 0) : x ≤ 2*p*z := by
+  linarith [mul_le_mul_of_nonneg_left b a]
+
+theorem coord_force {s f : ℝ} (a : 0.868 ≤ s)
+    (b : 0 ≤ f) (c : 0.11*s*f < 0.072) : 0.04*f < 0.031 := by
+  linarith [mul_le_mul_of_nonneg_right a b]
+
+theorem coord_periodic : (5.277:ℝ)+1.036-3.66+0.530+0.1+0.031+0.06 <
+    3.38212 := by norm_num
+
+theorem coord_finite : (5.460:ℝ)+1.006-5.16+0.635+0.031+0.055 <
+    2+127/4608 := by norm_num
+
+theorem coord_wedge {x y a b : ℝ} (h : 0 ≤ y) (i : 2*a ≤ 1+x)
+    (j : x ≤ 1) (k : b = x^2+1-2*x*a) : b ≤ 2-2*a+y := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr j) (sub_nonneg.mpr i)]
+
+theorem coord_angles {a b d : ℝ} (h : a < b) (i : 2 ≤ d)
+    (j : 5*a+2*b = 360) : 360 ≤ (7-d)*a+d*b := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr i) (sub_nonneg.mpr h.le)]
+
+theorem coord_fan_seven {t x : ℝ} (h : 3.141592 ≤ t)
+    (i : t/3 ≤ 0.89*x+7*0.021) : 1.01 < x := by linarith
+
+theorem coord_fan_large {t x d : ℝ} (h : 3.141592 ≤ t)
+    (i : (d-6)*t/3 ≤ 0.35*x+d*0.14) (j : 8 ≤ d) :
+    1.01*(d-6)+0.62*(d-7) < x := by
+  linarith [mul_le_mul_of_nonneg_left h (show 0 ≤ d-6 by linarith)]
+
+theorem coord_fan_short {t x d : ℝ} (h : 3.141592 ≤ t)
+    (i : (d-6)*t/3 ≤ 0.38*x+d*0.061) (j : 7 ≤ d) :
+    1.63*(d-6) < x := by
+  linarith [mul_le_mul_of_nonneg_left h (show 0 ≤ d-6 by linarith)]
+
+theorem coord_budget {e m u s t q : ℝ} (a : 0.445*m+u ≤ e)
+    (b : 1.01*s+0.62*t ≤ 2*u) (c : q ≤ s) :
+    0.445*(m+q)+0.1*u+0.0095*s+0.279*t ≤ e := by linarith
+
+theorem coord_cut (n e p : ℝ) :
+    (6*n-2*e-2*p)/2 = 3*n-e-p := by ring
+
+theorem coord_discount {w d : ℝ} (a : 0 ≤ d) (b : w+0.14*d ≤ 2.51146710)
+    (c : d ≤ 1) : d+w < 3.38212-0.00001 ∧ 0 ≤ 0.14*d := by
+  constructor <;> linarith
+
+theorem coord_discount_two {w d : ℝ} (b : w+0.0555*d ≤ 1.48546710)
+    (c : d ≤ 2) : d+w < 3.38212-0.00001 := by linarith
+
+theorem coord_tip {a b : ℝ} (h : 0.836 < a) (i : 0.834 < b) :
+    1.67 < a+b := by linarith
+
+theorem coord_projection {a b c : ℕ} (h : a+3*b+4*c ≤ 4)
+    (i : 1 ≤ b) : b = 1 ∧ c = 0 ∧ a ≤ 1 := by omega
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -3067,3 +3141,23 @@ end SurfaceBounds
 #print axioms SurfaceBounds.relocate_finite
 #print axioms SurfaceBounds.relocate_count
 #print axioms SurfaceBounds.relocate_cut
+#print axioms SurfaceBounds.coord_spoke
+#print axioms SurfaceBounds.coord_outer
+#print axioms SurfaceBounds.coord_rim
+#print axioms SurfaceBounds.coord_shifts
+#print axioms SurfaceBounds.coord_correction
+#print axioms SurfaceBounds.coord_distant
+#print axioms SurfaceBounds.coord_force
+#print axioms SurfaceBounds.coord_periodic
+#print axioms SurfaceBounds.coord_finite
+#print axioms SurfaceBounds.coord_wedge
+#print axioms SurfaceBounds.coord_angles
+#print axioms SurfaceBounds.coord_fan_seven
+#print axioms SurfaceBounds.coord_fan_large
+#print axioms SurfaceBounds.coord_fan_short
+#print axioms SurfaceBounds.coord_budget
+#print axioms SurfaceBounds.coord_cut
+#print axioms SurfaceBounds.coord_discount
+#print axioms SurfaceBounds.coord_discount_two
+#print axioms SurfaceBounds.coord_tip
+#print axioms SurfaceBounds.coord_projection

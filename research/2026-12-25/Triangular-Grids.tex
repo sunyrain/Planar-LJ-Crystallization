@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XLVII.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces and gaps (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), many layers (pp.~505, 512, 520), corners (pp.~526, 534, 539). Closest pairs and connectivity (p.~545).
+\head{Parts XIV--XLVIII.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), many layers (pp.~505, 512, 520), corners (pp.~526, 534, 539), separation (p.~545), six neighbours (p.~556).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -15000,5 +15000,429 @@ then CL requires a pore or an upper walk with at least $P+5$ sides. The two grap
 
 \head{Verification.}
 The program \texttt{relocation.py} checks the intervals, disk credits, recurrences and final margins in integer and rational arithmetic. The Lean file checks selected algebraic steps. The geometric and variational arguments remain subject to mathematical review.
+
+\topic{coordseven}{554. Part XLVIII. The seventh neighbour}
+
+\noindent In CO we obtained connectivity at one radius and a degree bound of six at a smaller radius. We now include the entire two percent interval in the second result. We also construct a single graph having both properties, by removing selected longer edges. A third result tests the lengths on a short graph to distinguish a flat surface from a pore or a long boundary walk.
+
+\head{Theorem CP.}
+Use the two settings and the total gaps of Section 543. At gap at most $10^{-5}$, every site has at most six other sites in its \emph{closed} disk of the indicated radius.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Separation $>s$ from CM or CN & Radius $b$\\ \midrule
+Horizontal integer period $P\ge1$ & .880 & 1.022\\
+Free finite set, $n\ge2$ & .868 & 1.010\\ \bottomrule
+\end{tabular}
+\end{center}
+These are physical distances in units of the optimal lattice spacing. All translates in the lift count. The conclusion requires no graph or indexing above the given tail.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.78]
+\foreach \j in {0,...,6}{
+  \coordinate (X\j) at ({90+360*\j/7}:1);
+  \draw[muted] (0,0)--(X\j);
+}
+\draw[sea,thick] (X1)--(X2)--(X3)--(X4)--(X5)--(X6);
+\draw[rust,dashed] (X1)--(X0)--(X6);
+\foreach \j in {1,...,6}{\fill[navy] (X\j) circle(1.5pt);}
+\fill[navy] (0,0) circle(1.5pt) node[below right] {$O$};
+\draw[rust,fill=white] (X0) circle(1.7pt) node[above] {$X_i$};
+\draw[rust,very thick,->] (X1)--++({360/7}:.32);
+\draw[rust,very thick,->] (X6)--++({180-360/7}:.32);
+\node[text width=7cm,align=left,anchor=west,muted] at (1.35,0) {\small One of the seven trials. Delete the open point and move the two adjacent sites along their own tangents towards the gap. The arrows are enlarged. Summing over the trials cancels the first variations on the longer diagonals.};
+\end{tikzpicture}
+\end{center}
+
+\head{Why a comparison is needed.}
+Seven evenly spaced neighbours at distance $b$ have mutual distances greater than $s$. The obstruction comes from the energy of the short sides between successive neighbours. Their mean length is small, though an individual side can be appreciably longer. We use an affine upper bound on the loss for a side and apply the mean length estimate only at the end.
+
+\topic{coordgeometry}{555. Positions seen from a neighbour}
+
+\noindent Assume there are seven neighbours $X_0,\ldots,X_6$ about $O$, in cyclic order. Use degrees in this section. Write $u_i=|OX_i|$ and $\theta_i$ for the gap from $X_i$ to $X_{i+1}$. Use the following constants.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & $A$ & $l$ & $360-6A$ & $(360-5A)/2$\\ \midrule
+Periodic & 51 & .963 & 54 & 52.5\\
+Finite & 50.89 & .935 & 54.66 & 52.775\\ \bottomrule
+\end{tabular}
+\end{center}
+Every gap exceeds $A$. Indeed at angle $A$ all four radial corners of $[s,b]^2$ give distance below $s$, so use separate convexity. Hence the third numeric column bounds the gaps from above. At each vertex one incident gap is at most the last entry. At that angle all four corners of $[s,l]\times[s,b]$ still give distance below $s$. Consequently $u_i>l$.
+
+\head{The view at $X_i$.}
+Measure unsigned angles $\tau$ from the ray to $O$. The $k$th neighbours ahead and behind are on opposite sides of this ray. The following entries enclose their distances $d$ from $X_i$ and the angles $\tau$.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+ &\multicolumn{2}{c}{Periodic}&\multicolumn{2}{c}{Finite}\\
+$k$ & $d$ & $\tau$ & $d$ & $\tau$\\ \midrule
+1 & $[.880,.928]$ & $[59,69]$ & $[.868,.928]$ & $[58,70]$\\
+2 & $[1.496,1.622]$ & $[36,41]$ & $[1.450,1.609]$ & $[35,41]$\\
+3 & $[1.872,2.000]$ & $[11,14]$ & $[1.817,1.978]$ & $[11,15]$\\ \bottomrule
+\end{tabular}
+\end{center}
+Indeed the central angle $z$ lies between $kA$ and $360-(7-k)A$. Both radial derivatives of the chord are positive since $b\cos A<l$. Use the endpoints and separation, obtaining strict upper bounds. For radii $u,v$ starting at $X_i$ use
+\[
+                  \tan\tau=\frac{v\sin z}{u-v\cos z}.
+\]
+This increases in $v$ and decreases in $u,z$, since $u\cos z<v$.
+
+\head{Periods one and two.}
+A ray nearest the positive horizontal has angle in $[0,27]$ after reflection. The third ray ahead has angle in $[153,183]$. Translate this latter site by $(2,0)$. Its distance from the first is positive by the strict bound $d<2$, yet its square is at most
+\[
+          (2-2l\cos27^\circ)^2+b^2(\sin27^\circ+\sin3^\circ)^2<s^2 .
+\]
+Thus $P\ge3$ in the periodic case, with eight distinct orbits.
+
+\topic{coordtrial}{556. Seven comparisons and the original forces}
+
+\noindent Write $\phi=-V$, where $V(r)=\alpha^2r^{-12}-2\alpha r^{-6}$. In this part use
+\[
+        1.060911<\alpha<1.060912,\qquad p=\lambda=0.04 .
+\]
+The enclosure is from Section 343. For trial $i$ remove $X_i$ and move $X_{i-1},X_{i+1}$ as on page 556, each a straight distance $p$. No two survivors coincide. First do this at a single copy and count the loss of attraction against the entire original configuration, including all translates. Write $D_i^0$ for this loss, counting each changed unordered pair once.
+
+\head{Force adjustment.}
+Let $F_j$ be the force on $X_j$ before the changes, using $V'(r)$ times the unit vector towards each other site. Let $n_j$ point from $X_j$ towards $O$, with unit length. Estimate
+\[
+                  \sum_i D_i^0+\lambda\sum_j F_j\cdot n_j .
+\]
+The force comparison of Section 544 works at every site, scaling by the lower bound $s$ for separation. Indeed the same packing bound applies and $\alpha/s^6<3.08$. In the periodic problem it is the movement of one orbit that bounds the force, since self-image forces cancel. Thus
+\[
+                    0.11s|F_j|<0.072,\qquad \lambda|F_j|<0.031 .
+\]
+The comparisons need no separation constraint on the output by Section 214. The series of changes, forces and the derivatives used here converge absolutely by separation and sixth-power decay.
+
+\head{Spokes.}
+Each $OX_j$ is removed once and changed twice. Its contribution including force is
+\[
+      3\phi(u)-2\phi\big(\sqrt{u^2+p^2}\big)+\lambda V'(u)
+                    \le 1+3p^2/l+\lambda V'(b).
+\]
+Indeed $\phi\le1$ and $V'$ has maximum below three at $(13\alpha/7)^{1/6}>1.11$. It is increasing up to $b$. The resulting upper bounds are $1.036$ and $1.006$ in the periodic and finite cases respectively.
+
+\head{Counting the other pairs.}
+There are seven unordered pairs of each cyclic distance $k=1,2,3$. Each force term on such a pair is counted at both ends. All remaining changed pairs have one end on the ring and one outside the eight displayed sites.
+
+\topic{coordside}{557. The short sides pay for the comparison}
+
+\head{Consecutive sites.}
+A side of length $d$ is removed twice. In two further trials one endpoint moves away from the other with projection at least $p\sin58^\circ>0.848p$ on the outward direction along the side. The new length is at most $0.968$, where $\phi$ is still increasing. The force multiplier is
+\[
+ \cos\tau_1+\cos\tau_2
+   =2\sin(\theta_i/2)\cos((\tau_1-\tau_2)/2)
+   \ge (s/b)\cos6^\circ>0.85 .
+\]
+Here $d\le 2b\sin(\theta_i/2)$ and $V'(d)<0$. Hence the contribution is at most
+\[
+ B(d)=4\phi(d)-2\phi\big(\sqrt{d^2+p^2+1.696pd}\big)
+                                 +0.85\lambda V'(d).
+\]
+The mean of the seven $d$ is at most $2b\sin(\pi/7)$ by concavity, hence at most $z$ in the table. The affine estimates hold on the whole interval $[s,0.928]$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+ & $z$ & Upper bound on $B(d)$ & Mean at most\\ \midrule
+Periodic & .886859 & $-3.66+130(d-z)$ & $-3.66$\\
+Finite & .876446 & $-5.16+159(d-z)$ & $-5.16$\\ \bottomrule
+\end{tabular}
+\end{center}
+On intervals of width $10^{-5}$ evaluate the positive coefficients of $\phi,V'$ at the right endpoint and the negative one at the left, using monotonicity. Test against the line at the left. The attraction uses only the squared distance. Bound positive and negative powers of $\alpha$ with their respective signs in the numerator throughout.
+
+\head{The longer diagonals.}
+Each is removed twice. In the remaining trials its relative vector changes by increments of sum zero and sum of squared norms at most $6p^2$. There are four endpoint moves, with at most two in the same trial and at most one such coincidence. Since $4(1.45-2p)^6>7\alpha$, the attraction as a function of squared distance is convex throughout these changes. Its tangent has slope $-V'(d)/(2d)$. Thus the contribution including forces is at most
+\[
+                        2\phi(d)+(2\lambda+3p^2/d)V'(d).
+\]
+Both $\phi$ and $V'$ are positive decreasing here. At the lower endpoints in Section 555 the sum of the two bounds for $k=2,3$ is below $0.530$ or $0.635$ respectively.
+
+
+\topic{coordouter}{558. Exterior sites in a tangential comparison}
+
+\noindent Fix $X_j$ and use polar coordinates $r,\theta$ there, with axis $n_j$. For each site outside the eight, its contribution at $X_j$ to the sum in Section 556 is
+\begin{align*}
+    W(r,\theta)&=3\phi(r)-\phi(r_+)-\phi(r_-)+\lambda V'(r)\cos\theta,\\
+    r_\pm^2&=r^2+p^2\pm2pr\sin\theta .
+\end{align*}
+The two translations are opposite. The seven known sites relative to $X_j$ are $O$ and the six other neighbours. Their locations will restrict the sum of $W$ even though their interactions were already counted.
+
+\head{Disk integrals.}
+Set $R=1.85$, $\rho=r/s$. At $\rho\ge R$ use the tangent to the attraction in squared length as for the diagonals. We obtain
+\[
+ W\le\phi(r)+(p^2/r+\lambda)V'(r)\le L\rho^{-6},\qquad
+ L=\frac{1.060912}{s^6}
+         \left(2+\frac{12\lambda}{Rs}+\frac{12p^2}{(Rs)^2}\right).
+\]
+Use Section 547 with this $L$ in the scaled plane. The density on $t\ge w_0=R-1/2$ is $(4L/\pi)(t^{-6}-3t^{-8}/4)$ and its total is $T=2Lw_0^{-4}(1-1/(2w_0^2))$. Write $C(\rho)$ for the mass it assigns to the disk of radius $1/2$ at scaled radius $\rho$. Disjointness gives
+\[
+ \sum_{\rm outside} W\ \le\ T-\sum_{\rm known} C(\rho)
+               +\sum_{\substack{\rm outside\\1\le\rho<R}}
+                         \big(W-C(\rho)\big)_+ .
+\]
+In particular even a diagonal longer than $Rs$ contributes a credit.
+
+\head{Lower credits.}
+Use the intervals of width $0.001$ and rounding of Section 548, now allowing integration out to $2.85$. For the known sites divide each distance interval in Section 555, or $[l,b]$ for $O$, by $s$. Round the endpoints outwards to thousandths. From the left split into pieces of width $0.004$ with a possibly shorter last piece and take the least of the lower credits. For the remaining sites use the bands of Section 549 directly. These estimates require no information about the ordering of the seven radii.
+
+\topic{coordboxes}{559. Checking the exterior sum}
+
+\head{Excluding boxes.}
+Use the 225 radial bands of Section 549 for $\rho$ and 1440 angular bins. In the half-circle $[0,\pi]$ use the three known sites on that side and $O$, with the angle ranges of Section 555. For each known site use the largest absolute difference between the two angle intervals. If even at this difference all four radial corners give distance strictly below $s$ in physical units, discard the box by separate convexity. Reflection gives the other half of the table, since $W$ is even and the same enclosures hold there.
+
+\head{Interpolation in physical radius and angle.}
+With angles now in radians the bounds used in a surviving box are
+\[
+ |W_{rr}|\le10000(0.868/r)^8,\qquad |W_{\theta\theta}|\le25 .
+\]
+Indeed for $r\ge0.868$, the radial potential as a function on the plane has Hessian norm at most $1275(0.868/r)^8$ and its radial third derivative has absolute value at most $20560(0.868/r)^8$. Use
+\[
+ \max(156\alpha^2/r^{14},84\alpha/r^8),\qquad
+ \max(2184\alpha^2/r^{15},672\alpha/r^9)
+\]
+respectively. The shifted Hessians are bounded by $2468(0.868/r)^8$ since $r_\pm\ge (0.828/0.868)r$. First derivatives have absolute bounds $86$ before shifting and $160$ after. For the angular second derivatives hold the radius vector fixed and rotate the translations. This costs at most $2(160p+2468p^2)+86\lambda<25$.
+
+At corners use the cosine enclosures from Section 549. In the two shifted terms evaluate the sine at its lower bound, within $0.0000012$. The resulting error is at most $2(160)p(868/828)(0.0000012)<2600/Q$, $Q=10^8$. Add this and the two interpolation allowances, each derivative bound times the squared width divided by eight, to the maximum corner bound. Subtract the lower credit and take the positive part. Use the recurrence of Section 550 without any change in the separation table.
+
+\begin{center}
+\begin{tabular}{@{}crrr@{}}\toprule
+$s$ & $Q(T-\sum_{\rm known}C)$ at most & Recurrence & Total in units $1/Q$\\ \midrule
+.880 &177806190&349838493&527644683\\
+.868 &195029696&350900061&545929757\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\topic{coordperiod}{560. Repeating the three edits}
+
+\noindent In a periodic trial the orbit of the removed site disappears and two orbits move. For $k>0$ take the nine pairs between the three edited sites and their three copies translated by $(kP,0)$. Write $\phi(A,B)=\phi(|A-B|)$, use primes after the changes and count zero if an argument is absent. The true loss per repeat minus the isolated loss has contribution
+\[
+            \phi(A',B)+\phi(A,B')-\phi(A',B')-\phi(A,B).
+\]
+Indeed the two single changes in the isolated loss include the translates of both signs, after reindexing one of the sums. This convention also counts the self-images correctly.
+
+\head{Uniform upper estimate.}
+For two deletions the correction is negative. For the four mixed pairs with one deletion the distance along the motion is at least $3k-0.928-p\ge2.032k$. Use the gradient bound $12\alpha/r^7$. For the four pairs of moving sites, including the two self pairs, all simultaneous intermediate distances are at least
+\[
+                         3k-1.622-2p\ge1.298k .
+\]
+Integrate the mixed derivative over the two translation parameters. Its bound is $p^2$ times the Hessian norm, here at most $p^2(84\alpha)r^{-8}$ for the mixed derivative. Thus the total correction for each trial is less than
+\[
+      \frac{4p(12\alpha)}{2.032^7}\frac76+
+      \frac{4p^2(84\alpha)}{1.298^8}\frac87 <0.1 .
+\]
+We used $\sum_{k\ge1} k^{-j}\le 1+1/(j-1)$.
+
+\head{Mean loss.}
+Divide the sum from Section 556 by seven, restore the force error and add the correction above only in the periodic setting. The two bounds are
+\begin{align*}
+ \overline D_{\rm per}&<5.277+1.036-3.66+0.530+0.031+0.100=3.314,\\
+ \overline D_{\rm fin}&<5.460+1.006-5.16+0.635+0.031=1.972 .
+\end{align*}
+In the finite case there are at least eight sites. By Section 544 some trial reduces the gap by more than $0.060$ or $0.055$, respectively. Either is impossible with initial gap at most $10^{-5}$. This proves CP. \qed
+
+
+\topic{coordgraph}{561. Keeping connectivity at every distance}
+
+\head{Theorem CQ.}
+Under CP let $G$ join all pairs at distance at most $1.31$ with empty closed diameter disk apart from the endpoints. There is a connected plane subgraph $H$ on all sites with the following properties, in the lift for periodic sets.
+\begin{itemize}
+\item The maximum degree is at most six. Every pair of length at most the corresponding $b$ in CP is retained.
+\item For every $r$, retaining edges of length at most $r$ in each graph gives identical connected components. The same holds with a strict cutoff.
+\item Every missing edge of $G$ has a path in $H$ of at most four strictly shorter edges, except that the first may tie the original length. Below $1.147$ at most two edges suffice in the periodic case and three in the finite case.
+\end{itemize}
+The identical components also agree with those of the graph of \emph{all} pairs at each cutoff. Indeed all pairs of length at most $1.147$ belong to $G$ by Section 553, and those of length strictly below $1.147$ already connect the set. In particular the retained graph below this latter cutoff is itself connected.
+
+\head{Construction.}
+Protect the edges of length at most $b$. Process the others in order of increasing length, breaking ties arbitrarily, once per orbit. There are only finitely many such edges per period by the tail condition. For a finite set use individual edges. At the edge under consideration check both endpoints in the current graph, including edges yet to be processed. Delete this edge if at some endpoint
+\begin{enumerate}
+\item the current degree exceeds six, and
+\item some still present earlier edge there, allowing any protected edge, makes an angle at most $c$ with it.
+\end{enumerate}
+Use $c=52.5^\circ$ periodically and $52.775^\circ$ otherwise. Delete the whole orbit in the periodic case. Any two incidences at one vertex from the same orbit come from a self-image edge, necessarily protected since the period is integral. Processed edges that survive are permanent.
+
+\head{Deletion count.}
+Write $q$ for the number deleted and $S=\sum_v(\deg_G v-6)_+$, once per orbit in a strip. Then $q\le S$, since each deletion decreases the current sum by at least one. The decisions require only lengths, angles and degrees.
+
+\topic{coordpaths}{562. A path of at most four edges}
+
+\head{The final degree.}
+If a vertex still has degree at least seven, choose seven of its remaining directions including at least one unprotected direction, possible by CP. At least two of the seven cyclic gaps touch an unprotected edge. Gaps between protected edges exceed $A$ of Section 555 by the same four-corner estimate. Since
+\[
+                             5A+2c=360^\circ,\qquad c>A,
+\]
+some gap of size at most $c$ touches an unprotected edge. The later edge of the pair was unprotected. At its processing the degree was still at least seven and the earlier edge was present, a contradiction.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.35]
+\coordinate (A) at (0,0); \coordinate (B) at (1.22,0);
+\coordinate (C) at (.73,.76);
+\draw[very thick,sea] (A)--node[left] {\small earlier} (C);
+\draw[thick,rust,dashed] (A)--node[below] {$r$} (B);
+\draw[navy,thick] (C)--node[right] {$\le\delta r$} (B);
+\draw[muted] (.25,0) arc (0:46:.25);
+\foreach \j in {A,B,C}{\fill[navy] (\j) circle(1pt);}
+\node[muted,anchor=west,align=left,text width=7cm] at (1.85,.39)
+{\small The earlier edge stays. Only the opposite side can require a further replacement. Its length decreases by a uniform factor at each step.};
+\end{tikzpicture}
+\end{center}
+
+\head{The detour.}
+Use $\delta=0.885$ periodically or $0.890$ in the finite case. Suppose a removed edge of length $r$ was compared to one of length $xr$. Then $1\ge x\ge0.868/1.31>2\cos c-1$. Thus
+\[
+           1+x^2-2x\cos c\le2-2\cos c<\delta^2 .
+\]
+The opposite side belongs to $G$ since $(1.31\delta)^2<2s^2$. If it too was deleted, apply the same argument to it. All steps after the first have length strictly smaller than $r$. Since $1.31\delta^3<b$, at most three replacements give a path of at most four edges. Use $1.147\delta<b$ periodically and $1.147\delta^2<b$ otherwise for the shorter paths. This proves both cutoff statements and finishes CQ. \qed
+
+\head{What has changed.}
+The construction removes no particles. Degree six is an upper bound on the selected graph. For the original graph beyond radius $b$ the possibility of further neighbours remains. We next keep a positive energy cost for them.
+
+\topic{coordprice}{563. Charging the degree before any removal}
+
+\noindent Write $G_0$ for all pairs strictly below $1.147$, $S_0=\sum_v(\deg_{G_0}v-6)_+$ and $U=\sum_{e\in G}w(|e|)$ with the prices of Section 197. We claim
+\begin{equation}
+                         2U\ge 1.01 S+0.62 S_0 .
+ \label{eq:coordprice}
+\end{equation}
+All sums in the periodic case use orbits. The claim needs only the separation $>0.868$, the graph definition and convergence at depth.
+
+\head{One sector.}
+At a vertex of degree $d>6$ consider a consecutive sector of angle $\gamma$ in radians between spokes of lengths $a,b'$ with opposite distance $t$. Use
+\[
+ P_\gamma=w_-(t)+\tfrac12(w_+(a)+w_+(b')),
+\]
+where $w_-$ is $w$ on lengths below one and zero elsewhere, and $w_+$ is $w$ above one and zero otherwise. We have the following bounds $\pi/3-\gamma\le k P_\gamma+\epsilon$.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+Upper limit for both spokes & $k$ & $\epsilon$ & Accepted boxes\\ \midrule
+1.31 & .89 & .021 & 53822\\
+1.31 & .35 & .140 & 1223\\
+1.147 & .38 & .061 & 51780\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Only a positive deficit needs checking. Raise each short spoke to one and lower the opposite distance to one if longer. These changes can only increase the cosine. Indeed the sign of the derivative in $a$ is that of $a^2+t^2-(b')^2$, positive by the empty diameter disk of the other spoke. This persists as $a$ increases. If a second spoke is raised the first is then one and $2(0.868)^2>1$. Finally decreasing $t$ increases the cosine. The clipped sides still form a triangle and the charge is unchanged.
+
+\head{Interval check.}
+Bisect a longest interval at the integer midpoint in millionths, starting with both spokes from one to the limit and opposite side in $[0.868,1]$. Use Section 411's price floors and cosine enclosures. At $1.31$ the left formula is a lower bound. Round $kP_\gamma+\epsilon$ down in millionths, capped at $0.7$, to get $v$. Test $\cos\gamma\le\cos(\pi/3-v)$ at the lower opposite endpoint and all four spoke corners. Separate convexity after clearing the denominator gives the test throughout each accepted box.
+
+\topic{coordenergy}{564. A nonnegative degree deficit in the energy bound}
+
+\head{Summing sectors.}
+Put $d_0=\deg_{G_0}v$. The sum of the angular deficits at $v$ is $(d-6)\pi/3$. If $d_0=d>6$, the last row of Section 563 gives a total charge of at least $1.63(d-6)$. If $d_0<d=7$, the first gives at least $1.01$. For $d_0<d$ and $d\ge8$, the second gives at least
+\[
+          \frac{(d-6)\pi/3-0.140d}{0.35}
+                         \ge 1.01(d-6)+0.62(d-7).
+\]
+The two bounds for variable $d$ follow by checking the first integer and the slope. Each stretched spoke is charged at most once per endpoint. Every charged opposite side has length below one, hence belongs to $G$. Its triangle is empty, since for a point with barycentric weights $\mu_i$ the weighted mean squared distance to the vertices is
+\[
+             \sum_{i<j}\mu_i\mu_j d_{ij}^2\le 1.31^2/3<s^2 .
+\]
+Thus it is a face of the plane graph and there are at most two such charges per edge. These incidence counts descend to the period quotient even if both endpoints represent one orbit. This proves \eqref{eq:coordprice}.
+
+\head{Theorem CR.}
+Under CP put $\mathcal E=E_T$ periodically and $\mathcal E=E(X)-ne_*$ in the finite case. Then for $H$ of CQ,
+\begin{equation}
+ \mathcal E\ge0.445m_H+0.10U+0.0095S+0.279S_0,\qquad
+               m_H=\tfrac12\sum_v(6-\deg_H v) .
+ \label{eq:coordenergy}
+\end{equation}
+In particular each summand in $m_H$ is nonnegative.
+
+\head{Proof.}
+The original bound is $\mathcal E\ge0.445m_G+U$ with the analogous signed sum. Use Section 551 in the finite case. For exact tails cut through a deep row. With $n,e$ sites and edges per repeat through that row we have $m_G=3n-e-P$, subtracting the $2P$ lost incidences at the cut before halving. The half-turn join of Section 341 has deficit $2m_G$ and weight $2U$, since it shares exactly $P$ sites and $P$ unit edges. Apply Section 197's array argument and pass to depth as there. For summable tails truncate first, since the graph at depth is exactly the labelled mesh and the discarded weight tends to zero. Now $m_H=m_G+q$. Apply \eqref{eq:coordprice} to $0.90U$ and use $q\le S$. \qed
+
+
+\topic{coordwalk}{565. How far must one check distances?}
+
+\head{Theorem CS.}
+Take the periodic setting of CP with $P\ge3$. Suppose every edge of $G$ of length at most $1.22$ has length in $[0.98,1.02]$. Use just these edges as contacts. Cut at a deep complete row. As in Section 498 let $h$ count edge sides on the upper face and call a nontriangular face other than the two ends a pore. At least one of the following holds.
+\begin{itemize}
+ \item The contacts give the full triangular half-mesh. With the recovered labels $E_T\ge PH_\infty+13\mathcal B$.
+ \item There is a pore.
+ \item The upper face walk has at least $P+3$ sides.
+\end{itemize}
+If all sites have at least three contacts before cutting, the last threshold increases to $P+4$. The latter degree condition follows if all distances outside the contact interval are at least $1.61$.
+
+\head{Content of the test.}
+A shortest distance below $0.98$ would give an edge of $G$ by Section 553. With separation at least $0.98$, every pair of length at most $1.22$ belongs to $G$ since $1.22^2<2(0.98)^2$. Thus the test is equivalent to requiring all distances to belong to
+\[
+                       [0.98,1.02]\ \cup\ (1.22,\infty).
+\]
+In particular no test is needed in $(1.22,1.72)$ for the first threshold. The contacts are connected by CO. They are embedded with empty contact triangles. The deep rows keep the graph connected after the cut. Since $2(1.02)<P$, the quotient graph is simple.
+
+\head{A geometric consequence.}
+A sector at a vertex of a simple upper cycle with triangles on the solid side has $1\le k\le4$ triangles there. In fact five triangles leave an opening of at most $360^\circ-5(57.42^\circ)=72.90^\circ$ by Section 309. At openings at most $73^\circ$, the two adjacent sites are closer than $1.22$ by the four radial corners. They would therefore close a contact triangle on the exposed side, which is impossible. This argument still permits a tip with just one triangle. We will allow such tips.
+
+\topic{coordcollar}{566. An angular bound for sites with few contacts}
+
+\noindent We give the estimates used for the minimum degree and for a single pendant vertex. Assume separation at least $0.98$. Around a fixed site select $j$ other sites in the contact interval and any disjoint list at distances at least $D$. Denote by $W$ the total attraction of the latter list alone. The following bounds hold for arbitrary lists in the lift.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$D$ & Start & $a$ & $b'$ & Bands retained & Upper bound on $W+b'j$\\ \midrule
+1.43 &1459& .004515 & .1400 &112& 2.51146710\\
+1.61 &1642& .001665 & .0555 &66& 1.48546710\\
+1.67 &1704& .001070 & 0 &50& 1.27126710\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\head{Proof.}
+Scale distances by $0.98$. Use the disk argument of Section 547 with $R=1.92$, $L=2(1.060912)/(0.98)^6$. Its hypothesis on $1/(4R^2)$ still holds by monotonicity. Round the total $T$ up to $0.88606710$. Divide the remaining range, from the tabulated start in thousandths to $1.92$, into bands of width $0.004$ with a possibly shorter last band. For each band take the attraction at its left physical endpoint with outward rounding, less the lower disk credit of Section 548. Retain positive upper rewards. Include the scaled contact band $[1,1.041]$ at reward $b'$ when positive.
+
+For bands with rewards $u,v$ the angle between any two sites in them exceeds $(u+v)/(2a)$ degrees. The check includes equal bands. Indeed at that angle, below $90^\circ$, the four radial corners have scaled distance below one. Use separate convexity as before. Summing around the circle bounds the total reward by $360a$, also valid for a singleton by the equal-band test. Adding $T$ gives the table. We did not subtract any credit for the contacts.
+
+\head{Deleting an orbit.}
+When all noncontacts are at least $1.43$, a vertex with $j\le1$ contacts would have total attraction at most $2.51146710+0.86j$. Likewise at $1.61$ a vertex with $j\le2$ gives at most $1.48546710+0.9445j$. Both contradict Section 544 by deletion, since the attraction of a self-image needs only half weight. This proves minimum degrees two and three respectively.
+
+\topic{coordturn}{567. Projection with one-triangle tips}
+
+\noindent Suppose there is no pore. Extract a simple winding cycle from the upper face as in Section 501. The band from that cycle to the deep row is triangulated and every interior degree is six by Section 309. Develop its lift with equilateral triangles. Continuation from depth fixes period $Pe$. Hence the cycle has length at least $P$, with equality only for a straight horizontal development. A repeated vertex on the upper face costs at least two further edges. If $h\le P+2$, the only nonsimple possibility is consequently a length $P$ cycle with one out-and-back edge, treated in Section 568.
+
+\head{A simple upper cycle.}
+Use headings $0,\pm1,\pm2,3$ in units of $\pi/3$ as in Section 522. Relative to one unit of horizontal progress their losses are $0,1/2,3/2,2$ for absolute headings $0,1,2,3$. Total loss is $h-P$. At consecutive edges the signed turn in units of $\pi/3$ is $3-k$ up to a common choice of sign. Thus a turn of two is allowed in only one sense, and a reversal in neither.
+
+If the loss is at most two, heading $3$ would have to be flanked by zeros, which is impossible. A heading of absolute value two leaves room for at most one other nonhorizontal step. By vertical balance it must be the unit heading of opposite sign. These two headings differ by three, so they cannot be adjacent. The heading of absolute value two would then be flanked by zeros, requiring both senses of a turn of two. Thus every step is forward.
+
+\head{At minimum degree three.}
+A repeated vertex requires loss at least six by the disk proof of Section 521. In a simple cycle $2\le k\le4$, so successive headings differ by at most one. A backward step now costs at least four in total. Indeed if zero is absent, or both zero and $3$ occur, use Section 522. Otherwise an excursion from zero to zero through $+2$ uses at least two $+1$ steps, and vertical balance needs at least three negative steps. The cost is at least $3/2+5/2=4$. The same holds for $-2$.
+
+\head{Using the forward development.}
+An immediate $f,-g$ detour towards the solid would have $k=5$, already excluded. The opposite tip is allowed. Section 518 therefore recovers the occupied half-mesh under the path, with every required unit pair. Its height range is at most $h-P\le3$. By CK any partial row costs at least $0.020$ beyond $PH_\infty$, contradicting $c(P)\le H_\infty$ and CP's gap assumption. Otherwise use Section 528.
+
+\topic{coordpendant}{568. A single attachment to a complete mesh}
+
+\noindent In the remaining nonsimple case the upper walk has length $P+2$. Its excursion is a single bridge to a vertex $X$ of degree one. Indeed the whole walk off the simple cycle has just two sides and the graph is simple with all non-cap faces triangular. Removing that bridge and tip per period leaves the straight development of Section 567, hence a full half-mesh by Section 518. Let $O$ be the point of attachment. We show that apart from $O$ and its two immediate row neighbours, every site is at distance at least $1.67$ from $X$.
+
+\head{Interior sites.}
+The physical mesh is embedded. The point $X$ lies on its free side. Every point of the polygonal boundary is at distance greater than $0.836$ from $X$. Indeed each edge has endpoints at distance at least $0.98$ and length at most $1.02$, and $0.98^2-1.02^2/4>0.836^2$. Join $X$ to an interior site by the straight segment. After its last boundary crossing the segment lies in the mesh. Its inverse in the nominal half-plane travels at least $\sqrt3/2$ in depth. By Section 301 the segment after crossing therefore has length at least $0.965\sqrt3/2>0.834$. This proves the claim in the interior.
+
+\head{Boundary sites.}
+At four or more row steps from $O$ use the full half-plane bound of Section 525 to obtain distance at least $4(0.78)-1.02>1.67$. Each of the two angles in the exterior sector from $OX$ to the first row edges exceeds $73^\circ$, since the two neighbours are noncontacts of $X$. The total opening is at most $180^\circ+8.3^\circ$ by the three lower triangles, so both angles are below $116^\circ$. The turn of the upper row at each step is below $3(0.048)$ radians, hence below $8.3^\circ$. On either side the first two steps project onto the appropriate perpendicular to $OX$ by at least
+\[
+                   0.98(\sin64^\circ+\sin56^\circ)>1.67
+\]
+in total, and the third projection still has the same sign. The other translates of $X$ are at least $P$ away.
+
+\head{Deletion.}
+The two immediate neighbours of $O$ are farther than $1.22$ from $X$. By Section 566 the total attraction lost in deleting the orbit is at most
+\[
+               1+2\phi(1.22)+1.27126710<3.38 .
+\]
+This contradicts Section 544. The proof of CS is complete. \qed
+
+
+\topic{coordremaining}{569. The first possible extra turn}
+
+\head{A local alternative at $P+3$.}
+Under CS suppose there is no pore and $h=P+3$. Then either there is a vertex of degree one or the upper cycle is simple and contains, up to sign and reversal, the consecutive headings
+\[
+                         0,\quad 1,\quad 2,\quad 0 .
+\]
+The three joins consist of two consecutive four-triangle corners and a one-triangle tip. If all noncontacts are at least $1.43$, only this second possibility remains.
+
+\head{Proof.}
+Assume minimum degree two. If the upper walk repeats a vertex, the terminal block argument of Section 521 gives an excursion of at least three edges. The remaining winding walk must have at least $P$ edges. Thus the excursion is a triangle attached at one vertex to a straight development of length $P$. At that vertex there are three lower triangles and one upper triangle. Each of the two separating gaps exceeds $73^\circ$, since an additional contact across it would join the two blocks away from the attachment. But $4(57.42)+2(73)>360$. The cycle is simple.
+
+By Section 567 the development has a backward heading. Some zero must occur, since otherwise $h=P+3\ge6$ and a backward heading would give horizontal projection strictly below $h/2\le P$. Two consecutive turns of absolute size two are impossible. They would require two adjacent vertices with $k=1$, forcing the same triangle on their common edge to close the upper cycle.
+
+Heading $3$ needs a nonzero heading on either side with the remaining loss at most one. Both would have absolute value one, giving two consecutive turns of size two. Two headings of absolute value two would use all the loss. If separated, one is flanked by zeros, and if adjacent they are opposite by vertical balance and again give consecutive turns of size two. Thus there is just one, say $+2$ after changing signs. The three remaining oblique headings must be $+1,-1,-1$. Neither $-1$ can touch $+2$, and zeros cannot flank it. This gives the stated excursion and the turn counts. Use Section 566 for the last assertion. \qed
+
+\head{Scope and checks.}
+For a putative competitor below $PH_\infty$ at gap at most $10^{-5}$ the short-edge hypothesis of CS is still an assumption. Pores and longer walks also remain possible. The equality $c(P)=H_\infty$ for arbitrary periods is open here. The program \texttt{coordination.py} checks the numerical estimates in Part XLVIII. The Lean file checks selected scalar steps. The variational comparisons and geometric arguments require independent review.
 
 \end{document}

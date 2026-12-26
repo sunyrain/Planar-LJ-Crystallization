@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Part XLVIII, pp. 556–571](2026-12-25/Triangular-Grids.pdf#page=556) averages seven local comparisons, constructs a degree-six subgraph preserving connectivity at each cutoff, and shortens the distance test for upper walks with at most two extra sides. [Arithmetic checks](2026-12-25/coordination.py)
+
 [Part XLVII, pp. 545–555](2026-12-25/Triangular-Grids.pdf#page=545) deletes one endpoint of a closest pair and relaxes the other. It gives separation bounds for every horizontal period and for free finite clusters. A translation argument then constructs a connected plane graph. [Arithmetic checks](2026-12-25/relocation.py)
 
 [Parts XLIV–XLVI, pp. 526–544](2026-12-25/Triangular-Grids.pdf#page=526) use the shared side at a crossing, two projections of the stress and a graph on eight column heights. The graph checks every horizontal period with four possibly incomplete rows. A separate insertion estimate excludes consecutive concave corners under the contact rule of Section 537. [Arithmetic checks](2026-12-25/corners.py)
