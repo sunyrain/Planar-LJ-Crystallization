@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XIX.} Vacancies (p.~254), local increments (p.~276), general periods (p.~292), two percent (pp.~302, 308) and the height obstruction at period four (p.~321).
+\head{Parts XIV--XX.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), and period four by levelling (p.~321) or an exterior crystal (p.~327).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -8726,5 +8726,390 @@ Top pairs counted from one end cost at most $1700(3d^2)^2+7(1.001)d^2$ in second
 In each line of AZ the level comparison thus lies below $4H_\infty+0.02$. Undoing it adds less than $0.004$ to any off-seam vector error and less than $0.008$ on the seam. By Section 321 all errors are below $0.15$. Apply AJ, and Section 227's control of the full differences at equality.
 
 Finally, a strip within $6\cdot10^{-8}$ of $4c(4)$ has $R<0.25$. Move one orbit by $\eta=2\cdot10^{-6}$ along its force. The new energy is at least $4c(4)$ even if separation is lost, by Section 214. The Hessian bound $900(32)$ of Section 226 gives each force norm at most $6\cdot10^{-8}/\eta+14400\eta=0.0588$. Sum over four sites. This proves the stated obstruction. \qed
+
+\topic{seamresults}{325. Part XX. A crystal outside the free surface}
+
+\noindent At period four we can compare a rough surface directly to a second crystal in the vacuum. Its position is a free parameter. Keeping the interaction across the cut gives a lower bound for the original energy. We also obtain a test involving only the heights of the top four sites, with no need to move them or estimate their forces.
+
+\head{Theorem BA.}
+Take a finite horizontal reconstruction or a summable relaxation as in Section 157 at $P=4$ with separation at least $0.855$. Let $d$ be the vertical span of the four highest orbits. Assume
+\[
+              d\le0.08,\qquad E_T\le4H_\infty+0.00004 .
+\]
+The strip has a complete half-lattice indexing with unit vector errors below $0.15$. In particular, with the projected differences of AJ,
+\[
+                    E_T\ge4H_\infty+B .
+\]
+Equality requires the primitive equilibrium up to translation. Consequently the lower bound $4H_\infty$ holds for $d\le0.08$ regardless of the energy. This improves both height thresholds of AZ without a force or distance test beyond separation.
+
+\head{Theorem BB.}
+In the same setting and energy window omit the hypothesis on $d$. Let $Z$ be a translate of the rigid upper triangular half-lattice with horizontal rows, separated from the strip $X$ by pair distances at least $0.855$. Write $D=0.445$ and
+\[
+ \psi(r)=
+ \begin{cases}
+ -V(r)+36(r-1)^2/r^8-D,& r<1.31,\\
+ -V(r),&r\ge1.31 .
+ \end{cases}
+\]
+The same indexing and lower bound hold if for even one such placement
+\[
+   S(X,Z)=\sum_{x\in X\bmod T}\sum_{z\in Z}\psi(|x-z|)\ \ge\ 6.627 .
+\]
+All terms are nonnegative by Section 27. A finite partial sum can certify the test.
+
+\head{Consequence.}
+If $c(4)<H_\infty$, every realization must have $d>0.08$, a pair violating the distance test of AY and $S(X,Z)<6.627$ for every admissible placement. These conditions apply also to all sufficiently accurate approximations below $4H_\infty$. We have no proof that they are incompatible. Numerical estimates in this part are checked in \texttt{seam.py}.
+
+\topic{seamenergy}{326. Keeping the interaction across a cut}
+
+\noindent Write $G$ for the graph on $X$ of pairs at distance at most $1.31$ with empty closed diameter disk apart from their endpoints. We may enlarge $G$ by extra edges in a bounded band. Use $w$ of Section 197, setting $w(r)=D$ also for $r>1.31$. Denote by $U$ the sum of $w$ on this graph per repeat. Define its deficit by
+\[
+             m=3n-e-4
+\]
+where $n,e$ count vertices and edges through a sufficiently deep complete row, with the part below it removed. Adding another exact row adds four sites and twelve edges.
+
+\head{The comparison.}
+First take exact tails. For $Z$ as in BB, the cost of the rigid upper solid per repeat is $4H_0$. We claim
+\[
+              \boxed{\quad E_T(X)+4H_0\ge D(m+4)+U+S(X,Z) .\quad}
+\]
+Close the two ends as in Section 197, with an oblique second period to match the phases. Cut through the join on an exact lattice row. In the resulting strip with the two copies of that row, the graph restricted to the original solid has deficit $m$ and the graph on the upper solid has deficit four. Identifying the copies removes four vertices and four edges. Thus $3n-e$ after closing, counting no edges across the free gap, is $m+4$.
+
+Apply the comparison in the proof of \cite[Lemma 2]{v4} before discarding the positive kernel. As there, one can use large finite arrays of this double period, then pass to the mean. On pairs within each piece use the assignment to the short graph, including any extra edges. The exact join has only the ordinary unit mesh at short range. On pairs across the free gap keep the residual $V-H$ separately. The short blocked pairs charged within a piece use witnesses in that same piece. Consequently no cross interaction is needed for their charges.
+
+Let the joining distance tend to infinity. The total excess tends to $E_T(X)+4H_0+\sum_{\rm cross} V$. The cross residual on the right cancels the potential there, leaving $-H\ge\psi$ by Section 27 and \cite[(3)]{v4}. All cross sums converge absolutely by sixth-power decay. Equivalently keep just cross pairs within a fixed range of the cut before sending the joining distance to infinity, and then let that range grow. For summable tails truncate at depth. The graph is already the unit mesh there, the sum of discarded weights tends to zero and the cross sum converges by the same decay. This proves the claim.
+
+\topic{seamcount}{327. What the deficit counts}
+
+\noindent Work with the embedded short graph, or an embedded enlargement specified below. For $E_T\le4H_\infty+0.00005$, the comparison gives
+\[
+              D(m-4)+U+S< 4(1.288873+1.2902)+0.00005-8D .
+\]
+The slightly larger window allows truncation at depth whenever needed.
+
+\head{Two ends of a cylinder.}
+In the truncated graph consider the component containing the bottom row. Cap the cylinder at both ends. The two cap faces are distinct, and the lower face has four sides. Write $h$ for the number of edge sides along the upper face, using both sides of a bridge. Its walk has net horizontal displacement four up to sign in the lift. Indeed it separates the two ends and has winding number one up to orientation, also obtained by summing the other face boundaries. Euler gives the contribution to $m$ of this component as
+\[
+                     h+\sum_{\rm other\ faces}(m_F-3) .
+\]
+The sum omits the two caps. The graph is simple since the edges have length less than two. All non-cap faces here have at least three sides. Each further component contributes at least three to $3n-e$ by the planar edge bound on the sphere. When all edges have length at most $1.31$, we have $h\ge4$ by projection.
+
+\head{An immediate application to BB.}
+Use $G$ without enlargement. The threshold on $S$ implies $m=4$ and $U<0.13$. The graph therefore consists of a triangulated band with a four-edge upper walk. This walk is simple on the cylinder, since each oriented horizontal projection along it is at least $4-3(1.31)>0$. We check the degrees next.
+
+\head{The interior angle test.}
+For any such band with $U<0.403$ and no added long edges the lengths are between $0.915$ and $1.31$. Section 224 gives for the angular excess over $\pi/3$ the upper bound $0.61\sqrt{w_{\rm opp}}+0.158(\sqrt{w_1}+\sqrt{w_2})$. With at most five faces the total excess squared, if positive, is bounded by
+\[
+          5(0.61^2+0.316^2)U<(\pi/3)^2 .
+\]
+The local edges are distinct modulo the period by diameter. Thus each interior degree is at least six. The next section treats the ends of the band.
+
+\topic{seamdevelop}{328. Following the period through the band}
+
+\noindent We first finish the mesh construction in BB. It suffices to rule out two or fewer faces at a vertex of the four-edge upper walk. With $U<0.13$, all lengths lie in $[0.945,1.083]$. The four vectors along the walk have sum $(4,0)$, so their total excess of lengths above horizontal projection is at most
+\[
+                 2\frac{1.083^4}{6}\sqrt{0.13}<0.166 .
+\]
+Here use $|r-1|\le(1.083^4/6)\sqrt{w(r)}$. For these lengths the upper angle estimate in Section 224 can be improved.
+
+\head{A corner consumes length as well as angular error.}
+In the proof there use $f(t)=2\arcsin(t/2)$ with $f'\le1.19$ up to $1.083$ and $f'\le1.23$ up to $1.083/0.945$. Thus the coefficient on the opposite edge drops to $1.19(1.083)^4/6<0.28$ and the coefficient on each incident edge to $1.23(1.083)/12<0.12$. A corner with at most two faces now has inside angle at most
+\[
+        2\pi/3+\sqrt{2(0.28^2+0.24^2)(0.13)} < \pi-0.85 .
+\]
+Consequently the two consecutive oriented vectors would have a change of direction of at least $0.85$. Their loss in projection is at least
+\[
+       2(0.945)\big(1-\cos(0.85/2)\big)>0.166 .
+\]
+Indeed each length multiplies one minus the corresponding horizontal cosine, and the sum of the two unit vectors has length at most $2\cos(0.85/2)$. This is more than the allowance on the whole walk. Hence every boundary vertex has at least three faces.
+
+\head{Development.}
+At a deep exact cut the bottom vertices have three faces each. Euler on the band gives zero for the sum of $6-\deg$ inside and $4-\deg$ on both boundaries. All degrees must therefore equal the indicated ones. As in Section 199, lay out equilateral triangles starting in the exact rows at depth. In the lifted strip the continuation is single valued by the six faces around each interior vertex. The top and bottom develop into straight horizontal lines advancing by four units. The local isometry of the equilateral complex onto the flat band is bijective, for example by lifting paths from its bottom boundary where it has degree one. This gives the complete indexing. Sections 337--339 will control the vectors.
+
+\topic{seampositions}{329. Placing the exterior crystal for BA}
+
+\noindent Now take $d\le0.08$ without assuming the test in BB. Use coordinates with depth positive downwards. After translation the four highest orbits in cyclic order have representatives
+\[
+             A_i=(i+x_i,y_i),\qquad \sum x_i=\sum y_i=0 .
+\]
+All indices continue periodically with $A_{i+4}=A_i+(4,0)$. The consecutive horizontal gaps are at least $\sqrt{0.855^2-0.08^2}>0.851$. None exceeds $1.447$. Hence $|x_i|<0.224$ by averaging the three successive one-sided differences bounded by $0.149,2(0.149),3(0.149)$ in the appropriate direction. Write
+\[
+             X_0=\sum x_i^2,\qquad Y_0=\sum y_i^2 .
+\]
+We have $|y_i|\le0.06$ and $Y_0\le0.08^2$ by the variance bound for an interval.
+
+Every other particle lies more than $0.45$ below the highest point by comparison with the horizontally nearest $A_i$. It lies more than $0.37$ below every $A_i$. Enlarge $G$ by the four consecutive edges along the top if absent. These edges have slope of magnitude below $0.10$. Any graph edge from the top to a lower particle descends more steeply since its length is at most $1.31$. The enlarged graph is embedded with the prescribed upper walk. Write $W$ for the part of $U$ on this walk.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.14,every node/.style={font=\small}]
+ \foreach \j in {0,...,3} {
+    \draw[sea!70] (\j+.5,1)--(\j,1.866)--(\j+1,1.866)--cycle;
+    \draw[muted,dashed] (\j,{.08*cos(90*\j)})--(\j+.5,1)--(\j+1,{.08*cos(90*\j+90)});
+    \fill[sea] (\j+.5,1) circle (1.8pt);
+    \draw[navy,thick] (\j,{.08*cos(90*\j)})--(\j+1,{.08*cos(90*\j+90)});
+ }
+ \foreach \j in {0,...,4} {
+    \fill[sea] (\j,1.866) circle (1.6pt);
+    \fill[navy] (\j,{.08*cos(90*\j)}) circle (1.8pt);}
+ \node[navy,below] at (2,-.1) {$X$};
+ \node[sea,above] at (2,1.9) {$Z$};
+ \node[anchor=west,text width=8.9cm,text=muted] at (4.7,.95) {The green lattice is rigid. The dashed pairs have the modified interaction in Section 330. Its vertical offset will be changed once after recovering the mesh. The original atoms stay fixed.};
+\end{tikzpicture}
+\end{center}
+
+Take $Z$ with first row $(j+1/2,-b-t)$ for integer $j$, initially $t=0.02$. Its distance from every $A_i$ is at least $\sqrt{0.826^2+0.276^2}>0.855$, and the other sites are clear as well.
+
+\topic{seamfield}{330. Two lower bounds on the exterior field}
+
+\noindent At a top point with offset $x$ and depth $b+h$ relative to the first exterior row, count the two near distances
+\[
+                 r_\pm^2=(1/2\pm x)^2+(b+h)^2
+\]
+with $-V+36q-D$, $q(r)=(r-1)^2/r^8$. Count all other pairs to $Z$ with $-V$. Denote the result by $F(x,h)$. In our placements all cross distances exceed $0.855$, and $F$ agrees with the sum of $\psi$ there. We use
+\[
+ \begin{split}
+ F(x,h)&\ge 1.4586+0.57h-10.2h^2-2.7x^2,\\
+      &\hspace{7mm}|x|\le0.228,\qquad -0.06\le h\le0.08 .
+ \end{split}
+\]
+For a point at depth $H\ge1.4$ relative to the same first row, any horizontal phase gives
+\[
+                  \sum_{z\in Z}\psi(r_z)\ge0.1864-0.503(H-2b) .
+\]
+
+\head{Verification of the intervals.}
+By symmetry use nonnegative offsets. In the first sum keep the ten rows $k=1,\ldots,10$ at vertical distances $kb+h$ and horizontal coordinates $j-\tfrac12(k\bmod 2)$ relative to the ideal origin, with point abscissa $-x$. Use $-10\le j<10$. In the second take $k=0,\ldots,9$ at vertical distances $kb+H$, with the same horizontal coordinates and point abscissa in $[0,0.5]$. The deleted terms are positive. Stop at $H=2.11$ since the affine bound is then negative and decreasing.
+
+Use mesh $0.004$ in both coordinates on the first rectangle, $0.005$ on the second. Enclose $b$ between $0.866025403$ and $0.866025404$. Round the terms down using integer square roots for $q$. The minimum grid slacks exceed $0.000544$ and $0.000608$ on $2088$ and $14443$ points.
+
+For interpolation the second derivative in either coordinate of $-V$ is at most $90r^{-8}$ in this range. Sum at the least distances on the rectangles, omitting the two modified terms. This gives less than $42$ and $70$, respectively. On $[0.85,1.31]$ both Hessian eigenvalues of the modified expression are at most eight by bounding their polynomial numerators on intervals of width $10^{-4}$ in \texttt{curvature}. Thus the slack has coordinate second derivatives bounded above by $80$ or $70$. Successive linear interpolations lose at most this bound times the mesh squared divided by four, below both margins.
+
+\topic{seamphases}{331. The cost left for the lower part}
+
+\head{Horizontal phases.}
+For the length $s_i=|A_{i+1}-A_i|$ the horizontal projection falls short of $s_i$ by at most $0.08^2/(2\cdot0.851)<0.004$. Put $p_i=x_{i+1}-x_i$. Since $w(r)\ge36(1-r)^2$ for $r\le1$, we have
+\[
+ \|(p_i)_-\|_2\le\sqrt W/6+0.008,\qquad
+ X_0\le\tfrac12\sum p_i^2\le2(\sqrt W/6+0.008)^2.
+\]
+The first inequality on $X_0$ is the four-site Poincar\'e inequality, obtained by expanding with zero mean. The second uses $\sum p_i=0$ and at most three negative entries to bound the sum of positive squares by three times the negative sum of squares. Completing squares gives
+\[
+             2.7 X_0\le0.17W+0.003,\qquad
+             3.032 X_0\le0.20W+0.003 .
+\]
+
+\head{Counting the four top sites.}
+Put $k=m-4$ and let $S'$ be the part of $S$ from sites strictly below the four. We have $k\ge0$. Indeed if the prescribed top walk is connected to the bottom, use Section 327 with this upper face. Otherwise the bottom component has upper edges of length at most $1.31$ and the remaining component contributes at least three. Use Section 330 with $h_i=y_i+0.02$, so $\sum h_i=0.08$ and $\sum h_i^2\le0.008$. By Section 327
+\[
+               \boxed{\quad 0.445k+0.83W+(U-W)+S'<0.961 .\quad}
+\]
+In particular the graph is connected and $k\in\{0,1,2\}$.
+
+\head{A better bound on the top gaps.}
+If some $s_i\ge1.26$, the other three lengths have sum below $2.76$ since the four projections sum to four. Their weights total at least $3\cdot36(0.08)^2(1+8\cdot0.08)$ by convexity in $(1-r)_+$ and $r^{-8}\ge1+8(1-r)$ there. Including the first weight, $0.83W$ alone would exceed $0.961$. Thus every top length is below $1.26$. Every lower atom is now more than $\sqrt{0.855^2-0.63^2}>0.574$ below the highest level, so its depth relative to the first exterior row exceeds $1.4$.
+
+\topic{seamshared}{332. When neighbouring edges use the same site}
+
+\noindent Take three consecutive top sites $A_-,A,A_+$ with the two top lengths $s_-,s_+$. Suppose a lower site $B$ is joined in the graph to both outer sites, with lengths $r_-,r_+\le1.31$. Put $\rho=|B-A|$. Write $w_0$ for the weight of $BA$ if present and zero otherwise. If $\rho<1$ the edge is necessarily present since $1<\sqrt2(0.855)$. We claim
+\[
+             w(r_-)+w(r_+)+w_0+0.83\big[w(s_-)+w(s_+)\big]>0.81 .
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35,every node/.style={font=\small}]
+ \draw[navy,thick] (-1,0)--(0,.07)--(1,-.03);
+ \draw[rust,very thick] (-1,0)--(.08,-.94)--(1,-.03);
+ \draw[muted,dashed] (0,.07)--(.08,-.94);
+ \foreach \x/\y/\t in {-1/0/A_-,0/.07/A,1/-.03/A_+} \fill[navy] (\x,\y) circle(1.7pt) node[above] {$\t$};
+ \fill[navy] (.08,-.94) circle(1.7pt) node[below] {$B$};
+ \node[muted,anchor=west,text width=10.2cm] at (1.6,-.42) {Two triangles may share the dashed edge. A quadrilateral can omit it. The two red lengths and the top gaps incur a joint cost in either case.};
+\end{tikzpicture}
+\end{center}
+
+\head{Proof.}
+Put $A$ at the origin and $B=(x,y)$, so $|x|\le1.31-0.851<0.46$ and $y>0.49$. Write $a_\pm$ for the two horizontal gaps. The squared horizontal distances are at least $(1\pm x)^2-2(1.46)(1-a_\pm)_+$ with corresponding signs. Use $(1-a_\pm)_+\le\sqrt{w(s_\pm)}/6+0.004$. Both vertical distances are at least $y-0.08$. Since $\rho^2-0.16y\ge1-0.16-(1-\rho^2)_+$, we obtain
+\[
+ r_-^2+r_+^2\ge 4-0.32-\tfrac23\sqrt{w_0}
+    -2(1.46)\left(\frac{\sqrt{w(s_-)}+\sqrt{w(s_+)}}6+0.008\right).
+\]
+Use $w(r)\ge0.56(r^2-1)-0.011$ through $1.31$. Completing the three squares gives a lower bound above $0.813$, proving the claim.
+
+No lower site can reach both ends of three consecutive top edges by graph edges. Its horizontal reach at each end is at most $\sqrt{1.31^2-0.49^2}$, and twice this is below $3(0.851)$. In particular a common site for two neighbouring edges cannot also serve a third.
+
+\topic{seamtips}{333. Counting the surviving triangles}
+
+\noindent Call a top edge supported if the face just below it is triangular. Its third vertex is below the top four, since nonconsecutive top sites cannot be joined. For $n$ supported edges with distinct tips modulo four the contribution from their tips and a portion of the weights is at least
+\[
+ T(n)=n(0.1864-0.0065)
+       -0.503\big(0.02n+0.06\min(n,4-n)\big) .
+\]
+Here we use $0.30$ of each leg weight and $0.10$ of each base weight. With distinct tips these legs are all distinct modulo four.
+
+\head{One tip.}
+For base $A_iA_{i+1}$ of length $s_i$ and two legs of lengths $r,r'$, the distance of the tip from the midpoint has square $(r^2+(r')^2)/2-s_i^2/4$. Write $t(r)=r^2-1$. By the tangent to the square root at $b^2$, the tip depth $H$ from the first exterior row satisfies
+\[
+ H-2b\le0.02+\tfrac12(y_i+y_{i+1})+
+              \frac{t(r)+t(r')}{4b}-\frac{t(s_i)}{8b} .
+\]
+Apply Section 330. On each leg $0.503t(r)/(4b)\le0.30w(r)+0.0024$, and on the base $-0.503t(s_i)/(8b)\le0.10w(s_i)+0.0015$. These follow by Section 331's compression bound and \texttt{charges} in \texttt{seam.py}. Summing gives $T(n)$ since the four midpoint heights sum to zero.
+
+\head{How many tips?}
+For $k>0$ the cost in Section 332 is impossible in view of Section 331. A face of length four cannot then touch two top edges. Consecutive ones would have a common lower site joined to their outer ends, and disjoint ones would require a cycle entirely on top, which winds. A face of length five cannot touch three top edges since a single site cannot span three. These assertions also follow by tracing the face walk in the lift. Top edges on a contractible face are traversed in a common direction. Hence at least $4-k$ top edges are supported, with distinct tips. Now $2D+T(2)>0.961$ rules out $k=2$, and $k=1$ gives
+\[
+                   0.70 U<0.961-D-T(3),\qquad U<0.053 .
+\]
+For $k=0$ a repeated tip would cost at least $0.81$ plus $T(2)$ for the remaining two, or twice $0.81$ if they too share a tip. Both are impossible. Therefore $0.70U<0.961-T(4)$, giving $U<0.403$.
+
+\topic{seamquad}{334. Why one quadrilateral cannot remain}
+
+\noindent Suppose $k=1$. Every face apart from the caps and one quadrilateral is triangular by Section 327. All graph lengths are in $(0.96,1.05)$ by $U<0.053$. Every pair at distance at most $1.31$ is now an edge. Indeed a pair at distance at most $0.96$ would itself be unblocked by the original separation, and then $2(0.96)^2>1.31^2$ rules out blocking. The quadrilateral is simple. A repeated vertex in its four steps in the lift would give two immediate reversals up to cyclic order, impossible for this face of a connected graph containing a cycle. There are no identifications of different vertices via the period as any two are within two edges in the lift.
+
+\head{Angles in the quadrilateral.}
+Take an internal diagonal. Its length exceeds $1.31$, or an edge would run inside the face. Both opposite corners therefore exceed $77^\circ$ by the cosine rule, since their two lengths are at most $1.05$. Every corner exceeds $40^\circ$ by separation. A reflex or straight corner at a diagonal endpoint is thus impossible. The quadrilateral is convex, both diagonals exceed $1.31$ and all corners exceed $77^\circ$. For a straight vertex initially, take the diagonal from that vertex into the triangle formed by the other three.
+
+\head{The other angles at an interior vertex.}
+In a graph triangle the absolute angular error is at most
+\[
+             0.30\sqrt{w_{\rm opp}}+0.20(\sqrt{w_1}+\sqrt{w_2}) .
+\]
+Differentiate the cosine rule in the side lengths on $[0.96,1.05]^3$. The opposite derivative is the reciprocal of the altitude to that side, at most $1/\sqrt{0.96^2-1.05^2/4}$. The incident derivatives have an extra absolute cosine at most $1-0.96^2/(2\cdot1.05^2)$. Use $|r-1|\le1.05^4\sqrt{w(r)}/6$.
+
+Five triangles at an interior corner already occupy more than $300^\circ-15^\circ$ by $5(0.30^2+0.40^2)U<(15\pi/180)^2$. This leaves too little for the quadrilateral. With at most four the error is below $14^\circ$, so each interior corner exceeds $106^\circ$. There cannot be three such corners. Nor can two top corners be opposite, since a diagonal joining them would have to separate the other two lower vertices, both below its line over the quadrilateral. With two adjacent interior corners the projection between the two top sites along the lower edge exceeds $0.96(1+2\sin16^\circ)>1.05$. This excludes the last case.
+
+\topic{seamflat}{335. A second placement after recovering the mesh}
+
+\head{Completing the development in BA.}
+By Sections 333--334 we have $k=0$ and $U<0.403$. In particular no top edge was added. Indeed all lengths lie in $(0.915,1.31)$ and all pairs of length at most $0.915$ would have belonged to $G$. A blocking point for a top edge is impossible since the edge is shorter than $1.26<\sqrt2(0.915)$. The interior degrees are at least six by Section 327. At each top site the angle in the band is at least $\pi-0.20$ by the slopes in Section 329. Two or fewer faces there are impossible by the same angular estimate, since
+\[
+             2(0.61^2+0.316^2)(0.403)<(\pi/3-0.20)^2 .
+\]
+Section 328 now gives the complete half-lattice with all its nominal unit edges in $G$.
+
+\head{Recentring.}
+Take the same $Z$ with $t=0$. This is admissible since $3.032X_0\le0.20W+0.003$ implies $|x_i|<0.17$. The two near distances exceed $\sqrt{0.806^2+0.33^2}>0.855$. All distances to the lower sites exceed $0.806+0.574>1.31$.
+
+Let $S_*$ be the comparison sum for two complementary perfect halves. All the residual estimates used there are exact at the lattice lengths. Directly by the missing pairs in the rigid strip,
+\[
+              S_*=8(H_0-D) .
+\]
+The total attraction across the cut is $8H_0$, with eight near pairs contributing the additional subtraction $D$ each. In particular
+\[
+        U\le4(H_\infty-H_0)+0.00005+(S_*-S).
+\]
+The contribution to $S_*$ from one top point is $F(0,0)=|e_*|+J(1)-2D<1.4594$ where $J(1)=\sum_{k\ge1}V(k)$. Use Appendix A of \cite{v4} and the first fourteen terms of the line sum. Thus the top four account for at most
+\[
+               4(1.4594-1.4586)+10.2Y_0+2.7X_0
+\]
+of $S_*-S$, since the linear terms of Section 330 cancel. We next bound the difference for every other site without a cutoff in depth.
+
+\topic{seampaths}{336. Two descending paths for the lower rows}
+
+\noindent Write $v$ for the displacement of $X$ from the developed lattice in the coordinates of Section 329. Its mean on the top row is zero. Number rows downwards from zero and slabs by the index $j$ of their shallower row. Write $A_j$ for the sum of $|D_a v|^2$ on the eight descending edges of slab $j$, and $T_j$ for the sum of $t(r)=r^2-1$ on those edges. If $d_j$ is the increment of mean vertical displacement in the slab, then
+\[
+                 T_j=16b\,d_j+A_j .
+\]
+Expand squared lengths. The two diagonal directions have opposite horizontal components and visit all endpoints once each.
+
+\head{A pair crossing $k$ levels.}
+Start in row $i\ge1$ of $X$ and end in $Z$ at horizontal offset $s$ in the reference configuration, with vertical difference $kb$, $k\ge i+1$. Use the concavity estimate of Section 200 with $c_p=6\alpha|p|^{-8}(1-\alpha|p|^{-6})$, $p=(s,kb)$. Summing the change in squared length over four translates of the starting point and averaging offsets $s,-s$ gives
+\[
+           8kb\sum_{j<i} d_j + \sum_{x\ {\rm in\ row}\ i}|v_x|^2
+           =\frac k2\sum_{j<i}(T_j-A_j)+\sum_{x\ {\rm in\ row}\ i}|v_x|^2 .
+\]
+The horizontal linear terms cancel. For the last sum follow a straight path of $i$ diagonal steps from the top in either descending direction. Use Cauchy--Schwarz on the initial displacement and the $i$ differences. Sum over four starts and average the two directions. This gives
+\[
+  \sum_{x\ {\rm in\ row}\ i}|v_x|^2
+       \le (i+1)\left(X_0+Y_0+\tfrac12\sum_{j<i}A_j\right).
+\]
+Since $i+1\le k$, the negative term in $A_j$ pays the entire path cost below the top.
+
+\head{Summation.}
+With $L_j$ of Section 201 the total loss below the top is at most
+\[
+              2L_0(X_0+Y_0)+\sum_{j\ge0} L_jT_j .
+\]
+Indeed at fixed $k$ the choices $1\le i<k$ contribute at most $k(k-1)$ for the first coefficient and $k(k-1-j)_+/2$ for slab $j$, before multiplying by $c_p$ and summing in $s$. Section 202 gives $L_0<0.166$ and $\sum L_j<0.192$.
+
+\topic{seamreduce}{337. From the summed cost to a bound on rotations}
+
+\head{The remaining weight in BA.}
+For $0\le p\le0.166$ and a graph length $r$,
+\[
+                p\, t(r)\le0.35w(r)+p(0.0026)/0.166 .
+\]
+This follows from the upper endpoint in $p$ and linear interpolation. In \texttt{charges} for $r\ge1$ use the right endpoint for $t$ and the left for $w$ on intervals of width $10^{-4}$, using the left limit at $1.31$ if needed. Thus Section 336 spends at most $0.35(U-W)$ plus $8(0.192)(0.0026)/0.166$ on the slab terms. Combine Sections 331 and 335--336, using $3.032X_0\le0.20W+0.003$. We get
+\[
+ \begin{split}
+ 0.65U &\le -4(0.001326)+0.00005+4(1.4594-1.4586)\\
+       &\quad+10.532(0.08)^2+0.003+8(0.192)(0.0026)/0.166
+         <0.65(0.145).
+ \end{split}
+\]
+In BB we already have $U<0.13$.
+
+\head{Both meshes.}
+All unit lengths are now in $(0.945,1.09)$, and
+\[
+     \sum_{\rm unit}(r-1)^2\le (1.09)^8 U/36 < 0.09^2.
+\]
+The derivative estimate of Section 334 gives coefficients $1.30,0.82$ on the opposite and incident absolute length errors, respectively. Thus each angle differs from $\pi/3$ by less than $0.16$. For the three lower faces at one vertex, two of the incident edges occur twice. The turn along the row is bounded by
+\[
+          0.09\sqrt{3(1.30)^2+10(0.82)^2}<0.31 .
+\]
+Horizontal components are positive by the four-step sum. The sine bound of Section 305 is now $1.09(0.31)<\sin0.35$. Each diagonal has direction error below $0.35+0.16$, so the supremum $\delta$ of unit vector errors satisfies
+\[
+             \delta^2\le0.09^2+1.09(0.51)^2<0.55^2 .
+\]
+In BA alone the top horizontal errors are already below $0.15$, by $0.094^2+0.08^2<0.15^2$ using the projection loss in Section 331.
+
+\topic{seamlinear}{338. A local inverse on three rows}
+
+\noindent We give the finite calculation used to turn the length bound into a smaller displacement estimate. Take any three consecutive rows. Label their vertices $(j+i/2,ib)$ with $0\le i\le2$ and $j\bmod4$. Store the two displacement coordinates as $(v_x,\sqrt3\,v_y)$, fixing the displacement at $(0,0)$ by a translation. This gives $22$ unknowns.
+
+\head{Linear measurements.}
+On each of the $28$ unit edges let $q_a=a\cdot D_av$ for its nominal unit direction $a$. The matrix $M$ from stored coordinates to this list is rational. Its rows take the first difference on a horizontal edge and half the sum of the signed first difference and second difference on a descending edge, with sign chosen by the horizontal component. Here both differences are endpoint differences of the respective stored coordinates.
+
+Form $G=(M^\top M)^{-1}M^\top$. Positive pivots are checked in \texttt{three\_rows}. For each target edge let $x,y$ be the rows of its stored vector difference composed with $G$, so the actual error is $Nq=(x\cdot q,y\cdot q/\sqrt3)$. The program verifies recovery by multiplying back by $M$.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Target & $\|N\|_2\le C$ &
+ $\displaystyle\max_{|\xi|=1}\sum_i[-(\xi^\top N)_i]_+\le J$\\\midrule
+First descending slab & $1.10$ & $2.90$\\
+Middle horizontal row & $1.10$ & $2.90$\\
+Top horizontal row & $1.38$ & $2.74$\\\bottomrule
+\end{tabular}
+\end{center}
+Use translations and horizontal reflection to supply every placement in the table. The last line is needed only in BB.
+
+\head{Checking the constants.}
+Use the two leading principal minors of $C^2 I-NN^\top$. For the last column test directions $(p,\sqrt3 q')$ for integers $|p|\le12$, $|q'|\le7$, omitting zero. Before normalization the row is $px+q'y$. The ratios are below $2.87,2.87,2.72$ respectively. The sum of negative parts is the support function of the image by $-N$ of the unit cube $[0,1]^{28}$. Take a vector of largest norm in this image. Round twelve times its direction to the displayed grid with error at most one. The cosine exceeds $0.996$ since the sine is at most $1/12$. Dividing the sampled bounds by $0.996$ proves the last column.
+
+\topic{seamfinish}{339. The sign of the nonlinear correction}
+
+\noindent Let $z_a=D_av$ be a physical vector error on the patch of Section 338. Its linear measurement satisfies a one-sided relation with the length error,
+\[
+             q_a=(r_a-1)-e_a,\qquad
+             0\le e_a=\frac{|z_a|^2-(r_a-1)^2}{2}\le\frac{\delta^2}{2}.
+\]
+This follows by squaring $r_a=|a+z_a|$ and using the reverse triangle inequality. Only the negative entries of a row used to recover a vector can increase its projection through this correction.
+
+\head{Choosing the smaller range.}
+For a target edge take $\xi$ along its vector error, or arbitrary for zero error. Apply Section 338 separately to the length errors and the nonnegative corrections. The target norm is at most
+\[
+             C\left(\sum_{\rm patch}(r_a-1)^2\right)^{1/2}
+                     +\tfrac12 J\delta^2 .
+\]
+Every descending edge and every horizontal edge below the top occurs in one of the first two positions of the table. The bound is then $0.099+1.45\delta^2$. In BA the top horizontals were already controlled. In BB, $U<0.13$ gives lengths below $1.083$. For the top horizontals the last line yields at most
+\[
+      1.38(1.083)^4\sqrt{0.13}/6 + 1.37\delta^2
+                         <0.115+1.37\delta^2 .
+\]
+On the closed interval $[0.15,0.55]$ both upper quadratics are strictly below the argument, as one checks at the endpoints by convexity. Taking the supremum excludes this entire interval. Hence $\delta<0.15$.
+
+The indexing agrees at depth with the prescribed crystal up to translation, so Theorem AJ and its control of full differences prove BA and BB. For summable tails one may work with exact truncations in the larger window of Section 327. The graph and indexing stabilize since deep edges have strict length and disk margins. Alternatively Section 326 passes directly to the limit, and all later sums converge by the tail hypothesis. \qed
+
+\head{Remaining case.}
+A rough surface may present several levels to the exterior lattice. The proof needs one placement giving the test of BB or the separate argument of BA. It does not show that every realizing surface admits one of these comparisons.
 
 \end{document}

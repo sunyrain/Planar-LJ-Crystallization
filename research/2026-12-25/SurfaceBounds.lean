@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XIX. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XX. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1368,6 +1368,76 @@ theorem level_cost :
 theorem level_residual {r : ℝ} (h : 0.000002*r ≤ 0.00000006+14400*0.000002^2) :
     4*r<0.25 := by linarith
 
+/-- Counts on a strip after capping its two ends. -/
+theorem seam_euler {n e f a b r : ℤ}
+    (h : n-e+f=2) (k : 2*e=a+b+3*(f-2)+r) : 3*n-e-b=a+r := by
+  linarith
+
+theorem seam_comparison {e h u w s k : ℝ}
+    (p : 0.445*(8+k)+w+u≤e+4*h-s+u) (g : h<1.2902)
+    (b : e≤4*1.288873+0.00005) :
+    0.445*k+w+s<4*(1.288873+1.2902)+0.00005-8*0.445 := by linarith
+
+theorem seam_exterior {s w k : ℝ}
+    (h : 0.445*k+w+s<4*(1.288873+1.2902)+0.00005-8*0.445)
+    (g : 6.627≤s) : 0.445*k+w<0.13 := by linarith
+
+theorem seam_variance (a b c d : ℝ) (h : a+b+c+d=0) :
+    2*(a^2+b^2+c^2+d^2) ≤ (b-a)^2+(c-b)^2+(d-c)^2+(a-d)^2 := by
+  rw [show d = -(a+b+c) by linarith]
+  nlinarith [sq_nonneg (a+c)]
+
+theorem seam_phase (t : ℝ) :
+    2.7*2*(t/6+0.008)^2 ≤ 0.17*t^2+0.003 ∧
+    3.032*2*(t/6+0.008)^2 ≤ 0.20*t^2+0.003 := by
+  constructor
+  · nlinarith [sq_nonneg (t-0.36)]
+  · nlinarith [sq_nonneg (t-((4*3.032*0.008/6)/(2*(0.2-3.032/18))))]
+
+theorem seam_cost {s p q w k : ℝ}
+    (h : 0.445*k+w+s+q<4*(1.288873+1.2902)+0.00005-8*0.445)
+    (a : 4*1.4586+0.57*0.08-10.2*0.008-2.7*p≤s)
+    (b : 2.7*p≤0.17*w+0.003) : 0.445*k+0.83*w+q<0.961 := by
+  linarith
+
+theorem seam_midpoint (a b x y : ℝ) :
+    (a-x)^2+(b-y)^2+(a+x)^2+(b+y)^2 =
+    2*(a^2+b^2)+2*(x^2+y^2) := by ring
+
+theorem seam_tip_credit {v c w t u z : ℝ}
+    (h : 0.1864-v-c≤t) (g : c≤0.30*w+2*0.0024+0.10*u+0.0015)
+    (s : v≤z) : 0.1864-0.0065-z ≤ t+0.30*w+0.10*u := by linarith
+
+theorem seam_pair_charge {x y z : ℝ} :
+    0.81 < x^2 + 0.83*(y^2+z^2) - 0.022 +
+    0.56*(2-4*0.08-2*x/3-2*1.46*((y+z)/6+0.008)) := by
+  nlinarith [sq_nonneg (x-0.56/3), sq_nonneg (y-0.56*1.46/(6*0.83)), sq_nonneg (z-0.56*1.46/(6*0.83))]
+
+theorem seam_tip_cases :
+    (0.961:ℝ)-0.445-3*(0.1864-0.0065)+0.503*0.12 < 0.70*0.053 ∧
+    (0.961:ℝ)-4*(0.1864-0.0065)+0.503*0.08 < 0.70*0.403 ∧
+    (0.961:ℝ)-0.81-2*(0.1864-0.0065)+0.503*0.16 < 0 := by norm_num
+
+theorem seam_transfer {x y z t : ℝ} (g : x^2+y^2+2*z=t) :
+    z=t/2-(x^2+y^2)/2 := by linarith
+
+theorem seam_two_paths {n t a b h : ℝ}
+    (g : t≤n*(h+a)) (p : t≤n*(h+b)) :
+    t-n/2*(a+b)≤n*h := by linarith
+
+theorem seam_absorb {p t w : ℝ} (h : 0≤p) (k : p≤0.166) (b : 0≤w)
+    (g : 0.166*t≤0.35*w+0.0026) : 0.166*(p*t)≤0.166*(0.35*w)+p*0.0026 := by
+  linarith only [mul_le_mul_of_nonneg_left g h, mul_le_mul_of_nonneg_right k b]
+
+theorem seam_small_cost :
+    -4*(0.001326:ℝ)+0.00005+4*(1.4594-1.4586)+10.532*0.08^2+
+    0.003+8*0.192*0.0026/0.166<0.65*0.145 := by norm_num
+
+theorem seam_root {t : ℝ} (a : 0.15≤t) (b : t≤0.55) :
+    0.099+1.45*t^2<t ∧ 0.115+1.37*t^2<t := by
+  have h : 0≤(t-0.15)*(0.55-t) := mul_nonneg (sub_nonneg.mpr a) (sub_nonneg.mpr b)
+  constructor <;> nlinarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1620,3 +1690,19 @@ end SurfaceBounds
 #print axioms SurfaceBounds.level_lift
 #print axioms SurfaceBounds.level_cost
 #print axioms SurfaceBounds.level_residual
+
+#print axioms SurfaceBounds.seam_euler
+#print axioms SurfaceBounds.seam_comparison
+#print axioms SurfaceBounds.seam_exterior
+#print axioms SurfaceBounds.seam_variance
+#print axioms SurfaceBounds.seam_phase
+#print axioms SurfaceBounds.seam_cost
+#print axioms SurfaceBounds.seam_midpoint
+#print axioms SurfaceBounds.seam_tip_credit
+#print axioms SurfaceBounds.seam_pair_charge
+#print axioms SurfaceBounds.seam_tip_cases
+#print axioms SurfaceBounds.seam_transfer
+#print axioms SurfaceBounds.seam_two_paths
+#print axioms SurfaceBounds.seam_absorb
+#print axioms SurfaceBounds.seam_small_cost
+#print axioms SurfaceBounds.seam_root
