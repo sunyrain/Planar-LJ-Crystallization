@@ -80,9 +80,9 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Parts III--XII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. We prove attainment at dyadic periods (pp.~40, 159, 194).
+\head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For the restriction at period four see page 230.
 
-\head{Part XIII.} We allow large rotations and vacancies. At period four a strict decrease requires a pair outside two distance ranges (pp.~229--230, 252).
+\head{Part XIV.} Arbitrary vacancies and large rotations preserve the horizontal minimum under tests on labelled distances (pp.~254--255, 271).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -6790,5 +6790,622 @@ If $s$ atom orbits must first be deleted from an arbitrary $0.855$-separated rec
          6s+0.077m\ \ge\ \delta P+0.9838N+4\mathcal B(Y).
 \]
 In the three classes of Section 250 it requires $s\ge\delta P/6$. This permits holes and rotations simultaneously. The estimate can still lose on a large region of missing labels with few entrances, and the construction of a suitable completion for a general low-energy surface is open.
+
+\topic{freeholes}{252. Part XIV. Arbitrary vacancies and large rotations}
+
+\noindent Can the horizontal tension decrease when whole parts of a mesh are missing and the remainder can turn through large angles? We give two answers under metric hypotheses. Neither requires any bound on the displacements, the number or size of the holes, the surface height or the period. The second answer needs no positions at the vacant sites.
+
+\head{Setting.}
+Use triangular labels in an arbitrary occupied set $X$ as in Section 46, with $P>|K|/2$. Different particles have different labels. Write $Y_x$ for the position of label $x$. The assignment respects the period, the physical separation is at least $0.855$, and displacements are summable per repeat after a common translation. This includes finite reconstructions with the deep lattice fixed. Take $e$ to the right, $f$ down and to the right and $g=f-e$. Use $M$ for the number of missing horizontal neighbours on both sides together. Write $N,N'$ for the numbers missing in directions $f,g$ respectively. Reflect horizontally if needed so that $N\le N'$. The sign of $K$ is free.
+
+\head{Theorem AO. Arbitrary deletion from a mesh.}
+At $K=0$ suppose $Y$ is given on a full half-lattice containing $X$ and satisfies Theorem AK there, including $0.99\le\ell\le1.01$ on its unit edges. Delete any finite number of sites modulo the period. Then
+\begin{equation}
+ E_T(X)\ge PH_\infty+0.10M+0.37(N+N')+7\mathcal B .
+ \label{eq:allholes}
+\end{equation}
+The new $\mathcal B$ is based at surviving sites with the ranks of Section 254. In particular a cavity of any area is allowed. Removing whole top rows need not incur a positive cost.
+
+\head{Theorem AP. Occupied labels alone.}
+Let $r$ and $\ell$ be the label and physical distances of a pair. Test all occupied pairs by either one of the following two rows. The last three columns give the resulting estimate
+\begin{equation}
+ E_T(X)\ge PH_\infty+\gamma M+\rho(N+N')+\kappa\mathcal B .
+ \label{eq:occupiedonly}
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Test & $r=1$ & $r>1$ & $\gamma$ & $\rho$ & $\kappa$\\ \midrule
+I & $0.99\le\ell\le1.01$ & $\ell\ge0.95r$ & $0.05$ & $0.10$ & $7$\\
+II & $0.98\le\ell\le1.02$ & $\ell\ge0.985r$ & $0.01$ & $0.14$ & $3.5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r>1$ there is no upper bound. Section 255 gives weaker tests and an explicit cost for failing them. No minimization assumption is used. Section 269 reduces the test on longer pairs to a fixed physical radius.
+
+\topic{facetmetric}{253. Consequences for the square problem}
+
+\head{Theorem AQ. Removing the displacement bound in Theorem K.}
+Use the square cell of Section 6. Require the existence of an injective assignment to triangular labels satisfying test I or test II of Section 252, including the prescribed exterior. Keep the cut and the identity assignment outside and in a collar of width $\sqrt l-1$ in both label and physical space. Retain the full physical collar of Section 6. Write $h_{\rm I}$ and $h_{\rm II}$ for the resulting lower limits, using just the indicated test throughout the square. Then for either row, with its own $\gamma$,
+\begin{equation}
+ \boxed{\quad h_{\rm test}(0,1)=H_\infty,\qquad
+ h_{\rm test}(\nu)\ge H_\infty|\nu_y|+(\gamma/b)|\nu_x| .\quad}
+ \label{eq:occupiedfacet}
+\end{equation}
+Thus the corresponding intersection of half-planes has a horizontal facet of length at least $2\gamma/b$ and five equivalent faces. We prove the square comparison in Section 268.
+
+\head{Inclusion is strict.}
+Every configuration of Theorem K passes II by its nearest labels. Indeed $r>1$ implies $r\ge\sqrt3$, hence $r-0.02>0.985r$. The spare unit in the label collar allows the rounding of positions to labels. The coefficient $0.15$ from Theorem K remains stronger in that smaller class.
+
+For an example beyond Theorem K, turn a large interior disk through $\pi/2$ on a smaller concentric disk as in Section 237, keeping $|r\theta'(r)|\le0.009$. The singular values of the map and its inverse are bounded above by $1.009$. Integration on straight segments in both planes gives both tests. With the centre on a lattice site, a horizontal neighbour turns to a point whose distance to the lattice exceeds $0.01$. One may remove any subset of the interior labels. This also illustrates why the directions of local bonds should not be prescribed in a common frame.
+
+\head{What is still assumed.}
+The labels must fit together through the sample, including around holes. Close physical neighbours cannot be assigned arbitrarily distant sites without paying for the violation. We do not know that a general low-energy surface admits this assignment. In particular these results leave the unrestricted horizontal tension and $c(4)$ open.
+
+\topic{restarts}{254. Starting the comparison anew at each gap}
+
+\noindent Count each opposite pair of steps once, using $p=je+kf=(h,kb)$ with $k>0$ or $k=0,j>0$. The vertical coordinate increases downwards. Use Section 133 for $C_p,D_p$, now with exact steps of the labels. Then
+\[
+ C_p-D_p=Pk-hK,\qquad M=C_e+D_e\ge |K|,\quad N=D_f,\quad N'=D_g .
+\]
+The rank $n_x$ counts consecutive steps $-f$ from $x$ in $X$. Its multiplicity decreases from $P-K/2+N$ to $P-K/2$. In particular the deviation from $P$ has magnitude at most $|K|/2+N$, for either sign of $K$. Both descending directions point inwards because $P>|K|/2$.
+
+Use the equilibrium gaps $b_i=b+g_i$ and shifts $d_a(i)$ of Sections 137--138. Thus $d_e=0$, $d_f=d_g=(b_i^2-b^2)/2$. Put
+\[
+ w_a(x)=\tfrac12(|Y_{x+a}-Y_x|^2-1),\qquad
+ \mathcal B=\sum_{x\in X}\sum_{a=e,f,g}(w_a(x)-d_a(n_x))^2.
+\]
+In AO use $Y$ even for missing edges. In AP put $w=0$ unless both sites are occupied. All sums count one period.
+
+\head{Missing pairs.}
+For an outgoing step at $x\in X$ put $V_{\rm end}=V(\ell)$, using the full mesh in AO and using $V(r)$ at missing endpoints in AP. First work with the actual potentials. In twice the excess above the frozen half-plane the exact contributions, summed over steps, are
+\[
+ 2\sum_{x\in X}\big(V_{\rm end}-V(r)\big)
+       -2\sum_{x\in X:\,x+p\notin X}V_{\rm end}
+       -\ind_{\{k=0\}}jK\phi(r),\qquad \phi=-V .
+\]
+Indeed the signed descending flux gives $2PH_0$ on pairing opposite horizontal components, as in Section 46. In AP the last two terms together give at least $0.996M+1.992(N+N')$ in total, using $2D_{je}-jK=C_{je}+D_{je}$. In AO, $K=0$ and Section 250 gives $0.9838M+1.9676(N+N')$.
+
+Replace $V(r)$ in the first sum by $V(r_*)$ at rank $n_x$ as in Section 137. Relative to $2PH_\infty$ the error costs at most $0.020M+0.040N$, since $2(3.60)(0.00548)<0.040$. This is the only use of the deviation of rank multiplicity from $P$.
+
+\topic{labeldeficit}{255. Good rectangles and a price for short distances}
+
+\noindent For AP call a step from $x\in X$ with $r>1$ good if every vertex of the following rectangle is in $X$. Coordinates are relative to $x$ in the indicated basis. For $r\le60$ take the product of the two closed integer intervals from zero to the indicated ends.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Range & Basis & First end & Second end\\\midrule
+$j\ge0$ & $e,f$ & $\max(1,j)$ & $\max(1,k)$\\
+$j\le-k,\ k>0$ & $-e,g$ & $\max(1,-j-k)$ & $k$\\
+$-k<j<0$ & $f,g$ & $j+k$ & $-j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $r>60$ use $e,f$ and the rectangle
+\[
+ [\min(j,0)-1,\max(j,0)+1]\times[0,\max(1,k)] .
+\]
+Call the remaining steps blocked. In AO all steps are good and all comparisons use the full mesh.
+
+\head{More flexible form of AP.}
+Retain the unit test. In I put $c_p=0.79$ on good steps and $0.95$ on blocked ones. In II use $0.9655$ and $0.985$ respectively. The value may thus depend on the start. Sum only over occupied pairs, counting each once. Set
+\[
+ \mathcal D=\sum_{r>1}[V(c_pr)-V(\ell)]_+ .
+\]
+Then \eqref{eq:occupiedonly} holds with $E_T+\mathcal D$ on the left. Indeed use $\max(V(\ell),V(c_pr))$ on the occupied longer steps in Section 254. For the uniform test of Section 252 the added term vanishes by monotonicity above the potential minimum. All series converge. For each fixed competitor displacements are bounded, so all sufficiently long pairs have $\ell/r$ uniformly close to one, and the tail at depth is summable.
+
+\head{Why only a lower distance test?}
+Large distances cost no extra estimate on blocked steps. On good steps the vertices form a genuine local mesh. Adjacent faces have the same orientation in each rectangle, by the separation argument of Section 231 with $1.02^2/2<0.855^2$. Faces on opposite sides of a hole need not share an orientation. The next sections control both the long-range attraction and the work done by a surface stress when the rotations on different pieces are unrelated.
+
+\topic{quarterschord}{256. A shorter descent to the free edge}
+
+\noindent First improve Section 232 in the setting of AO. Every chord in a full mesh of Theorem AK satisfies
+\begin{equation}
+                       |Y(B)-Y(A)|\ge0.79|B-A|.
+ \label{eq:quarterchord}
+\end{equation}
+Normalize the length to one. Take inward offsets $4^{-i}$ and keep $D,v_i,w_i$ of Section 232 with this change. Both crossed chords pass \eqref{eq:interiorchord}, since $(1+1/4)^2=1+(1-1/4)^2$ and adding the original depth difference to both depth bounds only helps. With $\epsilon=0.0335$ this gives
+\[
+ D\cdot(w_0-v_0)\ge(1-\epsilon)(1+9/16)-|D|^2-(1+\epsilon)9/16 .
+\]
+Since $|D|^2\le1+\epsilon$,
+\[
+ D\cdot\big(D+\tfrac43(w_0-v_0)\big)\ge1-19\epsilon/6 .
+\]
+
+\head{One common horizontal line.}
+Centre a horizontal bar with endpoints at offsets $\pm R$, $R=4^{-i-1}$, at the join of $v_i$ and $v_{i+1}$. The two vertical lengths are $a=3R,3R/4$. All distances from either end of the bar to the three vertical points and the full bar pass \eqref{eq:interiorchord}. In the more restrictive triangle the hypotenuse and the sum of the added depths are both $5R/4$. Let $U$ be one image vertical step and $Z$ the image vector across the full bar. Subtract the two differences of squared distances to the ends of the bar, at the two ends of $U$. This gives
+\[
+ 2|U\cdot Z|\le2\epsilon(a^2+2R^2),\qquad
+ |\cos\angle(U,Z)|\le\frac{\epsilon(a/R+2R/a)}{2(1-\epsilon)}.
+\]
+The bounds are $0.064,0.060$. The directed steps have positive dot product by $25(1-\epsilon)>17(1+\epsilon)$. Hence their unit vectors differ by at most $0.124$ along the bar and $0.003$ normally. After division by nominal lengths the difference is below $0.131$, using
+\[
+ (1.0167-0.9831)^2+1.0167^2(0.124^2+0.003^2)<0.131^2 .
+\]
+As $\sum i(3/4)4^{-i}=1/3$, replacing the two sequences by their initial directions and stretches costs at most $2(0.131)/3$. Thus $(1-19\epsilon/6)/1.0167-2(0.131)/3>0.79$ proves \eqref{eq:quarterchord}.
+\begin{center}
+\begin{tikzpicture}[scale=1.02,every node/.style={font=\small}]
+ \draw[muted!50] (0,0)--(3.2,0);
+ \draw[navy,thick] (0,0)--(0,-3.2)--(3.2,-3.2)--(3.2,0);
+ \draw[sea,thick] (0,-3.2)--(3.2,-.8) (0,-.8)--(3.2,-3.2);
+ \foreach \y/\i in {0/{},-.8/_1,-3.2/_0}{
+ \fill[navy] (0,\y) circle(1.4pt) node[left] {$A\i$};
+ \fill[navy] (3.2,\y) circle(1.4pt) node[right] {$B\i$};}
+ \draw[muted!50] (4.25,0)--(6.7,0);
+ \draw[muted] (5.45,-3.2)--(4.65,-.8)--(5.45,-.2)--(6.25,-.8)--cycle;
+ \draw[navy,thick] (5.45,-3.2)--(5.45,-.2);
+ \draw[rust,very thick] (4.65,-.8)--(6.25,-.8);
+ \foreach \x/\y in {5.45/-.2,5.45/-.8,5.45/-3.2,4.65/-.8,6.25/-.8}
+    \fill[navy] (\x,\y) circle(1.5pt);
+ \node[right,navy] at (5.78,-2.5) {$3R$};
+ \node[above,rust] at (6.1,-.76) {$R$};
+ \node[anchor=west,text width=7cm,text=muted] at (7,-1.45)
+ {At the free edge, pushing to depths $1$ and $1/4$ makes both green chords just eligible for the interior bound. On the right the bar has length $2R$ and lies at depth $R$. Both ends are used to estimate the turn.};
+\end{tikzpicture}
+\end{center}
+
+\topic{allsteps}{257. Keeping a linear term on every chord}
+
+\noindent Write $\delta$ for the unit length tolerance. In the comparison from $x$ use $n=n_x$ and the reference triangles and segment of Sections 137--139. Evaluate each side based at $x+d$, $d=j'e+\ell f$, in direction $a$ by
+\[
+        t=w_a(x+d)-d_a(n+\ell),\qquad \sigma_T^2=\sum_{\rm sides}t^2 .
+\]
+This is defined even on blocked chords in AP. There $w$ is zero off occupied edges. Sum $q^\top E q$ on the segment with the times of the reference triangles, computing the symmetric form by these three evaluations as in Section 139. Call the result $m$. It is linear in the list of side values whether or not the list comes from a map. Use the following bounds in AO and I (first row), or II (second row).
+\begin{center}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\delta$ & $|w|\le u$ & $|t|\le T_0$ & $\sigma_T\le R_0$ & $a_0$ & $y_0$ & $C_0$ & $L_0$\\ \midrule
+$0.01$ & $0.01005$ & $0.0142$ & $0.0226$ & $0.953$ & $0.615$ & $5.72$ & $130$\\
+$0.02$ & $0.0202$ & $0.0243$ & $0.04$ & $0.919$ & $0.919$ & $5.94$ & $156$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $s_0=u^2+2T_0^2<R_0^2$. Put $c=V'(r_*)/r_*$. For unit steps $2(V_{\rm end}-V(r_*))\ge2ct+70t^2$ by Section 45 with ends $1.0041^2,1.02^2$, using $1+2(0.00406)<1.0041^2$. The squared difference in that section is $4t^2$ here.
+
+\head{Good longer steps.}
+The rectangle contains the segment and its triangles as verified in Section 258. Use $F,E,x=1+2m,v,y=x-v$ of Section 233, with $x$ here a scalar. The least squared singular value of $F$ is at least $(1-10u/3)/1.007^2>a_0$ by Section 231. Hence $x\ge a_0$. In AO, \eqref{eq:quarterchord} gives $y\ge y_0$. In AP if $y<y_0$, use $y_0$ in place of $y$ for the potential. Section 255 allows this by monotonicity since $\sqrt{y_0}r_*\le c_pr$. The decrease from $x$ is still at most $v$. Thus the doubled lower bound is
+\[
+ 2cr_*^2m-r^{-6}\big(L_0m^2+S(Y_0)v\big),\qquad
+ Y_0\le\max(y,y_0),
+\]
+for $Y_0>0$, using $S$ of Section 233 with $a=a_0$ and $96\alpha/a_0^5<L_0$.
+
+\topic{rectangleproof}{258. A list of triangles independent of the start}
+
+\noindent For $1<r\le60$ the crossing argument of Section 148 applies without change. Indeed $2(0.007)(1.155)60<1$. In particular each nonconstant flat coordinate has strictly monotone perturbed coordinate. In the basis $e,f$ the three coordinates are
+\[
+  u_1=ht-s(t)/2,\quad u_2=s(t),\quad u_3=ht+s(t)/2,
+\]
+with $0\le kt-s(t)<0.007$. The rectangle coordinates in the three cases of Section 255 are respectively $(u_1,u_2)$, $(-u_3,u_2)$ and $(u_3,-u_1)$. The two constant slanted cases $j=0,-k$ go to the side included in those rectangles. On horizontal chords use the side below, as in Section 148. For $r>60$ the deviations of the coordinates from their flat values suffice. Thus the segment stays in the indicated closed rectangle, tiled by elementary triangles. Vertex passages use triangles within the rectangle. Along an edge take the triangle on the indicated side.
+
+\head{Offsets.}
+All vertices used, including bases of the sides, satisfy
+\[
+ |j'|\le J_p,\qquad 0\le\ell\le k_+=\max(1,k),\qquad
+ J_p=\begin{cases}|j|+\ind_{\{j=0\ \mathrm{or}\ j=-k\}}&r\le60,\\
+ |j|+1&r>60.\end{cases}
+\]
+This follows by expressing the rectangle corners in $e,f$. For $k=0$ the nonzero linear coefficients use only level zero. The extra level in $k_+$ is needed for the intervening triangles at horizontal vertices.
+
+\head{Counting blocked steps.}
+Write $w,l$ for the two ends in Section 255. Grow the first rectangle across its top and down each column. At most $wD_e+(w+1)lN$ starts fail, by charging the first missing vertex of this tree. The second costs $wC_e+(w+1)lN'$. For the third average the two orders of the tree to get $w(1+l/2)N+l(1+w/2)N'$. Beyond radius 60 use both horizontal directions from the start, then $f$, giving at most $(|j|+2)M+(|j|+3)(k+1)N$. Each fixed tree edge uses a given failure at most once per repeat. Thus
+\begin{equation}
+ \sum_{\rm blocked}r^{-6}\le0.107M+0.326N+0.271N'.
+ \label{eq:blockedcharges}
+\end{equation}
+Here \texttt{holes.py} takes the larger of the two summed horizontal coefficients, uses $C_e+D_e=M$ and applies Section 149 on the tail.
+
+\topic{blockedcost}{259. The cost of a blocked step}
+
+\noindent In AP first assign to the step its nominal potential $V(r)$ and to all its sides $w=0$. Write $m_{\rm nom}$ for the resulting value of $m$. This is the actual map from the comparison triangles back to the flat lattice. In each slab its gradient is $\operatorname{diag}(1,b/b_i)$. It follows that
+\[
+ |m_{\rm nom}|\le0.007,\qquad
+ v_{\rm nom}\le0.007^2,\qquad x_{\rm nom},y_{\rm nom}\ge0.98 .
+\]
+The variance bound follows by comparing with the identity. Section 233 with $a=Y_0=0.98$ gives
+\[
+ 2(V(r)-V(r_*))\ge2cr_*^2m_{\rm nom}-0.008r^{-6},
+\]
+since $(130+12(1.061)/0.98^4)0.007^2<0.008$.
+
+\head{Put back the actual linear term.}
+Section 139 gives a sum of absolute coefficients at most $25.48(1.76)r^{-6}$ for $2cr_*^2m$. Thus replacing $m_{\rm nom}$ by $m$ costs at most $25.48(1.76)u r^{-6}$. This estimate requires no agreement among interpolations on opposite sides of a vacancy. At an occupied endpoint the modified potential in Section 255 is at least $V(c_pr)$. The price relative to $V(r)$ in doubled units is at most $4(1.061)(c_p^{-6}-1)r^{-6}$ by dropping the increase in repulsion. At a missing endpoint the price is zero.
+
+Combining the three errors gives the following lower bound on a blocked step, with no further mean or variance cost,
+\begin{equation}
+ 2cr_*^2m-F_{\rm block}r^{-6},
+ \qquad F_{\rm block}=
+ \begin{cases}
+ 1.989 &\text{in I},\\
+ 1.317 &\text{in II}.
+ \end{cases}
+ \label{eq:blockedcost}
+\end{equation}
+Together with \eqref{eq:blockedcharges} this controls the full sum, including pairs joining different connected components of the occupied labels.
+
+\head{Why keep this term?}
+Every starting label now contributes a complete list of linear coefficients. Their diagonal parts cancel by the same one-dimensional equilibrium equation as in the intact crystal. Dropping whole lists near a hole would leave additional first-order boundary terms.
+
+\topic{fulltransfer}{260. Transport without a final missing-edge error}
+
+\noindent Apply Section 140 to the linear terms with the normalized list $F=F_{d,a}(n)$ of Section 139. For $d=j'e+\ell f$ put $d_* = 0.00477$. In \eqref{eq:transport} the cost before multiplication by $25.48r^{-6}$ is at most
+\[
+ u|j'|M\big(|F^\circ|+3\sum_i|F(i)-F^\circ|\big)
+       +(\ell u+d_*)N\sup|F| .
+\]
+Indeed first translate the coefficient $F(n_x)\ind_X(x)$ horizontally, using Section 140 on linked neighbours and $\sup|F|$ at the missing ones. The field $w$ being tested is defined everywhere needed, by the mesh in AO and by zero extension in AP. After $\ell$ steps along $f$ the translated set contains
+\[
+                 X_\ell=\{x\in X:n_x\ge\ell\}
+\]
+with at most $\ell N$ extra sites. On $X_\ell$ the rank is exact. Compare the two sums of $d_a$ directly by rank multiplicity as in Section 140. There is no last edge to find.
+
+\head{A first moment in the horizontal direction.}
+Let $\lambda_a=\lambda_a(p/r)$, $j_e=1,j_f=0,j_g=-1$. At flat times,
+\[
+ \sum_{d,a}|j' F^\circ_{d,a}|
+                 \le\tfrac12\sum_a |j-j_a||\lambda_a| .
+\]
+For a nonaxial chord all first coordinates have the same weak sign, since the flat coordinate goes from zero to $j$. A half-turn about the midpoint pairs bases with first coordinates $j'$ and $j-j_a-j'$ with equal weights. At an axial chord only the axial sides have nonzero weight, and the same formula holds directly. The radial multiplier is at most one.
+
+Use $\sum_{d,a,i}|F(i)-F^\circ|\le L_p$ with $L_p=0.045k+0.136$ by Section 141. For $k=0$ take zero. For $k=1$ take $8(0.00548)\sum_a|\lambda_a|/r$, since the vertical stretch is constant and only the radial multiplier changes. With $\ell\le k$ on active terms, the two summed coefficients of $M,N$ are bounded by
+\[
+ 25.48\sum_{r>1} r^{-6}\!
+ \left(
+ u\Big[\tfrac12\sum_a|j-j_a||\lambda_a|+3J_p L_p\Big],
+ (ku+d_*)\Big[\sum_a|\lambda_a|+L_p\Big]\right).
+\]
+They are at most $(0.076,0.156)$ in AO and I, $(0.153,0.276)$ in II. Use $|j|,k\le1.155r$ and $\sum|\lambda_a|\le5/3$ in the tail beyond 60.
+
+\topic{stressimproved}{261. The remaining stress and variation by level}
+
+\noindent The transported linear terms sum to $2\sum_{x\in X}\beta_{n_x}w_e(x)$ by Section 143, with the same $\beta$ for all three cases. We will use
+\begin{equation}
+ \sum_i|\beta_i|\le H=0.25,\qquad
+ \sum_i i|\beta_i|\le H_1=0.33 .
+ \label{eq:betterstress}
+\end{equation}
+Here are the two changes to Section 144. For the flat first moment add the signed contributions of all $r\le16$ at each output level before taking absolute values, as for the zeroth moment. Allow for the uncertainty of $\alpha$ by $12(1.061-1.06091)|j(j+k)|k(k-1)/(2r^8)$ per step, using $\sum_{i<k}i=k(k-1)/2$. Keep the old perturbation and tail bounds for this moment.
+
+For the zeroth moment improve the perturbation on $r^2=3$ only. For the two steps of height one the coefficients of Section 143 use the unchanged horizontal factor $j(j+1)=2$. The times are unchanged, and the radial derivative gains a factor at most $0.871/r$ because the change is vertical. On the vertical step both triangles have their horizontal side on the middle row. The averaged horizontal factor is
+\[
+ -\frac{(b_n+b_{n+1})^2}{4b_nb_{n+1}}
+ =-1-\frac{(b_n-b_{n+1})^2}{4b_nb_{n+1}} .
+\]
+Its change is bounded by $0.002\Delta_n$. Thus for these three steps replace $J_p$ of Section 144 by $12.74r^{-8}$ times $16(0.871)/r^2$ for $k=1$, or $8/r+0.002$ for $k=2$. The bounds in \texttt{holes.py} are $0.246522,0.320392$.
+
+\head{Restricting a sum to complete triangles.}
+In AP let $Q$ consist of starts $x\in X$ for which $x+e,x+2e,x+f,x+e+f$ belong to $X$. In AO take $Q=X$. Write $V_e(U)$ for the sum of absolute first differences of $\ind_U$ along $e$ per repeat. Then
+\[
+ |X\setminus Q|\le2M+2N,\qquad
+ V_e(Q\cap X_i)\le M+2(i+1)N .
+\]
+Indeed $X_i$ differs from $X+if$ by at most $iN$ sites. The first two horizontal tests trim only the right ends of runs of $X_i$. Each failed $f$ edge then removes at most the adjacent pair of starts ending at its base. This adds at most two to the variation. The same reasoning works on periodic rows.
+
+\topic{rankerrors}{262. Moving a triangle to its own ranks}
+
+\noindent Put $d_*=0.00477$ and let $J,l$ bound the absolute horizontal label coordinate and the nonnegative row index of the bases of the sides of a triangle. Here and below horizontal label coordinate means the coefficient of $e$ in the basis $e,f$. For each fixed triangle offset on good steps the sum of its $\sigma_T^2$ over starts is bounded by
+\begin{equation}
+ \mathcal B+\mathcal E(J,l),\qquad
+ \mathcal E(J,l)=
+ \begin{cases}
+ (s_0+4T_0d_*)JM+s_0 lN&\text{in AO},\\
+ 4T_0d_*J(M+N)&\text{in AP}.
+ \end{cases}
+ \label{eq:newtransfer}
+\end{equation}
+Use $J=J_p,l=k_+$ in Section 258. For the triangles $(0,e,f)$, $(e,f,e+f)$ and $(e,2e,e+f)$ based at $x\in Q$, use $J=2,l=1$.
+
+\head{AO.}
+Compare each evaluation with $t^\circ_a(y)=(w_a(y)-d_a(n_y))\ind_X(y)$, extended by zero. To reach $y=x+j'e+\ell f$ go horizontally first, then down. There are at most $|j'|M+\ell N$ starts with interrupted paths. The cost in each square is at most the corresponding maximum square, which sums to $s_0$ over the three sides. The absolute difference of evaluations there is at most $T_0$, since the value of $w$ agrees whenever the base is occupied. On the other paths the only differences are in the two diagonal shifts. Section 140 on decreasing sequences bounds the sum of absolute differences per diagonal by $Jd_*M$. Indeed at each horizontal step compare $d_a$ at the two ranks plus the remaining number of downward steps. The factor for passing to squares is $2T_0$. The sum of the three translated proxy squares is at most $\mathcal B$ by injectivity.
+
+\head{AP.}
+All bases are occupied. Use a path inside the rectangle along its two generating directions, or along $e,f$ for the three local triangles. Each $f$ step changes rank exactly. A $g$ step may be replaced by $f,-e$ in the rank estimate when the intermediate site belongs to $X$. Otherwise pay at most $d_*$ at at most $N$ starts per such step. The number of horizontal steps including these replacements is at most $J$ by the three coordinate ranges of Section 258. Thus per diagonal the sum of absolute differences is at most $Jd_*(M+N)$. This proves \eqref{eq:newtransfer}. The proof also applies to each fixed offset in the rectangle for $r>60$ by a path using $e$ then $f$.
+
+\topic{projectionrow}{263. A bounded primitive for a turning row}
+
+\noindent A sum of lifted angles at a free end could be arbitrarily large. We instead project onto the fixed horizontal axis. For a horizontal edge write
+\[
+ U_x=\ell_x\tau_x,\quad \tau_x=(C_x,S_x),\quad
+ a_x=\ell_x-1,\quad A_x=a_x C_x,\quad D_x=\ell_x C_x-1 .
+\]
+In AP take $U_x=e$ when the edge is missing, including outside $X$. In AO use the full mesh. The elementary identity
+\begin{equation}
+                         A_x-D_x=1-C_x\ge0
+ \label{eq:projectsign}
+\end{equation}
+will control the cost of this projection even when the edge points backwards.
+
+Let $L_x=Y_{x+f}-Y_x$, let $s_x=\pm1$ be the orientation of $(0,e,f)$ at $x$ relative to the nominal triangle, and set
+\[
+ p_x=\tau_x\cdot L_x-\tfrac12,\quad
+ \omega_x=s_x S_x,\quad G_x=C_xp_x-b\omega_x,\quad P_x=C_x\tau_x .
+\]
+In AP set $\omega,G$ to zero where the triangle is unavailable. For $x\in Q$ denote translates by $e,f$ by $+,{}'$ respectively, put $\partial Z=Z_x-Z_+$ and $n=n_x$. Write $d,v$ for the changes of the horizontal direction to $+,{}'$ and $\tau^\perp=(-S,C)$. Set
+\[
+ \eta=L_+-\tfrac12\tau_+-s_x b_n\tau_+^\perp .
+\]
+The three triangles of Section 262 have the same orientation. We claim the exact identity
+\begin{align}
+ A_x-A'={}&\partial G-g_n\partial\omega
+       +(\tfrac12 C_x+b_n\omega_x)(1-\cos d)\notag\\
+    &+(P_+-P_x)\cdot\eta-C_x\ell'(1-\cos v)+a'(C_x-C').
+ \label{eq:projectionrow}
+\end{align}
+Indeed $U_x-U'=L_x-L_+$, and projection by $P_x$ gives $C_x(\ell_x-\ell'\cos v)$. Write the projected right side as $\partial(P\cdot L)+(P_+-P_x)\cdot L_+$. Use $P\cdot L=C(1/2+p)$ and $C_x\sin d=S_+-S_x\cos d$. This proves the identity.
+
+The first line contains the two horizontal differences of bounded quantities. All remaining terms, including $1-\cos d$, will be quadratic. In particular there is no periodicity condition on any choice of lifted angles at the ends of a row.
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+ \begin{scope}[rotate=12,scale=2.35]
+ \fill[sea!9] (0,0)--(1,0)--(.5,-.866)--cycle;
+ \fill[rust!9] (1,0)--(.5,-.866)--(1.5,-.866)--cycle;
+ \fill[sea!9] (1,0)--(2,0)--(1.5,-.866)--cycle;
+ \draw[muted] (0,0)--(2,0)--(1.5,-.866)--(.5,-.866)--(1,0);
+ \draw[navy,thick,->] (.04,0)--(.96,0) node[midway,above] {$U_x$};
+ \draw[navy,thick,->] (.54,-.866)--(1.46,-.866) node[midway,below] {$U'$};
+ \draw[sea,thick,->] (0,0)--(.48,-.83) node[midway,left] {$L_x$};
+ \draw[sea,thick,->] (1,0)--(1.48,-.83) node[midway,right] {$L_+$};
+ \foreach \x/\y in {0/0,1/0,2/0,.5/-.866,1.5/-.866} \fill[navy] (\x,\y) circle(.73pt);
+ \node[above] at (0,0) {$x$};
+ \node[above] at (1,0) {$x+e$};
+ \node[above] at (2,0) {$x+2e$};
+ \end{scope}
+ \draw[muted,dashed,->] (0,0)--(1.65,0) node[right] {$e$};
+ \node[anchor=west,text width=7.9cm,text=muted] at (6,-.4)
+ {The first two triangles give the vector identity. The third supplies the direction at $x+e$. The dashed axis stays fixed as the row turns. Only these five occupied labels are needed for the local projection.};
+\end{tikzpicture}
+\end{center}
+
+\topic{projectionwork}{264. Summation on incomplete chains}
+
+\noindent Use constants $(C,K_0,G_0)=(1.51,1.84,0.868)$ in AO and I, $(1.62,1.95,0.87)$ in II. The angle errors are bounded by $C\sigma_T$ and the radial vector errors by $K_0\sigma_T$ as in Section 234, reflecting triangles if necessary. Indeed with $l=1-\delta,h=1+\delta$, the cosine in Section 146 is bounded by $(2h^2-l^2)/(2l^2)$ and the first two numerator entries by $h^2/(2l^2)$, using the cosine rule. Use $l^{-2}+h^2C^2<K_0^2$ for the vector. Thus $|G|\le\sqrt{b^2+K_0^2R_0^2}<G_0$.
+
+Write $Z=\mathcal B+\mathcal E(2,1)$. Over $Q$ the square sums of $d,v,\eta$ are at most $16C^2 Z,4C^2 Z,K_0^2 Z$ by the respective fans of Section 234, using the common gap $b_n$ at each start. The sum of $(a')^2$ is at most $1.011^2 Z$, since $2/(1+l)<1.011$. Now $|P_+-P_x|=|\sin d|$ and $|\tfrac12 C_x+b_n\omega_x|\le1.0041$. Thus the absolute sum of the quadratic terms of \eqref{eq:projectionrow} is at most $R Z$, where
+\[
+ R=0.503(16 C^2)+0.51(4 C^2)+4 C K_0+1.011(2C).
+\]
+
+\head{Weights on levels.}
+Take $\xi_i=\beta_i$ or $|\beta_i|$, and $W_i=\sum_{j\le i}\xi_j$. The sum of $\xi_{n_x} A_x$ over $X$ is the sum of $W_{n_x}(A_x-A')$, with the successor value taken as zero at each chain end. For AO restoring the actual successor costs at most $\delta HN$. For AP discarding starts outside $Q$ costs at most $4\delta H(M+N)$. For either choice the quadratic terms cost at most $HR Z$.
+
+For a bounded field $F$ sum $W_{n_x}\partial F$ over $Q$ by writing the weights as a sum of indicators of $X_i$. By Section 261 the bound is
+\[
+ \|F\|_\infty\sum_i |\xi_i|\big(M+2(i+1)N\big).
+\]
+For $g_i W_i$ use its increments from zero. Their absolute sum is at most $0.00932H$, and their absolute first moment at most $0.00466H_1+0.00548H$, by monotonicity of $g_i$. These sums require no control on the connectivity of any level.
+
+\topic{recoverlength}{265. Recovering the length and bounding the mean}
+
+\noindent With $T=HM+2(H+H_1)N$, Section 264 gives $|\sum_X\xi_{n_x} A_x|\le L$, where
+\[
+ L=HR Z+(G_0+0.00932)T+2(0.00548)HN+
+ \begin{cases}\delta HN&\text{AO},\\4\delta H(M+N)&\text{AP}.\end{cases}
+\]
+For the projected vector changes use $D_x-D'=\partial(L_x\cdot e)$ on $Q$, with $L_x\cdot e$ bounded by $h=1+\delta$ and extended by zero if missing. On discarded starts $|D_x-D'|\le2h$. Repeating the summation with $\xi=|\beta|$ gives
+\[
+ \left|\sum_X |\beta_{n_x}|D_x\right|\le J=hT+
+ \begin{cases}(1+h)HN&\text{AO},\\4hH(M+N)&\text{AP}.\end{cases}
+\]
+The nonnegative identity \eqref{eq:projectsign} bounds $\sum_X|\beta_{n_x}|(1-C_x)$ by $L+J$. Since $w_e=a_x+a_x^2/2$, we obtain the desired stress estimate.
+\begin{equation}
+ 2\left|\sum_X\beta_{n_x} w_e(x)\right|
+            \le 2\big(L+\delta(L+J)+0.52H\mathcal B\big).
+ \label{eq:recoverlength}
+\end{equation}
+
+\head{Directional mean on good steps.}
+For each step put $Z_p=\mathcal B+\mathcal E(J_p,k_+)$. Apply Jensen as in Section 235. On each triangle $z=T_i^{-1}q$ differs from $q_0=p/r$ by at most $0.007$. In fact the horizontal factor is $r/r_*$, and for $k>0$ the vertical factor is $(S/(kb_i))r/r_*$. Both lie between $1/1.007$ and $1.007$ since $r_*/r\le S/(kb)$. Thus the squared evaluation changes by at most $0.033\sigma_T^2$ using Section 233 and $|z|\le1$.
+
+At flat times replace all side values by the global field $t^\circ$ of Section 262. The resulting sum of squares, weighted by $r^{-6}$ through radius 60, is at most $(0.188/3)\mathcal B$. Indeed include every translate of every triangle, adding nonnegative terms, with zero extension to the full lattice. The fourth moment and half times of Section 235 apply to this fixed field. On an axial step only the common side matters.
+
+\topic{meanvariance}{266. The full cost of the long chords}
+
+\noindent At flat times the error in a squared evaluation from replacing the sides by $t^\circ$ is bounded by $2R_0$ times the sum of the absolute side errors weighted by $|\lambda_a(q_0)|$. Section 262 therefore bounds the sum of these errors for a given step by
+\[
+ I_p=\begin{cases}
+ 2R_0(5/3)\big((T_0+d_*)J_p M+T_0 k_+ N\big)&\text{AO},\\
+ 4R_0d_* J_p(M+N)&\text{AP}.
+ \end{cases}
+\]
+In AP only diagonal shifts change. As in Sections 148 and 235, add $2\sum_i\eta_i$ for the time errors, with $\eta_i=0.007/d_i$ at a crossing of family speed $d_i$. In detail one may first enlarge the times on the original squares and then change direction and substitute the global field on flat times alone. Thus
+\[
+ \sum_{\rm good}r^{-6} m^2\le
+ \frac{0.188}3\mathcal B+
+ \sum_{1<r\le60} r^{-6}\big[(0.033+2\sum_i\eta_i)Z_p+I_p\big]
+ +4.85\sum_{r>60}r^{-5}Z_p .
+\]
+
+\head{Variance.}
+Use the weighted crossing sum $Z$ of Section 236, called $Z^{\rm cross}_p$ here. The proof applies with $C_0$ of Section 257 since $(2.31+0.014(1.64))^2<C_0a_0$. On a reflected pair of faces the determinants still have the same sign, so the inverse argument is unchanged. Take
+\[
+ Y_0=\max(y_0,a_0-6C_0 T_0^2 Z^{\rm cross}_p).
+\]
+The cost on each step through radius 60 is at most $2C_0 r^{-6} Z_p Z^{\rm cross}_p S(Y_0)$.
+
+For $r>60$ use $Y_0=y_0$. There are at most $4.85r$ possible triangles by Section 149. Each segment has at most $2.42r$ crossings. Indeed the row coordinate is convex since the gaps decrease. The other two are convex or concave, each within $0.007$ of a linear function with integer endpoints. Each strictly intermediate integer is crossed once, with at most two additional crossings per family at endpoint levels, resolving ties by a limiting line inside the rectangle. Constant flat coordinates stay to one side or use Section 148. Thus $k+|j|+|j+k|+6\le2.42r$. By Cauchy--Schwarz in the covariance bound of Section 149 the price is at most $C_0(2.42)(4.85)r^{-4} Z_p S(y_0)/2$.
+
+\topic{holebudget}{267. Adding the estimates}
+
+\noindent The following are upper bounds for losses in doubled units. Each triple multiplies $(\mathcal B,M,N)$. In addition subtract $F_{\rm block}(0.107M+0.326N+0.271N')$ with $F_{\rm block}=0,1.989,1.317$ respectively.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Loss & AO & I & II\\\midrule
+Transfer & $(0,.076,.156)$ & $(0,.076,.156)$ & $(0,.153,.276)$\\
+Stress & $(19.031,.478,2.110)$ & $(19.031,.499,2.126)$ & $(21.878,.561,2.216)$\\
+Mean & $(9.216,.061,.043)$ & $(9.216,.019,.019)$ & $(11.060,.039,.039)$\\
+Variance & $(26.606,.142,.090)$ & $(26.606,.050,.050)$ & $(29.161,.059,.059)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The transfer and stress rows use Sections 260 and 265. The last two use Section 266 with the mean multiplied by $L_0$. In \texttt{holes.py} we enumerate 6,525 steps and 556,464 crossings through radius 60. Apply the upward rounding of Section 237. For the remaining sums use Section 149, with $J_p\le1.155r+1$, $k_+\le1.155r$. The first powers of $r$ left in the slowest tails are $r^{-3}$, still summable. All exchanges of linear sums are justified by Section 143, using summability at depth in place of eventual vanishing. The chain summations in Section 264 can likewise be truncated first, since there are finitely many chains per repeat and the bottom errors tend to zero.
+
+\head{Conclusion for strips.}
+Start from $70\mathcal B+u_1(M+2N+2N')$ with $u_1=0.9838$ for AO, $0.996$ for AP. Deduct $0.020M+0.040N$ for the comparison profile, then the displayed losses. The coefficient of $N$ alone may be negative. Use $N'\ge N$ to pair the first $N$ contributions from the other direction with these. This gives \eqref{eq:allholes} and \eqref{eq:occupiedonly}, including Section 255. The scalar deductions from the rounded table are also checked in \texttt{SurfaceBounds.lean}. \qed
+
+At $K=0$ equality at $PH_\infty$ under the tests forces $M=N=N'=0$ and $\mathcal B=0$. Hence the occupied sites form a complete half-plane, possibly beginning on a different row. Congruence and continuation across edges as in Section 237 give the equilibrium profile up to translation.
+
+\topic{joinholes}{268. Joining the squares and counting exceptions}
+
+\head{Proof of AQ.}
+First take a normal within $\pi/6$ of the upward vertical. Repeat the square with its assignment in the rounded strip of Section 52. Then $P>|K|/2$ for large $l$. The construction changes neither the occupied labels nor the positions near the seams. In particular each unit pair there has its nominal length. On pairs present in the original square with its exterior, the uniform test gives zero deficit even if the status of a rectangle changes.
+
+For new pairs across seams use Section 255. A positive deficit requires a changed endpoint, since a pair of unchanged labels has its nominal distance. Each changed position is at physical distance at least $\sqrt l-O(1)$ from any seam. For such pairs the deficit is at most $2\alpha\ell^{-6}$ per pair, by the negative sign of $V(c_pr)$. Packing gives $O(l^{-2})$ per changed endpoint and there are $O(l^2)$ of them per repeat. Thus $\mathcal D=O(1)$. The physical energy comparison $E_T=Q_l+O(1)$ is exactly that of Section 52. Consequently
+\[
+ Q_l\ge l\big(H_\infty\nu_y+(\gamma/b)|\nu_x|\big)-O(1).
+\]
+The truncated horizontal gap profiles with the empty join of Section 52 pass both tests, since every displacement lies on the same vertical interval of width $0.00548$. This proves equality horizontally.
+
+Rotate through multiples of $\pi/3$. Each of the six estimates holds within its own sector. To see the claimed global inequality, the point $(\gamma/b,H_\infty)$ makes angle $\psi=\arctan(\gamma/(bH_\infty))<\pi/6$ with the vertical. For a given normal, the closest of the twelve rotated or reflected such points in angle lies in its own sector, by reflection about the sector boundaries. Its dot product dominates those from the original vertical sector. This proves \eqref{eq:occupiedfacet} and the facet claim. \qed
+
+\head{A test on unrestricted strips.}
+Suppose $K=0$ and $E_T\le P(H_\infty-\epsilon)$, $\epsilon>0$. Delete any $s$ orbits, and use any admissible assignment on the remainder satisfying only the unit test of I or II. Section 191 and Section 255 impose
+\[
+ 6s+\mathcal D\ \ge\
+ P\epsilon+\gamma M+\rho(N+N')+\kappa\mathcal B .
+\]
+In particular an assignment with $s+\mathcal D=o(P)$ rules out a fixed saving per length. Producing such assignments for general minimizing surfaces, or paying for their failures from other positive terms in the energy, remains open.
+
+\topic{physicalradius}{269. A finite physical radius suffices}
+
+\noindent The nonunit tests in Sections 252 and 253 refer to the entire crystal. We can remove the tail of these tests, keeping the tail of the energy. The radius below is deliberately conservative.
+
+\head{Theorem AR.}
+Retain the setting of AP and all the unit edge conditions. For $r>1$ impose the lower bound of I or II only on pairs of \emph{physical} distance $\ell<4096$. Then \eqref{eq:occupiedonly} still holds with the following constants.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Test & Required when $r>1,\ \ell<4096$ & $\gamma$ & $\rho$ & $\kappa$\\ \midrule
+I & $\ell\ge0.95r$ & $0.048$ & $0.05$ & $6$\\
+II & $\ell\ge0.985r$ & $0.008$ & $0.09$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The conclusion of AQ holds for these enlarged classes with the indicated $\gamma$. In particular the horizontal value is unchanged. A common labelling compatible with depth is still required. The rule for nominal unit neighbours applies however far apart they are physically.
+
+\head{Main estimate.}
+For either unit test alone let $\mathcal D_{\ge4096}$ be the part of Section 255 with $\ell\ge4096$, using the same choice of good and blocked coefficients. We will show
+\begin{equation}
+ \mathcal D_{\ge4096}\le
+            0.001\mathcal B+0.002 M+0.050N+0.002N'.
+ \label{eq:longdeficit}
+\end{equation}
+Thus one may also retain just the short part of the deficit as an error on the left of the new strip bound.
+
+\head{Idea.}
+At a physical scale $R$ charge pairs near a missing link to that link. At other sites one can continue through many complete triangles into the material. If two particles from apparently distant parts of the crystal come close, the disks reached by descending from each may overlap. Then the two labels must actually be close as well. Failure of this argument requires a substantial change in the direction of descent, controlled by Section 263 with a new choice of rank weights. For nearby labels the deficit is quadratic in changes of the actual vectors. The resulting sum over scales converges.
+
+\topic{turntotal}{270. How much can the first rows turn?}
+
+\noindent Take $R=4096\cdot 2^i$ for an integer $i\ge0$. Use the horizontal variables of Section 263, counting missing horizontal steps as $U_x=e$. Put
+\[
+ \Theta=\sum_{x\in X:\ n_x<7R}(1-C_x).
+\]
+In Sections 264--265 the estimates for $L$ and $J$ used only absolute sums and first moments of the weights. Apply those estimates to $\xi_j=\ind_{\{j<7R\}}$, with $H=7R$ and $H_1\le49R^2/2$. The projected sign identity gives $\Theta\le L+J$. With the larger constants of II, the quadratic coefficient called $R$ in Section 264 is less than 43, $T\le 7RM+50R^2N$ and $Z\le\mathcal B+0.002(M+N)$. In particular
+\begin{equation}
+       \Theta\le320R\mathcal B+60RM+110 R^2N .
+ \label{eq:turntotal}
+\end{equation}
+
+\head{Two vector errors.}
+On this same band write $J_e(x)=|U_x-e|^2$. On complete triangles $A_x=(x,x+e,x+f)$ in the band put $J_f(x)=|L_x-(1/2,b_{n_x})|^2$. Denote their sums by $F_e,F_f$, respectively. We claim
+\begin{align*}
+ F_e&\le670R\mathcal B+125RM+225R^2N,\\
+ F_f&\le1320R\mathcal B+250RM+450R^2N .
+\end{align*}
+Indeed $J_e=a_x^2+2\ell_x(1-C_x)$, giving the first estimate. On a positively oriented triangle Section 264 gives
+\[
+ J_f\le 2(1.95)^2\sigma_{A_x}^2+4(1.0041)^2(1-C_x).
+\]
+These triangle squares sum to at most $\mathcal B+0.001M$ by the single horizontal shift of Section 262. On negatively oriented triangles pay $4.1$ each.
+
+There are at most $14RN$ such exceptions. If the $f$ chains through both $x$ and $x+e$ continue forever, the two columns give adjacent triangles of consistent orientation all the way to the positive tail. On the $N$ terminating chains there are at most $7RN$ choices of $x$ in the band. If only the neighbour terminates, each finite chain through $x+e$ faces just one infinite tail on the parallel line through $x$, again giving at most $7R$ choices. This proves both estimates, including for components which have turned over.
+
+\topic{diskoverlap}{271. Two disks reached by descending into the solid}
+
+\noindent Consider one physical shell $R\le\ell<2R$. Mark starts in $X$ missing one of $e,-e,f,g$. First pay for all pairs with at least one endpoint within \emph{label} distance $10R$ of a mark. Per repeat there are at most $450R^2(M+N+N')$ such endpoints by packing unit-separated labels. Every physical endpoint has at most $23R^2$ partners, since $(1+4R/0.855)^2<23R^2$. The deficit of one pair is at most $2.122R^{-6}$, so each discarded endpoint costs at most $50R^{-4}$.
+
+\head{Local inverse.}
+At either remaining endpoint $x$ the rectangle of Section 255 is complete for every outgoing $p$ of length at most $3.44R$. Indeed go horizontally first and down, staying within $10R$ since $1.155(3.44)R+3<4R$. For incoming steps the same conclusion holds by applying this at the other endpoint. Every nominal unit triangle has least stretch above $c=0.9655$ by $1-(5/3)0.0404>c^2$. On a complete nominal disk of radius $d$ the image contains the open disk of radius $cd$ about its image centre, with inverse distance from the centre bounded by the image distance divided by $c$. This is the ray argument of Section 231. The interpolation on the union of all complete triangles is injective by separation as in Section 255. In particular no other particle can lie inside the image of a triangle.
+
+If $n_x\ge3R$, a nominal disk of radius $2.5R$ about $x$ is complete. Start at $x-3Rf$ and use horizontal and then descending steps. Every triangle meeting the disk is covered since $3bR>2.5R+2$, and the paths stay within $10R$ of $x$ by the coordinate bounds. The other particle is in the image disk, so $r\le\ell/c<3.44R$. The step is good and has zero deficit.
+
+\head{Two shallow endpoints.}
+Otherwise descend $2R$ steps along $f$ from each endpoint. Each new centre has a complete nominal disk of radius $1.72R$, since $2bR>1.72R+2$. Now start the horizontal and downward paths at the original endpoint. If each descent vector differs from $2Rf$ by at most $0.65R$, the image disks overlap since
+\[
+ 2+2(0.65)<2(1.72)c .
+\]
+A common interior point has the same preimage in both disks. Thus $r\le3.44R$. In particular the step is good. No orientation of either disk was assumed.
+\begin{center}
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+ \fill[sea!8] (.8,-1.84) circle(1.66);
+ \fill[navy!7] (3.1,-1.7) circle(1.66);
+ \begin{scope}
+ \clip (.8,-1.84) circle(1.66);
+ \fill[sea!24] (3.1,-1.7) circle(1.66);
+ \end{scope}
+ \draw[sea] (.8,-1.84) circle(1.66);
+ \draw[navy] (3.1,-1.7) circle(1.66);
+ \draw[sea,thick,->] (0,0)--(.8,-1.84);
+ \draw[navy,thick,->] (1.9,0)--(3.1,-1.7);
+ \draw[muted,dashed] (0,0)--(1.9,0) (.8,-1.84)--(3.1,-1.7);
+ \fill[sea] (0,0) circle(1.6pt) node[above] {$Y_x$};
+ \fill[navy] (1.9,0) circle(1.6pt) node[above] {$Y_y$};
+ \fill[rust] (1.96,-2.1) circle(2pt);
+ \node[anchor=west,text width=8.15cm,text=muted] at (5.55,-1.6)
+ {Physical plane, in units of $R$. Each arrow represents $2R$ steps in the label direction $f$. A disk of radius $1.66R$ about each new position lies in the image of its nominal patch. The red point in their overlap has a unique label coordinate under affine interpolation.};
+\end{tikzpicture}
+\end{center}
+
+\topic{shellsum}{272. A quadratic estimate in a physical shell}
+
+\head{Failed descents.}
+Along a descent the reference corrections sum to at most $0.00548$. Thus failure in Section 271 costs at least $(0.65R-0.00548)^2/(2R)$ in the sum of $J_f$ along the path by Cauchy--Schwarz. Its ranks are below $5R$. Each edge occurs at most $2R$ times as the start varies, so fewer than $10F_f$ endpoints fail if $F_f>0$, and none otherwise. This contributes at most $500R^{-4} F_f$.
+
+\head{The remaining pairs.}
+Use the straight \emph{nominal} segment from $x$ to $x+p$, with $q=p/r$ and actual affine gradient $G$ on each triangle. Only $R\le r\le3.44R$ can matter, since $V$ is increasing at the lengths in question. Use the same side for every translate, choosing below when horizontal. All needed triangles and their right neighbours are present. Their bases have ranks below $7R$. To see this, follow the row from $x$ through $|j|+2$ sites on either side. These ranks are equal to $n_x<3R$, since a first discrepancy would give a horizontal mark within $|j|+2+3R+1<10R$ by Section 140. Downward steps increase rank exactly and $k+2<4R$. These paths also supply the triangles needed to define $J_f$.
+
+On a triangle let $z$ be the Euclidean norm of its three side errors $t^\circ$ from Section 262, using each base's own rank. Let $J_e,J_f$ refer to its horizontal and $f$ sides at their respective bases. Then
+\[
+ \frac{1-|Gq|^2}{2}\le z+0.0058,\qquad
+ \frac{|Gq-q|^2}{2}\le J_e+2J_f+2(0.00466)^2.
+\]
+For the first use Section 139 and $\sqrt2(0.00406)<0.0058$. For the second, the squared coefficients of a unit vector in $e,f$ sum to at most two. Restore the missing vertical reference shift on the $f$ edge. Since $z-10z^2\le1/40$, polarization gives
+\[
+                   c-q\cdot Gq\le10z^2+J_e+2J_f .
+\]
+The positive part of $c-\ell/r$ is bounded by the average of the right side. For a fixed step its sum over starts is at most $10\mathcal B+F_e+2F_f$, by translation of each triangle offset with its fixed time.
+
+\topic{finitetail}{273. Summing all scales}
+
+\noindent A good pair in the remaining part of the shell has deficit at most
+\[
+ 2.122 R^{-6}\left[1-\left(\frac{\ell}{cr}\right)^6\right]_+
+ \le14R^{-6}[c-\ell/r]_+ .
+\]
+Here $c=0.9655$ bounds the good threshold from above in both cases. We used only the attractive term and $12.732/c<14$. At most $24R^2$ steps remain by packing labels in radius $3.44R$ and taking one of each opposite pair. Thus the contribution to $\mathcal D$ of the entire shell is at most
+\[
+ \frac{22500}{R^2}(M+N+N')
+ +\frac{500}{R^4}F_f
+ +\frac{336}{R^4}(10\mathcal B+F_e+2F_f).
+\]
+Substitute Section 270 and use
+\[
+      10\mathcal B+F_e+2F_f
+           \le3400R\mathcal B+630RM+1130R^2 N .
+\]
+The sums of $R^{-2},R^{-3}$ over the chosen scales are $4/(3\cdot4096^2)$ and $8/(7\cdot4096^3)$ respectively. This proves \eqref{eq:longdeficit} and the strip assertion of AR. For the square use Section 268. At sufficiently large side the newly paired sites of physical distance below 4096 across any seam are unchanged lattice sites. This proves the remaining assertion. \qed
+
+\head{An obstruction to strict improvement.}
+For any horizontal assignment after $s$ deletions as in Section 268, a saving of $\epsilon$ per length now requires
+\[
+    6s+\mathcal D_{<4096}\ge
+    P\epsilon+\gamma M+\rho(N+N')+\kappa\mathcal B
+\]
+with the constants of AR. Thus distant folding alone cannot evade the tests. This estimate does not construct the labels. A neighbouring pair in physical space may have to be assigned distant labels to make the entire indexing consistent. Quantifying the energy of those unavoidable failures remains a separate problem.
+
+\head{Verification.}
+The function \texttt{finite\_range} in \texttt{holes.py} checks the projection constants, both packing counts and the final sums with rational arithmetic. The Lean file includes the scalar polarization and shell bound. As a separate test, \texttt{strip\_examples} checks 18,648 occupation patterns, including 13,968 tilted strips. It tests both signs of the flux, the variation in Section 261 through level five and the blocked counts through radius three. These examples do not enter the proof. The geometrical and analytical reductions require independent review.
 
 \end{document}

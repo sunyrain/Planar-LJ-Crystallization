@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XIII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XIV. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -968,6 +968,93 @@ theorem intrinsic_exceptions {s m N B d E : ℝ}
     (actual : E ≤ -d) (bound : 4*B+0.9838*N-0.077*m-6*s ≤ E) :
     d+0.9838*N+4*B ≤ 6*s+0.077*m := by linarith
 
+/-- Extrapolate the first step at ratio four. -/
+theorem holes_quarter {e D W : ℝ} (h : D ≤ 1+e)
+    (hc : (1-e)*(1+9/16)-D-(1+e)*(9/16) ≤ W) :
+    1-19*e/6 ≤ D+4*W/3 := by linarith
+
+theorem holes_bar :
+    (0.79:ℝ) < (1-19*0.0335/6)/1.0167-2*0.131/3 := by norm_num
+
+theorem holes_vertical {u v : ℝ} :
+    (u+v)^2-4*u*v=(u-v)^2 := by ring
+
+/-- Decompose the length difference before summing over the chains. -/
+theorem holes_project_length {c d r s v z : ℝ}
+    (h : z = c*(r-s*v)) :
+    (r-1)*c-(s-1)*d = z-c*s*(1-v)+(s-1)*(c-d) := by
+  rw [h]
+  ring
+
+/-- Tangent projection and its bounded primitive, with signed height h. -/
+theorem holes_primitive {c s d t p q h : ℝ} (unit : c^2+s^2=1) :
+    c*(1/2+p)-d*(1/2+q)+(d-c*(c*d+s*t))/2+c*h*(c*t-s*d) =
+    (c*p-h*s)-(d*q-h*t)+(c/2+h*s)*(1-(c*d+s*t)) := by
+  linarith only [congrArg (fun x : ℝ => h*t*x) unit]
+
+theorem holes_projection_norm {c s d t : ℝ} (first : c^2+s^2=1)
+    (second : d^2+t^2=1) :
+    (c^2-d^2)^2+(c*s-d*t)^2=(c*t-s*d)^2 := by
+  have h : c^2+s^2=d^2+t^2 := by rw [first,second]
+  linarith only [congrArg (fun x : ℝ => (c^2-d^2)*x) h]
+
+theorem holes_defect (c r : ℝ) :
+    (r-1)*c-(r*c-1)=1-c := by ring
+
+theorem holes_recover {a d c : ℝ} (h : a-d=1-c) (hc : c ≤ 1) :
+    0 ≤ a-d := by linarith
+
+theorem holes_triple {m n s a b r : ℝ} (hm : 0 ≤ m) (hn : 0 ≤ n)
+    (hs : n ≤ s) (hp : 2*r ≤ a+b) (hb : r ≤ b) :
+    r*(n+s) ≤ a*n+b*s+m := by
+  linarith only [hm, mul_le_mul_of_nonneg_right hp hn,
+    mul_le_mul_of_nonneg_right hb (sub_nonneg.mpr hs)]
+
+theorem holes_mesh {B M N O : ℝ} (hB : 0 ≤ B) (hM : 0 ≤ M)
+    (hN : 0 ≤ N) (hO : N ≤ O) :
+    14*B+0.20*M+0.74*(N+O) ≤
+    (70-19.031-26.606-9.216)*B+(0.9838-0.02-0.478-0.076-0.142-0.061)*M+
+    (1.9676-0.04-2.110-0.156-0.090-0.043)*N+1.9676*O := by linarith
+
+theorem holes_narrow {B M N O : ℝ} (hB : 0 ≤ B) (hM : 0 ≤ M)
+    (hN : 0 ≤ N) (hO : N ≤ O) :
+    14*B+0.10*M+0.20*(N+O) ≤
+    (70-19.031-26.606-9.216)*B+(0.996-0.02-0.499-0.076-0.050-0.019)*M+
+    (1.992-0.04-2.126-0.156-0.050-0.019)*N+1.992*O-
+    1.989*(0.107*M+0.326*N+0.271*O) := by linarith
+
+theorem holes_wide {B M N O : ℝ} (hB : 0 ≤ B) (hM : 0 ≤ M)
+    (hN : 0 ≤ N) (hO : N ≤ O) :
+    7*B+0.02*M+0.28*(N+O) ≤
+    (70-21.878-29.161-11.060)*B+(0.996-0.02-0.561-0.153-0.059-0.039)*M+
+    (1.992-0.04-2.216-0.276-0.059-0.039)*N+1.992*O-
+    1.317*(0.107*M+0.326*N+0.271*O) := by linarith
+
+theorem holes_saving {E P h d s Y X : ℝ}
+    (deleted : Y ≤ E+6*s) (bound : P*h+X ≤ Y+d) :
+    P*h-E+X ≤ d+6*s := by linarith
+
+/-- In a flat nominal triangle use x = |F q|^2, d = |F q - q|^2.
+The ideal squared direction is one. -/
+theorem holes_segment {x d t e f z : ℝ}
+    (norm : 1-2*t-0.0116 ≤ x) (diff : d ≤ 2*(e+2*f+0.000044))
+    (pol : 2*z = x+1-d) :
+    0.9655-z ≤ 10*t^2+e+2*f := by
+  linarith only [norm,diff,pol,sq_nonneg (t-0.05)]
+
+theorem holes_disks :
+    (2:ℝ)+2*0.65 < 2*1.72*0.9655 ∧ (3:ℝ)*0.866 > 2.5+2/4096 := by norm_num
+
+theorem holes_shell {B M N O : ℝ} (hB : 0 ≤ B) (hM : 0 ≤ M)
+    (hN : 0 ≤ N) (hO : 0 ≤ O) :
+    (450*50*(M+N+O)+500*450*N+336*1130*N)*4/(3*4096^2)+
+    (500*(1320*B+250*M)+336*(3400*B+630*M))*8/(7*4096^3)
+    ≤ 0.001*B+0.002*M+0.050*N+0.002*O := by linarith
+
+theorem holes_cutoff {V W B M N O : ℝ} (hB : 0 ≤ B) (hO : 0 ≤ O)
+    (d : V+0.001*B+0.002*M+0.050*N+0.002*O ≥ W+3.5*B+0.01*M+0.14*(N+O)) :
+    V ≥ W+3*B+0.008*M+0.09*(N+O) := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1131,3 +1218,21 @@ end SurfaceBounds
 #print axioms SurfaceBounds.intrinsic_vacancy
 #print axioms SurfaceBounds.intrinsic_runs
 #print axioms SurfaceBounds.intrinsic_exceptions
+
+#print axioms SurfaceBounds.holes_quarter
+#print axioms SurfaceBounds.holes_bar
+#print axioms SurfaceBounds.holes_vertical
+#print axioms SurfaceBounds.holes_project_length
+#print axioms SurfaceBounds.holes_primitive
+#print axioms SurfaceBounds.holes_projection_norm
+#print axioms SurfaceBounds.holes_defect
+#print axioms SurfaceBounds.holes_recover
+#print axioms SurfaceBounds.holes_triple
+#print axioms SurfaceBounds.holes_mesh
+#print axioms SurfaceBounds.holes_narrow
+#print axioms SurfaceBounds.holes_wide
+#print axioms SurfaceBounds.holes_saving
+#print axioms SurfaceBounds.holes_segment
+#print axioms SurfaceBounds.holes_disks
+#print axioms SurfaceBounds.holes_shell
+#print axioms SurfaceBounds.holes_cutoff

@@ -2,7 +2,23 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 253 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 275 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Can large holes and large rotations act together?
+
+[Theorems AO and AP, p. 254](Triangular-Grids.pdf#page=254) allow arbitrary vacancies at any integer horizontal period. The assignment must be one-to-one, periodic and agree with the bulk at depth as specified there. The energy is the full Lennard–Jones energy. The conclusions do not assume optimality of the competitor.
+
+* **If a full mesh is available**, assume separation at least $0.855$ and all its unit edges in $[0.99,1.01]$. Any finite number of vertices per repeat can be removed, without restrictions on the diameters or areas of holes. The new lower bound charges their edges and measures strain from the first site of each surviving descending chain. The earlier result on [p. 252](Triangular-Grids.pdf#page=252) uses strain on the completed mesh instead.
+* **With occupied labels alone**, write $r$ for label distance and $\ell$ for physical distance. Either row of the following table suffices. [Theorem AR, p. 271](Triangular-Grids.pdf#page=271) needs the second test only below a fixed physical radius. The coefficients are for the finite-radius result.
+
+|Test|All $r=1$|Only $r>1$ with $\ell<4096$|$\gamma$|$\rho$|$\kappa$|
+|---|---|---|---:|---:|---:|
+|I|$0.99\le\ell\le1.01$|$\ell\ge0.95r$|0.048|0.05|6|
+|II|$0.98\le\ell\le1.02$|$\ell\ge0.985r$|0.008|0.09|3|
+
+Both give $E_T\ge PH_\infty+\gamma M+\rho(N+N')+\kappa\mathcal B$ with [counts and squared strains on p. 256](Triangular-Grids.pdf#page=256). In the square problem the restricted horizontal minimum is $H_\infty$, and the associated body has a horizontal facet of length at least $2\gamma/b$. Test II contains every competitor of [Theorem K](Triangular-Grids.pdf#page=45). An arbitrarily large interior rotation can pass these tests. We do not know how to construct such labels on every minimizing surface. The unrestricted tension and $c(4)$ remain open.
+
+The [projection identity](Triangular-Grids.pdf#page=265) replaces angle sums at free ends by differences of bounded quantities. [Overlapping interior disks](Triangular-Grids.pdf#page=273) turn a possible approach of distant labels into an estimate on the direction of descent. The [remaining obstruction](Triangular-Grids.pdf#page=275) charges deletions and an explicit attractive energy deficit for short pairs. The radius 4096 is an upper bound on the range needed for this test. No interaction is truncated.
 
 ## What would have to change at period four?
 
@@ -148,7 +164,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The sixteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The seventeen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -167,11 +183,14 @@ python -B metric.py
 python -B films.py
 python -B cylinder.py
 python -B intrinsic.py
+python -B holes.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-Part XIII adds [intrinsic.py](intrinsic.py), which imports the lattice enumeration and tail formula from [metric.py](metric.py). It verifies the scalar estimates for the boundary symbol, 3,201 directions and 188,544 crossings, the exclusion disks for proposed insertions, the force enclosures and both parts of the period-four deletion bound. [SurfaceBounds.lean](SurfaceBounds.lean) adds 26 lemmas, bringing the total to 151. These checks cover selected inequalities. Mesh recovery, change of variables, infinite summation and the reduction to the finite bounds are analytic steps in the paper.
+Part XIV adds [holes.py](holes.py) with 6,525 directions, 556,464 crossings, signed sums for the first stress moment and the estimates with radius 4096. It imports [metric.py](metric.py) and [intrinsic.py](intrinsic.py). A separate set of 18,648 small occupancy examples tests flux, variation and blocked counts. The 17 further [Lean lemmas](SurfaceBounds.lean) include the algebra behind the projection, the three strip estimates from the rounded bounds, and the sum over physical shells. All 168 have explicit axiom checks. These checks do not formalize the full proofs.
+
+Part XIII adds [intrinsic.py](intrinsic.py), which imports the lattice enumeration and tail formula from [metric.py](metric.py). It verifies the scalar estimates for the boundary symbol, 3,201 directions and 188,544 crossings, the exclusion disks for proposed insertions, the force enclosures and both parts of the period-four deletion bound. [SurfaceBounds.lean](SurfaceBounds.lean) adds 26 lemmas, bringing the total through Part XIII to 151. These checks cover selected inequalities. Mesh recovery, change of variables, infinite summation and the reduction to the finite bounds are analytic steps in the paper.
 
 Part XII adds [cylinder.py](cylinder.py). It checks 267,160 boxes for deletion at the top, the attraction and angle estimates, 3,972 chord contributions with analytic tail bounds, the rigidity constants and the closest-pair gain. The 40,410 orbit segment tests, 2,048 small-spacing patterns and 24 window identities for a finite kernel are examples. The 25 additional [Lean lemmas](SurfaceBounds.lean) include the energy calculation at the shared row, the two-mode identities, the small root and the increase of the coefficient on failed pairs. All 125 lemmas through Part XII have explicit axiom checks. The geometric and analytic reductions, including compactness, are outside the formal verification.
 
