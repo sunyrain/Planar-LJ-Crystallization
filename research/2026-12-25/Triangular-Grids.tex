@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXIX.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373), two free surfaces (pp.~385, 392) the small-weight gap (p.~398) and the complete band (p.~412).
+\head{Parts XIV--XXXII.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373), two surfaces (pp.~385, 392), the weight gap (p.~398), the band (p.~412), local tests (p.~426), depth (p.~434) and a film criterion (p.~447).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -11512,5 +11512,687 @@ These follow from the two altitudes, straight projections and the paths with hor
 
 \head{A further restriction.}
 Thus at deficit four a surface below $4H_\infty$ must both have the concentration of Section 421 and contain a graph edge shorter than $0.93$ or longer than $1.07$. These two tests need not identify the same part of the surface. The higher deficits and the remaining concentrated cases are open.
+
+\topic{togethermain}{424. Part XXX. Two failures in the same region}
+
+\noindent The last paragraph of Section 423 records what follows from BQ and BR taken separately. They give two necessary conditions for a period-four improvement at deficit four. Could the high weight arise on many mildly distorted bonds in one region while an exceptional length occurs in another? The next test uses both hypotheses locally. Write $I=[0.93,1.07]$.
+
+\head{Theorem BS.}
+Use the period, separation and tail hypotheses of Section 410 and suppose $m=4$. If $E_T<4H_\infty$, at least one of the following holds.
+\begin{itemize}
+ \item At an interior vertex, the entire fan of at most five triangles or a run of seven consecutive triangles has weight greater than $0.98$ and contains an edge outside $I$.
+ \item The graph develops to the complete triangular half-lattice. In some three consecutive rows the sum of the weights of the $28$ unit edges exceeds $0.70$ and one of these same edges has length outside $I$.
+\end{itemize}
+In particular there are at most twelve vertices within two graph steps of one of them inducing both a weight greater than $0.70$ and an edge outside $I$.
+
+\head{The quantitative statement.}
+If neither obstruction occurs, the mesh is complete and
+\[
+                  \boxed{\qquad E_T\ge4H_\infty+0.47B .\qquad}
+\]
+Equality requires the primitive equilibrium up to translation. Here $B$ is as in BQ. The same inequality holds on a developed mesh under the following rule. For each triple of consecutive rows choose either test in the table. Different triples may pass different tests.
+\begin{center}
+\begin{tabular}{@{}cl@{}}\toprule
+Choice & Test on the $28$ edges\\\midrule
+$L$ & The sum of the weights is at most $0.70$.\\
+$R$ & The length of each edge belongs to $I$.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Plan.}
+Two angle identities bound stretched edges by testing whether a proposed length is possible at all. Four more recover the rotation of individual bonds. To use the results simultaneously we account for short-edge energy on overlapping sets of five rows. For long chords we use the symmetric part of the local deformation gradient. All finite checks in this part are in \texttt{coupled.py}.
+
+\topic{togetherdual}{425. Allowing opposite corrections on shared edges}
+
+\head{Reduction to a mesh.}
+By Section 327 the surface is a triangulated band with four upper steps. At an interior vertex of degree at most five take the whole fan. At one of degree at least seven take seven consecutive faces. In either case Section 412 requires weight greater than $0.98$, and Section 422 forces a length outside $I$ in the same faces. In the absence of that obstruction every interior degree is six. Develop as in Section 412. Failure of the second obstruction now gives the choices in Section 424.
+
+\head{Signed identities in a triple of type $L$.}
+Lengths lie in $[0.90,1.31]$, since $w(0.90)>0.70$. Use the edges, triangles and counterclockwise order of Section 414. The angle lifts used there are valid. Indeed each horizontal edge has positive forward projection. Each triangle angle is in $(0,2\pi/3)$ by the cosine rule, so its absolute deviation from $\pi/3$ is less than $\pi/3$.
+
+As before, $D_{tf}$ is the angle deviation opposite side $t_f$ of triangle $t$, $M_j$ the sum of the four horizontal rotations on row $j$, and $\theta_e$ the rotation of the target. Use identities
+\[
+ \sum_{t,f}c_{tf}D_{tf}=\sigma\Big(\theta_e-\sum_j z_jM_j\Big),
+ \qquad \sum_{t_f=i}p_{tf}=0\quad\hbox{for each edge }i.
+\]
+Here $\sigma\in\{1,-1,0\}$, $z_j\ge0$ and $4\sum z_j=|\sigma|$. Let $n_i$ count the faces of this patch containing edge $i$. With $\lambda>0$ set
+\[
+ F_t=\sum_{f=0}^2\left[c_{tf}D_{tf}
+           +p_{tf}(r_{t_f}-1)-\frac{\lambda}{n_{t_f}}w(r_{t_f})\right].
+\]
+The middle term can transfer a signed length change across an edge without changing its total coefficient. Thus
+\[
+ \sigma\Big(\theta_e-\sum_j z_jM_j\Big)
+            \le0.70\lambda+\sum_t\sup F_t .
+\]
+Each supremum uses just one triangle. For $\sigma=0$, impose a proposed lower bound for $r_e$ in every face containing it. A negative right side rules out this length.
+
+\topic{togetherchecks}{426. Six certificates on the three rows}
+
+\noindent The following upper bounds are in millionths. The last two lines give the proposed lower length in parentheses.
+\begin{center}
+\begin{tabular}{@{}lcrrr@{}}\toprule
+Target & $\sigma$ & $10^5\lambda$ & Upper bound & Bisections\\\midrule
+$(0,1)$ & $1$ & $28993$ & $315648$ & $6980$\\
+$(4,5)$ & $1$ & $34448$ & $268286$ & $6687$\\
+$(0,4)$ & $1$ & $27260$ & $227013$ & $7400$\\
+$(0,4)$ & $-1$ & $22940$ & $208749$ & $7895$\\
+$(0,4)$ $(1.29)$ & $0$ & $100000$ & $-5877$ & $5756$\\
+$(4,5)$ $(1.22)$ & $0$ & $100000$ & $-84990$ & $6154$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{How to check the table.}
+The integers in \texttt{TABLE} for $\lambda,z,c,p$ are in units of $10^{-5}$. Each six-tuple gives first the three $c$ and then the three $p$ for one face. Use the ordering in Section 414. Substitute $D_{tf}=\theta_{t_{f+1}}-\theta_{t_{f-1}}$ and compare all coefficients exactly. The zero identities express cancellation of rotations around the interior sites. The table was found by linear optimization with sampled lengths. Only the integer identities and the continuous estimates below enter the proof.
+
+\head{Remainder in one coordinate.}
+For the cosine $Q$ of a triangle angle $\phi$, the cosine rule gives $-0.06<Q<0.78$ and $\sin\phi>0.63$. Use $1-1.31^2/(2\cdot0.9^2)$ for the lower bound and the endpoint tests of Section 411 for the upper bound. In any one side variable,
+\[
+ |Q''|\le\max(0.9^{-2},(1.31^2-0.90^2)/0.90^4)<1.4 .
+\]
+The altitude to the opposite side is greater than $0.90(0.63)$, so $|\phi'|\le1/(0.90\cdot0.63)$ by the cosine rule gradient. Hence $|\phi''|\le(|Q''|+|\phi'|^2)/0.63<8$.
+
+For an interval with left endpoint $a$ confined to one smooth price branch put
+\[
+  J(a)=\left\lceil 36(42a^2-112a+72)_+/a^{10}\right\rceil .
+\]
+This bounds $w''$ above since the quadratic decreases throughout the range.
+
+\topic{togetherinterp}{427. From triangle boxes to rotations}
+
+\head{Interpolation.}
+Split at $0.93$ and work on the continuous branch extensions, using the smaller price at the split and at $1.31$ for corner estimates. On a box with side intervals $[a_i,b_i]$ bound $F_t$ by its largest upper corner value plus
+\[
+ \frac18\sum_{i\in t}\left(8\sum_f|c_{tf}|+
+                         \frac{\lambda}{n_i}J(a_i)\right)(b_i-a_i)^2.
+\]
+This follows by successive linear interpolation since the negative second derivative in each coordinate is bounded by the corresponding coefficient. Round prices down to millionths. Enclose each deviation by a proposed centre in millionths with radius $30$ in those units. Verify both endpoints by Section 411's cosine polynomials. Even the choice of centre can be changed without affecting the argument if these comparisons pass.
+
+For each face bisect a box with largest upper bound along a side giving the largest error term. Use the integer part of the midpoint in millionths. Stop when the largest upper bound is within $40$ millionths of the largest corner estimate seen, using $180$ for the length tests. Retain the box upper bound itself. The stopping test only controls the cost of verification.
+
+\head{Closing the rotation estimates.}
+In a row of a triple of type $L$ use
+\[
+              |r-1.015|\le0.68w(r)+0.025 .
+\]
+Take intervals of width $10^{-4}$ on $[0.90,1.31]$ with the price minimum and the larger absolute endpoint. The row sine sum now gives
+\[
+            |M_j|/4\le 0.142H+H^3/6
+\]
+where $H$ is the largest absolute horizontal angle in that triple. Indeed multiply $\sum\sin\theta_i$ by $1.015$ and subtract $\sum r_i\sin\theta_i=0$. By reflection and translation Section 426 gives $H\le0.318+0.142H+H^3/6$. Check the endpoints $0.382,1.571$ as in Section 415. Thus $H<0.382$ and $|M_j|/4<0.064$.
+
+The middle horizontal angles are below $0.334$ and diagonal angles below $0.293$ in absolute value. Reflection across the middle row supplies the second slab, using both signs. The two length tests give $r<1.29$ on all diagonals and $r<1.22$ on middle horizontals.
+
+\topic{togetherlong}{428. A lower bound on all chord projections}
+
+\noindent Let $F$ be the affine gradient of the physical positions in nominal coordinates on an oriented triangle. In type $L$ the smaller singular value is at least $0.79$. To see this, call the squared side lengths $x,y,z$. Resolving $F^\top F$ in the three unit directions gives the smaller eigenvalue
+\[
+ \frac{x+y+z-\sqrt{2((x-y)^2+(y-z)^2+(x-z)^2)}}3 .
+\]
+It is concave in these inputs. On $[0.90,1.31]^3$ in length coordinates discard boxes whose summed lower price exceeds $0.70$. Otherwise check the eigenvalue at all corners against $0.79^2$. Split a first widest side at the integer part of the midpoint in units of $10^{-4}$ on failure. This gives $420$ accepted and $414$ discarded boxes in \texttt{metric}. In type $R$ the corner test on $I^3$ gives $0.878$ for the singular value.
+
+\head{Why angles enter quadratically.}
+In complex coordinates write $Fz=pz+q\bar z$. By positive orientation the smaller singular value is $|p|-|q|$, and the smaller eigenvalue of the symmetric part is $\Re p-|q|$. Averaging the three complex ratios of directed physical sides to nominal ones gives $p$ since the conjugate terms cancel. Hence
+\[
+                 |p|-\Re p\le\frac16\sum_{i\in t} r_i\theta_i^2 .
+\]
+For type $R$, Sections 422--423 apply within the three rows alone. The largest horizontal angle is bounded by $0.477$ using the first and middle lines there and reflection, and the middle horizontal and diagonal bounds are $0.437$. Thus on either type the symmetric part is at least $0.72$ times the identity, using
+\[
+ \min\left(0.79-\frac{1.31(0.382^2+2\cdot0.293^2)}6,\quad
+           0.878-\frac{1.07(0.477^2+2\cdot0.437^2)}6\right)>0.72 .
+\]
+
+\head{Integrating along the nominal segment.}
+Every chord has physical to nominal length ratio at least $0.72$. At $\sqrt3$ the two altitudes in Section 418 each have ratio at least $0.79$ by the singular values, even if the triangles have different types. At length two project the two steps separately as in Section 418, obtaining $0.824$.
+
+\topic{togetherelastic}{429. Short bonds with different length ceilings}
+
+\noindent Use the notation of Section 417. Write $a_*=a n_*$, where $n_*$ is the primitive unit direction. We bound twice the remainder on each short bond below by $K(n_*\cdot D_ev)^2-\beta Z$, with $Z=|D_ev|^2$. Use the following choices. The first diagonal slab starts at the very top. We explain the assignment of types on overlaps in Section 430.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Type and bond & $a\le$ & $r\le$ & $C$ & $|\eta|\le$ & $m_0$ & $K$ & $\beta$\\\midrule
+$L$ top horizontal & 1 & 1.31 & 17.8 & .382 & .78 & 19.6 & 1.8\\
+$L$ middle horizontal & 1 & 1.22 & 24 & .334 & .78 & 25 & 1.85\\
+$L$ first diagonal slab & 1.00405 & 1.29 & 17.5 & .296 & .45 & 18.5 & 1\\
+$L$ lower diagonal slab & 1.00083 & 1.29 & 18.8 & .296 & .78 & 20.1 & 1.375\\
+$R$ except top horizontal & 1.00466 & 1.07 & 31 & .440 & .78 & 30.7 & 3.3\\
+$R$ top horizontal & 1 & 1.07 & 31 & .477 & .78 & 30.7 & 3.8\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The primitive direction.}
+Sections 39 and 137 give $0.00465<g_0<0.00466$ and $g_i<0.00083$ for $i\ge1$. On the first diagonal slab this gives $1.004<a<1.00405$, allowing $V'(a)\ge-0.45$. On each line use $V'(a)\ge-m_0$. The rotation of a diagonal along the primitive vertical correction is at most $g_i/2$ by differentiation.
+
+\head{Radial coefficient.}
+On extension the doubled scalar remainder is at least $Ct^2$. Subtract $Ct^2$ from that remainder. At fixed final $r$, differentiation in $a$ gives $2(C-V''(a))(r-a)\le0$. If $r$ is below the ceiling on $a$, increase $a$ to $r$ to get zero. Otherwise take the ceiling. In $r$ the second derivative of the difference changes sign at most once from positive to negative by Section 417, and the first derivative starts at zero. Thus it suffices to check the final endpoint, done in \texttt{short}.
+
+For compression retain $78t^2$. Now $n_*\cdot D_ev=t-d$. Repeat the three cases of Section 417 using $K\le C+\beta$, $r/a\le78/(78-K)$ and $m_0+78K\eta^2/(4(78-K))\le\beta$.
+
+\topic{togetherforms}{430. Forty-eight ways to combine the estimates}
+
+\noindent Write $b_e=(e\cdot D_ev)^2$ in the nominal unit direction. Replace $K(n_*\cdot D_ev)^2-\beta Z$ by $k b_e-p Z$. Keep the same constants on horizontals. For diagonals use
+\[
+ b_e\le1.005(n_*\cdot D_ev)^2+201(0.00233)^2 Z
+\]
+and the following pairs $(k,p)$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}\toprule
+Diagonal & $k$ & $p$\\\midrule
+$R$ & 30.3 & 3.35\\
+$L$ first slab & 18.4 & 1.05\\
+$L$ lower slabs & 19.8 & 1.4\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Choice at a shared edge.}
+Assign one allowed type to each consecutive triple. Give every horizontal except at the very top the type of the triple centred at its row. At the top use the first triple. For a diagonal choose $R$ if either containing triple has type $R$, using the single containing triple on the first slab. This permits the smaller middle-row angle bound precisely where Section 429 uses it.
+
+\head{The finite matrices.}
+On the patches of Section 416 with its end weights, test
+\[
+               \sum_e[(k-11.55)b_e-pZ_e]\ge0 .
+\]
+An interior patch uses five binary choices, one for each centre, including the two end rows. On the first patch the first choice duplicates the second. Hence there are $32+16$ matrices. Multiply by $2400$, remove a translation and apply Section 416's elimination. All $38$ pivots are positive in each case. On summing, each common row is counted once with the same coefficients. Thus twice the short remainder is at least $11.55B$.
+
+\head{Conclusion.}
+The three ratios of Section 428 give loss coefficients $154,148,244$ by Section 419. Their summed cost in doubled units is at most
+\[
+ \frac{(1+0.0032\cdot2.26)^2}3
+ \left[\frac{154}9+148\frac3{64}+244\left(0.188-\frac19-\frac3{64}\right)\right] B
+ \le10.61 B ,
+\]
+strictly for $B>0$. Apply stationarity and summability as in Section 420. The difference gives $0.47B$ in energy units, proving BS. \qed
+
+\topic{togethercost}{431. Concentration in a nearly optimal surface}
+
+\noindent Assume $E_T\le4c(4)+10^{-5}$, with the tails and separation of BS. At $m=4$ there is now the alternative
+\[
+ \boxed{\quad U<0.022\quad\text{or a single patch as in BS violates both tests.}\quad}
+\]
+In particular no such surface has $0.022\le U\le0.70$. Here a patch may also be the fan in the first conclusion of BS, in which case the threshold on its weight is $0.98$.
+
+\head{Proof.}
+In the absence of a violation, Section 430 gives $B\le10^{-5}/0.47$ since $c(4)\le H_\infty$. By Section 416 the norm of every displacement difference from the primitive solution is at most
+\[
+                \sqrt{5.08\cdot10^{-5}/0.47}<0.011 .
+\]
+The actual lengths therefore exceed $0.91$ and are less than $1.31$. The last estimate of Section 420 applies, giving
+\[
+               \sqrt U\le 0.086+19.8\sqrt{10^{-5}/0.47}<0.18 .
+\]
+This already implies $L_{12}\le U<0.55$. Apply Section 421 to conclude. \qed
+
+\head{Counting exceptional triples.}
+On a complete mesh, $\sum_j U_j\le3U<3(2.223)$ by BL, so there are at most nine starting rows with $U_j>0.70$. At most three such triples can have disjoint row sets. This counts all failures of the sum test even if every length on a failing triple stays in the allowed interval.
+
+\head{Together with the exterior comparison.}
+For a realizing surface with $c(4)<H_\infty$, the table of Section 421 now reads
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Deficit & Necessary weight & Strict upper bound for $S$\\\midrule
+$4$ & $L_{12}>0.70$ & $6.016$\\
+$5$ & $U\ge0.13$ & $6.155$\\
+$6$ & $U\ge0.13$ & $5.644$\\
+$7$ & $U\ge0.13$ & $5.083$\\\bottomrule
+\end{tabular}
+\end{center}
+At four use $S^2<4(5.155502-4\cdot0.445-0.70)(3.3808)$ for every rigid placement of Section 389. We next bound the depth at which an obstruction could occur.
+
+\topic{depthmain}{432. Part XXXI. Where does the regular mesh begin?}
+
+\noindent Set $T=(4,0)$, $b=\sqrt3/2$. Use the class of Section 157, allowing finite reconstructions and summable relaxations, separation at least $0.855$. Write
+\[
+                 \eta=E_T(X)-4c(4)\ge0 .
+\]
+Depth is measured vertically downwards from the highest site in units of the triangular spacing. Use the original short graph of Section 326 throughout.
+
+\head{Theorem BT.}
+If $\eta\le10^{-5}$, there is a horizontal cut at depth less than $3000$ below which the induced graph is a complete triangular half-lattice in labels consistent with the bulk. Its total edge weight per period is less than $0.113$. Each row lies strictly below the preceding one, even when comparing their extreme heights.
+
+If also $E_T<4H_\infty$ and $m=4$, an obstruction of BS lies entirely within depth $3000$. At $m=5,6,7$ at least $0.017$ in weight is carried by edges with an endpoint above the cut.
+
+\head{Theorem BU.}
+At this same period write $c^{\mathrm{ht}}(L)$ for the full film infimum per length of Section 158 with prescribed lower half-crystal. Then
+\begin{center}
+\begin{tabular}{@{}rr@{}}\toprule
+Height $L$ & Strict upper bound on $c^{\mathrm{ht}}(L)-c(4)$\\\midrule
+$8\,000$ & $10^{-6}$\\
+$13\,000$ & $10^{-11}$\\
+$18\,000$ & $10^{-14}$\\\bottomrule
+\end{tabular}
+\end{center}
+For every integer $P\ge52\,800$,
+\[
+ \boxed{\qquad 0\le 4\big(c^{\mathrm{ht}}(3000+P)-c(4)\big)\le10^{12}P^{-7} .\qquad}
+\]
+The asymptotic constant of AB is much sharper. Here the bounds hold at specified finite heights without knowing the minimizing geometry. Neither theorem identifies $c(4)$ or freezes the displacements at finite depth.
+
+\head{Idea of the proof.}
+First find a band that develops to enough complete rows. Replace each of the two sides of a cut in turn by a perfect crystal. Bound the cost of both replacements together using the mixed energy identity of Section 165. The two-sided comparison rules out any other defect deeper down. Repeating the comparison within the recovered mesh controls the price of truncation. The numerical checks are in \texttt{depth.py}.
+
+\topic{depthslab}{433. Looking for a quiet band}
+
+\head{The original short graph is connected.}
+Let $Y$ consist of all components in the lift other than the one containing the deep crystal. If nonempty it has finitely many orbits. The smallest cross distance $r$ exceeds $1.31$. Otherwise the pair is joined or a third site in its diameter disk gives a strictly shorter cross pair. At $r\ge1.72$ apply Section 307, which uses just the distance to the other part, with deletion at $r\ge5$.
+
+For $1.31<r<1.72$ translate $Y$ on a circle of radius $0.1$. All cross attractions are subharmonic on the translation disk by Section 307. For a nearest pair the distance stays between $1.21$ and $1.82$. The Laplacian is at least
+\[
+          d=\frac{72(1.06091)}{1.82^8}
+                    \left(1-\frac{2(1.061)}{1.21^6}\right)>0 .
+\]
+Subtract $d|z|^2/4$ in the translation variable. The mean gain on this pair alone is at least $0.1^2d/4>10^{-5}$. This contradicts the definition of $\eta$, using the truncation of Section 165 for summable tails.
+
+\head{The faces.}
+By BM and BL, $4\le m\le7$ and $U<2.223$. Use Section 327 through a deep exact or combinatorially regular row. The upper walk contains a highest site and has at most seven steps. It stays within depth $10$. There are at most three other nontriangular faces between the caps. Each has at most six sides including repetitions. Its lifted boundary has vertical range at most $3(1.31)<4$ by the two paths between extrema. The same holds for its closure.
+
+\head{Choice of the band.}
+Take $67$ consecutive open slabs of height $44$ starting at depth $10$ and ending at $2958$. At most six meet these exceptional faces. Charge to each remaining slab only the edges with both endpoints inside it. As $61(0.037)>2.223$, in one slab the charge is at most $0.037$.
+
+The open middle strip of height $41$ is covered by triangles entirely in that slab, since the margin is $1.5$. All their sides lie in $[0.97,1.04]$ by the prices of Section 197. Vertices in the strip have degree six by Section 422. For all charged edges in the chosen slab put
+\[
+          R^2=\sum_e(r_e-1)^2\le1.04^8(0.037)/36<0.038^2 .
+\]
+
+\topic{depthdeck}{434. Transporting the period through the strip}
+
+\noindent On the simply connected lifted open strip develop the faces to unit equilateral triangles, preserving orientation. Continue across edges, matching their endpoints. Continuation around every vertex inside the strip is consistent by degree six. Subdividing a homotopy into face, edge and vertex neighbourhoods gives a single continuous piecewise affine map $D$ to the nominal plane. Translation by $T$ acts there by a lattice motion whose rotation is a multiple of $\pi/3$.
+
+\head{Local error.}
+Write $\sigma_f^2=\sum_{e\subset f}(r_e-1)^2$ for one triangle. Let $F$ be the inverse of the linear part of $D$ on it. Then
+\[
+   \|F^\top F-I\|\le 2.04\sigma_f .
+\]
+Indeed a directional value of a quadratic form at angle $\theta$ is obtained from its three unit measurements at angles $\theta_i=0,\pi/3,2\pi/3$ with coefficients $(1+2\cos(2\theta-2\theta_i))/3$ of squared norm one. The measurements here are $r_i^2-1$. The singular values of $F$ exceed $0.96$. The derivative of $D$ is within $1.09\sigma_f<0.042$ of its polar rotation, since $1.09(0.96)(1.96)>2.04$.
+
+Across a shared edge the rotations therefore differ in angle by at most $1.10(\sigma_f+\sigma_{f'})$. Apply their difference to the common unit tangent and use $2\sin(v/2)$ for the resulting chord. Here $v$ is the smaller rotation angle and $\sigma_f+\sigma_{f'}<0.076$.
+
+\head{One horizontal circuit.}
+A generic horizontal line in the strip meets at most twenty triangles modulo four. Their total area per repeat is at most $4(2.08)$ and each area is at least $0.97^2 b/2$ by monotonicity in the sides for acute triangles. Each intersection is an interval, so over one circuit the two end pieces count as one triangle. The sum of the absolute angular jumps is at most
+\[
+                2.20\sqrt{20\cdot2}\, R <0.53
+\]
+by Cauchy--Schwarz, counting each edge at most twice in the squared errors. Hence the deck rotation is zero.
+
+\topic{depthrows}{435. Forty-one complete rows}
+
+\head{Identifying the translation.}
+Each developed horizontal tangent makes angle at most $0.043$ with the rotated horizontal, by the bound $0.042$ on the error. Along a circuit these directions lie in an angular interval of length less than $0.62$. Their speeds belong to $[0.958,1.042]$. Project on the bisector to see that the developed period has length between
+\[
+                    4(0.958)\cos(0.31)>\sqrt{13}
+             \quad\text{and}\quad 4(1.042)<\sqrt{19}.
+\]
+The only triangular squared norm strictly between $13$ and $19$ is $16$, and all its representatives are rotations of $(4,0)$ by multiples of $\pi/3$. This follows by checking $x^2+xy+y^2$ for $|x|,|y|\le5$, enough by completing the square. Choose the axes so that the period is $(4,0)$.
+
+\head{Embedding.}
+The mean tangent is now $(1,0)$ on every generic circuit. Every direction in that circuit is within $0.62$ of horizontal. Consequently the polar rotation angle on every triangle meeting the open strip has magnitude at most $0.62+0.043$ modulo $2\pi$. Thus
+\[
+                         \|D'-I\|\le0.042+0.62+0.043<1 .
+\]
+Integration on segments in the convex strip gives injectivity. The local inverse is continuous also at vertices and edges by the face construction. Its speed along any straight segment in the image is at most $1/0.958$ times the nominal speed.
+
+\head{Filling the rows.}
+From a point on the physical centre line lift radial segments starting at its image. Each lift continues up to length $19.5$, since $19.5<20.5(0.958)$ and a lift of bounded length ending inside the strip continues by local inversion. Thus the image contains the disk of radius $19.5$ and all its translates by the period. Take the nearest nominal row to the centre and twenty rows on either side. The entire closed band between the extreme rows lies in the image since
+\[
+                          (20.5 b)^2+2^2<19.5^2 .
+\]
+It lifts to the full mesh there with no extra sites. Every row is a graph over the horizontal coordinate as $3(1.04)<4$. Their order follows by orientation. These lines separate the rest of the configuration above and below the recovered band.
+
+\topic{depthdifference}{436. Displacement estimates that use only the band}
+
+\head{Full differences.}
+On these rows numbered $0,\ldots,40$ downward, let $u$ denote physical position minus nominal position. Write $A$ for the sum of squared vector differences on all unit edges of the band per period, $B'$ for the sum after longitudinal projection. Section 416 gives $A\le5.08 B'$. Use patches beginning at rows $0,4,\ldots,36$ with both outer boundaries of the whole band at full weight, reflecting the first patch estimate at the last patch.
+
+Let $\delta$ be the largest norm of a unit edge error. Apply Section 423 locally on triples, including a reflected triple at the bottom. This gives $\delta^2\le0.04^2+1.04(0.477)^2<0.49^2$. By the squared length identity of Section 339, $a=\sqrt A$ satisfies
+\[
+                 a\le2.26(0.038+\delta a/2).
+\]
+First $a<0.2$. Then use $\delta\le a$ and iterate $x\mapsto2.26(0.038+x^2/2)$ four times starting at $0.2$. We obtain $A<0.0096$.
+
+\head{Choosing a translation at a cut.}
+Write $h_i$ for the contribution to $A$ from horizontals on row $i$ and $d_i$ for the diagonals between $i$ and $i+1$. If $\mu_i$ is the row mean of $u$, then
+\[
+ \sum_{x\in i}|u_x-\mu_i|^2\le h_i/2,\quad
+ |u_x-\mu_i|^2\le 5h_i/16,\quad
+ |\mu_i-\mu_{i+1}|^2\le d_i/8 .
+\]
+Use the spectral gap two on a four-cycle for the first bound. For the second write the centred value as a sum of four successive differences with coefficients $(-3,-1,1,3)/8$ up to sign and cyclic order. For the last average the eight diagonal differences.
+
+At a cut after row $s$ shift the nominal lattice by $(\mu_s+\mu_{s+1})/2$. Denote the resulting errors by $v_x$. An atom $l$ rows from its end of the cut lies on row $s-l$ or $s+1+l$. Its mean offset uses $l$ full mean increments and one half increment. By weighted Cauchy--Schwarz on the horizontal and diagonal contributions,
+\[
+                 |v_x|^2\le\left(\frac5{16}+\frac{l+1/2}8\right) A .
+\]
+Thus $|v_x|<0.12$ for $0\le l\le9$. In particular these twenty rows are ordered even by their extreme heights.
+
+\topic{depthaverage}{437. An average over twenty-two possible cuts}
+
+\noindent Use $s=9,\ldots,30$. For each such cut and $0\le l\le9$, set $S_l(s)$ equal to the sum of $|v_x|^2$ over rows $s-l,s+1+l$ in one period. We claim
+\[
+         \sum_s S_l(s)\le \max(1,(l+1/2)^2) A .
+\]
+Indeed the variances use each horizontal row at most twice and so cost at most $\sum h_i$. For the four equal mean terms on one row use
+\[
+ 4|\mu_{s-l}-(\mu_s+\mu_{s+1})/2|^2
+ \le\frac{l+1/2}2\left(\tfrac12 d_s+\sum_{i=s-l}^{s-1}d_i\right).
+\]
+The other side gives the reflected expression. Sum in $s$. Each diagonal slab has total coefficient at most $(l+1/2)^2$. These arguments still work for a subset of cuts and with missing terms beyond an end row, including on a half-lattice with finite $A$.
+
+\head{Nonunit pairs.}
+For a site at index $l$ the sum of the nominal inverse eighth powers across the cut with unit pairs omitted is bounded by
+\[
+ G_l=\sum_{k\ge l+1}\ \sum_{\substack{x\in\Z+k/2\\r>1}}
+                   r^{-8},\qquad r^2=x^2+3k^2/4 .
+\]
+We will use
+\[
+                   \sum_{l\ge0}\max(1,(l+1/2)^2)G_l<0.114 .
+\]
+For $k\le40$ keep $|x|\le20$ and add $2(20^{-8}+20^{-7}/7)$ per row by a decreasing integral. For $k>j$ a bound on the sum over these rows is
+\[
+        Q(j)=\frac{2}{7b^8j^7}+\frac{5\pi}{96b^7j^6}.
+\]
+Use two central terms bounded by $(kb)^{-8}$ and the integral of $(x^2+k^2b^2)^{-4}$ on the real line, then integrate in $k$. Add $Q(40)$ to each partial $G_l$ for $l<40$. For $l\ge40$ integrate $1.03x^2 Q(x)$ from $39$ to infinity. The resulting total is at most $0.112725$ by \texttt{shells}.
+
+\topic{depthsplice}{438. The two replacements at one cut}
+
+\noindent By Section 437 some $s$ satisfies
+\[
+ J_s=172S_0(s)+150\sum_{l=0}^9 G_lS_l(s)
+       \le (172+150\cdot0.114) A/22<0.086 .
+\]
+In particular $S_0(s)<0.0005$. Cut between rows $s$ and $s+1$, using the translated nominal lattice of Section 436. Write $C,D$ for the actual upper and lower parts, $C_0,D_0$ for the perfect halves. Put $Y=C\cup D_0$ and $Z=C_0\cup D$. Use the per-period two-sided excess $\Delta$ on $Z$. By Section 165, with $I$ denoting cross energy per period,
+\[
+ E_T(X)-E_T(Y)-\Delta(Z)
+      =I(C,D)-I(C,D_0)-I(C_0,D)+I(C_0,D_0).
+\]
+
+\head{Pairs in the ten rows on either side.}
+For two labelled endpoints $x,y$ the four terms give a mixed difference. Its magnitude is at most the product $|v_x||v_y|$ times the supremum of the Hessian norm of the radial potential when the two errors are independently multiplied by numbers in $[0,1]$.
+
+For nominal unit steps the sum of the two error norms is at most $\sqrt{2S_0}<0.035$. The Hessian norm is at most $172$ above length $0.965$. Use its radial and transverse eigenvalues
+\[
+       156\alpha^2 t^{-14}-84\alpha t^{-8},
+       \qquad 12\alpha t^{-8}(1-\alpha t^{-6}).
+\]
+The positive part of the first decreases until zero, and the negative part in magnitude is bounded by $84\alpha t^{-8}$. There are two unit steps at each end site, so the total cost of these pairs is at most $172S_0$ by $2ab\le a^2+b^2$.
+
+Every other nominal distance $r$ is at least $\sqrt3$. The perturbed lengths satisfy $t\ge r-0.24\ge0.86r>1.31$. Thus the norm is at most $84\alpha t^{-8}\le300r^{-8}$. The same product inequality and the definition of $G_l$ bound the remaining cost here by the second term of $J_s$.
+
+\head{Separation.}
+These estimates apply with either error zero. All more distant groups have vertical clearance greater than $8.4$, as detailed next. Both replacements are admissible and the identity above is justified.
+
+\topic{depthfar}{439. Bounding the part outside the twenty rows}
+
+\noindent Every omitted cross interaction has at least one endpoint outside the ten rows on its side. The upper remainder lies above the uppermost of these rows as a polygonal line, and the analogous assertion holds below. This follows from the full band of Section 435, even at the two extreme choices of $s$. Thus the vertical clearance to the opposite half is at least
+\[
+                            10 b-2(0.12)>8.4 .
+\]
+This also holds with either or both pieces perfect. The omitted terms in $-I(C,D_0)$ and $-I(C_0,D)$ are nonnegative. In each of $I(C,D)$ and $I(C_0,D_0)$ charge the upper remainder against the whole opposite half and the lower remainder against the whole opposite half. Overcounting gives a lower bound.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\small]
+ \fill[sea!10] (0,0) rectangle (5,1.55);
+ \fill[navy!8] (0,1.70) rectangle (5,2.05);
+ \fill[navy!8] (0,-.5) rectangle (5,-.15);
+ \draw[sea,line width=.9pt] (0,.775)--(5,.775);
+ \draw[muted,dashed] (0,1.625)--(5,1.625) (0,-.075)--(5,-.075);
+ \draw[rust,<->,thick] (1,1.70)--(1,.75);
+ \draw[rust,<->,thick] (4,-.15)--(4,.80);
+ \node[right] at (5.25,1.88) {Upper remainder};
+ \node[right,sea] at (5.25,.78) {Ten rows on each side of the cut};
+ \node[right] at (5.25,-.34) {Lower remainder};
+\end{tikzpicture}
+\end{center}
+
+\head{A half-plane integral.}
+For each of the four groups bound the attraction by $2.122\,r^{-6}$. Average over disks of radius $q=0.42$ first at one site, then the other. The bound increases by subharmonicity. On each side the disks are disjoint. Their two unions are in half-planes separated by $d=8.4-2q$. Unfolding one period gives the following bound for the sum over all four groups,
+\[
+ 4\frac{4(2.122)}{(\pi q^2)^2}
+ \int_0^\infty\!\!\int_0^\infty\!\!\int_\R
+ \frac{\dd x\,\dd u\,\dd v}{(x^2+(d+u+v)^2)^3}
+       =4\frac{4(2.122)}{(\pi q^2)^2}\frac{\pi}{32d^3}<0.026 .
+\]
+Since $E_T(Y)\ge4c(4)$, the mixed identity now gives
+\[
+                   \Delta(Z)\le\eta+0.086+0.026<0.113 .
+\]
+
+\topic{depthrecover}{440. How the lower mesh is forced}
+
+\head{The two-sided graph.}
+The proof of Section 197 applies verbatim with horizontal period four. Both ends of $Z$ have the same lattice orientation and deep truncation preserves the limiting deficit. Hence
+\[
+                    0.445d_G+W(Z)\le\Delta(Z)<0.113 .
+\]
+In particular the nonnegative integer $d_G$ vanishes. The short graph triangulates the plane and all degrees are six by Section 412. Develop from the exact upper end. This gives the full triangular plane with period $(4,0)$. Indeed in a deep combinatorially exact lower region the development agrees with the bulk labels up to a translation since it preserves that period and orientation. On the intervening cylinder the oriented triangles cover once by their two boundary rows, as in Section 366.
+
+\head{The seam and the induced graph.}
+Between $C_0$ and $D$ the only pairs within $1.31$ are the usual eight diagonals per repeat, by Sections 438--439. These diagonals are present since their lengths are below $1.035$ and a diameter-disk witness would contradict separation $0.855$ by the sum of the two squared distances. The first row of $D$ therefore continues the labelling from above. It separates the lower half-mesh from the rest.
+
+Changing $C$ to $C_0$ leaves the induced graph on $D$ unchanged. For a pair of length at most $1.31$ with at least one endpoint below the first row of $D$, that endpoint is farther than $1.31$ from either upper piece by vertical clearance $2b-0.24$. A blocking site must be within the pair length of both endpoints. In the first row alone only adjacent sites are that close, and their short edges are unblocked by the same squared-distance test. Thus the induced graph in $X$ is precisely this half-mesh, with weight less than $0.113$.
+
+\head{Location.}
+The cut lies above depth $2958$. At $m=4$ an obstruction of BS cannot be wholly below it since it carries more than $0.70$. Its vertices are at most four steps apart, giving depth less than $2958+4(1.31)<3000$. At $m\ge5$, BO forces $U\ge0.13$ under the near-optimality assumption. This leaves more than $0.017$ on edges touching the upper part. The strict vertical ordering claimed in BT follows next.
+
+\topic{depthrepeat}{441. A comparison that can be repeated}
+
+\noindent Number the recovered half-mesh rows from zero downward. Let $T_i$ and $A_i$ be the weight and the squared vector error of Section 436 respectively, summed over all unit edges induced by rows $i,i+1,\ldots$ per repeat. Thus $T_0<0.113$. We claim
+\[
+                         A_i\le0.4T_i .
+\]
+Indeed the calculation of Section 367 on these complete rows gives $\delta<0.15$ and $0.945<r<1.083$. Use Sections 339 and 416 on this half-lattice. With the bulk translation fixed the displacements are summable, and
+\[
+  \sqrt{A_i}\le\sqrt{5.08}\left(\frac{1.083^4}6\sqrt{T_i}
+                         +0.075\sqrt{A_i}\right),
+\]
+which suffices. Write $M=0.4(0.113)$. Row mean heights decrease by at least $b-\sqrt{M/8}$ and every site is within $\sqrt{M/2}<0.151$ of its own row mean height. This proves strict ordering and completes BT. \qed
+
+\head{A simultaneous estimate.}
+For integers $n\ge250$, $P\ge2n$, put $a=P-2n$ and
+\[
+             f_P=4\big(c^{\mathrm{ht}}(3000+P)-c(4)\big) .
+\]
+For the same $X$ as in BT we will show
+\[
+ \boxed{\qquad T_P+f_P\le\eta+\frac{82}{n}T_a+
+                                20\sqrt{T_a/n^7} .\qquad}
+\]
+In fact the estimate holds with $f_P$ replaced by the energy excess over $4c(4)$ of one particular film obtained by cutting $X$.
+
+\head{The available cuts.}
+Take $s=P-n,\ldots,P-1$. Apply the translation of Section 436 and keep the indices $l$ of Section 437 on rows $i\ge a$, dropping terms for upper rows with $s-l<a$. Then for at least one such cut,
+\[
+ 172 S_0(s)+270\sum_{l\ge0}G_l S_l(s)
+      \le (172+270\cdot0.114) A_a/n\le82 T_a/n<0.086 .
+\]
+In particular the same unit estimate as before applies.
+
+\topic{depthmixed}{442. The cost of the remote upper atoms}
+
+\head{Labelled pairs.}
+For a cross pair in rows $i\ge a$ at row distance $k$ the endpoint indices satisfy $l\le k-1$. Thus each squared error relative to the cut translation is at most $(1/4+k/8)M$ by Section 436. For nonunit nominal length $r$ the sum of error norms is below $0.2r$. For $k=1$ use $r\ge\sqrt3$ and for $k\ge2$ use
+\[
+              4(1/4+k/8)M < 0.2^2(3k^2/4)\le0.2^2 r^2 .
+\]
+Hence $t\ge0.8r>1.31$ throughout interpolation. The mixed Hessian cost is at most $540r^{-8}|v_x||v_y|$ and the labelled terms cost at most $82T_a/n$ by Section 441.
+
+\head{One cancellation remains.}
+In the actual upper part and in its perfect replacement take all sites above row $a$, excluding that row. These two remainders need no correspondence. Against each separately, subtract the interaction with the perfect lower part from that with the actual lower part. For a lower site on row $s+1+j$, $j\ge0$, integrate along its displacement. Put $h=n+j$. The nominal vertical distance to row $a$ is at least $bh$. Along this path the vertical clearance from both upper remainders, even after expanding their sites to disks of radius $q=0.42$, is at least
+\[
+                    bh-2(0.151)\sqrt h-q\ge0.8h .
+\]
+Indeed Section 436 bounds the errors on row $a$ and on the lower site by $0.151\sqrt h$ using $l\le2n$ and $l=j$, respectively, and $A_a\le M$. The upper part preceding row zero lies entirely above it by the first cut. All other upper rows are ordered by Section 441.
+
+\head{Absolute gradient.}
+For each remainder the sum of gradient norms at the moving atom is at most
+\[
+ \frac{12(1.061)}{\pi q^2}
+     \int_{0.8h}^\infty\!\!\int_\R (x^2+y^2)^{-7/2}\dd x\,\dd y
+ \le\frac{12(1.061)}{\pi q^2}\frac{3\pi}{32(0.8h)^5}
+ <\frac7{(0.8h)^5}.
+\]
+Use disjoint disks and subharmonicity as in Section 439, bounding the integrand above by $y^{-1}(x^2+y^2)^{-3}$.
+
+\topic{depthiteration}{443. Returning to the prescribed film}
+
+\head{Remote terms.}
+The sum of the four absolute displacements on row $s+1+j$ is at most $\sqrt{2(j+1)A_a}$. Indeed its squared row norm is at most $\max(1/2,(j+1/2)/2)A_a$ by the variance and mean calculations of Sections 436--437. Thus both remainders together cost at most
+\[
+ \frac{14\sqrt{0.8T_a}}{0.8^5}
+          \sum_{j\ge0}(n+j)^{-9/2}
+ \le\frac{14\sqrt{0.8T_a}}{0.8^5 n^{7/2}}
+             \left(\frac1n+\frac27\right)
+ \le 20\sqrt{T_a/n^7} .
+\]
+
+\head{Admissibility and the height constraint.}
+Use $Y,Z$ of Section 438 for this new cut. The unit and nonunit estimates and the clearance of Section 442 ensure separation. The nominal first lower row lies strictly below all retained upper atoms since the errors on the adjacent rows are below $\sqrt{0.0005}$. The mean depth of row zero is below $2958$. The means relative to nominal positions have changed by at most $\sqrt{PM/8}$ from row zero to either row defining the phase, by summing the diagonal increments. The depth of the new substrate is therefore at most
+\[
+                         2958+Pb+\sqrt{PM/8}<3000+P .
+\]
+Translate the substrate to the prescribed one. Then $E_T(Y)\ge4c(4)+f_P$.
+
+The lower part in $Z$ retains all the unit edges counted by $T_P$, since their lengths are below $1.083$ and the separation excludes diameter-disk witnesses. Hence $\Delta(Z)\ge T_P$ by Section 197. Inserting these two bounds in the identity of Section 438 proves the simultaneous estimate of Section 441. \qed
+
+\head{Iteration from a minimizer.}
+Choose $X$ realizing $c(4)$ by AA. Thus $\eta=0$. Starting at $p=0$ with $t=0.113$ bounding $T_0$, make the update
+\[
+                  (p,t)\longmapsto
+       \left(p+2n,\ \frac{82t}{n}+20\sqrt{t/n^7}\right) .
+\]
+After each step $t$ bounds $T_p+f_p$. The two quantities are nonnegative and both decrease weakly in $p$.
+
+\topic{depthbounds}{444. Explicit heights and the remaining alternative}
+
+\head{Finite sequence.}
+First take $n=250$ thirty times. The upper bounds below can be verified by rounding each square root and then each update upwards to a multiple of $10^{-50}$ with integer square roots as in \texttt{decay}. The conversion from $t$ to error per length uses division by four.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+Steps & $p$ & Height & Strict upper bound on $t$\\\midrule
+$10$ & $5\,000$ & $8\,000$ & $4\cdot10^{-6}$\\
+$20$ & $10\,000$ & $13\,000$ & $4\cdot10^{-11}$\\
+$30$ & $15\,000$ & $18\,000$ & $4\cdot10^{-14}$\\\bottomrule
+\end{tabular}
+\end{center}
+Then take $n=1000,1500,1600,2000,2500,3000,3400,3900$ in this order. This gives $p=52\,800$ and $t<1.5\cdot10^{-22}$, with $66\,000^7 t<10^{12}$ by the same calculation.
+
+\head{All greater heights.}
+By monotonicity $T_P+f_P\le10^{12}P^{-7}$ from $52\,800$ through $66\,000$. Induct for larger integers $P$ with $n=\lfloor P/10\rfloor$ and $a=P-2n$. Then $n\ge6600$, $P/n\le11$, $P/a\le5/4$. Using the inductive bound at $a$ in Section 441 and dividing by $10^{12}P^{-7}$ gives an upper bound
+\[
+             \frac{82}{6600}\left(\frac54\right)^7+
+                  \frac{20}{10^6}\left(\frac{55}4\right)^4 <1 .
+\]
+Here the exponent $7/2$ in the second term has been increased to four. This proves BU. \qed
+
+\head{What a finite comparison would have to show.}
+If $c(4)<H_\infty$, take a realizing surface. The tenth step gives an actual film at height at most $8000$ with $E_T<4H_\infty+4\cdot10^{-6}$ by Section 441. It keeps the original configuration through depth $3000$. Indeed $s\ge4750$ and each mean gap is greater than $0.79$ by Section 441. The cut is even below depth $3700$. The eight seam edges and the complete mesh below them are preserved in labels by the distance bounds of Sections 440 and 442, so the deficit is unchanged. Thus one may seek the obstruction of BS for $m=4$, or the weight touching the upper part in BT for $m=5,6,7$, within depth $3000$ in this finite film. Proving the required lower bound for these films remains open.
+
+\topic{shallowsquare}{445. Part XXXII. A closed condition on the top of a film}
+
+\noindent Can one certify the unrestricted answer by a strict inequality on a single finite film problem? The ordinary film error of BU is not enough for that purpose. Even the primitive minimizer moves atoms at every depth. We first separate it from any possible second minimizer by an observable that only uses distances in a bounded region.
+
+\head{The measurement.}
+Translate a highest atom to depth zero and put
+\[
+ Q(X)=\sum_{\substack{\{x,y\}\bmod T\\
+        0\le\mathrm{depth}(x),\,\mathrm{depth}(y)\le3000\\
+        0<|x-y|\le1.31}} (|x-y|-1)^2 .
+\]
+Use all unordered pairs of distinct atoms in the lift, counting each orbit once, even for pairs blocked in the short graph. Both endpoints must be in the depth interval. The period remains $(4,0)$.
+
+\head{Separation of minimizing profiles.}
+Among the surfaces realizing $c(4)$ in Section 157,
+\[
+ \begin{array}{ll}
+ \text{primitive profile up to translation} & Q<1/2500,\\
+ \text{any other profile} & Q>1/2500.
+ \end{array}
+\]
+In the primitive profile only unit steps of the nominal lattice can contribute since vertical gaps have increased. Section 409 gives
+\[
+                Q\le8\sum_i g_i^2<8(0.00466)(0.00548)<1/2500 .
+\]
+Every other realizing surface has $U\ge0.13$ by BO and $c(4)\le H_\infty$. The proof of BT puts the cut above depth $2958$ and the induced weight below the cut is less than $0.113$. Thus more than $0.017$ in graph weight is carried by pairs entering $Q$. If $Q\le1/2500$ then each of these distances belongs to $[0.98,1.02]$, and their total weight is at most
+\[
+                 \frac{36Q}{0.98^8}\le\frac{36}{2500(0.98)^8}<0.017 ,
+\]
+a contradiction. This test covers a possible second profile tied at $H_\infty$ as well as a strict drop.
+
+\head{Closedness.}
+Under local convergence with highest sites fixed, $Q$ is upper semicontinuous. In the bounded observation region enlarged by one period in each horizontal direction only finitely many atoms occur, uniformly by packing. Pass to representatives of the contributing pairs along a subsequence. Distinct orbits stay distinct by separation, and both cutoffs include equality. New pairs can only increase the limiting sum. Thus $Q\ge1/2500$ is closed.
+
+\topic{shallowcriterion}{446. One finite inequality for equality and uniqueness}
+
+\noindent For a prescribed film of height $L$ as in BU, write $D_L$ for the minimum of $E_T$ subject to $Q\ge1/2500$, with value $+\infty$ for an empty class. The energy is per repeat. Let $\mathcal F$ consist of the following pairs $(L,\tau)$.
+\begin{center}
+\begin{tabular}{@{}rl@{}}\toprule
+$L$ & $\tau$\\\midrule
+$8\,000$ & $4\cdot10^{-6}$\\
+$13\,000$ & $4\cdot10^{-11}$\\
+$18\,000$ & $4\cdot10^{-14}$\\
+$3000+P$, integer $P>66\,000$ & $10^{12}P^{-7}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Theorem BV.}
+The primitive profile up to translation is the unique realizing surface at period four, with $c(4)=H_\infty$, if and only if
+\[
+ \boxed{\qquad D_L>4H_\infty+\tau
+                    \quad\text{for at least one }(L,\tau)\in\mathcal F .\qquad}
+\]
+In that case every sufficiently large member passes. For each member we have
+\[
+   \min(4H_\infty,D_L-\tau)\le4c(4)\le \min(4H_\infty,D_L).
+\]
+A strict drop is equivalent to $D_L<4H_\infty$ for at least one member. In the remaining case of coexistence, $4H_\infty\le D_L\le4H_\infty+\tau$ for every member.
+
+\head{Size of the problem.}
+Place disjoint disks of radius $0.4275$ at the added atoms. An upper bound on their count per repeat is
+\[
+                       \frac{4(L+0.855)}{\pi(0.4275)^2}.
+\]
+For $L=8000$ this permits at most $55\,740$ added atoms. The count is finite but large. For each count the positions lie on a compact cylinder with closed separation constraints. Height zero for an added site is excluded automatically by the complete substrate row. The condition on $Q$ is closed by Section 445, also when several sites share the greatest height. The energy is continuous by the uniform summable tail. This proves attainment whenever the class is nonempty. The substrate and periodic image sums still use the full potential.
+
+\topic{shallowlimit}{447. Compactness with the uppermost atom fixed}
+
+\head{A minimizing sequence retains its top.}
+Let $X_j$ be arbitrary period-four surfaces of Section 157 with $E_T(X_j)\to4c(4)$. Translate one highest site to the origin. After passing to a subsequence the local limit is a realizing surface. We give a direct proof using the quantitative tail bound. This allows us to impose the closed condition of Section 445 even on sequences of films minimizing only asymptotically.
+
+\head{Labels and bounds.}
+Omit finitely many terms to use BT. The part above the first cut has bounded depth and bounded count per repeat. The first lower row lies in the slab of Section 433. Fix its first labelled site modulo the period and lift all subsequent rows by the mesh labels. Their successive mean depths increase by at least $0.79$ and the within-row height deviations are below $0.151$. The seam separates the upper part from row zero by a uniform vertical margin by Section 438. By compactness and diagonal selection we get convergence of the finite upper part and of each fixed labelled row. This gives local convergence without losing any other sites at finite depth.
+
+Write $\overline T_i=\limsup_j T_i(X_j)$ in these labels. Section 441 gives
+\[
+ \overline T_0\le0.113,\qquad
+ \overline T_P\le\frac{82}{n}\overline T_{P-2n}
+                     +20\sqrt{\overline T_{P-2n}/n^7}.
+\]
+Apply the same iteration as in Sections 443--444 to get $\overline T_i\le10^{12} i^{-7}$ for $i\ge52\,800$. In the limit the sum $A_i$ of squared vector errors satisfies $A_i\le0.4\overline T_i$, first on finite subsets by Section 441 and then by exhaustion.
+
+\head{Summability.}
+The limiting row means of displacement change by at most $\sqrt{A_i/8}=O(i^{-7/2})$ at gap $i$. They tend to a translation with remainder $O(i^{-5/2})$. Deviations from the means are $O(i^{-7/2})$. Both remainders are summable. Thus the limit $X$ belongs to the class of Section 157.
+
+In particular, replacing the rows below row $s$ in $X$ by the perfect substrate with the phase of Section 436 gives energies converging to $E_T(X)$ as $s\to\infty$. To see this, first use the limiting translation as in Section 165. The phase adjustment tends to zero and moves the entire lower part rigidly. Only cross interactions change, with a uniformly bounded sum of absolute gradients by separation and the packing estimate of Section 161.
+
+\topic{shallowdecision}{448. Passing from the film test to the unrestricted problem}
+
+\head{The energy of the limit.}
+Fix a large $n$ and put $P=2n$. On each $X_j$ use the actual film of Section 441 for a cut $n\le s<2n$. Along a further subsequence the index is constant. Its phase converges by convergence on fixed rows. The film energies converge to that of the corresponding cut of $X$ by continuity at finite height. Thus for every such $n$ some cut of $X$ with $s\ge n$ has film energy at most
+\[
+           4c(4)+82(0.113)/n+20\sqrt{0.113/n^7}.
+\]
+Let $n$ tend to infinity. By Section 447, $E_T(X)\le4c(4)$, and the reverse follows by truncation. This proves the compactness assertion. \qed
+
+\head{A nonprimitive minimizer would pass the shallow condition.}
+Suppose any nonprimitive surface realizes $c(4)$. For every member of $\mathcal F$ apply the construction of Section 444 to it. In the last line of the table use the actual comparison at the induction step, with $n=\lfloor P/10\rfloor$. In every case the final cut preserves the top $3000$ units of depth, including all sites and pair distances there, since $s\ge4750$. The new perfect part also starts below that depth. By Section 445 the resulting film is admissible for $D_L$. Consequently
+\[
+                        4c(4)\le D_L\le4c(4)+\tau .
+\]
+If $c(4)<H_\infty$ such a surface exists by AA. The displayed bounds and $\tau\to0$ give the assertion on a strict drop. If there is no such surface, AA implies $c(4)=H_\infty$. These observations give the two-sided bounds of BV in all cases and show that one successful strict lower bound forces uniqueness.
+
+\head{Necessity of a finite certificate.}
+If the primitive surface is the unique optimizer and arbitrarily large members fail the test, take minimizing films for $D_L$ along those members. Their energies tend to $4c(4)$ by the failure inequality. Sections 447--448 give a subsequential realizing limit, and Section 445 gives $Q\ge1/2500$ on it. This contradicts the primitive bound. This proves BV. \qed
+
+\head{Status.}
+No member of the table has yet been shown to satisfy either deciding strict inequality. The reduction includes uniqueness in the upper alternative and leaves open the possibility of a second profile at exactly the primitive tension.
 
 \end{document}

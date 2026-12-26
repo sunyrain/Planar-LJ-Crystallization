@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXIX. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXXII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1910,6 +1910,119 @@ theorem band_exterior {s : ℝ}
     (p : s^2 ≤ 4*(5.155502-4*0.445-0.55)*3.3808) :
     s < 6.182 := by nlinarith
 
+
+/-- Part XXX. Signed local tests and mixed five-row patches. -/
+theorem coupled_lift {a b : ℝ} (h : a ≤ 0.318+b)
+    (p : b ≤ 0.142*a+a^3/6) (q : a ≤ 1.571) : a < 0.382 := by
+  by_contra! k
+  have m : 0 ≤ (a-0.382)*(1.571-a)*(a+1.571+0.382) :=
+    mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
+  linarith
+
+theorem coupled_row {x y : ℝ} (h : x ≤ 0.68*y+4*0.025)
+    (p : y ≤ 0.7) : x < 4*1.015*0.142 := by linarith
+
+theorem coupled_diagonal {x : ℝ} (h : x ≤ 0.227013+0.064) :
+    x < 0.293 := by linarith
+
+theorem coupled_metric (x y z : ℝ) :
+    3*((x-y)^2+(y-z)^2+(x-z)^2) =
+    (2*x-y-z)^2+(2*y-x-z)^2+(2*z-x-y)^2 := by ring
+
+theorem coupled_projection {s : ℝ}
+    (p : 0.79-1.31*(0.382^2+2*0.293^2)/6 ≤ s) : 0.72 < s := by
+  linarith
+
+theorem coupled_direction (x y : ℝ) :
+    (x+y)^2 ≤ 1.005*x^2+201*y^2 := by
+  linarith [sq_nonneg (x-200*y)]
+
+theorem coupled_rotation (t d k : ℝ) :
+    (78-k)*(78*t^2-k*(t-d)^2)+78*k*d^2 = ((78-k)*t+k*d)^2 := by
+  ring
+
+theorem coupled_excess {e h b v w : ℝ} (p : 2*(e-4*h)=v+w)
+    (q : 11.55*b ≤ v) (r : -10.61*b ≤ w) :
+    4*h+0.47*b ≤ e := by linarith
+
+theorem coupled_count {u : ℝ} (p : u < 2.223) :
+    3*u < 10*0.7 ∧ u < 4*0.7 := by constructor <;> linarith
+
+theorem coupled_exterior {s : ℝ}
+    (p : s^2 ≤ 4*(5.155502-4*0.445-0.70)*3.3808) :
+    s < 6.016 := by nlinarith
+
+/-- Part XXXI. Depth of the regular tail and the price of cutting. -/
+theorem strip_choice {n w : ℝ} (p : 61 ≤ n) (h : 0.037*n ≤ w) :
+    2.223 < w := by linarith
+
+theorem strip_period {x : ℝ} (l : 4*0.958*(1-0.31^2/2) ≤ x)
+    (u : x ≤ 4*1.042) : 13 < x^2 ∧ x^2 < 19 := by
+  constructor <;> nlinarith
+
+theorem strip_norm {r a : ℝ} (p : r ≤ 0.038)
+    (h : a ≤ 2.26*(r+0.49*a/2)) : a < 0.2 := by linarith
+
+theorem strip_contract {a : ℝ} (h : a ≤ 0.2)
+    (v : a ≤ 2.26*(0.038+a^2/2)) : a < 0.097 := by
+  by_contra! k
+  nlinarith [mul_nonneg (sub_nonneg.mpr k) (sub_nonneg.mpr h)]
+
+theorem strip_average {x y : ℝ} (p : x ≤ 0.0096)
+    (h : 22*y ≤ (172+150*0.114)*x) : y < 0.086 := by linarith
+
+theorem strip_difference (a b c d : ℝ) :
+    (a-b)-(c-d) = (a-c)-(b-d) := by ring
+
+theorem strip_cost {e c y z m : ℝ}
+    (p : e ≤ 4*c+0.00001) (q : 4*c ≤ y)
+    (r : e-y-z = m) (h : -0.086-0.026 ≤ m) :
+    z < 0.113 := by linarith
+
+theorem strip_no_hole {d : ℤ} {w : ℝ}
+    (p : 0 ≤ d) (q : 0 ≤ w) (r : 0.445*(d : ℝ)+w < 0.113) : d = 0 := by
+  by_contra h
+  have k : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast (show 1 ≤ d by omega)
+  linarith
+
+theorem strip_step {x y z t a f c h m n : ℝ}
+    (r : x-y-z = t) (p : x ≤ 4*c+h) (q : 4*c+f ≤ y)
+    (s : a ≤ z) (b : -t ≤ 82*m+20*n) :
+    f+a ≤ h+82*m+20*n := by linarith
+
+theorem strip_near {x y : ℝ} (p : 0 ≤ x)
+    (q : y ≤ (172+270*0.114)*0.4*x) : y ≤ 82*x := by linarith
+
+theorem strip_induction {v c : ℝ} (p : 0 ≤ c)
+    (q : v ≤ (82/6600*(5/4)^7 + 20/1000000*(55/4)^4)*c) :
+    v ≤ c := by linarith
+
+/-- Part XXXII. The shallow squared-length condition and finite films. -/
+theorem shallow_contact {u w v : ℝ} (h : 0.13 ≤ u) (r : v < 0.113)
+    (p : u ≤ w+v) : 0.017 < w := by linarith
+
+theorem shallow_length {r : ℝ} (h : (r-1)^2 ≤ 1/2500) :
+    0.98 ≤ r ∧ r ≤ 1.02 := by
+  constructor <;> linarith [sq_nonneg (r-0.98), sq_nonneg (r-1.02)]
+
+theorem shallow_charge {q w : ℝ} (h : q ≤ 1/2500)
+    (p : 0.98^8 * w ≤ 36*q) : w < 0.017 := by linarith
+
+theorem shallow_primitive {q : ℝ} (h : q ≤ 8*0.00466*0.00548) :
+    q < 1/2500 := by linarith
+
+theorem shallow_pack {k : ℕ}
+    (h : (k : ℝ)*3.14159*0.4275^2 ≤ 4*(8000+0.855)) :
+    k ≤ 55740 := by
+  have e : (k : ℝ) < 55741 := by linarith
+  exact Nat.le_of_lt_succ (by exact_mod_cast e)
+
+theorem shallow_lower {h c f t : ℝ} (p : c = h ∨ f ≤ c+t) :
+    min h (f-t) ≤ c := by
+  rcases p with rfl | r
+  · exact min_le_left _ _
+  · exact le_trans (min_le_right _ _) (by linarith)
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2304,3 +2417,30 @@ end SurfaceBounds
 #print axioms SurfaceBounds.band_patches
 #print axioms SurfaceBounds.band_disjoint
 #print axioms SurfaceBounds.band_exterior
+#print axioms SurfaceBounds.coupled_lift
+#print axioms SurfaceBounds.coupled_row
+#print axioms SurfaceBounds.coupled_diagonal
+#print axioms SurfaceBounds.coupled_metric
+#print axioms SurfaceBounds.coupled_projection
+#print axioms SurfaceBounds.coupled_direction
+#print axioms SurfaceBounds.coupled_rotation
+#print axioms SurfaceBounds.coupled_excess
+#print axioms SurfaceBounds.coupled_count
+#print axioms SurfaceBounds.coupled_exterior
+#print axioms SurfaceBounds.strip_choice
+#print axioms SurfaceBounds.strip_period
+#print axioms SurfaceBounds.strip_norm
+#print axioms SurfaceBounds.strip_contract
+#print axioms SurfaceBounds.strip_average
+#print axioms SurfaceBounds.strip_difference
+#print axioms SurfaceBounds.strip_cost
+#print axioms SurfaceBounds.strip_no_hole
+#print axioms SurfaceBounds.strip_step
+#print axioms SurfaceBounds.strip_near
+#print axioms SurfaceBounds.strip_induction
+#print axioms SurfaceBounds.shallow_contact
+#print axioms SurfaceBounds.shallow_length
+#print axioms SurfaceBounds.shallow_charge
+#print axioms SurfaceBounds.shallow_primitive
+#print axioms SurfaceBounds.shallow_pack
+#print axioms SurfaceBounds.shallow_lower

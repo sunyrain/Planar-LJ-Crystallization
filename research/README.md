@@ -6,6 +6,12 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Part XXXII, pp. 447–450](2026-12-25/Triangular-Grids.pdf#page=447) gives a finite film criterion for uniqueness of the primitive optimizer at period four. A closed condition on the squared length errors of all short pairs separates any other optimizer. [What remains to be decided](2026-12-25/README.md)
+
+[Part XXXI, pp. 434–446](2026-12-25/Triangular-Grids.pdf#page=434) locates a complete lower mesh in every nearly minimizing period-four surface. Repeating a comparison with a perfect half-crystal gives finite film errors at explicit heights. [Constants](2026-12-25/depth.py)
+
+[Part XXX, pp. 426–433](2026-12-25/Triangular-Grids.pdf#page=426) uses different tests on overlapping three-row patches. At deficit four any improvement requires concentrated weight and a length outside the seven percent interval on the same patch. [Certificates](2026-12-25/coupled.py)
+
 [Part XXIX, pp. 412–425](2026-12-25/Triangular-Grids.pdf#page=412) recovers the complete grid at deficit four from a local fan bound. [Energy comparison](2026-12-25/Triangular-Grids.pdf#page=422) excludes distributed strain even at unbounded total weight. Any strict improvement at this deficit requires both a concentration on at most twelve vertices and an edge outside the [seven percent interval](2026-12-25/Triangular-Grids.pdf#page=424). [Rational checks](2026-12-25/elastic.py) · [Reproduction](2026-12-25/README.md)
 
 [Part XXVIII, pp. 398–411](2026-12-25/Triangular-Grids.pdf#page=398) proves a uniform period-four energy gap above the primitive profile for $m\ge5$ under $U<0.13$, with no near-optimality or height assumption. In this weight range the infimum equals $H_\infty$ and only the primitive equilibrium up to translation attains it. [Position and energy bounds](2026-12-25/seven.py) · [Rim and descent checks](2026-12-25/deficit.c) · [Reproduction](2026-12-25/README.md)
