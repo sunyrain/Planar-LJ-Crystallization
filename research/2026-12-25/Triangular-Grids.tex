@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XXVIII.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373), two free surfaces (pp.~385, 392) and the gap at small weight (p.~398).
+\head{Parts XIV--XXIX.} Vacancies (p.~254), local increments (p.~276), distance tests (pp.~292, 302, 308), period four (pp.~321, 327), height tests (pp.~342, 351, 360), boundary walks (pp.~366, 373), two free surfaces (pp.~385, 392) the small-weight gap (p.~398) and the complete band (p.~412).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -11095,5 +11095,422 @@ In the primitive profile the horizontal edges have unit length. Each of the eigh
 
 \head{Open case.}
 Any strict improvement at period four requires $U\ge0.13$. For a minimizer below the primitive tension, BM still allows $m=4,5,6,7$. At seven the exterior bound of Section 389 improves to $S<5.083$ by BJ. The unrestricted equality remains open.
+
+\topic{bandmain}{410. Part XXIX. Four boundary edges and large strains}
+
+\noindent At the smallest possible deficit a strict improvement over the primitive profile would require a concentration of strain on at most twelve sites modulo the period. Even a large sum of weights spread over many layers can be harmless.
+
+\head{Theorem BP.}
+Use the finite reconstructions or summable relaxations of Section 157 at horizontal period four, separation at least $0.855$, and the original graph, deficit $m$ and weight $U$ of Section 326. Suppose $m=4$. If each fan of at most seven consecutive triangles at an interior site has total edge weight at most $0.98$, the graph is the complete triangular half-lattice in labels compatible with the tail. Count the distinct edges of the fan once each. In particular $U\le0.98$ suffices.
+
+\head{Theorem BQ.}
+On the period quotient let $L_{12}$ be the supremum of the weight of edges induced by at most twelve vertices lying within two graph steps of one of them. Then
+\[
+ \boxed{\qquad m=4,\quad L_{12}\le0.55
+      \quad\Longrightarrow\quad E_T\ge4H_\infty+1.02B .\qquad}
+\]
+In particular $U\le0.55$ suffices. On an already developed complete mesh it suffices that the $28$ edges in each three consecutive rows have total weight at most $0.55$.
+Here $B$ sums the squared nominal longitudinal differences from the primitive equilibrium, once per unit edge per repeat, as in Section 44. The inequality is strict if $B>0$. Only the primitive profile up to translation gives zero excess. Moreover,
+\[
+      m=4,\quad L_{12}\le0.55,\quad U\ge0.13
+                       \quad\Longrightarrow\quad E_T>4H_\infty+0.00019 .
+\]
+
+\head{What needs to be controlled?}
+A stretched edge is relatively cheap in the weight of Section 197. Looking at that edge alone does not even give a strict improvement on the cutoff $1.31$ at weight $0.55$. A six-triangle fan gives $r<1.24$. We then recover the rotation of an edge by a signed sum over three rows. This retains cancellation of the linear angle errors. A separate calculation on five rows lets rotations on the free edge cost more than those in the interior.
+
+The scalar and matrix checks are in \texttt{elastic.py}. Sections 411--412 give BP, Sections 413--416 control the directions and the quadratic forms, and Sections 417--420 complete BQ. Sections 421--423 give the resulting alternatives and a separate seven percent test (BR).
+
+\topic{bandprice}{411. Charging an angle to its three sides}
+
+\noindent Write $\phi$ for the angle between sides of lengths $a,b'$ opposite $c$, and $D=\phi-\pi/3$. Set $P=w(c)+(w(a)+w(b'))/2$, so an interior fan pays for each of its edges once. We use these four inequalities in radians.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Side intervals & Estimate & Accepted boxes\\\midrule
+$[0.89,1.31]$ & $D\le0.95P+0.023$ & $8\,848$\\
+$[0.89,1.31]$ & $-D\le0.85P+0.030$ & $2\,979$\\
+$[0.91,1.13]$ & $-D\le0.80P+0.0234$ & $57\,779$\\
+$a,b'\in[0.91,1.13]$, $c=1.24$ &
+$D\ge0.262-0.40(w(a)+w(b'))$ & $1\,120$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Verification by the cosine rule.}
+Use closed boxes with integer endpoints in millionths. On each side interval take the minimum price rounded down in those units. On either smooth branch the minimum occurs nearest to one. Include the smaller one-sided value if the interval crosses $0.93$, and use the left continuation at $1.31$ as a lower bound. Form the upper bound $t$ for $D$ or $-D$ with these prices, again rounding down to millionths and capping above at $0.7$. In the last line bound $-D$.
+
+For the first line bound the cosine below by $1-c^2/(2ab')$, with the largest $c$ and smallest $a,b'$. Require this to be at least $\cos(\pi/3+t)$. For the other lines take the smallest $c$ and check that
+\[
+                (a^2+(b')^2-c^2)/(2ab')\le\cos(\pi/3-t)
+\]
+at the four choices of incident endpoints. At fixed other sides each incident variable has no interior maximum, by differentiation. All the comparison angles are in $(0,\pi)$.
+
+\head{Rounding and subdivision.}
+Expand the comparison cosine at $\pi/3$ through degree six with error at most $|t|^7/5040$. Use $0.8660254<\sqrt3/2<0.8660255$ and round out to millionths. If this fails to certify the inequality, bisect the first widest interval in the order $a,b',c$ at the integer part of its midpoint. The table counts leaves in \texttt{fan}. No unit-width failure occurs.
+
+\topic{bandmesh}{412. Recovering the mesh and bounding a long edge}
+
+\head{The fan test.}
+By Section 327 the truncated cylinder has one component, four upper steps and only triangular faces between its two boundaries. Each upper step has positive horizontal projection in the forward walk since $3(1.31)<4$. The lifted walk is a graph over the horizontal coordinate and is simple modulo the period.
+
+At an interior vertex with at most five triangles the total angular excess is at least $\pi/3$. With at least seven triangles the deficit in any seven consecutive ones is at least $\pi/3$. In either fan all the lengths exceed $0.89$ by the assumed local weight bound and $w(0.89)>0.98$. Section 411 bounds the respective quantities above by
+\[
+                0.95(0.98)+5(0.023),\qquad 0.85(0.98)+7(0.030).
+\]
+Both are below $1.047$. No distinct edges of such a fan coincide modulo four because its diameter is at most $2.62$. Thus every interior degree is six.
+
+\head{A boundary fixed by its period.}
+Develop the triangles as in Section 366, starting from a deep regular row. The deck transformation is translation by four horizontal units. The upper walk consists of four unit vectors with that sum, so all four are forward horizontal. The multiplicity argument there fills the band exactly once. For a summable tail the short graph already has the exact combinatorics at depth, by the strict distance and disk margins. Move the cut down in this same graph. The labels agree by continuation and give summable displacements after fixing the bulk translation. This proves BP. \qed
+
+\head{One stretched edge in BQ.}
+A fan tested in BP uses at most nine vertices within one step of its centre. Thus $L_{12}\le0.55$ implies BP. On the developed mesh the twelve vertices in three consecutive rows are within two steps of any chosen middle-row vertex, using the period. Indeed on either adjacent row two sites are direct neighbours and the other two are one horizontal step farther. Write $U_j$ for the weight of all $28$ edges in rows $j,j+1,j+2$, numbering downwards from zero. We now use just $U_j\le0.55$ for every $j$.
+
+This gives lengths above $0.91$ since $w(0.91)>0.55$. Every edge lies opposite an interior site in some triangle. For a horizontal edge take the triangle below, and for a diagonal use the third vertex in the deeper of its two rows. The entire fan about that site lies in three consecutive rows. If the edge has length at least $1.24$, its weight exceeds $0.3709$, leaving less than $0.18$ on the rest of the fan. In particular those lengths are below $1.13$.
+
+Decrease just the proposed edge to $1.24$ for a lower bound on the angle it subtends. Apply the last two lines of Section 411. All incident edges still receive their two half charges. The sum of the six deviations is at least
+\[
+                   0.262-5(0.0234)-0.80(0.18)>0 ,
+\]
+which contradicts the angle sum. Hence every length lies in $(0.91,1.24)$.
+
+\topic{bandtaylor}{413. A quadratic error for signed angles}
+
+\noindent On the cube of side lengths $[0.91,1.24]^3$ all angles are acute. Use opposite side $a=1+u$ and incident sides $b'=1+v,c=1+w$. Put $d=2u-v-w$, $x=d/\sqrt3$ and $l=(2,-1,-1)^\top$. We claim
+\[
+       \big|\phi-\pi/3-x\big|\le \tfrac32(u^2+v^2+w^2).
+\]
+For the three angles of one triangle the signed errors sum to zero.
+
+\head{Cancellation before division.}
+The difference $\cos\phi-\cos(\pi/3+x)$ is a quadratic form on $(u,v,w)$ with matrix
+\[
+  P=r\begin{pmatrix}-1&1&1\\1&0&h\\1&h&0\end{pmatrix}+j\,ll^\top,
+ \quad r=\frac1{2b'c},\quad h=\frac{d-3}2,\quad
+ j=\frac13\int_0^1(1-t)\cos(\pi/3+tx)\,\dd t .
+\]
+Indeed the numerator after subtracting $b'c(1-d)$ from $(b')^2+c^2-a^2$ is $-u^2+2u(v+w)+(d-3)vw$.
+
+\head{Fourteen boxes suffice.}
+For each box enclose $x$ in $[L,H]$ using $0.578$ times the range of $d$ enlarged to contain zero. Then $3j$ lies between $1/4-H/6$ and $1/4-L/6$ by monotonicity and the unit derivative bound. A lower bound $s$ on the sine between the two angles is the minimum of
+\begin{itemize}
+\item $\sin\phi$ at smallest $a$ and largest $b',c$, rounded down to $10^{-4}$ using the cosine rule and integer square root,
+\item $0.866+z/2-z^2/2$ at $z=L,H$.
+\end{itemize}
+Both angles lie in $(0,\pi)$ and sine is concave there. Put $g=3s/2$. Check $|rh|<g$ and, for both signs taken together in each product,
+\[
+ p=g\pm(-r+4j)>0,\qquad
+              p\big(g\pm(rh+2j)\big)>2(r-2j)^2 .
+\]
+These are the tests for $gI\pm P$ on the antisymmetric line and symmetric plane in the last two coordinates. Test the eight corners of the parameter intervals for $r,h,j$. The matrices interpolate by convex combinations since each parameter enters affinely with the others fixed. Bisect a first widest side upon failure. This proves the claim by the mean value theorem.
+
+\topic{bandtransport}{414. Recovering a rotation from three rows}
+
+\head{Choosing angles in the plane.}
+Let $\theta_i$ denote the signed rotation of edge $i$ from its nominal direction, the same for either choice of endpoint. A horizontal edge directed right has positive horizontal projection by $3(1.24)<4$. Take its angle in $(-\pi/2,\pi/2)$. The deviation of each triangle angle from $\pi/3$ is less than $\pi/3$ in absolute value, by acuteness. Lift each diagonal angle using its difference from a horizontal angle in one incident face. The other face gives the same value. Indeed the two candidate values differ by less than $\pi+2\pi/3$ and coincide modulo $2\pi$. All angle differences in a face now hold as real equalities, by summing around the face.
+
+\head{The identity.}
+Use three consecutive rows with coordinates $(j+(k\bmod2)/2,-kb)$ for $0\le j<4$, $0\le k\le2$, numbering vertices by $4k+j$. Take the $28$ unit edges with the nearest lifts modulo four. For each of the $16$ faces order its edges $t_0,t_1,t_2$ opposite the vertices listed counterclockwise. With cyclic subscripts and $s_i=r_i-1$ the length change,
+\[
+ \begin{split}
+       D_{tf}&=\theta_{t_{f+1}}-\theta_{t_{f-1}}\\
+        &= (2s_{t_f}-s_{t_{f+1}}-s_{t_{f-1}})/\sqrt3+R_{tf}.
+ \end{split}
+\]
+The first line is the deviation of the angle at vertex $f$. Section 413 bounds each $|R_{tf}|$ by $\tfrac32\sum_{i\in t}s_i^2$.
+
+Write $M_k$ for the sum of the four horizontal angles of row $k$. For each specified target $e$ the program checks the linear identity in the $28$ independent angle variables
+\[
+ \theta_e-\sum_k z_k M_k=\sum_{t,f}c_{tf}D_{tf},
+             \qquad z_k\ge0,\quad \sum_k z_k=1/4 .
+\]
+The table \texttt{DATA} gives $10^4$ times these multipliers. List vertex triples in lexicographic order and reverse a clockwise triple. In the linear term on the right the coefficient of $s_i$ is
+\[
+               v_i=\frac1{\sqrt3}\sum_{t_f=i}
+                         \Big(3c_{tf}-\sum_j c_{tj}\Big).
+\]
+Thus cancellations on shared edges are taken before estimating any length changes.
+
+\topic{bandsupport}{415. A price for each signed rotation}
+
+\noindent Subtract the median coefficient of each triple when summing its remainders, using $\sum_f R_{tf}=0$. This gives the quadratic coefficient
+\[
+       g_i=\tfrac32\sum_{t\ni i}(\max_f c_{tf}-\min_f c_{tf}) .
+\]
+For sign $\sigma$ and $\lambda>0$ we have
+\[
+ \sigma\Big(\theta_e-\sum_k z_k M_k\Big)
+ \le0.55\lambda+
+ \sum_i\sup_{-0.09\le s\le0.24}
+       \{\sigma v_i s+g_i s^2-\lambda w(1+s)\}.
+\]
+The only weight sum used here is $U_j$ on the three chosen rows. The following are upper bounds from \texttt{transport}.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Target & Edge & $\sigma$ & $\lambda$ & Bound\\\midrule
+First horizontal row & $(0,1)$ & $+1$ & $0.5536$ & $0.337225$\\
+Middle horizontal row & $(4,5)$ & $+1$ & $0.3717$ & $0.235971$\\
+First descending slab & $(0,4)$ & $+1$ & $0.3438$ & $0.223032$\\
+First descending slab & $(0,4)$ & $-1$ & $0.3716$ & $0.238450$\\\bottomrule
+\end{tabular}
+\end{center}
+Take intervals of width $10^{-4}$, separate upper endpoints for the linear and quadratic terms and Section 411's lower price. Use $0.577350<1/\sqrt3<0.577351$. The rational multipliers were found by linear programming on a coarser length grid, minimizing the displayed bound with auxiliary variables for each maximum and each coefficient range. After rounding, residuals in the identity can be moved along a spanning tree of the graph joining edges of common triangles. The verification uses only the resulting integers.
+
+Reflection in a vertical line reverses the sign and exchanges diagonal types. Translations and reflection therefore supply all targets.
+
+\head{The four-step constraint.}
+Let $H\le\pi/2$ be the supremum of the absolute horizontal angles. In each row $\sum_i(1+s_i)\sin\theta_i=0$. On that row $\sum s_i^2\le1.24^8(0.55)/36<(2\cdot0.147)^2$, valid even on the cheaper compression branch. Use $|\theta-\sin\theta|\le|\theta|^3/6$ and Cauchy--Schwarz on $\sum s_i\sin\theta_i$. Thus
+\[
+                  |M_k|/4\le H^3/6+0.147H .
+\]
+Use the first line on any row with its two successors. We get $H\le0.338+H^3/6+0.147H$. The right side is strictly below the argument on $[0.415,1.571]$ by convexity and both endpoint tests. Hence $H<0.415$. The remaining lines give
+\[
+       |\theta_i|\le0.239+0.415^3/6+0.147(0.415)<0.315
+\]
+except on the very top horizontals. Each lower horizontal row can be the middle row of a patch.
+
+\topic{bandkorn}{416. A five-row inequality with a boundary weight}
+
+\noindent Subtract the primitive solution with the same bulk translation, writing $v$ for the displacement difference. Use $A,B$ of Section 44 for this $v$, and $A_0$ for the part of $A$ on the four horizontals of the top row. The following two inequalities hold for arbitrary summable four-periodic $v$ on the complete half-lattice.
+\[
+ \boxed{\quad A\le5.08B,\qquad
+             2.2A_0+1.6(A-A_0)\le9.6B .\quad}
+\]
+The second estimate takes advantage of the smaller rotations away from the top. It will enter directly into the energy bound.
+
+\head{Overlapping rows.}
+Take patches on rows $4j,\ldots,4j+4$, $j\ge0$. Count the horizontal edges on the two end rows at half weight, except on row zero of the half-lattice where the weight is one. Give every other edge weight one. Each edge has total multiplicity one. We verify both inequalities on each patch with these same weights on both sides.
+
+\begin{center}
+\begin{tikzpicture}[x=.80cm,y=.68cm,font=\small]
+ \foreach \r in {0,...,8}{
+  \pgfmathsetmacro{\shiftx}{.5*mod(\r,2)}
+  \draw[muted!50] (\shiftx,-.54*\r)--++(4,0);
+  \foreach \j in {0,...,4}{\fill[navy] (\shiftx+\j,-.54*\r) circle (1.2pt);}
+ }
+ \draw[sea,line width=1.3pt] (0,0)--(4,0);
+ \draw[rust,line width=1.3pt] (0,-2.16)--(4,-2.16);
+ \draw[sea,thick] (4.9,0)--(5.3,0)--(5.3,-2.16)--(4.9,-2.16);
+ \draw[rust,thick] (5.6,-2.16)--(6,-2.16)--(6,-4.32)--(5.6,-4.32);
+ \node[anchor=west] at (6.7,0) {Full weight at the free boundary};
+ \node[anchor=west] at (6.7,-2.16) {Two halves on the common row};
+ \node[anchor=west] at (6.7,-4.32) {Continue every four rows};
+\end{tikzpicture}
+\end{center}
+
+\head{Finite verification.}
+Use the coordinates of Section 414 extended to five rows. Store the two displacement components as $(v_x,\sqrt3 v_y)$. For a unit vector $(h/2,k\sqrt3/2)$ and stored difference $(X,Y)$ the two contributions are
+\[
+               X^2+Y^2/3,\qquad (hX+kY)^2/4 .
+\]
+Fix both coordinates of vertex zero by translation. Multiply the right side minus the left by $2400$. For each of the two forms and the two patch types, \texttt{patch} finds $38$ positive pivots by fraction-free symmetric elimination. Summing over the patches gives both inequalities.
+
+\topic{bandshort}{417. The cost of shortening and turning a bond}
+
+\noindent Let $a_*$ denote a primitive unit bond vector, $a=|a_*|$, $w'=D_ev$ its change and $r=|a_*+w'|$. Write $t=r-a$, $Z=|w'|^2$, and let $\eta$ be the angle between the two vectors. Set $d=r(1-\cos\eta)$, so
+\[
+       q=a_*\cdot w'=a(t-d),\qquad Z=t^2+2ad,\qquad
+                    d^2\le(r/a)\eta^2 Z/4 .
+\]
+By Section 137, $1\le a\le1.00466$ and $|\eta|\le h+0.00466$, using $h=0.415$ on the top horizontals and $0.315$ elsewhere. Indeed along the reference shift the direction changes at unit speed or less.
+
+\head{Radial estimate.}
+For $V(r)=\alpha^2r^{-12}-2\alpha r^{-6}$ we have $V'(a)\ge-0.78$ and
+\[
+    2[V(r)-V(a)-V'(a)t]\ \ge\
+                 \begin{cases}78t^2,&t<0,\\21.2t^2,&t\ge0.\end{cases}
+\]
+For the curvature use $\alpha=1.06091$ since $312\alpha>84(1.24)^6$. The second derivative decreases up to $r_0=(13\alpha/4)^{1/6}>1.229$ and then increases. It exceeds $78$ at $1.00466$ and its rise from the minimum $-36\alpha/r_0^8$ through $1.24$ is below $0.04$. Compare at each interpolation time to the segment $[1.00466,1.24]$, paying $0.04$ for that rise. On this segment the doubled remainder divided by the squared increment exceeds $21.24$ by substitution. This proves the estimate.
+
+\head{Paying for the rotation.}
+Write $K=22.72>22.5a^2$ and take $\beta=2.2,1.6$ respectively. Twice the vector remainder is the doubled radial one plus $2V'(a)d\ge-0.78Z$. For $t<0$ complete the square,
+\[
+ K(t-d)^2\le78t^2+\frac{78K}{78-K}d^2,\qquad
+ 0.78+\frac{78K}{78-K}\frac{(h+0.00466)^2}{4}<\beta .
+\]
+Here $r/a<1$. For $0\le t\le d$ use $K(t-d)^2\le Kd^2$ and $r/a\le1.24<78/(78-K)$. For $t\ge d$ use $Kt^2$ and $K<21.2+\beta$, keeping $2V'(a)d\ge-0.78(Z-t^2)$. Thus twice the remainder is at least $22.5q^2-\beta Z$ in all three cases.
+
+\topic{bandchord}{418. Three lower bounds on physical distances}
+
+\noindent For a chord of nominal length $r>1$ let $\ell$ be its final length. We prove
+\[
+         \ell/r\ge
+        \begin{cases}
+            0.82 & r=\sqrt3,\\
+            0.833 & r=2,\\
+            0.69 & r\ge\sqrt7.
+        \end{cases}
+\]
+
+\head{Across two triangles.}
+For $r=\sqrt3$ use the two altitudes to the shared side of length $c$. The four outer edges and the shared edge are distinct modulo four and lie in at most three consecutive rows. Each altitude is at least $\sqrt{a^2-c^2/4}$ for $a$ the minimum of one and its two other sides, by acuteness and the monotonicity in Section 368. Replace $c$ below one by one. On $0.91\le a\le1$ the derivative of this lower bound in $a$ is below $1.4$. On each compressed edge $(1-a)\le\sqrt{w(a)}/6$. The two altitudes therefore give
+\[
+       \ell\ge 2\sqrt{1-c^2/4}
+                    -\frac{1.4}{6}\sqrt{2(0.55-w(c))}>0.82\sqrt3 .
+\]
+For the last inequality divide $[1,1.24]$ into intervals of width $0.001$, taking $c$ at the right endpoint and $w$ at the left. When the base was raised to one its new weight is zero.
+
+\head{Straight pairs.}
+The two unit steps are distinct modulo four and lie within a single three-row patch. Project onto their nominal direction and use the sum of their two compression bounds. This gives
+\[
+           \ell/2\ge(1-0.415^2/2)(1-\sqrt{0.55/2}/6)>0.833 .
+\]
+
+\head{Longer paths.}
+A horizontal path has projection ratio at least $0.91(1-0.415^2/2)$. For a nonhorizontal chord orient it downwards and decompose it into the two adjacent unit directions bracketing it. Take any horizontal steps last, so all steps have rotation below $h=0.315$. If their unsigned angles to the chord are $\omega_i\le\pi/3$, then
+\[
+          \sum_i\cos\omega_i=r,\qquad \sum_i\sin\omega_i\le r/\sqrt3 .
+\]
+Indeed the two transverse totals are equal. Their sum divided by $r$ is $2\sin\omega\sin(\pi/3-\omega)/\sin(\pi/3)$ at offset $\omega$ from one axis. Hence $\ell/r\ge0.91(\cos h-\sin h/\sqrt3)>0.69$, since even the individual projected factors are positive.
+
+\topic{bandlong}{419. Projecting the attractive interactions}
+
+\noindent Fix a long chord of nominal vector $p$, length $r$ and unit direction $n$. Its primitive vector has length $R\ge r$ and direction $n_*$. The reference correction is vertical and outward with magnitude at most $0.00548$ by Section 137. Thus $|n_*-n|\le0.00548/\sqrt3<0.0032$. Write $s=n_*\cdot D_p v$ and let $m_*$ be the corresponding lower ratio from Section 418.
+
+\head{A projected endpoint.}
+The actual length is at least $y=\max(R+s,m_*r)$. All these lower lengths exceed $1.31$. There $V$ increases, while $-V''$ is positive and decreasing. Therefore
+\[
+       2[V(\ell)-V(R)-V'(R)s]\ge -C r^{-8}s^2 .
+\]
+Indeed use $V(y)$ in the first term. Replacing $s$ in the linear term by $y-R$ can only decrease the result, and $|y-R|\le|s|$. The segment to $y$ lies above the comparison segment from $r$ to $m_*r$ at each interpolation time. Integrate $-V''$ on the latter with weight $2(1-t)$.
+
+\head{Constants for complete shells.}
+With $J_k(m)=(m^{-k}-1+k(m-1))/(1-m)^2$ the resulting coefficient is
+\[
+   4\alpha J_6(m_*)-\frac{2\alpha^2}{r^6}J_{12}(m_*).
+\]
+Use $1.06091<\alpha<1.061$ and drop the negative term only in the last group.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Nominal length & $m_*$ & $C$ & Sum of $r^{-6}$ over opposite pairs\\\midrule
+$\sqrt3$ & $0.82$ & $139$ & $1/9$\\
+$2$ & $0.833$ & $144$ & $3/64$\\
+$\ge\sqrt7$ & $0.69$ & $283$ & $<0.188-1/9-3/64$\\\bottomrule
+\end{tabular}
+\end{center}
+For a group with last entry $z'$ use both inequalities of Section 44 on just its complete sixfold orbits. The triangle inequality in the weighted square sum gives
+\[
+ \sum r^{-8}s^2\le (z'/3)(\sqrt B+0.0032\sqrt A)^2.
+\]
+By Section 416, $\sqrt A\le2.26\sqrt B$. The sum of the three bounds multiplied by their $C$ is at most $10.38B$, strictly for $B>0$.
+
+\topic{bandend}{420. Energy and the remaining range of weights}
+
+\head{Adding the remainders.}
+With all long chords included, the primitive first variation vanishes as in Section 39. The infinite sum is legitimate. The displacements are summable after matching translations, and both the primitive and final long lengths have a fixed positive lower ratio to their nominal lengths. The mean value bound on the scalar potential thus uses a summable multiple of $r^{-7}$ times the absolute displacement difference. The primitive linear terms converge absolutely as well.
+
+On a short edge $|a_*-e|\le0.00466$. Consequently the norm of the list $q$ in Section 417 is at least $\sqrt B-0.00466\sqrt A$. Twice the summed short remainder is at least
+\[
+ \begin{aligned}
+ 22.5(\sqrt B-0.00466\sqrt A)^2-2.2A_0-1.6(A-A_0)
+ &\ge \big[22.5(1-0.00466\cdot2.26)^2-9.6\big] B\\
+ &\ge12.42 B
+ \end{aligned}
+\]
+by Section 416. Subtract the loss of Section 419 and divide by two. This gives the coefficient $1.02$ in BQ with strict inequality for $B>0$. If $B=0$ then $A=0$ and the whole displacement difference is constant.
+
+\head{From projected differences back to weight.}
+On a compression use $1-r\le |D_ev|$ since the primitive length is at least one. For an extension $r-1\le |D_ev|+a-1$. The primitive horizontal lengths are one and $a-1\le g_i$ across gap $i$. Hence
+\[
+  \sqrt U\le \frac6{0.91^4}\sqrt A + 6\sqrt{8\sum_i g_i^2}
+          \le 19.8\sqrt B+0.086
+\]
+by Sections 137 and 416. At $U\ge0.13$ the left side exceeds $0.36$, proving the last gap in BQ. The primitive profile has $L_{12}\le U<0.00736$ by Section 409. \qed
+
+\head{An example with unbounded total weight.}
+Increase each of the first $N$ vertical gaps of a perfect crystal by $0.01$ and leave the lattice below fixed. Nonunit lengths only increase and unit lengths lie in $[1,1.01]$. Their diameter disks are empty by separation at least one, so the graph has exactly the original unit edges. Twelve vertices induce at most $36$ edges by degree. Hence $L_{12}\le36\cdot36(0.01)^2<0.13$ for every $N$, whereas $U$ grows linearly with $N$ because the eight diagonals of each altered slab have the same positive weight. The local hypothesis of BQ permits arbitrarily many such strained layers.
+
+\topic{bandcases}{421. How concentrated must a competing surface be?}
+
+\noindent Use the same hypotheses on the tail and separation as in BP. Suppose $E_T\le4c(4)+10^{-5}$ and $m=4$. There is a dichotomy
+\[
+           \boxed{\qquad U<0.022\qquad\text{or}\qquad L_{12}>0.55 .\qquad}
+\]
+Indeed if $L_{12}\le0.55$, then $1.02B\le10^{-5}$ by BQ and $c(4)\le H_\infty$. Section 420 gives
+\[
+                U\le(0.086+19.8\sqrt{10^{-5}/1.02})^2<0.022 .
+\]
+In this first case $E_T\ge4H_\infty$. Thus the entire intermediate interval of total weights is excluded at deficit four even for the indicated approximate minimizers.
+
+\head{Two possible local obstructions.}
+For $m=4$ and $E_T<4H_\infty$ at least one of the following must occur, without a near-optimality assumption.
+\begin{itemize}
+ \item An interior fan of at most seven consecutive triangles has weight greater than $0.98$. The union uses at most nine vertices.
+ \item The graph develops to the complete half-lattice and $U_j>0.55$ for some three consecutive rows.
+\end{itemize}
+Indeed failure of the first condition gives the mesh by BP. Failure of the second on that mesh gives the energy lower bound of BQ. Under the additional near-optimality bound, BL gives $U<2.223$. Thus on a complete mesh at most twelve starting rows can violate $U_j\le0.55$, since $\sum_j U_j\le3U$. At most four violating triples can have disjoint sets of rows.
+
+\head{Combining the four deficits.}
+For a minimizing surface below the primitive tension, BM, BO, BQ and the comparison BJ with a rigid exterior as in Section 389 give
+\begin{center}
+\begin{tabular}{@{}lcc@{}}\toprule
+Deficit & Necessary concentration or total weight & Strict upper bound for $S$\\\midrule
+$4$ & $L_{12}>0.55$ & $6.182$\\
+$5$ & $U\ge0.13$ & $6.155$\\
+$6$ & $U\ge0.13$ & $5.644$\\
+$7$ & $U\ge0.13$ & $5.083$\\\bottomrule
+\end{tabular}
+\end{center}
+At four use $S^2<4(5.155502-4\cdot0.445-0.55)(3.3808)$. These tests leave the unrestricted equality $c(4)=H_\infty$ open.
+
+\topic{banduniform}{422. Seven percent on each edge}
+
+\noindent The same identities give a different criterion with no sums of weights. Here even the three-row sums may exceed $0.55$.
+
+\head{Theorem BR.}
+In the setting of BP with $m=4$, suppose every edge of the original short graph has length in $[0.93,1.07]$. Then the graph is a complete triangular half-lattice in labels and
+\[
+                     E_T\ge4H_\infty+0.31B .
+\]
+The energy bound also holds on a given complete triangular half-lattice of horizontal period four with all nominal unit lengths in that interval, with separation $0.855$ and summable displacements after fixing the bulk translation. Equality requires the primitive equilibrium up to translation.
+
+\head{Recovering directions in either setting.}
+In the graph case use Section 327 as in BP. All triangles are acute and each angle lies strictly between $2\pi/7$ and $2\pi/5$ since
+\[
+       \sin(\pi/7)<0.93/(2\cdot1.07),\qquad
+       \sin(\pi/5)>1.07/(2\cdot0.93).
+\]
+Use the sine polynomial through degree five at $22/49$ for the first upper bound and through degree three at $0.628$ for the second lower bound. Thus every interior degree is six and Section 412 develops the graph.
+
+With given labels, the two opposite vertices across a shared side must lie on opposite sides of its line. Each projection along the base is within $(1.07^2-0.93^2)/(2\cdot0.93)<0.151$ of its midpoint. The altitudes lie between $\sqrt{0.93^2-1.07^2/4}>0.76$ and $1.07$. On the same side the two vertices would be closer than $0.855$. Thus face orientations agree throughout by continuation from depth.
+
+\head{Small integer multipliers.}
+Use the three identities of \texttt{uniform} with coefficients in eighths, in the order of Section 414. The angle mean is the first or middle row sum divided by four. The two coefficient norms are
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+Target & Row for the mean & $\sqrt3\sum|v_i|$ & $\sum g_i$\\\midrule
+$(0,1)$ & $0$ & 9 & 12.375\\
+$(4,5)$ & $1$ & 8 & 12.375\\
+$(0,4)$ & $0$ & 8 & 11.25\\\bottomrule
+\end{tabular}
+\end{center}
+The identity and the norms are checked by exact multiplication.
+
+\topic{banduniformend}{423. Energy comparison at seven percent}
+
+\head{Rotation.}
+Multiply the last two columns of Section 422 by $0.07/\sqrt3$ and $0.07^2$ respectively, and add. This bounds the absolute error relative to the specified mean by $0.425$ in the first case and $0.384$ in the other two. Each horizontal mean is bounded by $0.07H+H^3/6$ by the row sine sum. As in Section 415 check $0.425+0.07H+H^3/6<H$ at $0.477$ and $1.571$. Hence $H<0.477$. Except on top horizontals all rotations are below $0.384+0.07(0.477)+0.477^3/6<0.437$ in absolute value.
+
+\head{Short bonds.}
+Repeat Section 417 with $K=31>30.7a^2$. For extension the doubled radial remainder is now at least $31t^2$, by decreasing curvature and substitution at $1.00466,1.07$. For compression retain $78t^2$. For the new rotation bounds $h=0.477,0.437$ the quantities
+\[
+             0.78+\frac{78\cdot31}{78-31}\frac{(h+0.00466)^2}{4}
+\]
+are below $3.8,3.3$ respectively. The resulting cost is at most $18B$, by adding $5/6$ of the weighted inequality of Section 416 to $59/30$ of the other. Twice the short remainder is at least
+\[
+                   [30.7(1-0.00466\cdot2.26)^2-18]B\ge12.05B.
+\]
+
+\head{Long bonds.}
+In the three groups of Section 418 use the lower ratios
+\[
+ \begin{gathered}
+ \frac{\sqrt{4(0.93)^2-1.07^2}}{\sqrt3}>0.878,\qquad
+ 0.93\cos(0.477)>0.824,\\
+ 0.93\left(\cos(0.437)-\frac{\sin(0.437)}{\sqrt3}\right)>0.605 .
+ \end{gathered}
+\]
+These follow from the two altitudes, straight projections and the paths with horizontal steps last, respectively. Horizontal paths themselves satisfy the middle bound. Section 419 now gives coefficients $116,148,464$. The resulting loss is below $11.42B$ for $B>0$. This proves BR by Section 420. \qed
+
+\head{A further restriction.}
+Thus at deficit four a surface below $4H_\infty$ must both have the concentration of Section 421 and contain a graph edge shorter than $0.93$ or longer than $1.07$. These two tests need not identify the same part of the surface. The higher deficits and the remaining concentrated cases are open.
 
 \end{document}

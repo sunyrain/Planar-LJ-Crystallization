@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XXVII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XXIX. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1831,6 +1831,85 @@ theorem seven_exterior {s : ℝ}
     (p : s^2 ≤ 4*(5.155502-7*0.445-0.13)*3.3808) :
     s < 5.083 := by nlinarith
 
+
+/-- Part XXIX. Edge prices in interior fans. -/
+theorem band_five {u t : ℝ} (p : u ≤ 0.98)
+    (q : t ≤ 0.95*u+5*0.023) : t < 1.047 := by linarith
+
+theorem band_seven {u t : ℝ} (p : u ≤ 0.98)
+    (q : t ≤ 0.85*u+7*0.03) : t < 1.047 := by linarith
+
+theorem band_six {u t : ℝ} (p : u ≤ 0.55-0.3709)
+    (q : t ≥ 0.262-5*0.0234-0.8*u) : 0 < t := by linarith
+
+/-- Numerator after subtracting the constant and linear cosine terms. -/
+theorem band_cosine (u v w : ℝ) :
+    (1+v)^2+(1+w)^2-(1+u)^2-(1+v)*(1+w)*(1-(2*u-v-w)) =
+      -(u^2)+2*u*(v+w)+(-3+2*u-v-w)*v*w := by ring
+
+theorem band_triangle (a b c x y z : ℝ) (h : x+y+z = 0) :
+    a*x+b*y+c*z = (a-b)*x+(c-b)*z := by
+  rw [show y = -x-z by linarith]
+  ring
+
+theorem band_bootstrap {x : ℝ} (h : 0.415 ≤ x) (k : x ≤ 1.571)
+    (p : x ≤ 0.338+0.147*x+x^3/6) : False := by
+  have m : 0 ≤ (x-0.415)*(1.571-x)*(x+1.571+0.415) :=
+    mul_nonneg (mul_nonneg (by linarith) (by linarith)) (by linarith)
+  linarith
+
+theorem band_angles {x : ℝ} (p : x ≤ 0.239+0.147*0.415+0.415^3/6) :
+    x < 0.315 := by linarith
+
+theorem band_sum {p q r s : ℝ} (h : 2.2*p+1.6*q ≤ 9.6*r)
+    (k : 22.5*(1-0.00466*2.26)^2*r-2.2*p-1.6*q ≤ s)
+    (n : 0 ≤ r) : 12.42*r ≤ s := by linarith
+
+theorem band_compression (t d : ℝ) :
+    22.72*(t-d)^2 ≤ 78*t^2 + 22.72*78/(78-22.72)*d^2 := by
+  linarith [sq_nonneg ((78-22.72)*t+22.72*d)]
+
+theorem band_turn {h d z : ℝ} (n : 0 ≤ z)
+    (p : d^2 ≤ h^2*z/4)
+    (q : h^2 ≤ (0.315+0.00466)^2) :
+    0.78*z+22.72*78/(78-22.72)*d^2 ≤ 1.6*z := by
+  linarith [mul_le_mul_of_nonneg_right q n]
+
+theorem band_rim_turn {h d z : ℝ} (n : 0 ≤ z)
+    (p : d^2 ≤ h^2*z/4)
+    (q : h^2 ≤ (0.415+0.00466)^2) :
+    0.78*z+22.72*78/(78-22.72)*d^2 ≤ 2.2*z := by
+  linarith [mul_le_mul_of_nonneg_right q n]
+
+theorem band_radial {x t z : ℝ} (p : x ≤ t^2) (q : t^2 ≤ z) :
+    22.72*x ≤ 21.2*t^2+1.6*z := by linarith [sq_nonneg t]
+
+theorem band_shells {x : ℝ}
+    (p : x ≤ (139/9 + 144*3/64 + 283*(0.188-1/9-3/64))*
+      (1+0.0032*2.26)^2/3) : x < 10.38 := by linarith
+
+theorem band_energy {e h b s l : ℝ} (p : 12.42*b ≤ s) (q : -10.38*b ≤ l)
+    (r : 2*(e-4*h) = s+l) : 4*h+1.02*b ≤ e := by linarith
+
+theorem band_cost {e h b : ℝ} (p : 0.36 ≤ 0.086+19.8*b)
+    (q : 4*h+1.02*b^2 ≤ e) : 4*h+0.00019 < e := by
+  nlinarith [sq_nonneg (b-0.274/19.8)]
+
+theorem band_dichotomy {b u : ℝ} (p : 1.02*b^2 ≤ 0.00001)
+    (q : u ≤ 0.086+19.8*b) (r : 0 ≤ u) : u^2 < 0.022 := by
+  have h : b < 0.003133 := by nlinarith
+  nlinarith
+
+theorem band_patches {n u : ℝ} (p : n*0.55 ≤ 3*u)
+    (q : u < 2.223) : n < 13 := by linarith
+
+theorem band_disjoint {n u : ℝ} (p : n*0.55 ≤ u)
+    (q : u < 2.223) : n < 5 := by linarith
+
+theorem band_exterior {s : ℝ}
+    (p : s^2 ≤ 4*(5.155502-4*0.445-0.55)*3.3808) :
+    s < 6.182 := by nlinarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2206,3 +2285,22 @@ end SurfaceBounds
 #print axioms SurfaceBounds.seven_descent
 #print axioms SurfaceBounds.seven_profile
 #print axioms SurfaceBounds.seven_exterior
+#print axioms SurfaceBounds.band_five
+#print axioms SurfaceBounds.band_seven
+#print axioms SurfaceBounds.band_six
+#print axioms SurfaceBounds.band_cosine
+#print axioms SurfaceBounds.band_triangle
+#print axioms SurfaceBounds.band_bootstrap
+#print axioms SurfaceBounds.band_angles
+#print axioms SurfaceBounds.band_sum
+#print axioms SurfaceBounds.band_compression
+#print axioms SurfaceBounds.band_turn
+#print axioms SurfaceBounds.band_rim_turn
+#print axioms SurfaceBounds.band_radial
+#print axioms SurfaceBounds.band_shells
+#print axioms SurfaceBounds.band_energy
+#print axioms SurfaceBounds.band_cost
+#print axioms SurfaceBounds.band_dichotomy
+#print axioms SurfaceBounds.band_patches
+#print axioms SurfaceBounds.band_disjoint
+#print axioms SurfaceBounds.band_exterior
