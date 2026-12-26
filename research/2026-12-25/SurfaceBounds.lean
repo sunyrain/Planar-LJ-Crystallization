@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XVI. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XVII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1210,6 +1210,58 @@ theorem step_saving {f e : ℝ} (hf : 0.0046≤f)
 theorem step_exclusion {E E' P c : ℝ} (a : E-P*c<0.000000001)
     (b : P*c≤E') (h : 0.000000001<E-E') : False := by linarith
 
+/-- Dot the four-edge identity with the first horizontal unit vector. -/
+theorem wide_oriented {a b x y c : ℝ} (h : a+y=x+b*c) :
+    b-a=y-x+b*(1-c) := by linarith
+
+theorem wide_fan (x y z : ℝ) :
+    (x+y+z)^2 ≤ 3*(x^2+y^2+z^2) := by
+  nlinarith [sq_nonneg (x-y), sq_nonneg (y-z), sq_nonneg (z-x)]
+
+theorem wide_corner {x y : ℝ} (hx : |x|≤0.04) (hy : |y|≤0.04) :
+    (4:ℝ)/3*(x-y)^2+4/9*(x+y)^2≤4/3*(0.08:ℝ)^2 := by
+  rw [abs_le] at hx hy
+  have u : x^2≤(0.04:ℝ)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hx.2) (show 0≤0.04+x by linarith [hx.1])]
+  have v : y^2≤(0.04:ℝ)^2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hy.2) (show 0≤0.04+y by linarith [hy.1])]
+  nlinarith [sq_nonneg (x+y)]
+
+theorem wide_global :
+    (0.578:ℝ)^2>0.329*1.007^2 ∧
+    4/3*(0.08:ℝ)^2<0.0092*(1-5/3*0.0404) := by norm_num
+
+theorem wide_stress :
+    (2:ℝ)*0.25*(0.52+0.51*4*1.62^2+0.28*9*1.62^2+3*1.62*1.95)<11 := by
+  norm_num
+
+theorem wide_complete {B m v s e : ℝ} (b : 0≤B) (hm : m≤11.06*B)
+    (hv : v≤39.3*B) (hs : s≤11*B) (h : 70*B-m-v-s≤2*e) :
+    4.3*B≤e := by linarith
+
+theorem wide_count {r l q : ℝ} (a : (r+l)/2+q<0.0875) :
+    (r-1/64+l)/2+q<0.08 := by linarith
+
+theorem wide_price {w B M N O : ℝ} (b : 0≤B) (n : 0≤N)
+    (o : N≤O) (h : w≤0.08*M+0.326*N+0.271*O) :
+    3.95*B+0.0056*M+0.0534*(N+O) ≤
+    ((70-21.878-11.06-29.161)*B+(0.996-0.020-0.561-0.153-0.039-0.059)*M+
+     (1.992-0.040-2.216-0.276-0.039-0.059)*N+1.992*O-1.91*w)/2 := by
+  linarith
+
+theorem wide_remote {B M N O : ℝ} (b : 0≤B) (m : 0≤M)
+    (n : 0≤N) (o : N≤O) :
+    3.9*B+0.003*M+0.027*(N+O) ≤
+    3.95*B+0.0056*M+0.0534*(N+O)-(0.001*B+0.002*M+0.05*N+0.002*O) := by
+  linarith
+
+theorem wide_boundary {a b c d r s t : ℝ} (h : d≤a+b+c)
+    (p : 0.9655*a≤r) (q : 0.9655*b≤s) (u : 0.9655*c≤t) :
+    0.9655*d≤r+s+t := by linarith
+
+theorem wide_short :
+    (0.969:ℝ)^2<0.98^2*(1-(3*1.02*0.048)^2) := by norm_num
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1424,3 +1476,15 @@ end SurfaceBounds
 #print axioms SurfaceBounds.step_force_all
 #print axioms SurfaceBounds.step_saving
 #print axioms SurfaceBounds.step_exclusion
+
+#print axioms SurfaceBounds.wide_oriented
+#print axioms SurfaceBounds.wide_fan
+#print axioms SurfaceBounds.wide_corner
+#print axioms SurfaceBounds.wide_global
+#print axioms SurfaceBounds.wide_stress
+#print axioms SurfaceBounds.wide_complete
+#print axioms SurfaceBounds.wide_count
+#print axioms SurfaceBounds.wide_price
+#print axioms SurfaceBounds.wide_remote
+#print axioms SurfaceBounds.wide_boundary
+#print axioms SurfaceBounds.wide_short

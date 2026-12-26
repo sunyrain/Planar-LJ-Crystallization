@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XVI.} Holes and rotations (pp.~254, 271), local lattice steps (p.~276) and a distance test for near minimizers at every period (p.~292).
+\head{Parts XIV--XVII.} Vacancies (p.~254), local increments (p.~276), a distance test at every period (p.~292) and two percent on a full mesh (p.~302).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -4036,9 +4036,9 @@ Replacing $w_e(x)$ in \eqref{eq:rowwork} by $\ell_x-1$ costs at most $0.51 H\mat
 \]
 using length one at a missing successor. The sums terminate because the lengths are one at depth.
 
-Use offsets $0,\pm e,f,f\pm e$ with comparison gap $b_{n_x}$. Here put a missing vertex at its frozen position. Use the actual $e+f$ vertex only when both $e,f$ and $e+f$ are available. All sides differ from their frozen vectors by at most $\delta$. In this chart denote the horizontal vector from $f$ by $\ell'\tau'$ with angle $\theta'$, and the descending $f$ vector based at $e$ by $L'$. The identity around the four sides gives
+Use offsets $0,\pm e,f,f\pm e$ with comparison gap $b_{n_x}$. Here put a missing vertex at its frozen position. Use the actual $e+f$ vertex only when both $e,f$ and $e+f$ are available. All sides differ from their frozen vectors by at most $\delta$. In this chart denote the horizontal vector from $f$ by $\ell'\tau'$ with angle $\theta'$, and the descending $f$ vector based at $e$ by $L'$. For the absolute bound take the reverse difference. The four sides give
 \[
- \ell_x-\ell'=\tau_x\cdot(L'-L_x)+
+ \ell'-\ell_x=\tau_x\cdot(L'-L_x)+
                             \ell'(1-\cos(\theta'-\theta_x)).
 \]
 Replace $\ell'$ by $\ell_{x_f}$ and $L'$ by $L_{x_e}$, using one and $f$ respectively at missing first steps. Failed two-step paths cost at most $2H\delta D$ in total by injectivity. When a path exists but we froze $e+f$ because the other first step is missing, pay at most $2H\delta$ per such start, at most $2H\delta D$ more. For \eqref{eq:sqtransfer} this exception in the triangle containing $e+f$ affects at most one otherwise valid path at each such start.
@@ -8051,5 +8051,152 @@ This contradiction excludes a gap of two or more edges, even before testing the 
 
 \head{Scope.}
 There are two different reductions here. AS allows a competitor far from optimality and requires consistent local lattice increments. AV uses near optimality and reconstructs rows from distances alone. Its estimates are independent of how many exposed rows there might be. A strict drop can still begin with an irregular pair on a supported row, between two consecutive tips or between a flanking tip and a particle blocking an insertion. Excluding or realizing such a drop remains open, even for period four.
+
+\topic{doublewidth}{300. Part XVII. Two percent on a complete mesh}
+
+\noindent We return to general competitors. In this part the period is horizontal, $P$ is a positive integer and the labelling is given. Use the summable tail and separation $0.855$ of AK. There is no optimality assumption. Write $c=0.9655$.
+
+\head{Theorem AW. Full mesh.}
+On the complete half-lattice let every nominal unit edge have physical length in $[0.98,1.02]$. Then
+\begin{equation}
+                 E_T\ge PH_\infty+4.3\mathcal B .
+ \label{eq:widefull}
+\end{equation}
+Here $\mathcal B$ is the sum of squared strains of AK. Equality requires the period-one equilibrium up to translation. No longer chords are tested. In particular this doubles the length tolerance of AK while retaining its conclusion.
+
+\head{Theorem AX. Occupied labels.}
+Take the horizontal setting of AP with just the occupied labels. Keep the same unit interval $[0.98,1.02]$ on occupied edges. For each occupied pair at label distance $r>1$ and physical distance $\ell<4096$ require $\ell\ge cr$. Then with ranks and counts as in Section 254,
+\begin{equation}
+          E_T\ge PH_\infty+3.9\mathcal B+0.003M+0.027(N+N') .
+ \label{eq:wideoccupied}
+\end{equation}
+If the lower distance bound is imposed at all distances, the last two coefficients can be increased to $0.005$ and $0.05$ respectively.
+
+\head{Corollary. Arbitrary holes at short periods.}
+For $P\le4$ any full mesh in AW still satisfies the stronger version of AX after deletion of any finite number of particles modulo the period. At arbitrary $P$ this holds if the interpolated top boundary before deletion has chord ratios at least $c$. Only the top boundary needs this check, even when the holes are deep. See Section 305.
+
+\head{What changes in the proof?}
+For AW we estimate the same variance twice, in two different metrics. The nominal metric gives a pointwise lower bound on chord length. In the equilibrium metric we sum the energy cost over all starts. For AX the horizontal flux lets us count blocked rectangles from both ends at equal cost. A missing endpoint of a two-step horizontal chord yields a further saving.
+
+\topic{widegeometry}{301. Pointwise control in the nominal metric}
+
+\noindent First work on the full mesh of AW. With $\epsilon=(5/3)(1.02^2-1)$ the singular values of the nominal derivative $G$ lie between $\sqrt{1-\epsilon}>0.9657$ and $\sqrt{1+\epsilon}<1.0332$. Section 231 applies with these bounds. Consistency of the determinant sign follows as before from $1.02^2/2<0.855^2$ and the orientation at depth.
+
+\head{A uniform estimate up to the boundary.}
+Repeat the quarter-scale argument of Section 256. The two absolute cosines with the bar are below $0.133$ and $0.124$, by substitution in the formula there. The normal components have the same sign by $25(1-\epsilon)>17(1+\epsilon)$ and magnitude above $0.99$ on unit vectors. Thus successive steps after normalization by their nominal lengths differ by less than $0.275$ since
+\[
+ (1.0332-0.9657)^2+1.0332^2\big((0.133+0.124)^2+0.01^2\big)<0.275^2 .
+\]
+Consequently every physical chord satisfies
+\[
+ \frac{\ell}{r}\ge\frac{1-19\epsilon/6}{1.0332}
+                       -\frac{2(0.275)}3>0.578 .
+\]
+With $r_*$ the reference length this gives $y=\ell^2/r_*^2>0.329$.
+
+\head{An improved jump estimate for a single chord.}
+Take adjacent triangles in the nominal mesh with derivatives $G,G'$. Write $G-G'=v\otimes\nu$ with $\nu$ a nominal unit normal. In Section 147 use $\widehat E=(G^\top G-I)/2$ here, with no equilibrium correction. On each of the two nonshared directions the difference of evaluations has magnitude at most $(1.02^2-0.98^2)/2=0.04$. Calling the two differences $x,z$, we get
+\[
+ (1-\epsilon)|v|^2\le
+   \tfrac43(x-z)^2+\tfrac49(x+z)^2\le\tfrac43(0.08)^2 .
+\]
+Use the inverse bound for the mean of the two gradients as in Section 297. The last bound follows by replacing $4/9$ by $4/3$ and expanding. Thus $|v|^2<0.0092$. The common strain of the two triangles does not enter this pointwise estimate.
+
+\topic{twoestimates}{302. One chord and a sum of chords}
+
+\head{Lower bound for one chord.}
+Use $1<r\le60$ and the crossing number $Z=Z_p^{\rm cross}$ of Section 236. First interpolate on the \emph{nominal} segment with direction $q_0=p/r$. Its times are the flat times in Section 258. The normal projection at crossing $i$ is $bd_i/r\le w_i$. By Section 301 the jump of $Gq_0$ is at most $\sqrt{0.0092}\,w_i$. Section 149's covariance identity now gives
+\[
+      \operatorname{Var}(Gq_0)\le0.0092Z,\qquad
+      \ell^2/r^2\ge1-\epsilon-0.0092Z.
+\]
+The positive allowances for time errors in $Z$ can be retained at flat times. The second inequality subtracts this variance from the average squared length. Since $1\le r_*/r\le1.007$, in the notation of Section 257 we can take
+\[
+         Y_p=\max(0.329,0.919-0.0092Z)\le y .
+\]
+Use $Y_p=0.329$ beyond radius 60.
+
+\head{Sum in the equilibrium metric.}
+For the energy expansion use the comparison triangles with their equilibrium gaps as in Section 257, test II. The two interpolations have exactly the same physical endpoints. We transfer only the bound on their distance. In particular the variance $v$ in that expansion still has
+\[
+              \sum_{\rm starts}v\le 2(5.94)Z\mathcal B
+                       \qquad(1<r\le60).
+\]
+Use $a=0.919$ in $S$ of Section 233. That secant bound only needs $x\ge a$ and $y\ge Y_p>0$. The lower cutoff for the actual energy is now unnecessary. By Section 266 the loss from the variance in doubled units is at most $39.3\mathcal B$, using
+\begin{align*}
+ &2(5.94)\sum_{1<r\le60}r^{-6} Z S(Y_p)\\
+ &\hspace{12mm}+\tfrac12(5.94)(2.42)(4.85)S(0.329)\sum_{r>60}r^{-4}
+       <39.3 .
+\end{align*}
+The upper bound in millionths is $39163029$ by \texttt{wide.py}. Use the inventory of \texttt{holes.py} with upward rounding. The squared directional mean costs at most $11.060\mathcal B$ as before, since no rank changes occur.
+
+\topic{threeturn}{303. Three angles and the horizontal stress}
+
+\head{Sign convention.}
+For the horizontal vectors $U,U'$ and transverse vectors $L,L'$ of a full parallelogram we have $U+L'=L+U'$. Taking the scalar product with $\tau=U/|U|$ gives
+\[
+           \ell'-\ell=\tau\cdot(L'-L)+\ell'(1-\cos v),
+\]
+where $v$ is the change in horizontal angle across the slab. Section 145 now writes the length difference in this order. The summation estimate concerns its absolute value.
+
+\head{The turn along the row.}
+Use Section 234 with $C=1.62$, $K=1.95$ from Section 264. For the change $z$ of consecutive horizontal directions use the three angles at the common vertex. The three comparison triangles there all use the same gap $b_n$, so their reference angles sum to $\pi$. Subtract those angles one by one. The middle angle occurs just once, giving
+\[
+          |z|\le C(\sigma_{A_-}+\sigma_{B_-}+\sigma_{A_x}) .
+\]
+Each triangle norm is below $0.04$, so $|z|<0.195$ and $|v|\le2C(0.04)$. These changes have zero sum around each parallelogram since the sum is a multiple of $2\pi$ of smaller magnitude. The row sum of $z$ vanishes by continuation from depth. By the square sums for each triangle orientation, $\sum z^2\le9C^2\mathcal B$, $\sum v^2\le4C^2\mathcal B$.
+
+\head{Adding the losses.}
+In Sections 145--146 use $2/(1+0.98)^2<0.52$, $1.02/2=0.51$ and $1/4+0.871(0.195)/6<0.28$ for the length square, vertical turn and remainder after the linear term in $z$. For the radial error use Cauchy--Schwarz with the new bound on $\sum z^2$. By Section 261, $H=0.25$ suffices. The doubled stress coefficient is at most
+\[
+       2H\left[0.52+0.51(4C^2)+0.28(9C^2)+3CK\right]<11 .
+\]
+The unit gain is $70\mathcal B$ by Section 257. All first-order terms have been included since the mesh is complete. Now $70-11-11.060-39.3>8.6$. This proves \eqref{eq:widefull} and forces $\mathcal B=0$ at equality. Continue the congruent triangles as in Section 237. \qed
+
+\topic{widerblocked}{304. One fewer place for a horizontal step to fail}
+
+\noindent For AX use the proof of AP, test II. Use the same factor $c=0.9655$ on both good and blocked nonunit steps. As in Section 255 add the positive deficit $[V(cr)-V(\ell)]_+$ for occupied nonunit pairs to the left. This changes only the price of a blocked step. The new bound in doubled units from Section 259 is
+\[
+       0.008+25.48(1.76)(0.0202)+4(1.061)(c^{-6}-1)<1.91 ,
+\]
+multiplying $r^{-6}$. Charge this price only on blocked steps with the final site occupied. At a missing final site the first two terms cost less than $r^{-6}$, whereas the extra credit is $2\phi(r)>4r^{-6}$ by Section 254. This credit is separate from the missing unit credits.
+
+\head{Horizontal ends.}
+In \eqref{eq:blockedcharges} we have $D_e=C_e=M/2$ since $K=0$. Average the two horizontal coefficients through radius 60 instead of taking the larger one. Including the tail as before gives less than $0.0875M$. For $p=2e$ keep only the first of the two possible horizontal failures. A failure in the second would mean a missing final site. Failure in any downward column is still counted as before. Thus we can subtract $D_e/2^6=M/128$ from the bound. For the steps charged we have
+\[
+              \sum r^{-6}\le0.080M+0.326N+0.271N'.
+\]
+In particular the improvement involves no information about the sizes of the holes.
+
+\head{The balance.}
+Use the four rows of Section 267 for II and pair $N$ terms with $N'$ terms. The resulting coefficients in ordinary units are at least $3.95$ for $\mathcal B$, $0.0056$ for $M$ and $0.0534$ for $N+N'$. This proves the stronger assertion when all pairs pass. For the finite test the remaining deficit has physical distances at least $4096$. Sections 270--273 only require the unit interval. Their disk comparison uses $c$ and their polarization bounds the deficit with this same factor, regardless of the rectangle status. Deduct \eqref{eq:longdeficit}, using $0.050N+0.002N'\le0.026(N+N')$. This proves \eqref{eq:wideoccupied}. \qed
+
+\topic{boundaryonly}{305. A distance bound from the top boundary alone}
+
+\head{Returning through the boundary.}
+Let $Y$ be the full mesh before deletion. Its interpolation is a proper embedding with least stretch greater than $c$ on each triangle by Section 301. Suppose all chords between points of its interpolated boundary have ratio at least $c$ of physical to nominal length. We claim that this holds throughout the half-plane.
+
+Take a straight segment in the physical plane between two image points. If it stays in the image, its inverse has length at most $1/c$ times the segment length. Otherwise stop at the first exit and start again at the last return. These two points are on the image boundary. Use the inverse along the initial and final portions. In the nominal domain bridge the intervening distance by the straight interval in the boundary line. Its length too is at most the intervening physical length divided by $c$, by hypothesis. The triangle inequality gives the claim. This argument uses no bound on turns in the interior.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+ \fill[navy!6] (0,-.8)--(0,1)--(1,1.2)--(2,0)--(3,-.46)--(4,-.26)--(5,0)--(6,.88)--(7,1.15)--(7,-.8)--cycle;
+ \draw[navy,thick] (0,1)--(1,1.2)--(2,0)--(3,-.46)--(4,-.26)--(5,0)--(6,.88)--(7,1.15);
+ \draw[sea,very thick] (.55,0)--(2,0) (5,0)--(6.5,0);
+ \draw[rust,thick,dashed] (2,0)--(5,0);
+ \foreach \x in {.55,2,5,6.5} \fill[navy] (\x,0) circle(1.6pt);
+ \node[muted,anchor=west,text width=6.7cm] at (7.3,.26)
+ {The green parts can be lifted directly. For the dashed segment we use only the distance between its two boundary preimages.};
+\end{tikzpicture}
+\end{center}
+
+\head{Why this is automatic for $P\le4$.}
+The cosine rule bounds each triangle angle error by $0.048$. Thus successive oriented top edges turn by at most $\theta=3(0.048)$ from their three lower triangles. Their vector sum is $(P,0)$ in a repeat. Compare a unit direction with this sum by taking the cross product. With cyclic distance $d(i,j)$ between edge indices,
+\[
+       |\sin\theta_i|\le \frac{1.02\theta}{P}\sum_j d(i,j)\le1.02\theta ,
+\]
+where $\theta_i$ is the angle to the horizontal. The last average is at most one for $P\le4$. Horizontal components are positive since $P-1.02(P-1)>0$. Each exceeds $0.98\sqrt{1-(1.02\theta)^2}>0.969$. All boundary chords, including fractional edges, therefore pass. Apply AX to any surviving subset with finitely many deletions per repeat. \qed
+
+The checks for this part are in \texttt{wide.py}. Recovering a mesh or a completion from an unrestricted set of particles remains open.
 
 \end{document}

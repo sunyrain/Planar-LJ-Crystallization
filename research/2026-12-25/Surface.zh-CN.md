@@ -1,6 +1,16 @@
 # 离格重构怎样才可能降低水平表面张力
 
-邱江杰 · 2026 年 12 月 26 日 · [301 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+邱江杰 · 2026 年 12 月 26 日 · [307 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+
+## 已知网格时，单位边可以偏离 2%
+
+[定理 AW，第 302 页](Triangular-Grids.pdf#page=302)对所有正整数水平周期成立。在完整三角半晶格上，保留最小间距 0.855 和深处位移可求和的条件。只要每一条名义单位边的实长都在 $[0.98,1.02]$，就有 $E_T\ge PH_\infty+4.3\mathcal B$。允许大转角，不另查远距离原子对，也不要求接近最优。单条弦的长度在未松弛晶格中估计，全体弦的能量损失在平衡构型中求和。比较这两种估计时只用端点一致。
+
+**允许删点时**，[定理 AX](Triangular-Grids.pdf#page=306)仍以实点的晶格编号为前提。水平周期下，原定理 AR 第二行的非单位距离下限可以从标签距离的 98.5% 放宽到 96.55%，实际检验半径仍为 4,096。此时保留的系数为 $(\gamma,\rho,\kappa)=(0.003,0.027,3.9)$。
+
+**周期四及以下**，若能补成 AW 的完整网格，则可任意删去每周期有限个点。非单位点对的条件自动满足。更长周期只需在删点前检查插值顶边上任意两点的距离比。[第 307 页](Triangular-Grids.pdf#page=307)把离开网格的弦段直接换成原坐标里的边界区间。能否从自由表面自动得到这样的补全仍是关键问题。
+
+[核算程序](wide.py) · [部分 Lean 验证](SurfaceBounds.lean)。第十七部分新增 11 条引理，累计 211 条。[第 145 节](Triangular-Grids.pdf#page=147)已将平行四边形投影式左侧改为后一个长度减前一个长度，与右侧方向一致。后续只取和的绝对值，估计常数不变。
 
 ## 先找表面首次出现的缺边
 
@@ -23,7 +33,7 @@ $$[0.9957,1.0043]\ \cup\ [1.64,\infty),$$
 
 [第 290–291 页的例子](Triangular-Grids.pdf#page=290)在两个孔洞周围分别累积一个方向相反的晶格步长。它通过 AS，即使每周期删去 $o(P)$ 个原子也无法满足旧的全局编号条件。这个例子说明适用范围扩大，不能用它推断自由表面可以降能。[定理 AT](Triangular-Grids.pdf#page=277)还给出计数下界。若每单位长度节省 $\epsilon$，则每一种候选步长分配都至少有 $\epsilon P/18$ 处互不共用原子轨道的失败。
 
-[局部步长核算](charts.py) · [受力与补点核算](stepforce.py) · [Lean 引理](SurfaceBounds.lean)。新增 32 条引理，累计 200 条。程序只检查部分不等式和推论，整套几何与分析证明仍需独立审阅。
+[局部步长核算](charts.py) · [受力与补点核算](stepforce.py) · [Lean 引理](SurfaceBounds.lean)。第十五、十六部分新增 32 条引理，至此累计 200 条。程序只检查部分不等式和推论，整套几何与分析证明仍需独立审阅。
 
 ## 大孔洞与大转角能否一起降能
 

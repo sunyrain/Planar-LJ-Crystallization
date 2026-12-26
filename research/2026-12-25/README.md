@@ -2,7 +2,16 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 301 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 307 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## How far can the unit edges stretch?
+
+[Theorem AW, p. 302](Triangular-Grids.pdf#page=302) doubles the unit length tolerance of AK. At any integer horizontal period a complete triangular half-lattice with all unit edges in $[0.98,1.02]$ satisfies $E_T\ge PH_\infty+4.3\mathcal B$ under the same separation and tail assumptions. It need not be near optimal. No tests on longer pairs are required. The [two variance estimates](Triangular-Grids.pdf#page=304) use the nominal lattice to bound the length of one chord and the equilibrium profile to bound the energy loss summed over starts.
+
+* [Theorem AX](Triangular-Grids.pdf#page=306) allows vacancies with occupied labels alone. At horizontal periods the lower ratio in AR, test II, drops from $0.985$ to $0.9655$ for nonunit pairs of physical distance below $4096$.
+* At **period four or less**, a full mesh in AW allows arbitrary deletion of finitely many sites per repeat without further distance checks. At longer periods it suffices to check the same lower ratio on chords of the [interpolated top boundary](Triangular-Grids.pdf#page=307) before deletion. The bound uses the ranks after deletion.
+
+The [length difference on p. 147](Triangular-Grids.pdf#page=147) has been corrected to match the projected parallelogram identity. The subsequent absolute bound and its constants are unchanged.
 
 ## What must fail at a first period with lower tension?
 
@@ -180,7 +189,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The nineteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The twenty programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -202,11 +211,14 @@ python -B intrinsic.py
 python -B holes.py
 python -B charts.py
 python -B stepforce.py
+python -B wide.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[charts.py](charts.py) checks the transfer of coefficients, the large-distance costs, both constant tables and sample circuits. [stepforce.py](stepforce.py) checks sector bounds, the 900 intervals for insertion and the two force budgets in rational arithmetic. [SurfaceBounds.lean](SurfaceBounds.lean) has 15 new lemmas for Part XV and 17 for Part XVI, bringing the total to 200 with axiom checks. They cover selected deductions including the strict energy decrease. The geometric and analytic arguments still require review.
+[wide.py](wide.py) verifies the new global ratio, nominal jump, stress estimate, variance sum and horizontal vacancy count. It reuses [holes.py](holes.py). The 11 additional [Lean lemmas](SurfaceBounds.lean) include the oriented projection and the two energy deductions, bringing the total to 211. These are selected steps of the proof.
+
+[charts.py](charts.py) checks the transfer of coefficients, the large-distance costs, both constant tables and sample circuits. [stepforce.py](stepforce.py) checks sector bounds, the 900 intervals for insertion and the two force budgets in rational arithmetic. [SurfaceBounds.lean](SurfaceBounds.lean) has 15 new lemmas for Part XV and 17 for Part XVI, bringing the total through Part XVI to 200 with axiom checks. They cover selected deductions including the strict energy decrease. The geometric and analytic arguments still require review.
 
 Part XIV adds [holes.py](holes.py) with 6,525 directions, 556,464 crossings, signed sums for the first stress moment and the estimates with radius 4096. It imports [metric.py](metric.py) and [intrinsic.py](intrinsic.py). A separate set of 18,648 small occupancy examples tests flux, variation and blocked counts. The 17 further [Lean lemmas](SurfaceBounds.lean) include the algebra behind the projection, the three strip estimates from the rounded bounds, and the sum over physical shells. All 168 through Part XIV have explicit axiom checks. These checks do not formalize the full proofs.
 
