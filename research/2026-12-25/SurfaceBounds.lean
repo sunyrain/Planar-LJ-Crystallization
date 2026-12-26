@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XLVIII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XLIX. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2606,6 +2606,86 @@ theorem coord_tip {a b : ℝ} (h : 0.836 < a) (i : 0.834 < b) :
 theorem coord_projection {a b c : ℕ} (h : a+3*b+4*c ≤ 4)
     (i : 1 ≤ b) : b = 1 ∧ c = 0 ∧ a ≤ 1 := by omega
 
+/-- Part XLIX. Boundary tips and a joint comparison on two sites. -/
+theorem tip_delete {d g a : ℝ} (e : g ≤ 0.00001) (c : d ≤ 3.34)
+    (m : 3.38212 < a) : g+d-a < 0 := by linarith
+
+theorem tip_pair_delete {d g a : ℝ} (e : g ≤ 0.00001) (c : d ≤ 6.76)
+    (m : 3.38212 < a) : g+d-2*a < 0 := by linarith
+
+theorem tip_winding {p h q : ℕ} (a : p ≤ q)
+    (b : h ≤ p+3) (c : q+2 ≤ h) : p ≤ q ∧ q ≤ p+1 := by omega
+
+theorem tip_balance {p h b u d : ℕ}
+    (a : h = p+4) (i : 2*(h-p) = 3*b+u+d)
+    (j : 1 ≤ b) (k : 2 ≤ u) (r : u+b = d) :
+    b = 1 ∧ u = 2 ∧ d = 3 := by omega
+
+theorem tip_row {d t x y q : ℝ} (a : 0.78*t ≤ d+x+y)
+    (b : x ≤ 1.02*q) : 0.78*t-1.02*q-y ≤ d := by linarith
+
+theorem tip_triangle_height {u v : ℝ}
+    (a : 0.98^2 ≤ u^2+v^2) (b : v^2 ≤ (1.02/2)^2)
+    (c : 0 ≤ u) : 1.673 < 2*u := by
+  by_contra! h
+  nlinarith [mul_nonneg (show 0 ≤ 1.673-2*u by linarith)
+    (show 0 ≤ 1.673+2*u by linarith)]
+
+theorem tip_force {v : ℝ}
+    (p : 0.00003*v ≤ 0.00001+
+      6*(156*1.20^2+84*1.20)*0.00003^2) :
+    v < 0.40 := by linarith
+
+theorem tip_project {x y r : ℝ} (a : 0.98 ≤ r) (b : r ≤ 1.02)
+    (c : x ≤ y) : min (0.98*x) (1.02*x) ≤ r*y := by
+  have h := mul_le_mul_of_nonneg_left c (show 0 ≤ r by linarith)
+  rcases le_total 0 x with g | g
+  · exact le_trans (min_le_left _ _) (le_trans (mul_le_mul_of_nonneg_right a g) h)
+  · exact le_trans (min_le_right _ _) (le_trans (mul_le_mul_of_nonpos_right b g) h)
+
+theorem tip_three_points (u v w : ℝ) :
+    (v+w)^2 = 2*v^2-(v-u)^2+u^2+w^2+2*v*(w-u) := by ring
+
+theorem tip_extension {d s : ℝ} (p : 1.22 ≤ d)
+    (q : 2*d^2-0.308*d ≤ s) :
+    2*1.22^2-0.308*1.22 ≤ s := by
+  nlinarith [mul_nonneg (show 0 ≤ d-1.22 by linarith)
+    (show 0 ≤ 2*(d+1.22)-0.308 by linarith)]
+
+theorem tip_angular {p x y : ℝ} (a : p ≤ x+y) (b : y ≤ 44) (c : x ≤ 11) :
+    p ≤ 55 := by linarith
+
+theorem tip_adjust {f d u : ℝ} (p : d+0.34*f ≤ u)
+    (q : -0.40 ≤ 0.98*f) : d ≤ u+0.34*0.40/0.98 := by linarith
+
+theorem tip_negative {x d e f : ℝ} (p : x ≤ 0) (q : d ≤ e) (h : f ≤ x)
+    (m : 0 ≤ e) : e*f ≤ d*x :=
+  le_trans (mul_le_mul_of_nonneg_left h m) (mul_le_mul_of_nonpos_right q p)
+
+theorem tip_norm {x y d u : ℝ} (a : d^2 ≤ x^2+y^2) (b : x^2 ≤ u) :
+    d^2-u ≤ y^2 := by linarith
+
+theorem tip_images {k d : ℝ} (p : 1 ≤ k) (q : 4*k ≤ d+1.02) :
+    2.98*k ≤ d := by linarith
+
+theorem tip_four_cases (a b c d : ℝ) (p : a ≤ 1.389031)
+    (q : b ≤ 1.290345+0.157414) (r : c ≤ 1.165176+0.427265)
+    (s : d ≤ 1.086274+0.562797) :
+    max (max a b) (max c d) ≤ 1.649071 := by
+  rw [max_le_iff, max_le_iff, max_le_iff]
+  constructor <;> constructor <;> linarith
+
+theorem tip_pair_cost : (5:ℝ)+1.649071+0.101954+0.006055 < 6.76 := by norm_num
+
+theorem tip_ear_cost : (2.303654:ℝ)+0.736121+0.080689+0.002909+0.138776 < 3.30 := by
+  norm_num
+
+theorem tip_bridge {e a : ℝ} (h : e ≤ 3.316926) (p : 3.38212 ≤ a) :
+    0.065 < a-e := by linarith
+
+theorem tip_pore {p h : ℕ} (a : p+3 ≤ h) (b : h ≠ p+3)
+    (c : h ≠ p+4) : p+5 ≤ h := by omega
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -3161,3 +3241,23 @@ end SurfaceBounds
 #print axioms SurfaceBounds.coord_discount_two
 #print axioms SurfaceBounds.coord_tip
 #print axioms SurfaceBounds.coord_projection
+#print axioms SurfaceBounds.tip_delete
+#print axioms SurfaceBounds.tip_pair_delete
+#print axioms SurfaceBounds.tip_winding
+#print axioms SurfaceBounds.tip_balance
+#print axioms SurfaceBounds.tip_row
+#print axioms SurfaceBounds.tip_triangle_height
+#print axioms SurfaceBounds.tip_force
+#print axioms SurfaceBounds.tip_project
+#print axioms SurfaceBounds.tip_three_points
+#print axioms SurfaceBounds.tip_extension
+#print axioms SurfaceBounds.tip_angular
+#print axioms SurfaceBounds.tip_adjust
+#print axioms SurfaceBounds.tip_negative
+#print axioms SurfaceBounds.tip_norm
+#print axioms SurfaceBounds.tip_images
+#print axioms SurfaceBounds.tip_four_cases
+#print axioms SurfaceBounds.tip_pair_cost
+#print axioms SurfaceBounds.tip_ear_cost
+#print axioms SurfaceBounds.tip_bridge
+#print axioms SurfaceBounds.tip_pore

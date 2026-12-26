@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XLVIII.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), many layers (pp.~505, 512, 520), corners (pp.~526, 534, 539), separation (p.~545), six neighbours (p.~556).
+\head{Parts XIV--XLIX.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), layers and corners (pp.~505--544), separation (p.~545), six neighbours (p.~556), short walks (p.~572).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -4185,7 +4185,7 @@ For instance, in the horizontal strip shift all atoms at depth $y\ge0$ horizonta
 \[
                u(y)=\frac{\delta}{2}(L-y)_+ .
 \]
-At depth $L$ and below use the unshifted lattice. The required separation follows from the small Lipschitz constant. The relative error on any pair is at most $\delta/2$. Taking $L$ arbitrarily large \mbox{produces arbitrarily} large accumulated shifts of the rows, with intermediate rows far from the original lattice. Conversely Theorem K permits relative displacements up to $0.02$ between nearby atoms. Its test and the present one are distinct. The pair test still refers to a fixed lattice orientation and limits local changes of direction as well as bond lengths.
+At depth $L$ and below use the unshifted lattice. The required separation follows from the small Lipschitz constant. The relative error on any pair is at most $\delta/2$. Taking $L$ arbitrarily large produces~arbitrarily large accumulated shifts of the rows, with intermediate rows far from the original lattice. Conversely Theorem K permits relative displacements up to $0.02$ between nearby atoms. Its test and the present one are distinct. The pair test still refers to a fixed lattice orientation and limits local changes of direction as well as bond lengths.
 
 \head{The unresolved case.}
 The proof gives no positive cost per failure in a dense competing region. In particular it does not establish $h(0,1)=H_\infty$ or a facet of the unrestricted body. A useful next step is to separate slow changes of orientation on large patches from incompatible short triangles. The radius here enters through the cost of unmatched interactions in Sections 135 and 142.
@@ -15424,5 +15424,357 @@ Heading $3$ needs a nonzero heading on either side with the remaining loss at mo
 
 \head{Scope and checks.}
 For a putative competitor below $PH_\infty$ at gap at most $10^{-5}$ the short-edge hypothesis of CS is still an assumption. Pores and longer walks also remain possible. The equality $c(P)=H_\infty$ for arbitrary periods is open here. The program \texttt{coordination.py} checks the numerical estimates in Part XLVIII. The Lean file checks selected scalar steps. The variational comparisons and geometric arguments require independent review.
+
+\topic{tipresults}{570. Part XLIX. Short walks at every period}
+
+\noindent Consider the particles of CS. The horizontal period is any integer $P\ge3$. Use either tail of Section 157 and assume
+\begin{equation}
+   E_T-Pc(P)\le 10^{-5},\qquad
+   \text{all distances in the lift belong to }[0.98,1.02]\cup(1.22,\infty).
+ \label{eq:tiprule}
+\end{equation}
+This is exactly the short-edge test of Section 565. Use the graph of all contacts, the pairs in the first interval. Let $h$ count the sides of the upper face per repeat, and exclude pores throughout this part. No labels above the tail are given.
+
+\head{Theorem CT.}
+If $h\le P+3$, the contacts recover the complete triangular half-mesh and
+\[
+                      E_T\ge PH_\infty+13\mathcal B .
+\]
+This improves CS by one side without requiring a lower bound on degree. The two cases in Section 569 have rather different proofs. A leaf has a free direction about its attachment. At a tip with two contacts one can use the force in a direction fixed by the next boundary edge.
+
+\head{Theorem CU.}
+If each site has at least three contacts before cutting and $h=P+4$, there must be three consecutive four-triangle corners. Write $L,A,B,C,X$ for the five consecutive vertices with these corners at $A,B,C$, in one of the two traversal directions. Then for such a choice
+\[
+                         1.22<|LX|<1.59 .
+\]
+In particular, under \eqref{eq:tiprule} with noncontacts at least $1.61$, the conclusion of CT holds through $h=P+4$. Indeed Section 566 supplies the minimum degree. The same follows with minimum degree three and noncontacts at least $1.59$.
+
+\head{Which distances enter?}
+Under \eqref{eq:tiprule}, the remaining obstruction in CU is a particular four-step chord. The proof uses no extra test on any other chord. Two adjacent sites must be removed together. Their interactions with the same portion of the boundary will be bounded in a common coordinate system.
+
+\head{Why short paths suffice.}
+The comparisons use a labelled half-plane only after removing the exceptional sites. To count interactions with a possible remaining site we need paths to that site only when it is present. Its descending neighbours then supply the last steps. This allows one calculation for all widths of the terraces between turns.
+
+The thresholds above concern a surface with horizontal lattice at depth. The equality $c(P)=H_\infty$ without the distance and boundary conditions remains open.
+
+\topic{tipcost}{571. Loss of attraction and the part outside a disk}
+
+\noindent As in Section 544 write $\phi=-V$, and use $1.060911<\alpha<1.060912$. The loss $D$ in attraction per repeat on deleting $j$ orbits decreases the gap by $j|e_*|-D$, with $|e_*|>3.38212$. We will give upper bounds below $3.34$ for one orbit and $6.76$ for two. The comparison is unrestricted after deletion.
+
+\head{An optional force term.}
+For a site $X$, choose a physical unit vector $n$ and $0\le\lambda\le0.34$. At another site $T$ put $r=|XT|$ and $x=(T-X)\cdot n$. We will bound sums of
+\[
+                     W=\phi(r)+\lambda V'(r)x/r .
+\]
+For the single deletion, adding the force term to the loss costs at most $\lambda(0.40)/0.98$ to undo. Indeed use Section 544 at lower separation $0.98$, replacing the bound on $\beta$ by $1.20$. With $t=3\cdot10^{-5}$,
+\[
+ 0.98|F_X|\le 10^{-5}/t+6(156(1.20)^2+84(1.20))t<0.40.
+\]
+Self-image forces cancel. We use $\lambda=0$ for both sites in the joint deletion.
+
+\head{A common exterior.}
+For each deleted site charge all contributions from $r\ge R=3.5$ by Section 547 at scale $0.98$. With $w=R/0.98-1/2$ the upper bound is
+\[
+ T_\lambda=\frac{2(1.060912)}{0.98^6}
+               (1+6\lambda/R)\,2w^{-4}(1-1/(2w^2)).
+\]
+Indeed $W\le2\alpha(1+6\lambda/R)r^{-6}$. We can sum this positive majorant even on an arbitrary subset. We use no inner disk credits. The scaled radius here exceeds $1.85$, so the same disk inequality holds by monotonicity.
+
+For a single deletion, the only possible self-images strictly inside this disk are the two at distance three. Together they cost at most $\phi(3)$ by half weight. Thus $1+\phi(3)+T_0\le1.053886$. Section 582 treats the two-orbit convention separately.
+
+\topic{tipprojections}{572. Measuring a chord along occupied edges}
+
+\noindent Use coordinates $(x,n)$ for the nominal point $(x/2,n\sqrt3/2)$, with $n$ increasing downwards. Its parity class is fixed by the choice of origin. Measure positive angles towards increasing depth. The six directions in cyclic order are
+\[
+                 (2,0),\ (1,1),\ (-1,1),\ (-2,0),\ (-1,-1),\ (1,-1).
+\]
+Index them from zero. A word such as $1234$ means four successive steps. All paths used below consist of actual contacts. Their lengths are in $[a,b]=[0.98,1.02]$.
+
+\head{Turning errors.}
+A triangle angle differs from $60^\circ$ by at most $2.75^\circ$ by Section 309. For consecutive steps differing by zero, one or two direction units, the errors in the directed turn are at most $8.25^\circ,11^\circ,2.75^\circ$ respectively. Indeed a straight continuation uses three sectors, a turn of one uses two or four, and a turn of two uses one. In the last case a five-sector fan would close a triangle across its opening by Section 565. At an interior point either available fan suffices. We omit paths with immediate reversal.
+
+\head{A finite projection bound.}
+For a word with headings $k_i$ put $t_1=0$ and let $t_i$ accumulate the preceding turning errors. Use degrees. Define
+\[
+ p(\theta,e)=\min_{a\le l\le b}l\cos\big(\min(180,|\theta|_{\rm circ}+e)\big),
+\]
+where $|\theta|_{\rm circ}$ is the unsigned angle in $[0,180]$. Rotate the frame to align any step $j$ with its nominal heading. A lower bound for the chord is
+\[
+           \max_{j,s}\ \sum_i p(60k_i-s,|t_i-t_j|),
+                \qquad s=0,10,\ldots,350 .
+\]
+This follows by projection in each frame. The maximum over different paths remains a lower bound, since all compare the same endpoints.
+
+\head{Rounding.}
+The program \texttt{tips.py} uses quarter degrees and millionths of a length. It takes the cosine bounds of Section 549 in the first quadrant and reflects them, using the exact axial values. Round each lower projection down, and obtain upper projections by reversing the axis. Squared distances use integer arithmetic with square roots rounded down for lower bounds. Positive upper charges are rounded up to millionths.
+
+
+\topic{tipinventory}{573. Reducing an unbounded strip to a list of paths}
+
+\noindent After setting aside the sites to be deleted we will have the forward domain of Section 518, called the core below. The core has a full row $m$ and all rows below it. Every site has both descending neighbours. Coordinates may be shifted separately for each comparison. In particular the origin need not be in the core.
+
+\head{Range reduction.}
+Let $X$ be the centre whose attractions we count. Suppose some site $(c,m)$ is within physical distance $B_0$ of $X$. For a candidate $(x,n)$ put $j=(m-n)_+$. Follow $j$ descending steps away from the horizontal coordinate $c$. Between the resulting site and the anchor we can use the full half-plane of Section 525. By the triangle inequality the distance from $X$ to the candidate is at least
+\begin{equation}
+        0.39\sqrt{(|x-c|+j)^2+3(n-m)_+^2}-B_0-1.02j .
+ \label{eq:tiprange}
+\end{equation}
+We use $|c|\le1$, $0\le m\le3$, $B_0\le3.06$, $j\le3$. Hence $|x|\ge29$ or $n\ge14$ gives a distance above $3.5$. This step is independent of the period. It uses the bound on actual chords of the complete lower half-plane, without any restriction on accumulated rotation. Test the remaining indices of the correct parity and discard any already beyond the cutoff.
+
+\head{Paths for a given candidate.}
+Take each specified starting word. From its endpoint descend to row $m$ in all possible ways, using steps $1,2$. From the candidate descend $j$ steps in the same manner. Connect the resulting endpoints inside the complete half-plane. If the displacement is $(u,v)$, then $v\ge0$.
+\begin{itemize}
+\item For $|u|\ge v$, take $(|u|-v)/2$ horizontal steps and $v$ descending diagonals of the same horizontal sign, in either block order.
+\item Otherwise take $(v+u)/2$ right and $(v-u)/2$ left descents in either block order. Also use alternating right-left pairs followed by the surplus steps.
+\end{itemize}
+Reverse the candidate's descent at the end. Use Section 572, taking the largest lower bound over these paths and any further specified words. Every path used for a candidate must exist if that candidate exists. We can include mutually incompatible candidates since we sum nonnegative upper bounds.
+
+\topic{tipleaf}{574. One bridge above a single partial row}
+
+\noindent We first prove CT. By CS only $h=P+3$ needs consideration. Suppose a leaf $X$ exists. Remove its bridge and the leaf per repeat. This shortens the upper walk by two sides, leaving the triangular faces intact. The remaining walk is simple, since a repetition would cost at least two sides beyond $P$ by Section 567. Development gives a forward path with one rise and one fall. Indeed the loss is one, and a five-sector opening could not have been present before removal. The core therefore has just one possible partial row. We use its geometry without assuming near minimality after deletion.
+
+\head{The attachment.}
+Take the neighbour $O$ of $X$ as origin. Let $m=0$ if $O$ lies in the first complete row and $m=1$ if it lies above that row. We can include all levels $n\ge m-1$. Measure angles with $O$'s right descending edge at $60^\circ$. Every other contact at $O$ makes an angle greater than $73^\circ$ with $OX$ by Section 565, since $X$ has no other contact.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.17]
+\foreach \x in {-2,-1,0,1,2}{
+ \fill[navy] (\x,0) circle (1.45pt);
+ \draw[muted] (\x,0)--++(.5,-.866) (\x,0)--++(-.5,-.866);
+}
+\draw[sea,thick] (-2,0)--(2,0);
+\draw[rust,thick] (0,0)--(.17,1);
+\fill[rust] (.17,1) circle (1.6pt) node[above] {$X$};
+\node[below,navy] at (0,-.03) {$O$};
+\foreach \x in {-1.5,1.5}{
+ \draw[sea] (\x-.5,0)--(\x,.866)--(\x+.5,0);
+ \fill[navy] (\x,.866) circle(1.45pt);
+}
+\node[anchor=west,text width=6.5cm,align=left,muted] at (2.6,.2)
+{\small Attachment on the full row. The two lattice positions just above $O$ must be vacant. Both more distant sites shown in the partial row are allowed in the upper estimate.};
+\end{tikzpicture}
+\end{center}
+
+For $m=0$, a contact in the higher row would leave at most $130.32^\circ$ of opening, insufficient for the two gaps about $OX$. Thus omit $(\pm1,-1)$. The two horizontal directions differ from $0,180$ by at most $2.75,5.5$ degrees, respectively. Hence $\theta=\arg OX$ is in $[240,294]$ degrees.
+
+For $m=1$ the two descending edges are at $60^\circ$ and within $2.75^\circ$ of $120^\circ$. Reflect if necessary so $OX$ is on the right half of their exterior sector, resetting the right descending edge to $60^\circ$. The bisector angle is at least $270^\circ-1.375^\circ$. Thus we can take $\theta\in[268,347]$ degrees.
+
+\topic{tipleafbound}{575. The price of the bridge}
+
+\head{Angle intervals.}
+In each of the two cases use closed one-degree intervals for $\theta$. Use \eqref{eq:tiprange} with $(c,B_0)=(m,1.02(m+1))$. The starting word at $O$ is empty. Include the direct step to each candidate of nominal distance one. Omit the origin itself. Discard a candidate $(\pm2,0)$ if its whole angle interval makes a gap at most $73^\circ$ with $OX$, allowing $2.75^\circ$ of error on the right and $5.5^\circ$ on the left.
+
+In a word starting at $O$ the first heading $k_1$ is $0,1,2$ or $3$. Its direction differs from nominal by at most $e=2.75^\circ|k_1-1|$ from the intervening lower triangles. The path from $X$ starts with $XO$. Thus in Section 572 use projections every $5^\circ$ and add to each sum
+\[
+                  p(\theta_{\rm mid}+180-s,0.5+e+t_j).
+\]
+Also use the chord from $O$ less $1.02$. All candidates other than $O$ have distance greater than $1.22$ from $X$.
+
+\head{One nearly straight continuation.}
+For the sites $U,V,Z$ at $(1,1),(3,1),(5,1)$ the two horizontal vectors $u=V-U$, $v=Z-V$ differ by less than $0.154$, since the turn is at most $8.25^\circ$. These positions refer to physical vectors in the identity below. Put $r=|XV|$ and let $D$ bound $|XU|$ from above by the cosine rule at the four radial corners and angle $420^\circ-\theta_{\rm left}$. Then
+\[
+ |XZ|^2=2r^2-|XU|^2+|u|^2+|v|^2+2(V-X)\cdot(v-u)
+            \ge 2r^2-D^2+2(0.98)^2-0.308r .
+\]
+The right side increases for $r\ge1.22$. Use this lower bound at $1.22$ also.
+
+\head{Totals.}
+Evaluate $\phi$ at the resulting lower distances below $3.5$, rounding the attractive coefficient up and the subtracted coefficient down as in Section 557. Add $1.053886$ from Section 571 including $O$. The largest bounds for $m=0,1$ are $3.120035,3.316926$, at intervals starting at $271^\circ,346^\circ$ respectively. Either allows strict improvement by more than $10^{-5}$. This excludes the leaf.
+
+
+\topic{tipear}{576. One triangular tip on the backward step}
+
+\noindent Without a leaf, Section 569 leaves a simple upper cycle with a turn sequence equivalent to $0,1,2,0$ in the heading convention of that section. Use here the downward coordinates of Section 572, with the exposed side above the drawing. Read the cycle towards the right, reflecting horizontally if necessary. Choose the traversal so that the two concave corners precede the tip, since the double turn has the sign of a one-triangle fan. The nominal coordinates are
+\[
+ A=(-2,2),\quad B=(0,2),\quad C=(1,1),\quad X=(0,0),\quad E=(2,0).
+\]
+Thus $AB,CX,XE$ have directions $0,4,0$, and $BC$ has direction $5$. Apart from these steps there are precisely two descents of direction $1$ and horizontal steps. The tip $X$ has just the contacts $C,E$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.47]
+\fill[sea!9] (-2,-.866)--(-1.5,-.866)--(-1,-1.732)--(0,-1.732)--(.5,-.866)--(1,0)--(2,0)--(2,-2.35)--(-2,-2.35)--cycle;
+\fill[rust!12] (0,0)--(.5,-.866)--(1,0)--cycle;
+\draw[sea,thick] (-2,-.866)--(-1.5,-.866)--(-1,-1.732)--(0,-1.732)--(.5,-.866)--(1,0)--(2,0);
+\draw[rust,thick] (.5,-.866)--(0,0)--(1,0);
+\draw[muted] (0,-1.732)--(1,-1.732)--(.5,-.866)--(1.5,-.866)--(1,0);
+\draw[muted] (1,-1.732)--(1.5,-.866)--(2,-1.732);
+\foreach \x/\y/\l in {-1/-1.732/A,1/0/E,-1.5/-.866/L}{
+ \fill[navy] (\x,\y) circle (1.45pt) node[above right] {$\l$};}
+\fill[navy] (0,-1.732) circle (1.45pt) node[below] {$B$};
+\fill[navy] (.5,-.866) circle (1.45pt) node[left] {$C$};
+\fill[rust] (0,0) circle (1.55pt) node[above] {$X$};
+\draw[rust,->,thick] (0,0)--++(18:.75) node[above] {$n$};
+\node[anchor=west,text width=6.6cm,align=left,muted] at (2.35,-1)
+{\small Removing $X$ replaces two sides by $CE$. A possible site $L$ lies across the opening. Attraction to that side has a negative force component along the indicated axis. Coordinates in the diagram are nominal.};
+\end{tikzpicture}
+\end{center}
+
+\head{The remaining vertices.}
+Delete $X$ per repeat. Its one triangle is an ear of the annulus. The new upper cycle uses $CE$, is simple and runs forward with two rising steps and two descents. The new path has no immediate descent followed by a rise, since the new joins only lose triangles. The development from depth agrees on the remaining triangles. By Section 518 the core has all its occupied unit edges. It contains all rows from $m=2$ downwards, and has no sites above row zero. In row zero omit $(-2,0),(0,0)$ and in row one omit $(-1,1)$ by the path through $A,B,C,E$. Include every other possible site as an upper estimate.
+
+\topic{tipforce}{577. Using a component of the force}
+
+\noindent Choose the physical axis $n$ so that $CB$ makes a positive angle of $138^\circ$ from $n$. Use $\lambda=0.34$ in Section 571. The directions of $XC$ and $XE$ relative to $n$ lie in $78^\circ\pm11^\circ$ and $18^\circ\pm13.75^\circ$ respectively. Their projections are nonnegative. Since $V'$ is increasing up to $1.02$, the two contact terms together cost at most
+\[
+             2+0.34 V'(1.02)(1+\cos67^\circ)<2.303654 .
+\]
+
+\head{Other sites.}
+Use \eqref{eq:tiprange} with anchor $B$, $c=0$, $m=2$, $B_0=2.04$. Use starting words $1,0$ separately from $X$. The following further paths are valid whenever their endpoints are occupied.
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}\toprule
+Endpoint & $(-3,1)$ & $(-4,0)$ & $(3,1)$ & $(4,0)$ & $(5,1)$ & $(6,0)$\\ \midrule
+Word & $1234$ & $12344$ & $01$ & $00$ & $010$ & $0105$\\ \bottomrule
+\end{tabular}
+\end{center}
+For instance $(-4,0)$ forces $(-3,1)$, and $(6,0)$ forces $(5,1)$. For $(3,1)$ the two triangles on $CE$ give distance at least $1.67$ from $X$, by their two altitudes. For the projection on $n$ use headings $60k_i+18$ with errors $|t_i-t_2|$ if the word starts with $12$. Otherwise add $t_i$ to $11$ or $13.75$ according as the word starts with $1$ or $0$.
+
+\head{Accounting.}
+Let $d$ be the best lower distance and $x$ the least upper projection. For $d<3.5$ and $x\ge0$ use $\phi(d)+\lambda V'(d)\min(1,x/d)$. For $x<0$ take intervals $[t,u]$ of width $0.001$ starting at $d$ until the cutoff is covered. Use the maximum of zero and all $\phi(t)+\lambda V'(u)x/u$, by monotonicity. The sum of these upper bounds is $0.736121$. Allowing for the contact terms, the exterior, images and force gives
+\[
+       D\le2.303654+0.736121+0.080689+0.002909+0.138776<3.30 .
+\]
+The contradiction proves CT. \qed
+
+\topic{tipdouble}{578. The only backward excursion at loss four}
+
+\noindent We now prove CU. At minimum degree three a nonsimple walk costs at least six extra sides by Section 521. A simple forward cycle is handled by CK as in Section 567, since the height range is at most four. In particular it cannot have $h=P+4$. Thus there must be a backward step.
+
+\head{Equality in the turn count.}
+Use the heading convention of Section 522 temporarily. The cases without zero or with both zero and $3$ require loss at least six. An excursion through $+2$ after a possible reflection uses two steps $+1$ and at least three negative headings by vertical balance. The lower loss of four in Section 567 uses the entire available loss. Therefore there is just one backward edge. It sits in a sequence
+\[
+                            0,\ 1,\ 2,\ 1,\ 0
+\]
+up to the reflection, with precisely three other oblique steps, all $-1$. The two horizontal edges are distinct since the three steps of the other sign have to occur between the end and the next start. In particular $P+4\ge8$ and $P\ge4$.
+
+\head{Coordinates for the two removals.}
+Return to the downward coordinates, choosing the consecutive concave corners first. The sequence along the boundary is
+\[
+ \begin{array}{c|rrrrrr}
+ & A & B & C & X & Y & H\\ \hline
+ x&-2&0&1&0&1&3\\
+ n& 3&3&2&1&0&0
+ \end{array}
+\]
+At each of $X,Y$ there are two triangles each. Write $E=(2,1)$ for the third vertex on the inner side of $XY$. The other two triangles are $CXE$ and $YEH$. The vertex $E$ is interior. Indeed the remaining upper path from $H$ to the next $A$ has nondecreasing first coordinate from $3$ to $2P-2$, so no boundary vertex has the developed coordinates of $E$ modulo the period. Take the bottom cut arbitrarily deep.
+
+Delete the orbits of $X,Y$ together. Their three triangles are replaced on the boundary by the two sides $CE,EH$. This gives a simple cycle, since $E$ was interior. It runs forward with three consecutive rises and has the same development on the surviving triangles. At $E$ the remaining fan has three triangles, and at $C,H$ the counts decrease by one. Section 518 applies to this core as well.
+
+
+\topic{tipcore}{579. The core and one four-step chord}
+
+\noindent All rows from $n=3$ downwards are complete. The core has no sites above level zero. At height $j=1,2,3$ above the complete row the only possible first coordinates are
+\[
+                             x\le-2-j\qquad\text{or}\qquad x\ge j .
+\]
+Indeed the core path uses the horizontal edge $AB$ and then rises three times in succession. On its left it can gain at most one level per unit of the doubled horizontal coordinate.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.30]
+\fill[sea!8] (-3.5,0)--(-2.5,0)--(-1,-2.598)--(0,-2.598)--(1.5,0)--(2.5,0)--(2.5,-3.04)--(-3.5,-3.04)--cycle;
+\fill[rust!12] (.5,-1.732)--(0,-.866)--(.5,0)--(1.5,0)--(1,-.866)--cycle;
+\foreach \i in {0,1,2}{
+ \pgfmathsetmacro{\x}{-3.5+.5*\i}
+ \pgfmathsetmacro{\y}{-.866*\i}
+ \draw[muted] (\x,\y)--++(1,0)--++(-.5,-.866)--cycle;
+ \fill[navy] (\x,\y) circle(1.5pt);
+}
+\draw[sea,thick] (-3.5,0)--(-2.5,0)--(-1,-2.598)--(0,-2.598)--(1.5,0)--(2.5,0);
+\draw[rust,thick] (.5,-1.732)--(0,-.866)--(.5,0)--(1.5,0);
+\draw[rust] (0,-.866)--(1,-.866)--(.5,0);
+\draw[navy,dashed] (-1.5,-1.732)--(0,-.866);
+\foreach \x/\y/\l in {-2.5/0/N,-2/-.866/M,-1.5/-1.732/L,-1/-2.598/A,1/-.866/E,1.5/0/H}{
+ \fill[navy] (\x,\y) circle (1.45pt) node[above right] {$\l$};}
+\fill[navy] (0,-2.598) circle (1.45pt) node[below] {$B$};
+\fill[navy] (.5,-1.732) circle (1.45pt) node[right] {$C$};
+\foreach \x/\y/\l in {0/-.866/X,.5/0/Y}{
+ \fill[rust] (\x,\y) circle (1.6pt) node[above left] {$\l$};}
+\node[anchor=west,text width=4.7cm,muted,align=left] at (3,-1.35)
+{\small The two orbits in red see the same left edge of the opening. The dashed segment is the only chord tested beyond $1.22$. The left side is drawn at its greatest permitted height.};
+\end{tikzpicture}
+\end{center}
+
+\head{What has to be proved.}
+Write
+\[
+                       L=(-3,2),\qquad M=(-4,1),\qquad N=(-5,0).
+\]
+The occupied sites among them form a prefix of length $k$ by downward closure. We will exclude $k=0$ as well as every $k\ge1$ with $|XL|\ge1.59$. The other noncontacts need only be farther than $1.22$.
+
+If $L$ is present, the path immediately before $A$ must come from $L$. A previous horizontal edge at level three would put $L$ outside the core. Thus $A$ is a four-triangle corner, as are $B,C$ on the original cycle. The pair $L,X$ cannot be a contact because $X$ has just $C,E,Y$. This explains the single chord in CU.
+
+\topic{tipwords}{580. Two lists of lower distances}
+
+\noindent For the interactions with the core use Section 573 twice, once from each of $X,Y$. Use $B=(0,3)$ as the anchor at distance at most $2b$ from $X$ and $3b$ from $Y$. For the first list start by going to $C,E,H$ using the words $1,0,50$ in that order. For the second use $21,1,0$ to reach those same three sites. The paths may use the two sites about to be deleted, since only original distances enter.
+
+\head{Close sites on the right.}
+In coordinates relative to the centre of each list omit the two core contacts $(1,1),(2,0)$, counted separately. Include the following direct paths in addition to the complete-row paths. A word is used only for the indicated endpoint.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Lists & Relative endpoint & Word\\ \midrule
+Both & $(3,1),(4,0)$ & $01,\ 00$\\
+Both & $(5,1),(6,0)$ & $010,\ 0105$\\
+From $X$ & $(3,-1)$ & $50$\\
+From $Y$ & $(0,2),(2,2)$ & $21,\ 11$\\ \bottomrule
+\end{tabular}
+\end{center}
+For example the intermediate $(3,1)$ is below the second core contact. For $(6,0)$ the intermediate $(5,1)$ is below the candidate. Thus all core unit steps required here exist. The nominal unit triangles at $X,Y$ are precisely the three triangles of Section 578. In particular the short-turn rule in Section 572 applies at joins involving a deleted site.
+
+The distance to $(3,1)$ in either list is bounded below by the two altitudes across the common edge between the two core contacts. Use the same estimate from $X$ to $H$ across $YE$, and from $Y$ to $C$ across $XE$. This gives
+\[
+                        \sqrt{4a^2-b^2}>1.673 .
+\]
+These triangles lie on opposite sides of their common edge in the original embedding.
+
+\head{Combining estimates.}
+Use the largest valid lower distance at each position, including $1.22$ for every noncontact. Bound its charge by $\phi$ there if the lower bound is less than $3.5$, and by zero in the inner list otherwise. For the small group on the left the next section strengthens this estimate using the same angles for both lists.
+
+
+\topic{tipjoint}{581. A common frame on the left}
+
+\noindent Assume $L$ is present and $|XL|\ge1.59$. Write $L_0=L$, $L_1=M$, $L_2=N$. Let $S_j=L_j-(2,0)$ denote the next site to the left in the same row in nominal coordinates. Include $S_j$ in the common frame only for $j<k$. If it is occupied, $L_jS_j$ is then a contact.
+
+\head{Three turns.}
+Use physical axes with first direction $AL$ and second direction a quarter turn back towards $BA$. In this frame angles increase from the first axis towards the second. Read the three positive turns between $AL,BA,CB,XC$ in this order, using the indicated directed vectors. Denote their magnitudes by $u,v,w$. The filled fans at $A,B,C$ each have four triangles, so these angles are in $[49,71]$ degrees. Split each interval into 22 parts of one degree.
+
+Let $I(\theta)$ be a coordinate rectangle for a vector of length in $[a,b]$ and angle in the interval $\theta$. Use $p$ of Section 572 on both axes and their negatives. Interval addition gives the following box containing $L-X$ in physical coordinates.
+\[
+             I(0)+I(u)+I(u+v)+I(u+v+w).
+\]
+Write $[x_-,x_+]\times[y_-,y_+]$ for this box and $D=1.59^2-\max(x_-^2,x_+^2)$. The check gives $y_->0$. Discard a box with $D>y_+^2$ and otherwise raise $y_-$ if possible to $\sqrt{\max(0,D)}$ rounded down. This leaves 8833 boxes.
+
+\head{Reaching all the sites.}
+To start at $Y$ add $I(u+v+w-60+[-5.5,5.5])$, since the turn from $XC$ to $YX$ uses the two triangles at $X$. For either starting point continue from $L$ to $L_j$ by adding in succession the intervals
+\[
+                    I([-8.25i,8.25i]),\qquad 1\le i\le j .
+\]
+The steps are nominally straight. For $S_j$ add $I(60+[-e,e])$ with $e=8.25j+5.5$, using the two lower triangles between the incoming ray back to the preceding site and the horizontal ray to the left. Take the least norm in each rectangle rounded down, combined with Section 580. The test on $XL$ itself is retained.
+
+\topic{tiptotals}{582. The two-site energy comparison}
+
+\head{Joint sum.}
+For each prefix length $k$ charge all possible $L_j,S_j$ with $j<k$ in both lists using Section 581. Add their upper charges before maximizing over the angle boxes. Omit the absent $L_j$ with $j\ge k$, but allow their left neighbours $S_j$ at the bounds of Section 580. Use Section 580 also for the rest of the core. The entries are upper bounds in millionths, excluding the contacts and the exterior.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}\toprule
+$k$ & Remaining core & Common frame & Sum\\ \midrule
+0 & 1389031 & 0 & 1389031\\
+1 & 1290345 & 157414 & 1447759\\
+2 & 1165176 & 427265 & 1592441\\
+3 & 1086274 & 562797 & 1649071\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\head{Contacts and copies.}
+The two removed sites have four contacts to the core and one mutual contact. They cost at most five in total. All attractions to the core count at full weight from each removed site, including translated sites of the core. For interactions between copies of the removed pair, compare one pair with its positive translates, once each. Self-images are at distance at least four. The only possible further terms inside radius $3.5$ are the two cross terms at one repeat. Each distance is at least $4-1.02=2.98$. By Section 571 the two exterior sums together are at most $0.101954$. Hence
+\[
+                D\le 5+1.649071+0.101954+0.006055
+                         =6.757080<6.76 .
+\]
+Since $2|e_*|>6.76424$, this gives a contradiction under \eqref{eq:tiprule}. This proves CU. \qed
+
+\head{What remains.}
+For $P\ge3$ take a hypothetical surface below $PH_\infty$ within $10^{-5}$ of the infimum per repeat. If every pair up to $1.22$ is a contact and there are no pores, its upper walk needs at least $P+4$ sides. At equality it has a site with at most two contacts or the short chord in CU. If noncontacts are at least $1.61$ it needs at least $P+5$ sides. The estimates do not establish the distance condition itself, or rule out general pores and longer walks.
+
+The program \texttt{tips.py} verifies the bounds, including the interval sums. The Lean file checks selected scalar arguments. The interpretation of paths, the variational comparisons and the geometric reductions still require mathematical review.
 
 \end{document}
