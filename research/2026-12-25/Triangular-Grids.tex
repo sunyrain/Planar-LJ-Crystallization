@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--L.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), layers (pp.~505--544), separation (p.~545), six neighbours (p.~556), short walks (pp.~572, 585).
+\head{Parts XIV--LI.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). Holes and terraces (pp.~487, 495, 500), layers (pp.~505--544), separation (p.~545), six neighbours (p.~556), walks (pp.~572, 585), forward paths (p.~601).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -16238,5 +16238,458 @@ This conclusion leaves the equality $c(P)=H_\infty$ open in general. Even a forw
 
 \head{Checks.}
 The program \texttt{notch.py} verifies the discrete bounds using the arithmetic of \texttt{corners.py} and \texttt{tips.py}. The Lean file checks selected scalar steps. The correspondence between paths and particles, the angular argument, the comparisons and the full proof require independent mathematical review.
+
+\topic{coneresults}{599. Part LI. Forward paths of arbitrary height}
+
+\noindent A restriction on the length of the upper walk bounds the total number of steps. Here we allow arbitrarily many at every height. Two different estimates are useful for a long interaction. A segment inside the solid needs a strong lower bound on distance. A segment across a gap can use a much weaker bound, provided we count from the first missing site.
+
+\head{Setting.}
+Use Section 503 with period $T=(P,bK)$, $P>|K|/2$, and the summable tail. Occupy all sites on and below a forward path of $e,f,-g$ steps. Replace each immediate $f,-g$ by $e$, also across the seam. Write $r$ for nominal distance and $\ell$ for physical distance. Require positive triangle orientations or separation at least $0.855$. Use $M,\mathcal B$ of Section 254, reflecting before choosing the ranks to have $K\le0$.
+
+\head{Theorem CX.}
+If $0.985\le\ell\le1.015$ on occupied unit pairs, then
+\begin{equation}
+             E_T\ge PH_\infty+4.4\mathcal B+0.027M .
+ \label{eq:conefree}
+\end{equation}
+There is no restriction on the number of successive steps of either slope.
+
+\head{Theorem CY.}
+Allow $0.98\le\ell\le1.02$ on occupied unit pairs. Suppose neither $f,f,f$ nor $-g,-g,-g$ occurs, including across the seam. Then
+\begin{equation}
+             E_T\ge PH_\infty+3.6\mathcal B+0.008M .
+ \label{eq:conedouble}
+\end{equation}
+Both theorems give $\ell>1.59$ for all $r>1$.
+
+\head{Theorem CZ.}
+Keep the two percent interval and separation at least $0.855$. Allow any successive steps. Apply the following test only to pairs of vertices on the reduced path with $r\ge5$, $\ell<4096$, whose nominal segment leaves the solid. If at neither end is there an occupied unit edge making a physical angle of cosine at least $0.84$ towards the other end, require
+\[
+                         \ell\ge0.45r .
+\]
+Then all nonunit distances again exceed $1.59$, and
+\begin{equation}
+              E_T\ge PH_\infty+1.5\mathcal B+0.016M .
+ \label{eq:coneexposed}
+\end{equation}
+Equality at $PH_\infty$ in any of the three settings forces the flat equilibrium.
+
+\topic{conecontacts}{600. What this gives without labels}
+
+\head{Corollary.}
+Let $P\ge3$ be any horizontal integer period. Use either tail in Section 157. Assume
+\[
+        E_T-Pc(P)\le10^{-5},\qquad
+        \ell\in[0.98,1.02]\cup(1.22,\infty)
+                    \quad\hbox{on all pairs in the lift}.
+\]
+Draw all contacts in the first interval. Assume no pores and a simple upper cycle. Develop from depth in the equilateral metric and suppose the upper path runs forward. Impose any one of the following conditions.
+\begin{itemize}
+ \item All contacts have lengths in $[0.985,1.015]$.
+ \item There are at most two successive rises and at most two successive falls, also in the repeated path.
+ \item The exposed pairs pass the test of CZ.
+\end{itemize}
+Then the contacts recover the complete triangular half-mesh and
+\[
+                         E_T\ge PH_\infty+13\mathcal B .
+\]
+In particular no upper bound on $h-P$ is needed.
+
+\head{Proof.}
+Section 565 gives the connected embedded graph, empty triangles and at most four incident triangles on the solid side of an upper vertex. The annulus develops by Section 501. The development and its period use only the part of that proof preceding the length estimate. An immediate $f,-g$ would have five triangles. Section 518 therefore recovers the half-mesh under the path together with all occupied unit edges. This argument works with the two percent interval. The given tail supplies the summability of Section 503.
+
+At zero tilt write $q$ for the number of rises. The falls are equally numerous, $h=P+q$, and $M=2q$ by the column argument of Section 584, which uses no height bound. Hence any $q>0$ costs at least $0.016q$ above $PH_\infty$ by Section 599. This contradicts $c(P)\le H_\infty$ and the gap hypothesis. Apply Section 528 to the complete half-mesh. \qed
+
+\head{Example of the range.}
+The repeated word
+\[
+                ((-g)^2e)^n(f^2e)^n
+\]
+has $P=4n$ and $q=2n$. CY covers these paths with unbounded height range. The conclusion about particles uses the small gap to exclude them. The energy comparison itself has no small-gap hypothesis.
+
+\topic{conefoci}{601. When the entire segment is available}
+
+\head{Two slope bounds.}
+Use the interpolation on the solid $\Omega$ of Section 504, with
+\[
+   \epsilon=\tfrac53(2\delta+\delta^2),\qquad
+   (m_0,M_0)=(\sqrt{1-\epsilon},\sqrt{1+\epsilon}).
+\]
+Here $\delta$ is the half-width of the unit interval. An open cone of slope $\sqrt3$ from any point of the solid lies in its interior. In CY we can also use slope $s=b=\sqrt3/2$ after a downward shift by $0.867$.
+
+Indeed, count $n\ge1$ oblique edges contributing to a given change of level, including fractional ends of the interval. Their total horizontal extent is $a\le n/2$. Two successive groups in the same direction are separated by a horizontal edge. This follows from reduction even if an opposite step intervenes. There are at least $\lfloor(n-1)/2\rfloor$ such horizontal edges, since groups have size at most two. If $x$ is the length of the interval, the change in height less $sx$ is bounded by
+\[
+       2sa-sx\le s\big(a-\lfloor(n-1)/2\rfloor\big)\le s .
+\]
+The two vertical shifts cost at most $2M_0(0.867)<1.80$ in physical distance.
+
+\head{A convex region.}
+After any shift normalize the distance to one, with origins $A=(0,0)$ and $B=(q,t)$ as in Section 506. Suppose the original segment was contained in $\Omega$. Then the sum of $[A,B]$ and the open cone of slope $s$ lies in the interior, since we can take a cone from every point. For $t\ge sq$ this is just the cone at $A$. For $t<sq$ its upper boundary follows the left side at $A$, the segment $AB$ and the right side at $B$.
+
+The inward unit normals have vertical component at least $1/\sqrt{1+s^2}$, since that of $AB$ is $q$ when its support occurs. Thus for foci at additional depths $U,V$ the ellipse test of Section 505 follows from
+\begin{equation}
+      4UV>\rho^2(1+s^2)\big(1+2t(V-U)+(V-U)^2\big).
+ \label{eq:coneinside}
+\end{equation}
+In particular this applies to the nominal segment of every good rectangle of Section 255. The rectangle is tiled by occupied triangles.
+
+\topic{conenumbers}{602. Two distance estimates at each tolerance}
+
+\noindent Apply Sections 505--509 with the following choices. The first row of each pair uses just the two endpoint cones. The second uses Section 601. Write $p$ for the geometric ratio of the successive depths. The two bar columns are $(T,R)$ at the first and later joins.
+\begin{center}\small
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & Segment & $\rho$ &$H$ &$L$ &$p$ &First &Later\\ \midrule
+CX & arbitrary & .326 &1.507&.747&.30&$(1.06,.45)$&$(1.10,.46)$\\
+   & inside & .326 &.70&.30&.30&$(1.06,.45)$&$(1.10,.46)$\\
+CY & arbitrary &.380&.99&.41&.24&$(1,.73)$&$(1.14,.85)$\\
+   & inside &.380&.61&.21&.24&$(1.02,.79)$&$(1.14,.85)$\\ \bottomrule
+\end{tabular}
+\end{center}
+Use $s=\sqrt3$ in CX and $s=b$ in CY. For the arbitrary segments check \eqref{eq:roofpeak} as in Section 507 on intervals of width $0.001$ up to $0.867$ and $0.655$, respectively. The slacks exceed $0.003$ and $0.007$. On inside segments replace $4L^2$ in the clearance test of Section 506 by $4HL$ using \eqref{eq:coneinside}. No peak test is needed there.
+
+\head{Reproducible rounding.}
+Use the lower and upper singular value bounds $(0.9744,1.0249)$ and $(0.9657,1.0332)$ respectively. Take $f_0=0.012$ in Section 509 and compute both cosine bounds by the fraction of Section 508. The changes rounded up and chord ratios rounded down in millionths are
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+ &Segment&$J_0$&$J$&Ratio before shifting back\\ \midrule
+CX &arbitrary&171843&233751&310945\\
+ &inside&184550&233751&654465\\
+CY &arbitrary&231641&286874&471489\\
+ &inside&244188&286874&661859\\ \bottomrule
+\end{tabular}
+\end{center}
+Thus for all pairs we have $\ell\ge0.31r$ in CX and $\ell\ge0.47r-1.80$ in CY. Inside the solid the respective bounds are $0.65r$ and $0.66r-1.80$. In all checks of this part square roots are rounded in the indicated direction with error at most $10^{-12}$, using integer square roots. For the slopes use $0.866<b<0.8661$.
+
+\topic{conemixed}{603. A stronger estimate on an inclined segment}
+
+\head{Lemma.}
+At two percent tolerance on an arbitrary reduced forward path, every segment contained in the solid has $\ell\ge0.54r$. This includes fractional endpoints. We require the orientation hypothesis of Section 503.
+
+\head{Different return depths.}
+Use Section 601 with $s=\sqrt3$ and no shift. Take $\rho=0.380$ and $p=0.34$. Let $A,B$ be the normalized endpoints, $B-A=(q,t)$ as there. Place the two deeper comparison points at depths $H_A,H_B$ relative to their endpoints. Use first returns to $L_A,L_B$. Put
+\[
+ D_i=H_i-L_i,\qquad \lambda_i=H_i/D_i,\qquad
+ d(x,y)^2=1+2t(y-x)+(y-x)^2 .
+\]
+In the image write $W$ for the chord between the deeper points and $u,v$ for the respective first returns, all as in Section 509. Assume the ellipse test on the deeper chord, both crossed chords and the return segments. Then
+\begin{align*}
+ W\cdot(W+\lambda_B v-\lambda_A u)
+  &\ge (1+\epsilon)(1+t(H_B-H_A))\\
+  &\quad-\epsilon\big(\lambda_A d(L_A,H_B)^2+
+                           \lambda_B d(H_A,L_B)^2\big)=:F .
+\end{align*}
+To see this, expand both $|W-u|^2$ and $|W+v|^2$. The coefficient of $|W|^2$ is $1-(\lambda_A+\lambda_B)/2<0$. Give all squared distances their nominal values times $1+\epsilon$ at first. This gives the nominal dot product times $1+\epsilon$. Only the crossed squares have positive coefficients. Lowering their factors to $1-\epsilon$ gives exactly the last line.
+
+\head{Return to the endpoints.}
+For $F>0$ the resulting lower bound on the ratio is
+\begin{equation}
+ \frac{F}{1.0332\,d(H_A,H_B)}
+   -L_A J_A-L_B J_B-(L_A+L_B)\frac{pJ}{1-p}.
+ \label{eq:conereturn}
+\end{equation}
+Indeed the two extrapolation errors in Section 509 use the first changes $J_A,J_B$ independently. The same later changes work at both ends. A deeper point at the upper end of a steep segment shortens the chord used in the denominator.
+
+\begin{center}
+\begin{tikzpicture}[x=3.2cm,y=3.2cm]
+ \draw[navy!45] (0,0)--(.6,-.8);
+ \draw[sea,very thick] (0,-.70)--(.6,-1.22);
+ \draw[rust,thick] (0,-.38)--(.6,-1.22) (0,-.70)--(.6,-.95);
+ \draw[navy,dashed] (0,0)--(0,-.70) (.6,-.8)--(.6,-1.22);
+ \foreach \y/\l in {0/A,.38/A_{L_A},.70/A_{H_A}}{
+  \fill[navy] (0,-\y) circle(.58pt) node[left] {$\l$};}
+ \foreach \y/\l in {.8/B,.95/B_{L_B},1.22/B_{H_B}}{
+  \fill[navy] (.6,-\y) circle(.58pt) node[right] {$\l$};}
+ \node[text width=8cm,anchor=west,text=muted,font=\small] at (1.15,-.6)
+ {At $t=0.8$ the first return lengths are $0.32$ at $A$ and $0.27$ at $B$. The two red segments give the mixed terms. Extrapolation along the two verticals uses different factors, which keeps the deeper chord in green shorter than the original segment.};
+\end{tikzpicture}
+\end{center}
+
+\topic{conechecks}{604. Checking the three supporting lines}
+
+\noindent Choose the depths according to the inclination. The bar at all later joins is $(1.08,0.44)$. Use the same bar at both first joins except at $A$ in the second row, where it is $(1.02,0.43)$.
+\begin{center}
+\begin{tabular}{@{}lccccrrr@{}}
+\toprule
+$t$ & $H_A$&$L_A$&$H_B$&$L_B$&$10^6J_A$&$10^6J_B$&$10^6J$\\ \midrule
+$[0,.75]$ &.55&.24&.55&.24&252663&252663&297443\\
+$[.75,1]$ &.70&.38&.42&.15&227866&287146&297443\\ \bottomrule
+\end{tabular}
+\end{center}
+The last three columns round upwards. Use Section 508 in the endpoint cones with $f_0=0.014$ in Section 509. These checks include the long vertical segment between nonconsecutive depths used to determine the sign.
+
+\head{Clearance.}
+Use each of the three pairs $(x,y)=(H_A,H_B),(L_A,H_B),(H_A,L_B)$. In the second row check $xy>\rho^2d(x,y)^2$ by \eqref{eq:coneinside}. In the first row $t<sq$. The products of the two perpendicular clearances, multiplied by four, at the left, middle and right supports are
+\[
+         x(y+sq+t),\qquad 4q^2xy,\qquad (x+sq-t)y .
+\]
+Each exceeds $\rho^2d(x,y)^2$. For instance the right support through $B$ has vertical clearance $x+sq-t$ at the first focus and $y$ at the second. Division of each by two gives perpendicular distances.
+
+\head{One-variable check.}
+Subdivide both ranges into closed intervals of length $0.001$. Evaluate $q$ downwards at the right endpoint, $sq$ with $s$ rounded down and $d^2$ upwards at the endpoint chosen by the sign of $y-x$. Bound $1+t(H_B-H_A)$ from below at the right endpoint. The resulting lower bounds on \eqref{eq:conereturn}, using the changes before rounding to millionths, exceed $0.584$ and $0.548$ respectively. In particular both give $0.54$. This proves the lemma. \qed
+
+This estimate applies even when the rectangle of Section 255 is incomplete, provided the nominal segment itself stays in the solid. We will use this distinction to locate the pairs to be tested in CZ.
+
+\topic{coneangles}{605. Projecting a short path}
+
+\noindent Use the right sector $je+kf$, $j,k\ge0$, $j+k\ge2$, reflecting the left sector as in Section 510. For occupied ends use the least detour of Section 532,
+\[
+                      f^{k+t} e^{j-t}(-g)^t .
+\]
+Here $t=0$ for $j=0$ and otherwise $0\le t\le j-1$. The two sloping portions exist by descent. We may always use the paths of Section 511, with angular errors $\theta=2.4\delta$ on individual triangles by Section 504 and the cosine check in \texttt{cones.py}.
+
+\head{A choice of frame.}
+Let $h_i=60,0,-60$ be the successive nominal headings in degrees. Start $a_1=0$ and add three at straight joins and four at changes of heading. Choose real lifts of the physical angles successively. After subtracting the nominal headings in radians the errors differ at consecutive steps by at most $\theta(a_{i+1}-a_i)$. Interpolate these errors linearly as a function of $a$. Rotate the frame through the interpolated error at $a_{\rm last}/2$.
+
+The difference from the nominal direction at step $i$ is now at most $\theta|a_i-a_{\rm last}/2|$. Thus for $r<25$ take the lower bound
+\[
+   \max_{s=0,5,\ldots,60}\sum_i
+     p_\delta\left(\tfrac{\pi}{180}|h_i-s|+
+                           \theta|a_i-a_{\rm last}/2|\right),
+\qquad
+ p_\delta(u)=\min_{1-\delta\le v\le1+\delta}v\cos(\min(u,\pi)).
+\]
+Each sum bounds the projection on one axis in the rotated frame. The estimate uses no absolute control of that frame. Use the lower cosine polynomial of Section 511, rounding each summand down to a multiple of $10^{-10}$.
+
+\head{Short distances.}
+Take the larger of the projection and the bound for arbitrary segments in Section 602 in CX and CY. In CZ, before using any boundary test, the projections alone give $\ell>1.59$ for $1<r<5$ in the side sectors and $\ell\ge0.45r$ for $4\le r<5$. This checks every $t$ in the indicated range. The middle sector has complete rectangles, so Section 512 gives both conclusions there using the two percent constants.
+
+\topic{coneborder}{606. Moving a short chord to the boundary}
+
+\head{The localization in CZ.}
+Suppose $r\ge5$, $\ell<4096$ and $\ell<0.45r$. If at one end there is an occupied unit edge with direction cosine at least $0.84$ towards the other end, move to its far vertex. Write $r',\ell'$ for the new distances. We have
+\[
+      r'\ge r-1,\qquad
+      (\ell')^2\le\ell^2+1.02^2-2(0.98)(0.84)\ell .
+\]
+The new vertices are distinct since $r'\ge4$. On $[0.855,1.30]$ the right side is strictly below $0.855^2$ by convexity and the endpoint checks. Separation therefore gives $\ell>1.30$. In that range the right side is below $(\ell-0.45)^2$. Consequently
+\[
+                     \ell'<\ell-0.45<0.45r'.
+\]
+The case $4\le r'<5$ is impossible by Section 605. This proves that the same procedure can be repeated as long as such an edge exists, and that it stops in finitely many steps.
+
+\head{Where can it stop?}
+At an interior vertex the six incident triangles fill a full turn by Section 504. The nearest physical edge direction to the other end is within $(\pi/3+0.048)/2$, whose cosine exceeds $0.84$. Thus both final vertices lie on the reduced path. The original solid is used at every step. If the final nominal segment is contained in it, Section 603 gives a contradiction. Otherwise exactly the test of CZ applies. This proves $\ell\ge0.45r$ whenever $r\ge5$ and $\ell<4096$.
+
+\head{Using this in the energy.}
+For good steps use Section 603 at all distances. For blocked steps with $r\ge5$ use $0.45r$ as a lower cutoff. Only at $\ell\ge4096$ can replacing $V(\ell)$ by $\max(V(\ell),V(0.45r))$ increase the energy. The cutoff exceeds the potential minimum radius and is smaller than that of test II in Section 255. Hence Section 269 bounds this increase in ordinary energy by
+\[
+                 0.001\mathcal B+0.002M
+\]
+since $N=N'=0$. The short distances in Section 605 and the new bound also give the separation conclusion in CZ.
+
+\topic{conerecord}{607. Assigning an interaction to its first missing site}
+
+\noindent Return to all three settings. Through nominal radius 60 use Section 255. Work on the right in columns $ie+nf$ and denote the least occupied levels by $h_i$. They satisfy $h_{i+1}\ge h_i-1$ by descent in $g$. The levels are periodic up to a shift by $K$ after $P-K/2$ columns.
+
+\head{One horizontal failure.}
+Fix a column $b_0$ and a level $a$ with $h_{b_0-1}\le a<h_{b_0}$. There are $D_e$ such failures per period. Take a blocked interaction starting at column $i$ and level $a$, with $j\ge1$ and $k\ge0$. By Section 534 the first missing site in its starting row determines exactly one such $b_0$. Write
+\[
+        i+j=b_0+m,\qquad 0\le m\le j-1,\qquad
+        y_l=h_{b_0+l}-a,\quad z_m=\max_{0\le l\le m}y_l .
+\]
+The end is missing exactly for $k<y_m$. For fixed failure, $j,k,m$ there is at most one start, given by $i=b_0+m-j$. For $j=m+1$ this start is certain, since it is the left neighbour of the failure. These assertions hold modulo the period even when the interaction spans several repeats.
+
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+ \foreach \i/\l in {0/0,1/0,2/1,3/2,4/2,5/1,6/0}{
+   \node[above,text=muted,font=\small] at (\i,.18) {$\i$};
+   \draw[muted!40] (\i,0)--(\i+1,-1.732);
+   \foreach \n in {0,...,2}{
+     \ifnum\n<\l
+       \draw[muted,fill=white] (\i+.5*\n,-.866*\n) circle(1.7pt);
+     \else
+       \fill[navy] (\i+.5*\n,-.866*\n) circle(1.7pt);
+     \fi
+   }}
+ \draw[rust,dashed,thick] (0,0)--(2,0);
+ \draw[sea,very thick] (0,0)--(1,-1.732)--(6,-1.732)--(6.5,-.866);
+ \draw[rust,thick,fill=white] (2,0) circle(2.2pt);
+ \node[rust,below left] at (2,0) {$b_0$};
+ \node[anchor=west,text width=6cm,text=muted,font=\small] at (7.6,-.7)
+ {Columns $0$ to $6$ start at levels $0,0,1,2,2,1,0$. The first absence is at column $2$. For $j=6$, $k=1$ we have $m=4$ and $z_m=2$. One additional level suffices for the green path.};
+\end{tikzpicture}
+\end{center}
+
+\head{If the end is present.}
+At detour $u\le m$ the required horizontal portion is complete precisely when $z_{m-u}\le k+u$. Indeed the columns before $b_0$ on this path are already occupied at level $a$. Every later column through $b_0+m-u$ is needed at level $a+k+u$. Since $y_l\le y_m+m-l$, we have $z_m\le k+m$. Hence the least detour satisfies
+\begin{equation}
+                       t\le\min\big(m,(z_m-k)_+\big).
+ \label{eq:conedetour}
+\end{equation}
+In particular a large record affects only those heights $k$ at which an endpoint can still be present. This is the reason to retain missing ends together with occupied ones.
+
+\head{The axis.}
+When $j=0$ and $k\ge2$, the width-one rectangle fails exactly at the horizontal failure out of the start. Its endpoint is always present by descent. Charge one path with $t=0$ per failure.
+
+\topic{conedrops}{608. Which records and detours can occur?}
+
+\head{A lower bound from a past maximum.}
+Let $i_m$ be the first index attaining $z_m$. Then
+\[
+    y_m\ge z_m-d(m-i_m),\qquad
+    d(n)=\begin{cases}
+         n &\text{in CX and CZ},\\
+         \lceil2n/3\rceil &\text{in CY}.
+    \end{cases}
+\]
+The first line follows by descent in $g$. For CY, the path in a column takes zero, one or two $f$ steps and then advances by $e$ or $-g$. The latter requires zero preceding $f$ steps in that column. Thus each difference $h_{i+1}-h_i$ is at most two and a negative difference equals $-1$. Three successive negative differences are excluded. Grouping into triples gives the second line. Also $1\le z_0\le2$ in CY and the record increases by at most two in one step.
+
+\head{A further bound for CY.}
+If $t>0$ there is a missing site on the horizontal part at detour $t-1$. Put $l=k+t$. Relative to the start the site's coordinates are $(v,l-1)$ in the $e,f$ basis. Necessarily
+\begin{equation}
+ j\ge1+t+\lfloor(k+t-1)/2\rfloor+\lfloor(t-1)/2\rfloor .
+ \label{eq:conespacing}
+\end{equation}
+
+Indeed the boundary at this abscissa has depth at least $l$ in rows relative to the start. At the abscissa of a lattice site the path has integral level, since oblique steps span half a horizontal unit. From the first endpoint one needs $l$ contributing diagonals and from the second one needs $t$. Counting horizontal edges between groups as in Section 601 gives
+\begin{align*}
+ v+(l-1)/2&\ge l/2+\lfloor(l-1)/2\rfloor,\\
+ j-v-(t-1)/2&\ge t/2+\lfloor(t-1)/2\rfloor .
+\end{align*}
+Round $v$ and $j-v$ upwards separately to obtain \eqref{eq:conespacing}. This uses only a single missing site. A gap need not contain two consecutive absences.
+
+\head{Left sectors.}
+All the geometric statements through this section apply to the reflected path with columns in the $-e,g$ basis. The level shifts reverse sign and the number of failures becomes $C_e$. The ranks in the energy comparison remain fixed.
+
+\topic{coneprices}{609. Net prices at a missing horizontal edge}
+
+\noindent Use doubled energy units from now on. For $j,k\ge0$, $1<r\le60$, put $r^2=j^2+jk+k^2$. Let $L_t$ be the lower distance from Sections 602 and 605 in CX and CY. In CZ take the projection for $r<5$ and otherwise $0.45r$, improved by the projection for $r<25$. Use Section 606 for the clipping error. Section 514 gives the following upper price with occupied end,
+\[
+       P_t=B_0r^{-6}+4(1.061)(L_t^{-6}-r^{-6})_+ .
+\]
+Use $B_0=0$ for $(j,k)=(2,0)$ and otherwise put
+\[
+ B_0=0.008+25.48(\delta+\delta^2/2)
+        \begin{cases}
+          2/3&r^2=3,\\
+          1.066&j=0,\\
+          5/3&\text{otherwise}.
+        \end{cases}
+\]
+These are the coefficient sums of Sections 514 and 532. On a blocked $2e$ step with occupied end there is no horizontal edge value or change of reference length.
+
+\head{Envelope.}
+Use weight $w_k=1$ except $w_0=1/2$. Round $w_k P_t$ up in units of $10^{-10}$. Write $Q_{jk}(u)$ for the maximum of these integers over $0\le t\le u$, omitting positive $t$ that fail \eqref{eq:conespacing} in CY. For $j>0$ use $u\le j-1$, for $j=0$ use zero. All $L_t$ used exceed $1.59$ by the rational checks. Beyond radius 25 the price is independent of $t$.
+
+\head{Credits.}
+At a missing end $2\phi(r)>4r^{-6}$ and the comparison costs at most $0.866r^{-6}$ by Section 491. Keep just the credit
+\[
+               B_{mk}=\lfloor 10^{10}w_k(3.134)r^{-6}\rfloor
+                         \qquad(j=m+1).
+\]
+Set $B_{00}=0$, since $j=1,k=0$ is a unit step. We use these credits only for guaranteed missing ends with guaranteed starts. Section 612 justifies the half weights and credits on the horizontal steps also for $K\ne0$.
+
+\topic{conerecursion}{610. A finite recursion for an unbounded height range}
+
+\noindent Keep $0\le m<14$ and $0\le k\le20$ in the recursion. For $0\le u\le m$ set
+\[
+       V_{mk}(u)=\sum_{\substack{j\ge m+1\\1<r\le60}}Q_{jk}(u).
+\]
+At column $m$ let $z$ denote the current record, capped at 34, and $i$ the first time it reached this value or higher. The upper price for this column is
+\begin{equation}
+  R_m(z,i)=\sum_{k=0}^{20}
+    \begin{cases}
+     -B_{mk} & k<z-d(m-i),\\
+     V_{mk}(\min(m,(z-k)_+))&\text{otherwise}.
+    \end{cases}
+ \label{eq:conestate}
+\end{equation}
+In the first case the endpoint is missing by Section 608, and we use only the certain start at $j=m+1$. In the second, for each $j$ the start might be absent or the end missing. Either costs at most zero. For an occupied pair use \eqref{eq:conedetour}. Once the cap is reached all remaining endpoints in this window are missing, since $34-13>20$. The second line is never used with a truncated record.
+
+\head{Recursion.}
+Just before column $m$ let $z,i$ be the previous data, starting with the formal pair $(0,0)$. Choose the new record $x$ from $\max(1,z)$ through 34, with $x\le z+2$ in CY. Put $i'=m$ for $x>z$ and $i'=i$ otherwise. With $F_{14}=0$ use
+\[
+           F_m(z,i)=\max_x\big\{R_m(x,i')+F_{m+1}(x,i')\big\}.
+\]
+Every actual sequence supplies a choice at each stage. Backward induction bounds its sum by $F_0(0,0)$. Allowing impossible continuations only increases this bound. The period need not equal or exceed the window length.
+
+\head{Remaining terms.}
+For $m\ge14$ or $k>20$ sum $Q_{jk}(m)$ for each $j\ge m+1$ through $r=60$. This drops the missing-end credit and uses $t\le m$. Add the separate axial sum of $Q_{0k}(0)$ for $2\le k\le60$. Both sums are per horizontal failure.
+
+\topic{conesums}{611. Integer totals and two different tails}
+
+\head{Blocked steps.}
+Here are the three terms of Section 610 in units of $10^{-10}$. States count reachable arguments of $F_m$, including the initial and terminal ones.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &States& $F_0(0,0)$ & Axis & Outside window through 60\\ \midrule
+CX&3480&3277419852&152417336&521894997\\
+CY&1030&3917626852&208102655&114106922\\
+CZ&3480&3534440717&208010219&56452426\\ \bottomrule
+\end{tabular}
+\end{center}
+Multiply the price by $D_e$ on the right and $C_e$ on the left, thus by $M$ in all. Missing ends at other displacements pay for themselves. Beyond radius 60 use the count in Section 258 and bound the price in doubled units by
+\[
+              4(1.061)c^{-6}(1.155+2/60)
+                         \sum_{r>60} r^{-5} M ,
+\]
+where the sum uses one step per opposite pair. Here $c$ is respectively $0.31,0.44,0.45$, with the CZ clipping of Section 606. By Section 149 the coefficients of $M$ in this tail are below $0.036356,0.004447,0.003886$. Including the window and axis gives the blocked column below.
+
+\head{Good steps.}
+Use Section 528 with the two percent constants throughout. In the ratio term of $Y_p$ use the function $c_g(r)$ given below, and use $c_g(60)$ beyond the finite inventory. These bounds depend only on length, as required by the rotational averaging of Section 527. The columns give upper bounds including tails.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+&$c_g(r)$&Variance $\mathcal B$&Variance $M$&Blocked $M$\\ \midrule
+CX&$0.65$&24.585&.049&.432\\
+CY&$(0.66-1.80/r)_+$&26.220&.059&.429\\
+CZ&$0.54$&30.402&.084&.384\\ \bottomrule
+\end{tabular}
+\end{center}
+For separation on good steps with $r<12$ use Section 528 directly. At larger radii $rc_g(r)>1.59$. Together with Sections 606 and 609 and the bounds beyond 60, this proves all the nonunit separation claims.
+
+\topic{conetilt}{612. Splitting the horizontal credits at nonzero tilt}
+
+\noindent Reflect the coordinates as in Section 503 so $K\le0$ and put $\tau=|K|$. On the two sides the column and price estimates have identical constants. Horizontal occupied pairs are counted twice with half weight. Indeed reversal and reflection give the identical family of detours in reverse order, with $f$ and $-g$ exchanged. The least admissible $t$ and price are the same. This counts horizontal interactions independently of the choice of ranks in the linear sum.
+
+\head{Missing ends.}
+For $j\ge2$ write $C=C_{je}$ and $D=D_{je}$, so $C-D=j\tau$. By Section 254 the total missing-end term including signed flux is $(C+D)\phi(j)$. Only the $D$ starts in the original direction need the linear comparison at missing ends. Hence, multiplying by $j^6$, the remaining credit satisfies
+\begin{align*}
+     j^6(C+D)\phi(j)-0.866D
+        &\ge 2(C+D)-0.866D\\
+        &=1.567(C+D)+0.433j\tau .
+\end{align*}
+This justifies all the horizontal credits used in Section 609, each with coefficient $3.134/2$. Even if every available credit has been used, $j=2$ alone still supplies $0.866\tau/64$ in doubled energy units.
+
+\head{Discarded starts.}
+In Section 530 the two failures cost at most $\delta D_e$ and $2\delta D_e$ before multiplication by the stress bound. Keep $2D_e=M-\tau$ in the first term $L_{0.70}$ of Section 531. With the same upper tolerance $0.02$ the allowance for that term decreases by $2(0.247)(0.03)\tau$ in the doubled estimate. The bounds on $L_0$ and $J$ can remain unchanged.
+
+Thus
+\[
+             0.866/64+2(0.247)(0.03)>0.020 .
+\]
+These two savings pay for the entire change of rank multiplicity in Section 254. In fact every column is a ray, so the difference in multiplicities is exactly $\tau/2$ in magnitude. This is why we may charge $0.020\tau$ instead of $0.020M$.
+
+\topic{conebalance}{613. The three energy comparisons}
+
+\noindent Use the linear terms on every chord as in Sections 257 and 512. The equilibrium cancellation uses the same ranks throughout. Since $N=N'=0$, the transfers, squared means and stress estimates of Sections 513, 488 and 531 apply. In CX the horizontal transfer cost is proportional to the bound on $|w_a|$ in Section 513. Thus $0.127(0.0151125)/0.0202<0.096$ suffices. We use the two percent estimates on stress and squared means also in CX.
+
+\head{Summation.}
+Here are the coefficients of $\mathcal B,M$ in the lower bounds for $2(E_T-PH_\infty)$. Subtract the losses from the initial credits. Section 612 accounts for the change of rank multiplicity separately.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{CX}&\multicolumn{2}{c}{CY}&\multicolumn{2}{c}{CZ}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ &$\mathcal B$&$M$&$\mathcal B$&$M$&$\mathcal B$&$M$\\ \midrule
+Credits &70&.996&70&.996&70&.996\\ \midrule
+Transfer &0&.096&0&.127&0&.127\\
+Stress &23.928&.348&23.928&.348&23.928&.348\\
+Mean &12.624&.016&12.624&.016&12.624&.016\\
+Variance &24.585&.049&26.220&.059&30.402&.084\\
+Blocked &0&.432&0&.429&0&.384\\
+Clipping &0&0&0&0&.002&.004\\ \midrule
+Remainder &8.863&.055&7.228&.017&3.044&.033\\ \bottomrule
+\end{tabular}
+\end{center}
+Summable displacements justify passing to the limit from finite depth as in Section 517. Division by two and rounding down give \eqref{eq:conefree}, \eqref{eq:conedouble} and \eqref{eq:coneexposed}. Equality at $PH_\infty$ forces $M=\mathcal B=0$, hence zero tilt and the flat equilibrium by Section 517. \qed
+
+\head{What is left.}
+Under the contact and gap hypotheses of Section 600, a simple forward competitor below $PH_\infty$ must have a contact outside the narrower interval, three consecutive rises or falls, and an exposed pair violating CZ. By CV it must also have $h\ge P+5$ when there are no pores. Backward steps, repeated vertices and pores require other arguments. The general equality $c(P)=H_\infty$ remains open.
+
+The program \texttt{cones.py} checks the arithmetic of this part. Its optional \texttt{--audit} also checks the first missing site and detour bounds directly on short repeats. The proof for all repeats uses Section 610. The Lean checks concern selected scalar steps. The geometric and counting arguments and their use in the energy comparison require independent review.
 
 \end{document}

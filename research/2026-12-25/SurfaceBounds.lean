@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to L. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to LI. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2767,6 +2767,91 @@ theorem notch_two_leaves {d a : ℝ} (p : 3.38212 < a)
 theorem notch_length {h p : ℕ} (a : p+3 < h) (b : h ≠ p+4) :
     p+5 ≤ h := by omega
 
+/-- Part LI. Clearance, detours and prices along a forward boundary. -/
+theorem cone_spacing {a n x s : ℝ} (h : 2*a ≤ n)
+    (p : a + (n-2)/2 ≤ x) (q : 0 ≤ s) :
+    2*s*a ≤ s*x+s := by nlinarith
+
+theorem cone_supp {x y v w : ℝ} (p : 0 ≤ x) (q : 0 ≤ y)
+    (a : x/2 ≤ v) (b : y/2 ≤ w) :
+    x*y ≤ 4*v*w := by
+  linarith [mul_le_mul a b (by linarith : 0 ≤ y/2) (by linarith : 0 ≤ v)]
+
+theorem cone_height (x y t : ℝ) :
+    1+2*t*(y-x)+(y-x)^2 = 1-t^2+(t+y-x)^2 := by ring
+
+theorem cone_mixed (x y t p q a b : ℝ)
+    (u : p*a=x) (v : q*b=y) :
+    (1-(p+q)/2)*(1+2*t*(y-x)+(y-x)^2)
+    + (p*(1+2*t*(y-x+a)+(y-x+a)^2-a^2)
+    + q*(1+2*t*(y-x-b)+(y-x-b)^2-b^2))/2 = 1+t*(y-x) := by
+  linarith [congrArg (fun z : ℝ => z*(t+y-x)) u,
+            congrArg (fun z : ℝ => z*(t+y-x)) v]
+
+theorem cone_loss (d a b r e p q : ℝ) :
+    (1+e)*d - e*(p*a+q*b) + r =
+    (1+e)*(d-(p*a+q*b)/2) + (1-e)*(p*a+q*b)/2 + r := by ring
+
+theorem cone_span {n j k t : ℕ}
+    (a : 1+(k+t-1)/2 ≤ n) (b : n+t+(t-1)/2 ≤ j)
+    : 1+t+(k+t-1)/2+(t-1)/2 ≤ j := by omega
+
+theorem cone_skip {j m i u : ℕ} (p : m+1 ≤ j) (q : u ≤ m)
+    (r : i=j-m) : 1 ≤ i ∧ i ≤ j-u := by omega
+
+theorem cone_record {z h k m : ℤ} (q : z-m ≤ h) (a : h ≤ k) :
+    z-k ≤ m := by omega
+
+theorem cone_forced {h z d k : ℤ} (p : z-d ≤ h) (q : k < z-d) :
+    k < h := by omega
+
+theorem cone_cap {z m k : ℕ} (p : 34 ≤ z) (q : m < 14) (r : k ≤ 20) :
+    k+m < z := by omega
+
+theorem cone_telescoping {x y v w t : ℤ} (p : x+v ≤ w) (q : y+t ≤ v) :
+    (x+y)+t ≤ w := by omega
+
+theorem cone_neighbour {r : ℝ} (a : 0.855 ≤ r) (b : r ≤ 1.30) :
+    r^2+1.02^2-2*0.98*0.84*r < 0.855^2 := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr a) (sub_nonneg.mpr b)]
+
+theorem cone_inward {r : ℝ} (a : 1.30 ≤ r) :
+    r^2+1.02^2-2*0.98*0.84*r < (r-0.45)^2 := by linarith
+
+theorem cone_drop {x y r s : ℝ} (p : x < 0.45*r)
+    (q : y ≤ x-0.45) (h : r-1 ≤ s) : y < 0.45*s := by linarith
+
+theorem cone_tilt {a b c j : ℝ} (p : c-a=j)
+    (q : 2*(a+c) ≤ b) :
+    1.567*(a+c)+0.433*j ≤ b-0.866*a := by linarith
+
+theorem cone_refund {t : ℝ} (p : 0 ≤ t) :
+    0.020*t ≤ 2*0.247*0.03*t+0.866*t/64 := by linarith
+
+theorem cone_charge {r b : ℝ} (q : b ≤ 0.866*r) :
+    b-4*r ≤ -3.134*r := by linarith
+
+theorem cone_transfer {m : ℝ} (p : 0 ≤ m) :
+    0.127*0.0151125*m ≤ 0.096*0.0202*m := by linarith
+
+theorem cone_free {x m d : ℝ} (a : 0 ≤ x) (b : 0 ≤ m)
+    (p : 2*d ≥ 70*x+0.996*m-(23.928+12.624+24.585)*x-
+        (0.096+0.348+0.016+0.049+0.432)*m) :
+    4.4*x+0.027*m ≤ d := by linarith
+
+theorem cone_double {x m d : ℝ} (a : 0 ≤ x) (b : 0 ≤ m)
+    (p : 2*d ≥ 70*x+0.996*m-(23.928+12.624+26.220)*x-
+        (0.127+0.348+0.016+0.059+0.429)*m) :
+    3.6*x+0.008*m ≤ d := by linarith
+
+theorem cone_exposed {x m d : ℝ} (a : 0 ≤ x) (b : 0 ≤ m)
+    (p : 2*d ≥ 70*x+0.996*m-(23.928+12.624+30.402+0.002)*x-
+        (0.127+0.348+0.016+0.084+0.384+0.004)*m) :
+    1.5*x+0.016*m ≤ d := by linarith
+
+theorem cone_flat {d m x : ℝ} (a : 0 ≤ x) (b : 2 ≤ m)
+    (p : 0.008*m+x ≤ d) : 0.00001 < d := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -3364,3 +3449,25 @@ end SurfaceBounds
 #print axioms SurfaceBounds.notch_pendant
 #print axioms SurfaceBounds.notch_two_leaves
 #print axioms SurfaceBounds.notch_length
+#print axioms SurfaceBounds.cone_spacing
+#print axioms SurfaceBounds.cone_supp
+#print axioms SurfaceBounds.cone_height
+#print axioms SurfaceBounds.cone_mixed
+#print axioms SurfaceBounds.cone_loss
+#print axioms SurfaceBounds.cone_span
+#print axioms SurfaceBounds.cone_skip
+#print axioms SurfaceBounds.cone_record
+#print axioms SurfaceBounds.cone_forced
+#print axioms SurfaceBounds.cone_cap
+#print axioms SurfaceBounds.cone_telescoping
+#print axioms SurfaceBounds.cone_neighbour
+#print axioms SurfaceBounds.cone_inward
+#print axioms SurfaceBounds.cone_drop
+#print axioms SurfaceBounds.cone_tilt
+#print axioms SurfaceBounds.cone_refund
+#print axioms SurfaceBounds.cone_charge
+#print axioms SurfaceBounds.cone_transfer
+#print axioms SurfaceBounds.cone_free
+#print axioms SurfaceBounds.cone_double
+#print axioms SurfaceBounds.cone_exposed
+#print axioms SurfaceBounds.cone_flat

@@ -2,7 +2,21 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 600 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 615 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Forward boundaries with no height or length limit
+
+[Theorems CX–CZ, pp. 601–615](Triangular-Grids.pdf#page=601) treat forward paths at every period in Section 503, including tilted repeats. Keep the summable tail and orientation or the stated separation condition. Occupy the sites on and below the reduced path. Let $\mathcal B$ denote the strain sum and $M$ the number of horizontal failures on both sides per repeat.
+
+| Result | Unit lengths | Additional condition | Lower bound for $E_T-PH_\infty$ |
+| --- | --- | --- | --- |
+| CX | $[0.985,1.015]$ | None | $4.4\mathcal B+0.027M$ |
+| CY | $[0.98,1.02]$ | At most two consecutive rises and at most two consecutive falls | $3.6\mathcal B+0.008M$ |
+| CZ | $[0.98,1.02]$ | Separation $0.855$ and the exposed-pair test on p. 601 | $1.5\mathcal B+0.016M$ |
+
+The [boundary test](Triangular-Grids.pdf#page=608) in CZ checks only vertex pairs across a gap with nominal distance $r\ge5$ and physical distance $\ell<4096$. Require $\ell\ge0.45r$ if neither vertex has a unit edge pointing towards the other with physical direction cosine at least $0.84$. The [recursion](Triangular-Grids.pdf#page=609) assigns each blocked interaction in the right or left sector to the first missing site and keeps the highest recorded level and when it was first reached.
+
+[Without prior labels](Triangular-Grids.pdf#page=602), use the tail, gap, short contact rule and no-pore hypotheses of CV. A simple upper cycle developing forwards then gives the complete half-mesh under any one of these three alternatives. There is no bound on the number of extra sides. General backward walks, repeated vertices and pores are still open, as is the unrestricted equality $c(P)=H_\infty$.
 
 ## Four extra sides at every horizontal period
 
@@ -349,7 +363,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The forty-two Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The forty-three Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -394,6 +408,7 @@ python -B relocation.py
 python -B coordination.py
 python -B tips.py
 python -B notch.py
+python -B cones.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -404,7 +419,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[notch.py](notch.py) checks Part L, including the window counts, angular linearization, chord bounds, upper words and attachment prices. The 22 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 575.
+[cones.py](cones.py) checks Part LI using integer and rational arithmetic. Run `python -B cones.py --audit` to also check the counting argument directly on short repeats. The 22 new [Lean lemmas](SurfaceBounds.lean) bring the total to 597.
+
+[notch.py](notch.py) checks Part L, including the window counts, angular linearization, chord bounds, upper words and attachment prices. The 22 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part L to 575.
 
 [tips.py](tips.py) checks the path projections, leaf angles, force-adjusted single deletion and common angle boxes for the pair in Part XLIX. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLIX to 553.
 
@@ -541,7 +558,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to L.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to LI.
 
 ## Results retained from version 1
 
