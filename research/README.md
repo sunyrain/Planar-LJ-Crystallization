@@ -6,6 +6,8 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
 
+[Parts XLIV–XLVI, pp. 526–544](2026-12-25/Triangular-Grids.pdf#page=526) use the shared side at a crossing, two projections of the stress and a graph on eight column heights. The graph checks every horizontal period with four possibly incomplete rows. A separate insertion estimate excludes consecutive concave corners under the contact rule of Section 537. [Arithmetic checks](2026-12-25/corners.py)
+
 [Parts XLI–XLIII, pp. 505–525](2026-12-25/Triangular-Grids.pdf#page=505) compare multilayer surfaces with the flat equilibrium using oriented unit triangles. An ellipse inside two cones gives the long-distance estimate. The contact-graph alternative uses a separate distance rule and allows degree-three corners at isolated pores. [Arithmetic checks](2026-12-25/roofs.py)
 
 [Parts XXXVIII–XL, pp. 487–504](2026-12-25/Triangular-Grids.pdf#page=487) give estimates independent of the horizontal period. The deletion theorem uses the two-percent interval on a complete mesh. The results starting from particles use a separate distance gap and give necessary face or boundary defects for any strict drop. [Arithmetic checks](2026-12-25/periods.py)

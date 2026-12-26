@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XLIII. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XLVI. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2382,6 +2382,94 @@ theorem roof_turns {a b c d : ℤ} (q : 4 ≤ a) (r : 1 ≤ c)
 theorem roof_cut {h p n q : ℤ} (a : 6 ≤ n) (b : p ≤ q)
     (u : q+n ≤ h) : p+6 ≤ h := by omega
 
+
+/-- Part XLIV. Two primitives and angular averaging. -/
+theorem corner_average {x y z : ℝ} (p : x ≤ y+z) :
+    x+(y+z)/2 ≤ 0.75*(x+y+z) := by linarith
+
+theorem corner_cancel {x a b c : ℝ} (q : x = a+b+c) :
+    ((x-a)+(x-b)+(x-c))/3 = (2/3)*x := by linarith
+
+theorem corner_shift {x y d : ℝ} (p : 0 ≤ x) (q : 0 ≤ y)
+    (r : x ≤ d) (s : y ≤ d) : (x-y)^2 ≤ d*|x-y| := by
+  have h : |x-y| ≤ d := abs_le.mpr ⟨by linarith, by linarith⟩
+  have k := mul_le_mul_of_nonneg_right h (abs_nonneg (x-y))
+  rwa [← sq, sq_abs] at k
+
+theorem corner_two {x : ℝ} (p : -1 ≤ x) (q : x ≤ 1) :
+    0 ≤ 1-(0.30*x+0.70*(2*x^2-1)) ∧
+    1-(0.30*x+0.70*(2*x^2-1)) ≤ 3.10*(1-x) := by
+  constructor <;> nlinarith [sq_nonneg (1-x)]
+
+theorem corner_harmonic {c s x y : ℝ} (h : x^2+y^2 = 1) :
+    c*y-((s*(x^2-y^2)+2*c*x*y)-s)/2 =
+    c*y*(1-x)+s*y^2 := by
+  linarith [congrArg (fun z : ℝ => s*z) h]
+
+theorem corner_primitives {a b c d : ℝ} (p : a^2+b^2 ≤ 1.87^2)
+    (q : c^2+d^2 = 1) : |a*c+b*d| ≤ 1.87 := by
+  have j : (a*c+b*d)^2+(a*d-b*c)^2 = (a^2+b^2)*(c^2+d^2) := by ring
+  rw [q, mul_one] at j
+  exact abs_le.mpr ⟨by nlinarith [sq_nonneg (a*d-b*c)],
+                    by nlinarith [sq_nonneg (a*d-b*c)]⟩
+
+theorem corner_cauchy {x y : ℝ} :
+    (2.31*x+0.023*y)^2 ≤ 0.919*(5.87*x^2+0.060*y^2) := by
+  nlinarith [sq_nonneg x, sq_nonneg y, sq_nonneg (x-y)]
+
+theorem corner_halfplane {u v t : ℝ} (p : 0.088 ≤ u) (q : 0 ≤ t)
+    (h : v ≤ 0.392) (a : 0.381^2*(1+v^2) < 4*u*(u+v)) :
+    0.381^2*(1+v^2+2*v*t) < 4*u*(u+v+t) := by
+  linarith [mul_le_mul_of_nonneg_right p q, mul_le_mul_of_nonneg_right h q]
+
+theorem corner_chord :
+    (1+5/3*0.0404-2*(5/3*0.0404)*(1+0.392^2)*0.48/0.392)/1.0332 -
+       2*0.088*(0.302+0.302*0.19/0.81) > (0.78 : ℝ) := by norm_num
+
+theorem corner_cone :
+    (1+5/3*0.0404-2*(5/3*0.0404)*(1+0.428^2)*0.743/0.428)/1.0332 -
+       2*0.315*(0.230+0.290*0.212/0.788) > (0.57 : ℝ) := by norm_num
+
+/-- Part XLV. Costs and the finite graph. -/
+theorem corner_slope {j k m a : ℤ} (p : 1+k+m ≤ a) (q : a ≤ j-1-2*m) :
+    1 ≤ j-1-k-3*m := by omega
+
+theorem corner_depth {m r : ℤ} (q : r+m ≤ 3) : r ≤ 3-m := by omega
+
+theorem corner_telescope {n : ℕ} (u v z : Fin n → ℝ)
+    (e : ∀ i, u i ≤ v i + z i)
+    (p : ∑ i, z i = 0) : ∑ i, u i ≤ ∑ i, v i := by
+  have h : ∑ i, u i ≤ ∑ i, (v i+z i) :=
+    Finset.sum_le_sum (fun i _ => e i)
+  rwa [Finset.sum_add_distrib, p, add_zero] at h
+
+theorem corner_first {b m : ℝ} (p : 0 ≤ b) :
+    (70-23.928-12.624-30.720)*b+(0.996-0.127-0.348-0.016-0.087-0.392)*m ≥
+    2*(1.36*b+0.013*m) := by linarith
+
+theorem corner_second {b m : ℝ} (p : 0 ≤ b) (q : 0 ≤ m) :
+    (70-23.928-12.624-31.533)*b+(0.996-0.127-0.348-0.016-0.096-0.388)*m ≥
+    2*(0.95*b+0.010*m) := by linarith
+
+theorem corner_full {b : ℝ} (p : 0 ≤ b) (v : ℝ) (q : v ≤ 21.94) :
+    (70-11-11.06-v)*b ≥ 2*13*b := by
+  linarith [mul_le_mul_of_nonneg_right q p]
+
+/-- Part XLVI. Corners and boundary turns. -/
+theorem corner_insertion {a b : ℝ} (p : 3.40 < a) (q : b ≤ 3.385) :
+    0.009 < a-b := by linarith
+
+theorem corner_perimeter {n a b : ℤ} (p : 7 ≤ n) (q : n ≤ 10)
+    (r : 0 ≤ a) (s : 0 ≤ b) (t : 2*a ≤ n) :
+    6506*a+816*(n-a-b)-5456*b-80*max 0 (2*a-2*b) ≤ 35810 := by omega
+
+theorem corner_winding {a b c d : ℤ} (q : 3 ≤ a) (r : 1 ≤ c)
+    (s : 0 ≤ d) (t : a+c = b+d) :
+    10 ≤ a+b+3*c+3*d := by omega
+
+theorem corner_exclude {m e c h : ℝ} (p : 2 ≤ m)
+    (q : h+0.010*m ≤ e) (u : c ≤ h) (v : e ≤ c+0.009) : False := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -2881,3 +2969,23 @@ end SurfaceBounds
 #print axioms SurfaceBounds.roof_noeast
 #print axioms SurfaceBounds.roof_turns
 #print axioms SurfaceBounds.roof_cut
+#print axioms SurfaceBounds.corner_average
+#print axioms SurfaceBounds.corner_cancel
+#print axioms SurfaceBounds.corner_shift
+#print axioms SurfaceBounds.corner_two
+#print axioms SurfaceBounds.corner_harmonic
+#print axioms SurfaceBounds.corner_primitives
+#print axioms SurfaceBounds.corner_cauchy
+#print axioms SurfaceBounds.corner_halfplane
+#print axioms SurfaceBounds.corner_chord
+#print axioms SurfaceBounds.corner_cone
+#print axioms SurfaceBounds.corner_slope
+#print axioms SurfaceBounds.corner_depth
+#print axioms SurfaceBounds.corner_telescope
+#print axioms SurfaceBounds.corner_first
+#print axioms SurfaceBounds.corner_second
+#print axioms SurfaceBounds.corner_full
+#print axioms SurfaceBounds.corner_insertion
+#print axioms SurfaceBounds.corner_perimeter
+#print axioms SurfaceBounds.corner_winding
+#print axioms SurfaceBounds.corner_exclude

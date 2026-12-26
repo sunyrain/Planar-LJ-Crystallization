@@ -2,7 +2,22 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 525 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 544 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## Two percent with shorter terraces
+
+[Theorems CJ and CK, pp. 526–538](Triangular-Grids.pdf#page=526) apply at **all horizontal periods**. Use the downward closed triangular labelling of Section 503, orientation of the elementary faces, unit lengths in $[0.98,1.02]$ and the summable tail. There is no test on nonunit pairs. The path runs to the right in the nominal lattice. Reduce an immediate downward and upward detour to a horizontal edge before reading it.
+
+| Result | Hypothesis on the reduced path | Lower bound on $E_T-PH_\infty$ |
+| --- | --- | --- |
+| CJ | No two consecutive steps in the same oblique direction, with no height bound | $1.36\mathcal B+0.013M$ |
+| CK | All partial rows lie in the top four levels, with no spacing condition | $0.95\mathcal B+0.010M$ |
+
+Here $M$ counts missing horizontal neighbours and $\mathcal B$ measures strain relative to the equilibrium gaps. CJ also allows tilted periods as in Section 524. CK permits any horizontal repeat and arbitrary relaxation below the four levels. A complete half-mesh has the stronger [strain coefficient 13](Triangular-Grids.pdf#page=530). On a horizontal repeat, a partial row costs at least $0.026$ in CJ and $0.020$ in CK.
+
+The [finite graph for CK](Triangular-Grids.pdf#page=536) records nine consecutive column heights. A potential on eight-height states bounds every transition. It cancels along **every** periodic walk. The calculation has 25,213 states and 81,927 transitions. The [remaining interactions](Triangular-Grids.pdf#page=538) use a separate count at each detour depth and a summable tail.
+
+[Theorem CL, pp. 539–544](Triangular-Grids.pdf#page=539) starts with particles. For $P\ge3$ assume $E_T\le Pc(P)+0.009$ and all distances in $[0.98,1.02]\cup[1.72,\infty)$. A surface below $PH_\infty$ must have a bounded nontriangular face or at least $P+5$ upper edges. An isolated pore has at least eleven sides. The key local comparison inserts a site near two concave corners and counts nine attractions. The unrestricted equality $c(P)=H_\infty$ remains open.
 
 ## Arbitrarily many incomplete layers
 
@@ -294,7 +309,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The thirty-seven Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The thirty-eight Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -334,6 +349,7 @@ python -B probe.py
 python -B rim.py
 python -B periods.py
 python -B roofs.py
+python -B corners.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -344,7 +360,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[roofs.py](roofs.py) checks the two cones, the chord lengths, variance and transfer sums, missing and blocked pairs, and the isolated pore count in Parts XLI–XLIII. The 18 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 477.
+[corners.py](corners.py) checks the angular and stress estimates, both path counts, the finite graph and the nine-site insertion in Parts XLIV–XLVI. The 20 additional [Lean lemmas](SurfaceBounds.lean) bring the total to 497.
+
+[roofs.py](roofs.py) checks the two cones, the chord lengths, variance and transfer sums, missing and blocked pairs, and the isolated pore count in Parts XLI–XLIII. The 18 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XLIII to 477.
 
 [periods.py](periods.py) checks the prices for 6,525 directions, the long-range bounds, partial-row geometry and the hexagon inequalities in Parts XXXVIII–XL. The 19 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part XL to 459.
 
@@ -471,7 +489,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLIII.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to XLVI.
 
 ## Results retained from version 1
 

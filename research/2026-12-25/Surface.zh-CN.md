@@ -1,6 +1,23 @@
 # 离格重构怎样才可能降低水平表面张力
 
-邱江杰 · 2026 年 12 月 26 日 · [525 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+邱江杰 · 2026 年 12 月 26 日 · [544 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+
+## 任意周期，2% 边长误差下的短台阶与连续斜边
+
+[定理 CJ 和 CK，第 526–538 页](Triangular-Grids.pdf#page=526)都适用于**任意水平周期**。沿用第 503 节的标号，台阶边界及下方的格点全部占据，三角形保持朝向，单位边实际长度在 $[0.98,1.02]$ 内，扣除整体平移后每周期位移绝对可和。无需另查非单位点对。名义边界从左向右读取，先把紧接着的一下、一上合并为水平边。
+
+| 定理 | 边界条件 | 每周期超过 $PH_\infty$ 的能量下界 |
+| --- | --- | --- |
+| CJ | 不连续走两条同向斜边，层数不限，允许单粒子尖顶 | $1.36\mathcal B+0.013M$ |
+| CK | 只有顶部四层可以部分占据，允许任意连续斜边 | $0.95\mathcal B+0.010M$ |
+
+$M$ 是左右缺失的水平邻居总数，$\mathcal B$ 是相对于平衡层距的应变平方和。只要水平周期中有一行部分占据，就有 $M\ge2$，所以每周期至少多付 $0.026$ 或 $0.020$。完整半网格的[应变系数提高到 13](Triangular-Grids.pdf#page=530)。CJ 还允许第 524 节所述的倾斜条带。
+
+**四层为何能覆盖所有周期？** 这里限制的是表面缺失晶层的高度，水平方向可以有任意多列，深处的晶层也可以继续松弛。[第 534–535 节](Triangular-Grids.pdf#page=536)把连续九列高度写成图的一条边，前八列、后八列分别是起点和终点。对 25,213 个状态、81,927 条转移逐条检查能量不等式。沿任意周期相加时，状态函数的差值自动消去。更远的相互作用通过绕行层数和级数尾项单独控制。
+
+**从粒子出发。** [定理 CL，第 539–544 页](Triangular-Grids.pdf#page=539)要求 $P\ge3$，$E_T\le Pc(P)+0.009$ 且全部距离属于 $[0.98,1.02]\cup[1.72,\infty)$。若表面能低于 $PH_\infty$，接触图必须有孔洞，或上边界至少有 $P+5$ 条边。孤立孔洞至少十一边。证明在相邻两个凹角处插入一个粒子，九个邻居的吸引已足以排除这种构型。
+
+**尚未解决的部分。** 任意周期的无条件等式仍待证明。特别是，近最优构型满足距离间隙、长折返边界和大孔洞不能降能，这些都还需要证明。
 
 ## 任意周期、任意多层的台阶表面
 
@@ -83,7 +100,7 @@ $\mathcal B$ 衡量相对于平衡层距的应变平方和，$M$ 统计左右两
 
 [定理 BS，第 426–433 页](Triangular-Grids.pdf#page=426)进一步证明，当 $m=4$ 时，若要严格降能，权重集中和边长越界必须出现在同一处。要么是内点周围权重超过 $0.98$ 的三角形扇区，要么是完整网格上权重超过 $0.70$ 的连续三行。若两种情况都不发生，便有 $E_T\ge4H_\infty+0.47B$。在接近最优的条件下，[第 431 节](Triangular-Grids.pdf#page=433)排除了 $0.022\le U\le0.70$。完整网格上超过 $0.70$ 的连续三行最多有 9 种起始位置，其中互不重叠的至多 3 组。
 
-[多层台阶、椭圆和孔洞的复算](roofs.py) · [任意周期、台阶和封闭面的复算](periods.py) · [四行稳定性与边界剥离](rim.py) · [浅层观测、薄膜误差和原子数](probe.py) · [局部角度和矩阵](coupled.py) · [深度与截断常数](depth.py) · [复算说明](README.md) · [Lean 引理](SurfaceBounds.lean)。本次新增 18 条 Lean 辅助引理，累计 477 条。几何、紧性与完整定理仍需独立审读。
+[四层状态图、台阶与凹角的复算](corners.py) · [多层台阶、椭圆和孔洞的复算](roofs.py) · [任意周期、台阶和封闭面的复算](periods.py) · [四行稳定性与边界剥离](rim.py) · [浅层观测、薄膜误差和原子数](probe.py) · [局部角度和矩阵](coupled.py) · [深度与截断常数](depth.py) · [复算说明](README.md) · [Lean 引理](SurfaceBounds.lean)。本次新增 20 条 Lean 辅助引理，累计 497 条。几何、紧性与完整定理仍需独立审读。
 
 ## 缺边量为四时，形变必须集中到哪里？
 

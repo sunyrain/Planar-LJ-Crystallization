@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--XLIII.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces and energy gaps (pp.~385, 398), local estimates (pp.~412, 426), films and cuts (pp.~434, 447, 451, 459, 465, 472). All periods with holes and terraces (pp.~487, 495, 500), many layers and contact graphs (pp.~505, 512, 520).
+\head{Parts XIV--XLVI.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces and energy gaps (pp.~385, 398), local estimates (pp.~412, 426), films and cuts (pp.~434--472). All periods with holes and terraces (pp.~487, 495, 500), many layers (pp.~505, 512, 520), shorter terraces and corners (pp.~526, 534, 539).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -14150,5 +14150,496 @@ The estimates do not force an arbitrary low-energy competitor to admit the requi
 
 \head{Reproduction.}
 The integer and rational computations in \texttt{roofs.py} use \texttt{periods.py} and \texttt{holes.py} for the common crossing inventory, series and outward rounding. They include 6,525 directions through radius 60. The Lean checks cover selected scalar steps. The geometric arguments, passage to infinite sums and interpretation of the checks require independent mathematical review.
+
+\topic{cornerresult}{524. Part XLIV. Two percent with shorter terraces}
+
+\noindent At what point does a corner require a separate distance test? We give two further results for the full two percent interval. In both, a surface can be compared with the relaxed equilibrium using only occupied unit edges. The first allows unbounded height. The second allows steep sides and uses a finite graph independent of the period.
+
+\head{Common hypotheses.}
+Use the labelled setting of Section 503, including the summable tail, positive orientation of the elementary triangles and occupation on and below a path of steps $e,f,-g$. As there, separation $0.855$ may replace the orientation hypothesis. Use the reduced path, replacing successive $f,-g$ by $e$. Write $P$ for horizontal period component and $K$ for change of level. Reflect before choosing the ranks so that $K\le0$. Assume throughout
+\[
+                        0.98\le\ell\le1.02\qquad (r=1).
+\]
+Here $r$ is nominal distance, $\ell$ physical distance. Use $\mathcal B,M$ as in Section 254. Both descending neighbours are present everywhere.
+
+\head{Theorem CJ. No two successive steps in the same oblique direction.}
+Suppose neither $f,f$ nor $-g,-g$ occurs, including across the period seam. Then
+\begin{equation}
+                E_T\ge PH_\infty+1.36\mathcal B+0.013M .
+ \label{eq:cornerstep}
+\end{equation}
+One horizontal edge suffices between steps in the same oblique direction. A tip formed by $-g,f$ is allowed, even as the only site in a run.
+
+\head{Theorem CK. A band four layers high.}
+Suppose $K=0$ and, after choosing the origin, the sites of $X$ are all at levels $n\ge0$ and every site at $n\ge4$ belongs to $X$. Then
+\begin{equation}
+                E_T\ge PH_\infty+0.95\mathcal B+0.010M .
+ \label{eq:cornerband}
+\end{equation}
+There is no spacing condition in CK. Arbitrarily many steps per repeat are allowed in either result. In both cases all occupied pairs with $r>1$ have $\ell>1.59$. We also obtain a larger strain coefficient for a complete mesh in Section 528.
+
+\topic{cornerellipse}{525. The two long-distance bounds}
+
+\head{CJ.}
+Every two steps contributing to a rise have a horizontal edge between them. Otherwise an intervening opposite step would give an $f,-g$ pair in the reduced path. The same holds for a drop. Thus on a horizontal interval containing $n\ge1$ contributing steps, including fractional ends of total contributing horizontal extent $a\le n/2$, the change in the chosen direction is at most $\sqrt3 a$ and the interval has length at least $a+n-1$. It follows that
+\[
+              |w(x)-w(y)|\le |x-y|/\sqrt3+1/\sqrt3 .
+\]
+Shift the two origins down by $0.578$ as in Section 506. Use the following parameters in Sections 505--509 with $\epsilon=(5/3)0.0404$ and $\rho=0.381$.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & $s$ & $H$ & $L$ & $p$ & Bounds $J_0,J$\\ \midrule
+CJ & $1/\sqrt3$ & .743 & .315 & .212 & .230,\ .290\\
+Half-plane & 0 & .480 & .088 & .190 & .302,\ .302\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use bars $(T,R)=(1,.73),(1.08,1.07)$ in CJ. The check of \eqref{eq:roofpeak} has slack above $0.002$ on the intervals of width $0.001$ through $0.501$. The chord estimate before undoing the shifts exceeds $0.571$.
+
+\head{CK and the full half-plane.}
+At $s=0$ the only supporting line is horizontal. For foci at depths $U,t+V$ the required inequality is
+\[
+           4U(t+V)>\rho^2(1+2t(V-U)+(V-U)^2).
+\]
+It holds at $t=0$ by $4HL>\rho^2(1+(H-L)^2)$ and persists by $4L>2\rho^2(H-L)$. Use $(1,1.34)$ for both bars and $0.014$ for the bound on the difference of unit normal components in both rows. Section 509 gives a ratio above $0.783$ on a complete half-plane, including fractional points. For CK shift both points down by $4b$ first, at combined cost at most $8bM_0<7.20$. We have proved
+\begin{equation}
+          \ell\ge0.57r-1.20\quad\text{in CJ},\qquad
+          \ell\ge0.78r-7.20\quad\text{in CK}.
+ \label{eq:cornerchords}
+\end{equation}
+
+\topic{cornershared}{526. The direction that disappears at a crossing}
+
+\noindent We work in doubled energy units until Section 536. For a comparison chord in a good rectangle, $t$ denotes side evaluations relative to the comparison gaps as in Section 257. The actual interpolation agrees across the shared side of any two successive triangles. We exploit which side this is before summing the variance.
+
+\head{Rank errors.}
+Put $d=0.00406$, $h_0=4(0.0243)d$ and $h_2=2d^2$. In Sections 262 and 488 one can use $d$ instead of $d_*$ in each individual diagonal estimate here. Indeed the occupied levels in a column $ie+nf$ are exactly $n\ge b(i)$ as in Section 513. Two columns offset by $j'$ have overlapping rays. Along the overlap the equilibrium side corrections compare two translates of a decreasing nonnegative sequence bounded by $d$. Their absolute differences sum to at most
+\[
+              d\,|b(i+j')-b(i)|.
+\]
+For an offset $j'e+\ell f$ the comparison ray begins at $b(i)+\ell$, the other at $b(i+j')$. Restrict first to starts with both bases present. The sum of the differences is therefore at most $d|j'|M$, by telescoping between columns. Only good starts are needed. The estimate holds separately for each diagonal, with zero change on a horizontal side. This also applies to each of the three triangles on $Q$ in Section 261.
+
+\head{Two squares instead of three.}
+At a crossing let $T_*=\sigma_T^2+\sigma_{T'}^2$ and let $R_*$ be this sum with the shared direction omitted in both triangles. With $w_i$ from Section 236,
+\begin{align*}
+ |(F-F')q|^2
+ &\le \frac{w_i^2}{0.919}
+          (2.31\sqrt{R_*}+0.023\sqrt{T_*})^2\\
+ &\le w_i^2(5.87 R_*+0.060 T_*).
+\end{align*}
+In fact the $16/3$ inequality of Section 147 uses only the two nonshared differences. On a horizontal edge retain the full two stretch errors, with $0.014(1.64)<0.023$. This gives the first inequality. The second uses weighted Cauchy--Schwarz. The coefficient of the omitted direction is now small.
+
+\topic{cornerrotation}{527. Summing the three rotations}
+
+\noindent Write $Z=Z_p^{\rm cross}$, $1<r\le60$. Resolve the covariance estimate of Section 236 into its individual crossings. With nominal times $t_i$ and errors $\eta_i$, bound the covariance for $t_i\le t_j$ by $(t_i+\eta_i)(1-t_j+\eta_j)$, denoted $K_{ij}$ and extended symmetrically. For tied times order by the integer weights of the inventory in \texttt{holes.py}. Either bound holds at a tie. Put
+\[
+        \omega_i=\sum_j K_{ij}w_iw_j,\qquad \sum_i\omega_i=Z ,
+\]
+using the same outward rounding as in the inventory. In each product of jumps apply $2xy\le x^2+y^2$ \emph{after} removing the two factors $w_i,w_j$. Thus each crossing's two square estimates in Section 526 are multiplied by $\omega_i$. The list of offsets at a fixed crossing is independent of rank by Section 258.
+
+\head{Averaging.}
+Group steps into triples by rotation through $60^\circ$ modulo sign. The three family speeds $k,|j|,|j+k|$ are permuted. The nominal times, tolerances and normal weights at corresponding crossings agree. At ties the bound can always be assigned in this same order across the three directions. In particular, if equal speeds coincide the bounds for either order agree. The physical order of the triangles at a tied nominal time need not be preserved.
+
+With $a$ the shared direction, the sum of $R_*$ over good starts is at most
+\[
+  2\big(\mathcal B-\mathcal B_a+
+                \lambda_a h_0 J_p M\big),\qquad
+     \lambda_e=1,\quad\lambda_f=\lambda_g=1/2 .
+\]
+Here $\mathcal B_a$ counts just that direction. This follows by summing the remaining proxy squares and using Section 526 once per remaining diagonal. For $T_*$ omit the subtraction and put $\lambda=1$.
+
+The three shared directions run through $e,f,g$. The strain part for $R_*$ therefore gets the factor $2/3$. The rank part gets at most $3/4$ since no $J_p$ exceeds half the sum of the three extents. Indeed the extents are $|j|,|k|,|j+k|$ in some order off the axes and $1,r,r+1$ on them. The largest can receive weight one and the other two only half. This argument compares upper bounds on sums. It does not require rotating $X$.
+
+\topic{cornervariance}{528. Variance totals and the full crystal}
+
+\noindent Use $a=0.919$, $Y_p$ from Section 512 with $c(r)$ now the positive part of the appropriate ratio in \eqref{eq:cornerchords}. In particular
+\[
+ Y_p=\max\{(c(r)/1.007)^2,\, a-0.0092Z\}
+\]
+is constant on each triple of steps in Section 527. Put $C_B=5.87(2/3)+0.060$, $C_M=5.87(3/4)+0.060$. Through radius 60 the total variance loss is at most
+\[
+     \sum_{1<r\le60}2Z S(Y_p)r^{-6}
+                  \big[C_B\mathcal B+C_M h_0 J_p M\big] .
+\]
+Beyond this radius retain Section 489 without the angular improvement. Use $c(60)=0.55$ in CJ or $0.66$ in CK, $Y_p=(c(60)/1.007)^2$ and bound the loss by
+\[
+ 2(5.94)(0.320)(4.85)S(Y_p)
+             \sum_{r>60}r^{-4}(2\mathcal B+2h_2J_p M).
+\]
+The following upper bounds include these tails.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & $\mathcal B$ & $M$\\ \midrule
+CJ &30.720&.087\\
+CK &31.533&.096\\
+\bottomrule
+\end{tabular}
+\end{center}
+The nominal rectangle bound in Section 512 gives $\ell>1.59$ on good nonunit pairs for $r<12$ by checking $r^2(1-\epsilon-0.0092Z)$. At $r\ge12$ use \eqref{eq:cornerchords} directly.
+
+\head{Corollary. A complete mesh at every horizontal period.}
+In the setting of AW the same calculation gives
+\begin{equation}
+                     E_T\ge PH_\infty+13\mathcal B .
+ \label{eq:cornerfull}
+\end{equation}
+Indeed take $c(r)=0.78$ for every $r$ by Section 525 and use $\mathcal B$ in place of $2\mathcal B+2h_2J_p M$ in the tail, since there is no rank change. The variance coefficient is below $21.667$. Keep the mean and stress coefficients $11.060,11$ of Sections 302--303. The doubled remainder exceeds $26\mathcal B$ when $\mathcal B>0$. Rigidity follows as in AW. \qed
+
+\topic{cornerstress}{529. Two trigonometric projections of the row stress}
+
+\noindent The remaining stress is $2\sum_x\beta_{n_x}w_e(x)$, with $\sum|\beta_i|\le H=0.247$ by Section 486. We make the boundary term of Section 263 smaller. The extra quadratic errors can be paid from the variance savings just proved.
+
+\head{Functions on the circle.}
+Use $z=0$ or $0.70$ and set
+\[
+  c(\theta)=(1-z)\cos\theta+z\cos2\theta,\qquad
+  W(\theta)=(1-z)\sin\theta+(z/2)\sin2\theta .
+\]
+Thus $W'=c$. For $\tau_x=(\cos\theta_x,\sin\theta_x)$ in the inward frame write $c_x,W_x$ for these values. With $p_x,L_x,a_x$ as in Section 263 define
+\[
+       A_x=c_x a_x,\quad P_x=c_x\tau_x,\quad
+       G_x=c_x p_x-b W_x .
+\]
+Use $A_x=0$ when the edge is missing. On available triangles $|p_x|\le1.95(0.04)=0.078$ by Section 264. Therefore $|G_x|\le0.87$ at $z=0$ and $|G_x|<0.506$ at $z=0.70$. The latter follows by taking $u=\cos\theta$ and maximizing the upper bound
+\[
+       0.078\,|(1-z)u+z(2u^2-1)|
+                  +b\sqrt{1-u^2}\,|1-z+zu|
+\]
+on subintervals of width $0.001$ of $[-1,1]$.
+
+\head{Projection identity.}
+At $x\in Q$ use $+,{}',\partial,d,v,\eta$ of Section 263. All signs are positive. Dotting the parallelogram identity with $P_x$ gives
+\begin{align*}
+ A_x-A'={}&\partial G-g_{n_x}\partial W
+      +R_x+(P_+-P_x)\cdot\eta\\
+   &{}-c_x\ell'(1-\cos v)+a'(c_x-c'),\\
+ R_x={}&\tfrac12 c_x(1-\cos d)
+               +b_{n_x}\big(c_x\sin d-(W_+-W_x)\big).
+\end{align*}
+Indeed $P\cdot L=c(1/2+p)$ and $L_+=\tau_+/2+b_{n_x}\tau_+^\perp+\eta$. The formula holds without choosing angles consistently along the entire row.
+
+\topic{cornerquadratic}{530. Paying for the second harmonic}
+
+\head{The quadratic terms.}
+At $z=0$ the bound $|R_x|\le0.503d^2$ follows from Section 264. For the second harmonic alone,
+\[
+     \cos(2\theta)\sin d-\frac{\sin(2\theta+2d)-\sin(2\theta)}2
+      =\cos(2\theta)\sin d(1-\cos d)+\sin(2\theta)\sin^2 d .
+\]
+Since $|d|<0.195$ by Section 303, the coefficient after factoring $1-\cos d$ in $R_x$ has magnitude at most
+\[
+              \sqrt{(0.5+0.871(0.195))^2+(2(0.871))^2}<1.87 .
+\]
+Also $|c'(\theta)|\le1+z$ for the scalar derivative, and the derivative of $c(\theta)\tau(\theta)$ has norm at most $1+z$ by convex combination of the two derivative bounds $1,2$. Take $C=1.62$, $K_0=1.95$, and set
+\begin{align*}
+ R_z={}&9C^2\big[0.503(1-z)+0.935z\big]+0.51(4C^2)\\
+       &+(1+z)(3CK_0+1.011(2C)),\qquad
+ Z_0=\mathcal B+2h_0 M .
+\end{align*}
+The quadratic terms sum in absolute value to at most $R_z Z_0$ as in Sections 264 and 487, using the improved rank bound of Section 526.
+
+\head{Summation along the rays.}
+For $\xi_i=\beta_i$ or $|\beta_i|$ let $L_z$ bound $|\sum_X\xi_{n_x}A_x|$. With $\delta=0.02$ we can take
+\[
+ L_z=H\big[R_z Z_0+(G_z+0.00932+1.5\delta)M\big],
+\qquad (G_0,G_{0.70})=(0.87,0.506).
+\]
+The two horizontal differences use Section 264 and $|W|\le1$. For the discarded starts, failure of the first horizontal edge costs at most $\delta$ and failure of the second at most $2\delta$. Each occurs at most $D_e\le M/2$ times and $N=0$. The change of primitive has thus reduced the term independent of the strain.
+
+\topic{cornerrecover}{531. From projected to actual lengths}
+
+\head{A separate sum for the ordinary projection.}
+Write $D_x=\ell_x\cos\theta_x-1$ and use zero on missing edges. In the sum of $D_x-D'$ we need only the \emph{first} horizontal edge at $x$. When it is present $x+f,x+e+f$ are automatically present and $D_x-D'=\partial(L_x\cdot e)$. At each level threshold the variation of the retained set is at most $M$ as in Section 261, trimming just the last site of each run. At a missing edge $D_x-D'\ge-\delta$. Summation with the nonnegative cumulative weights of $|\beta_i|$ therefore gives
+\[
+      \sum_X|\beta_{n_x}|D_x\ge-J,\qquad J=H(1.02+\delta/2)M .
+\]
+At $z=0$ we have $A_x-D_x=1-\cos\theta_x$, taking $\theta_x=0$ at a missing edge. Thus the sum of $1-\cos\theta_x$ with these same absolute stress weights is bounded by $L_0+J$.
+
+\head{Combining the two projections.}
+Use
+\[
+      0\le1-c(\theta)\le(1+3z)(1-\cos\theta)
+\]
+by the double-angle identity. Since $w_e=a_x+a_x^2/2$ and $a_x^2/2\le0.52 w_e^2$ on present edges, the absolute doubled stress at $z=0.70$ is at most
+\begin{align*}
+ &2\big[L_{0.70}+3.10\delta(L_0+J)+0.52 H\mathcal B\big]\\
+ &\hspace{30mm}\le23.928\mathcal B+0.348M .
+\end{align*}
+In this substitution \texttt{corners.py} uses the computed upper bound below $0.506$ for $G_{0.70}$. The original primitive remains useful because it controls the projection error at every angle, including a half-turn. All chain sums are first taken at finite depth and pass to the limit by the summable tail as in Section 267.
+
+The remaining issue is the cost of the steps whose rectangles are incomplete. We next estimate how frequently a long detour can be necessary.
+
+\topic{cornerdetour}{532. Part XLV. The least necessary detour}
+
+\noindent Use $p=je+kf$, $k>0$ or $k=0,j>0$. Through radius 60 the middle sector of Section 510 is complete. Work on the right, reflecting the left sector as there. With both ends occupied let $t$ be the least nonnegative integer for which the horizontal portion of
+\[
+                        f^{k+t}\ e^{j-t}\ (-g)^t
+\]
+is occupied throughout. For $j=0$ take $t=0$, otherwise $t\le j-1$ because a single horizontal edge always suffices at that depth. The sloping portions are present by descent. Use Section 511 with this value of $t$ for $r<25$.
+
+\head{A second estimate on horizontal steps.}
+For $k=0$ put $n=j-t$, $u=(n-1)/2$. Project along the middle horizontal direction, averaging the two middle angles for even $n$ using successive small lifts. Write
+\[
+        p(\gamma)=\min_{l\le z\le h}z\cos(\min(\pi,\gamma)),
+                    \qquad l=0.98,\quad h=1.02 .
+\]
+The physical distance is at least
+\[
+   \sum_{i=0}^{n-1}p(0.144|i-u|)
+     +2\sum_{i=0}^{t-1}p\big(\pi/3+0.192+0.144(i+u)\big).
+\]
+This uses just the turns of Section 511 along each part. Take the greatest of these lower bounds and \eqref{eq:cornerchords}, discarding negative values before squaring. Denote the resulting lower bound on $\ell^2$ by $Q_t$.
+
+\head{Prices in doubled units.}
+Use \eqref{eq:roofprice} with $z=Q_t/r^2$. Take $B_0=0.866$ with three improvements. Use $0.352$ at squared distance three as in Section 514. On $2e$ blocked with the end present both horizontal edges are missing and the reference length is unchanged, so take zero. On $j=0$ and its reflection take $0.557$. Indeed the flat coefficient vector has just one nonzero entry equal to one. Each coefficient changes by at most $0.033$ as in Section 265 and their sum is at most one, so the absolute sum is at most $1.066$.
+
+\topic{cornercount}{533. Counting steps by the depth of the first crossing}
+
+\noindent Fix $j\ge0,k\ge0$ on the right and let $A_u$ bound the number of occupied blocked pairs with $t\ge u$ in units of $D_e$. Use $A_0=\max(1,j)$ for $k>0$ and $A_0=j-1$ for $k=0$ by Section 514. If $D_e=0$ the corresponding counts vanish. For $u\ge1$ put $m=k+u$. Failure at $t=u-1$ means there is a missing site at level $m-1$ relative to the start. In coordinates $ie+nf$ its relative column lies in $[1,j-u]$.
+
+\head{The bound in CJ.}
+The horizontal distance from the initial point to the first missing site is at least $1/2+(3/2)(m-1)$, since the boundary must descend at least $m$ levels. This follows exactly as in Section 510, now with one horizontal edge between steps contributing to this descent. Since the relative abscissas are integers plus $(m-1)/2$, round upwards by $1/2$. From the far endpoint to the last missing site we similarly need at least $1+(3/2)(u-1)$. Thus the relative column of the first missing site is between $k+u$ and $j-1-2(u-1)$. At a fixed column the horizontal failure just before it determines the start by translation. Hence
+\[
+                     A_u=(j-1-k-3(u-1))_+ .
+\]
+
+\head{The bound in CK.}
+The missing site has no occupied predecessor along $f$, back through the starting row. The initial column is occupied throughout those same $m$ levels. In each of the $m$ rows there is a positive horizontal failure within the first $j-u$ edges. They are distinct since $K=0$. Conversely each failure can be used at most $j-u$ times per possible starting level. The starting level belongs to $[0,4-m]$ and at most $m$ different levels can use that particular failure. Therefore
+\[
+                A_u=(j-u)_+\min\big(1,(5-m)_+/m\big).
+\]
+The left sector uses $C_e$ in place of $D_e$. The two sides add to $M$. For horizontal steps use $D_e\le M/2$.
+
+\topic{cornerstates}{534. A finite graph for the four incomplete layers}
+
+\noindent In CK we can do better than separate counts for the most expensive displacements. In coordinates $ie+nf$ write $h_i$ for the least occupied level in column $i$. The admissible sequences are exactly the periodic words satisfying
+\[
+               0\le h_i\le4,\qquad h_{i+1}\ge h_i-1 .
+\]
+Indeed the first descending edge fills each ray and the second gives the inequality. The number of failures from column $i$ to $i+1$ is $(h_{i+1}-h_i)_+$. Work on the right and use the window of nine consecutive letters $w=(h_i,\ldots,h_{i+8})$.
+
+\head{Which interactions are recorded?}
+Take $1\le j\le8$, $0\le k\le9$, $j+k\ge2$. Put $b_r=h_{i+r}$ and $B_j=\max_{0\le r\le j} b_r$. By Section 255, for the given displacement the blocked starting levels are precisely
+\[
+                         b_0\le a<B_j .
+\]
+Indeed all columns of the rectangle below its first row are complete when that row is present. If $a+k<b_j$ use the missing-end price $-(4-0.866)r^{-6}$, where $r$ now denotes the nominal length. This includes the credit of Section 491 since $2\phi(r)>4r^{-6}$. Otherwise use the occupied price of Section 532 with
+\[
+          t=\min\{u\in[0,j-1]\cap\Z:
+                   \max_{0\le l\le j-u} b_l\le a+k+u\}.
+\]
+For $j=0$, $2\le k\le9$, a failure occurs exactly for $b_0\le a<b_1$. Use $t=0$ on that whole range.
+
+\head{Horizontal terms.}
+Count the prices for $k=0$ with half weight. Use the identical rule on the reflected columns in coordinates $-e,g$. Reflection represents the same horizontal occupied pairs in reverse, with the same least detour and price. The missing horizontal counts agree by zero tilt. Hence the two window sums together are an upper bound on the net price of all the specified steps. Only these counts and prices are reflected. The rank used in the energy expansion stays fixed.
+
+\topic{cornercertificate}{535. Verifying every cycle at once}
+
+\noindent Use eight consecutive heights as a vertex. Each window of nine heights gives an edge from its first eight letters to its last eight. Successive columns of a periodic surface trace a closed directed walk. This applies also when one period is shorter than the window.
+
+\begin{center}
+\begin{tikzpicture}[x=.94cm,y=.72cm,every node/.style={font=\small}]
+ \draw[sea,thick] (-.35,1.3)--(7.35,1.3);
+ \draw[rust,thick] (.65,-.84)--(8.35,-.84);
+ \foreach \x/\h in {0/1,1/0,2/3,3/2,4/2,5/1,6/0,7/0,8/2}{
+   \node[draw=navy!32,fill=navy!4,inner sep=5.3pt] at (\x,.25) {$\h$};}
+ \node[anchor=west,text=sea] at (8.6,1.3) {initial state};
+ \node[anchor=west,text=rust] at (8.6,-.84) {next state};
+ \node[anchor=west,text=muted] at (8.6,.25) {one transition};
+\end{tikzpicture}
+\end{center}
+
+\head{Integer check.}
+Set $U=10^{10}$. For a window $w$ with initial and final states $v,v'$ let $C(w)$ be the sum in Section 534, each price rounded up in units of $1/U$ after including its weight. The following inequalities admit an integer solution. We require
+\[
+ C(w)-0.305U(b_1-b_0)_+\ \le\ V(v')-V(v).
+\]
+To verify this, start all $V$ at zero. Visit the admissible windows in lexicographic order and raise $V(v')$ when necessary to enforce the displayed inequality. After at most 20 passes check every inequality afresh, with no changes allowed. In \texttt{corners.py} eight passes suffice on 25,213 states and 81,927 transitions. Only the final simultaneous check is used for the proof. No convergence theorem or rounding assumption on the unknown $V$ is needed.
+
+\head{Summation.}
+On a closed walk the terms involving $V$ cancel. Thus the right window costs at most $0.305D_e$ in energy units of the doubled comparison. The reflected one costs at most $0.305C_e$. This proves the asserted control for arbitrary repetitions, including walks which visit a state more than once in the same period. The remaining displacements will be counted by Section 533.
+
+\topic{cornercosts}{536. Completing the two comparisons}
+
+\head{The net blocked price.}
+For a step outside the windows, let $p_t$ be its occupied price and $q_t=\max_{i\le t}p_i$, using detours starting at zero. In Section 533 charge
+\[
+                  \sum_{u\ge0}(A_u-A_{u+1})q_u
+\]
+per indicated failure. Indeed the increments of $q$ are nonnegative and each increment uses only starts with $t\ge u$. Stop at the first zero count. Other missing ends pay for themselves by Section 491. In CJ the additional $2\phi(2)|K|$ from the signed horizontal term on $2e$ covers the change of rank multiplicity $0.020|K|$.
+
+Beyond radius 60 use Section 258 and charge $4(1.061)c(60)^{-6}r^{-6}(|j|+2)M$ per direction. Section 149 sums this tail. In both cases the short checks of Section 532, including the windows in CK, give $Q_t>1.59^2$ on every occupied step tested. Together with Section 528 this proves separation. These arguments used the unit intervals and the given orientations alone.
+
+\head{Totals.}
+The following columns are the two coefficients in the doubled comparison, including all tails.
+\begin{center}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+&\multicolumn{2}{c}{CJ}&\multicolumn{2}{c}{CK}&Sections\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+&$\mathcal B$&$M$&$\mathcal B$&$M$&\\ \midrule
+Initial credit&70&.996&70&.996&254, 257\\ \midrule
+Transfer&0&.127&0&.127&513\\
+Stress&23.928&.348&23.928&.348&531\\
+Mean&12.624&.016&12.624&.016&488\\
+Variance&30.720&.087&31.533&.096&528\\
+Blocked&0&.392&0&.388&532--536\\ \midrule
+Remainder&2.728&.026&1.915&.021&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Divide by two to obtain \eqref{eq:cornerstep} and \eqref{eq:cornerband}. The equality case at $PH_\infty$ follows as in Section 517. At horizontal period a partial row costs at least $0.026$ or $0.020$ respectively, since $M\ge2$. \qed
+
+\topic{cornergraph}{537. Part XLVI. Two adjacent concave corners}
+
+\noindent We return to the particles themselves, with no assignment above the tail. Take a horizontal period $P\ge3$ as in Section 498. Use the wider contact rule and the same near-minimum tolerance as in CF,
+\begin{equation}
+   [0.98,1.02]\ \cup\ [1.72,\infty),\qquad E_T\le Pc(P)+0.009 .
+ \label{eq:cornergap}
+\end{equation}
+The distance rule applies to every pair in the lift. Use the upper walk length $h$ from Section 498, counting edge sides. A pore is a bounded nontriangular face. Isolation is defined as on page 520.
+
+\head{Theorem CL.}
+Under \eqref{eq:cornergap}, at least one of the following holds.
+\begin{itemize}
+ \item The contacts form the full triangular half-mesh. Then $E_T\ge PH_\infty+13\mathcal B$ with the recovered labels.
+ \item There is a pore. Each pore has at least seven sides, and an isolated one has at least eleven.
+ \item There are no pores and $h\ge P+5$.
+\end{itemize}
+In the last case, if the walk is simple and the first alternative fails, its development either has a backward step or reaches at least five levels above its deepest boundary point and contains two successive steps in the same oblique direction.
+
+\head{The two local fans.}
+By Section 498 the graph is connected and embedded, and each site before the cut has at least three contacts. At a vertex with exactly one exposed sector the other fan has $k=2,3,4$ triangles by the bounds of Section 309. Call the case $k=4$ a concave corner. We prove that two such corners cannot be consecutive along the same exposed walk, with both four-triangle fans on the other side. The estimate in Section 240 used narrower intervals. Here it is important to count the interactions with the other vertices of the two fans.
+
+The proof uses insertion of a whole orbit. This is an admissible energy comparison once the separation $0.855$ is checked. The new contacts do not have to satisfy the distance rule imposed on the original surface.
+
+\topic{cornerfan}{538. Nine neighbours of a proposed site}
+
+\noindent Suppose the exposed walk has consecutive vertices $A,B,C,D$ with concave corners at $B,C$. Choose $B=(-s/2,0)$ and $C=(s/2,0)$ and draw the exposure above $BC$. Put $l=0.98$, $u=1.02$. In this local picture the second coordinate increases upwards.
+
+\begin{center}
+\begin{tikzpicture}[x=2.03cm,y=2.03cm,every node/.style={font=\small}]
+ \fill[sea!8] (-1,.866)--(-1.5,0)--(-1,-.866)--(0,-.866)--(1,-.866)--(1.5,0)--(1,.866)--(.5,0)--(-.5,0)--cycle;
+ \draw[muted] (-1,.866)--(-1.5,0)--(-1,-.866)--(0,-.866)--(1,-.866)--(1.5,0)--(1,.866);
+ \foreach \x/\y in {-1.5/0,-1/-.866,0/-.866} {\draw[muted] (-.5,0)--(\x,\y) (.5,0)--(-\x,\y);}
+ \draw[sea,very thick] (-1,.866)--(-.5,0)--(.5,0)--(1,.866);
+ \draw[rust,dashed] (0,.847) circle(.9);
+ \draw[rust] (-.5,0)--(0,.847)--(.5,0);
+ \foreach \x/\y/\a/\p in {-1/.866/A/above left,-.5/0/B/below left,.5/0/C/below right,1/.866/D/above right,-1.5/0/G/left,-1/-.866/H/below,0/-.866/X/below,1/-.866/I/below,1.5/0/J/right}
+  \fill[navy] (\x,\y) circle(1.6pt) node[\p] {$\a$};
+ \draw[rust,fill=white,thick] (0,.847) circle(2.5pt) node[above] {$w$};
+ \node[anchor=west,text width=5.7cm,text=muted] at (1.96,.4) {Nominal fans. The proposed site $w$ is slightly below the equilateral tip. The dashed circle has radius $0.90$. There are seven filled triangles in the two fans together.};
+\end{tikzpicture}
+\end{center}
+
+\noindent The neighbours at $B$ in order through the filled fan are $A,G,H,X,C$. At $C$ they are $B,X,I,J,D$. These give nine distinct existing sites including $B,C$. Indeed any further common neighbour would form an empty contact triangle on $BC$, impossible on the exposed side or on the side already occupied by $X$.
+
+\head{The two outer vertices.}
+Write $A=(-a,y)$, $\gamma=\angle ABC$. Then $114.94^\circ\le\gamma\le130.32^\circ$ by the exposed gap and the four opposite angles, each at least $57.42^\circ$. Thus
+\[
+       0.94\le a=\frac{|AC|^2-|AB|^2}{2s}\le1.172,
+                   \qquad 0.746\le y\le0.926 .
+\]
+Use $|AC|\ge1.72$, $-\cos\gamma<0.648$ and $a-s/2\ge0.43$. Reflection gives the same bounds at $D$. The proposed site is $w=(0,0.847)$.
+
+\topic{cornerblocker}{539. Clearance of the insertion disk}
+
+\head{Known neighbours.}
+The distances to $B,C$ are in $[0.978,0.989]$, and those to $A,D$ in $[0.94,1.177]$ by Section 538. The angle of $Bw$ from $BC$ lies between $58^\circ$ and $61^\circ$. In the fan at $B$ the angles of $BG,BH$ measured from $BC$ through the exposure are respectively in
+\[
+ [114.94^\circ+57.42^\circ,130.32^\circ+62.72^\circ],
+ \qquad [360^\circ-2(62.72^\circ),360^\circ-2(57.42^\circ)] .
+\]
+The angle of $BX$ below $BC$ is in $[57.42^\circ,62.72^\circ]$. In particular the shorter angles from $Bw$ to all three exceed $90^\circ$, and those to $BG,BX$ are below $136^\circ,124^\circ$. Use the same bounds at $C$. By the cosine rule we obtain
+\[
+ \begin{array}{c|ccc}
+        & X & G,J & H,I\\ \hline
+ \text{distance from }w &[1.2,1.78]&[1.2,1.87]&[1.2,2.02]
+ \end{array}
+\]
+where the last upper bound uses the triangle inequality.
+
+\head{A possible additional site.}
+Every contact of $B$ or $C$ has been counted. A further site inside or on the circle would have absolute horizontal coordinate $x\le0.90$ and height $v$ with $v\ge-0.053$. The distance to the nearer endpoint is at least $1.72$, forcing $v>0$. On each interval $[a,b']$ of width $0.001$ from zero to $0.90$ this requires
+\begin{align*}
+ v_-&=\sqrt{1.72^2-\max(0.51-a,b'-0.49)^2}\le v,\\
+ v&\le v_+=0.847+\sqrt{0.90^2-a^2}.
+\end{align*}
+There are 276 intervals left after discarding $v_->v_+$ with the outward rounding of \texttt{corners.py}. On each $v_->0.926$ and
+\[
+ (0.94-b')^2+(v_--0.926)^2>1.02^2,\qquad
+ (1.172-a)^2+(v_+-0.746)^2<1.72^2 .
+\]
+The distance to $A$ or $D$ on the same side would fall strictly in the forbidden gap. Thus the disk is empty.
+
+\topic{cornergain}{540. The gain and the perimeter of an isolated pore}
+
+\noindent For an interval $[a,b']$ put
+\[
+   m(a,b')=\min_{r\in\{a,b'\}}
+                   \big(2(1.06091)r^{-6}-1.061^2r^{-12}\big).
+\]
+This bounds the attraction from below by concavity in $r^{-6}$. The nine sites of Section 538 give at least
+\begin{align*}
+ &2m(0.978,0.989)+2m(0.94,1.177)+m(1.2,1.78)\\
+ &\hspace{20mm}{}+2m(1.2,1.87)+2m(1.2,2.02)>3.4125 .
+\end{align*}
+Any other site is farther than $0.90$, so its contribution helps. The inserted images are separated by at least $P$ and also help. Since $e_*>-3.385$, the gain exceeds $0.009$. This contradicts \eqref{eq:cornergap} and proves the exclusion of consecutive concave corners.
+
+\head{Isolated pores.}
+Use the signed turns of Section 520 in degrees. If $n$ is the perimeter and $q,m$ count the vertices with $k=4,2$ respectively, then $2q\le n$. The upper turn bounds for $k=4,3,2$ are respectively $65.06,8.16,-54.56$. We can save $0.80$ on each edge between a concave corner and a three-triangle fan.
+
+Indeed, if the edge is at most $1.01$ the exposed angle at the corner is at least $115.74^\circ$, or $116.54^\circ$ with both incident edges that short. Use opposite distance at least $1.72$. If the edge is longer than $1.01$, the adjacent filled angle at the other end is at most $61.92^\circ$ by the cosine rule, in place of $62.72^\circ$. At a three-triangle fan the two boundary edges use different triangles. Therefore
+\[
+  360\le65.06q+8.16(n-q-m)-54.56m-0.80(2q-2m)_+ .
+\]
+For $7\le n\le10$ the maximum right side is $358.10$. This proves the bound of eleven. When the isolation hypothesis fails we retain the bound of seven from CF.
+
+\topic{cornerwalk}{541. The projection loss at a wide contact interval}
+
+\noindent Suppose the graph has no pores. A nonsimple upper walk still requires $h\ge P+6$ by Section 521. The disk argument there needs only minimum degree three, a full triangular interior with six faces per interior vertex and the simple bottom cycle. These all hold by Sections 309 and 498.
+
+\head{Simple upper cycle.}
+Develop from depth. At a vertex of the cycle $k=2,3,4$, so the headings change by at most one unit of $\pi/3$ at a time. A step with negative horizontal projection costs at least five units in the \emph{total} loss $h-P$, as follows. If zero is absent, or if both zero and heading $3$ occur, Section 522 gives loss at least six without using either insertion exclusion.
+
+Otherwise a backward step has heading $+2$ or $-2$. Change signs if necessary and take an excursion through $+2$ between consecutive occurrences of heading zero. The two changes before the first $+2$ and those after the last $+2$ turn in opposite directions. One pair consists of concave corners. By Section 540 they require at least one intervening straight join. Hence there are at least three edges of heading $+1$ in addition to a $+2$ edge. Vertical balance requires at least four edges with negative vertical component. The loss is at least
+\[
+                     3(1/2)+3/2+4(1/2)=5 .
+\]
+In particular $h\le P+4$ forces a simple forward development.
+
+\head{How many rows can a forward path use?}
+Let $d$ be the number of $f$ steps in a repeat. There are also $d$ steps $-g$, so $d=h-P$. The difference between greatest and least level on the path is at most $d$. There can be no immediate change between the opposite sloping headings, which would take a turn of $120^\circ$. The winding and multiplicity argument of Section 518 therefore recovers the full set on and below the path, with all nominal unit pairs present as contacts.
+
+Thus for $h\le P+4$ a shift of the origin puts the recovered set in CK. Its four possible partial rows place no bound on the depth of relaxation. This is the point where a fixed number of incomplete rows controls a question with unbounded horizontal period.
+
+\topic{cornerend}{542. Consequences for arbitrary periods}
+
+\head{End of the proof of CL.}
+In the forward case, height range at most four gives CK. At any height, absence of two consecutive steps in the same oblique direction gives CJ. If a row is partial, either estimate gives
+\[
+             E_T\ge PH_\infty+0.020>Pc(P)+0.009.
+\]
+This contradicts \eqref{eq:cornergap}. Otherwise the half-mesh is complete and Section 528 applies. Together with the results for pores and backward headings this proves CL. \qed
+
+\head{How the hypotheses enter.}
+The following summary concerns the two percent interval.
+\begin{center}\small
+\begin{tabular}{@{}p{.25\linewidth}p{.38\linewidth}p{.26\linewidth}@{}}
+\toprule
+Given & Additional restriction & Conclusion\\ \midrule
+Full labelled mesh & None beyond Section 300 & Strain coefficient 13\\[3pt]
+Oriented downward closed mesh & No consecutive equal oblique steps & CJ at any height\\[3pt]
+Oriented downward closed mesh & Horizontal repeat, at most four levels partially occupied & CK with arbitrary slopes of the lattice path\\[3pt]
+Particles above a horizontal tail & Distance rule and near optimality in \eqref{eq:cornergap}, $P\ge3$ & CL with no prescribed indexing above the tail\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third line the four levels form the band specified on page 526. For particles alone the conclusion still allows configurations with large pores, a long upper walk or a violation of the distance rule when one seeks an unrestricted competitor. No exclusion of all these possibilities has been established. In the one percent setting CI gives stronger perimeter thresholds.
+
+\head{Checks.}
+The program \texttt{corners.py} uses the rational bounds of \texttt{roofs.py}, \texttt{periods.py} and \texttt{holes.py}. It includes the finite graph, the crossing sums, the insertion disk and the final scalar margins. The companion Lean file checks selected identities and inequalities. In particular the finite graph verifies an inequality for every legal transition. Its interpretation in terms of the particle energy and the geometric arguments still require independent review.
 
 \end{document}
