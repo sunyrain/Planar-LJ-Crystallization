@@ -2,7 +2,23 @@
 
 **Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 275 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 301 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## What must fail at a first period with lower tension?
+
+[Theorem AV, p. 292](Triangular-Grids.pdf#page=292) uses only physical distances. Take a horizontal strip of integer period $P$, either realizing $c(P)$ with summable tail or a finite reconstruction with $E_T-Pc(P)<10^{-9}$. Include all periodic copies in the plane. If each pair distance belongs to
+
+$$[0.9957,1.0043]\ \cup\ [1.64,\infty),$$
+
+the contacts recover a complete triangular half-lattice and $E_T\ge PH_\infty+4\mathcal B$. Equality requires the period-one equilibrium up to translation. There is no assumption on holes, degrees or supplied labels. At period four combine this test with the [different distance and height tests](Triangular-Grids.pdf#page=230). Neither the period-four problem nor the free horizontal tension is settled.
+
+[Check the rows starting at depth](Triangular-Grids.pdf#page=293). A single uncovered edge between covered ones admits an insertion or identifies a specific irregular pair. On a longer gap the tip just before the gap contributes enough outward force to rule it out. [The force bound](Triangular-Grids.pdf#page=296) uses only the verified rows and minimum separation $0.855$ elsewhere. In the inward half-disk there are 42 candidate steps beyond the contacts. All longer interactions are included via a disk integral.
+
+## Can a circuit around a hole obstruct the assignment of labels?
+
+[Theorem AS, p. 276](Triangular-Grids.pdf#page=276) works for general competitors. Assign nonzero lattice differences to ordered pairs at physical distances below 16,384. They must be periodic, standard at depth, antisymmetric and additive on triples in range. Use the two length rules of AR below for these differences. No global assignment is needed. The restricted horizontal tension equals $H_\infty$. At a saving of $\epsilon$ per length every proposed assignment has at least $\epsilon P/18$ failures disjoint in particle orbits [by AT](Triangular-Grids.pdf#page=277).
+
+[Theorem AU](Triangular-Grids.pdf#page=279) gives a related bound with only named unit links and charges for unexplained attractions. [Two holes with opposite circulations](Triangular-Grids.pdf#page=290) give examples passing AS where even deleting $o(P)$ particles cannot recover AR. The examples concern admissibility only.
 
 ## Can large holes and large rotations act together?
 
@@ -164,7 +180,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The seventeen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The nineteen programs use only the standard library. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -184,11 +200,15 @@ python -B films.py
 python -B cylinder.py
 python -B intrinsic.py
 python -B holes.py
+python -B charts.py
+python -B stepforce.py
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-Part XIV adds [holes.py](holes.py) with 6,525 directions, 556,464 crossings, signed sums for the first stress moment and the estimates with radius 4096. It imports [metric.py](metric.py) and [intrinsic.py](intrinsic.py). A separate set of 18,648 small occupancy examples tests flux, variation and blocked counts. The 17 further [Lean lemmas](SurfaceBounds.lean) include the algebra behind the projection, the three strip estimates from the rounded bounds, and the sum over physical shells. All 168 have explicit axiom checks. These checks do not formalize the full proofs.
+[charts.py](charts.py) checks the transfer of coefficients, the large-distance costs, both constant tables and sample circuits. [stepforce.py](stepforce.py) checks sector bounds, the 900 intervals for insertion and the two force budgets in rational arithmetic. [SurfaceBounds.lean](SurfaceBounds.lean) has 15 new lemmas for Part XV and 17 for Part XVI, bringing the total to 200 with axiom checks. They cover selected deductions including the strict energy decrease. The geometric and analytic arguments still require review.
+
+Part XIV adds [holes.py](holes.py) with 6,525 directions, 556,464 crossings, signed sums for the first stress moment and the estimates with radius 4096. It imports [metric.py](metric.py) and [intrinsic.py](intrinsic.py). A separate set of 18,648 small occupancy examples tests flux, variation and blocked counts. The 17 further [Lean lemmas](SurfaceBounds.lean) include the algebra behind the projection, the three strip estimates from the rounded bounds, and the sum over physical shells. All 168 through Part XIV have explicit axiom checks. These checks do not formalize the full proofs.
 
 Part XIII adds [intrinsic.py](intrinsic.py), which imports the lattice enumeration and tail formula from [metric.py](metric.py). It verifies the scalar estimates for the boundary symbol, 3,201 directions and 188,544 crossings, the exclusion disks for proposed insertions, the force enclosures and both parts of the period-four deletion bound. [SurfaceBounds.lean](SurfaceBounds.lean) adds 26 lemmas, bringing the total through Part XIII to 151. These checks cover selected inequalities. Mesh recovery, change of variables, infinite summation and the reduction to the finite bounds are analytic steps in the paper.
 

@@ -80,9 +80,9 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Part II.} Theorems C--E on page 13 give exact selection of one translate at spacings $1/\sqrt3$ and $1/2$ for every particle count, an $O(1)$ remainder for optimized spacings at least $0.48$ and a leading expansion of about $0.0131467/\sqrt N$ in the effective spacing.
 
-\head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For the restriction at period four see page 230.
+\head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Part XIV.} Arbitrary vacancies and large rotations preserve the horizontal minimum under tests on labelled distances (pp.~254--255, 271).
+\head{Parts XIV--XVI.} Holes and rotations (pp.~254, 271), local lattice steps (p.~276) and a distance test for near minimizers at every period (p.~292).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -7407,5 +7407,649 @@ with the constants of AR. Thus distant folding alone cannot evade the tests. Thi
 
 \head{Verification.}
 The function \texttt{finite\_range} in \texttt{holes.py} checks the projection constants, both packing counts and the final sums with rational arithmetic. The Lean file includes the scalar polarization and shell bound. As a separate test, \texttt{strip\_examples} checks 18,648 occupation patterns, including 13,968 tilted strips. It tests both signs of the flux, the variation in Section 261 through level five and the blocked counts through radius three. These examples do not enter the proof. The geometrical and analytical reductions require independent review.
+
+\topic{nocentres}{274. Part XV. Local increments around holes}
+
+\noindent Theorem AR labels each particle by one lattice point. A circuit about a cavity can obstruct this assignment, even if the geometry is nearly perfect at every point of the circuit. Here we allow a nonzero sum of lattice steps around such a circuit. The proof uses unit links and local triangles. It never cuts the crystal along a path from the hole to the surface.
+
+\head{Setting.}
+Take a physical strip of separation at least $0.855$ with period $T=(P,bK)$ in inward coordinates, $P,K$ integral, $K$ even, $P>|K|/2$. Use the deep triangular lattice, allowing a summable displacement per repeat after a common translation. Outside a finite band the upper end is empty and the deep end has its usual indexing. This includes the finite reconstructions and horizontal realizing surfaces of Section 157. All tests are in the planar lift, including periodic copies.
+
+\head{Theorem AS. Triangle consistency suffices.}
+Put $R_*=4096$. For every ordered pair $x,y$ with physical distance $0<d<4R_*$ assign a nonzero lattice increment $p(x,y)$, periodically, agreeing with the usual label difference sufficiently deep. Require
+\begin{equation}
+ p(y,x)=-p(x,y),\qquad p(x,y)+p(y,z)=p(x,z)
+ \label{eq:localadd}
+\end{equation}
+on all triples of distinct sites with the three pairs in range. Put $r=|p(x,y)|$. Use one row throughout.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Rule & $r=1$ & $r>1,\ d<R_*$ & $\gamma$ & $\rho$ & $\kappa$\\ \midrule
+I & $0.99\le d\le1.01$ & $d\ge0.95r$ & $0.05$ & $0.049$ & $7.5$\\
+II & $0.98\le d\le1.02$ & $d\ge0.985r$ & $0.007$ & $0.066$ & $3.9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then with the link counts and rank sum of Section 276,
+\begin{equation}
+ \boxed{\quad E_T\ge PH_\infty+\gamma M+\rho(N+N')+\kappa\mathcal B .\quad}
+ \label{eq:localincrement}
+\end{equation}
+There is no upper distance test on nonunit increments. Their values in the band $R_*\le d<4R_*$ are used only for consistency. There is no condition on a circulation around a loop other than what follows from \eqref{eq:localadd}. The same constants give a facet estimate in Section 275.
+
+Every assignment in AR gives these increments by subtraction. In Section 288 we construct configurations satisfying I for which even deleting a sublinear number of particles per repeat cannot produce an assignment in AR.
+
+\topic{fewtriangles}{275. Facets and a count of incompatible triples}
+
+\head{Square cells.}
+Keep Section 6. Apply AS including the exterior, prescribing the usual differences between points of the fixed crystal outside and in a collar of width $\sqrt l-1$. Denote the resulting liminf for each rule by $h_{\rm loc}$. Then
+\[
+ h_{\rm loc}(0,1)=H_\infty,\qquad
+ h_{\rm loc}(\nu)\ge H_\infty|\nu_y|+(\gamma/b)|\nu_x| .
+\]
+In particular the associated intersection of half-planes has a horizontal facet of length at least $2\gamma/b$. The class for II contains all the competitors in Theorem K. The estimates concern the restricted bodies. We have not proved the corresponding assertion for the free crystal.
+
+Indeed the repetition in Section 268 works for \eqref{eq:localadd}. For sufficiently large squares every triple straddling a seam has all three sites in fixed lattice regions. Assign the usual differences there. The period is a lattice vector. The energy comparison and horizontal upper competitors of that section apply, as does the rotation through the six sectors.
+
+\head{Theorem AT. A necessary number of failures.}
+In a horizontal strip try any periodic antisymmetric assignment of nonzero increments on the specified pairs, standard at depth. Count as failures the pairs violating the chosen row and triples violating \eqref{eq:localadd}. Let $m$ be the maximum number of failures disjoint in particle orbits. A failure involving two images of one particle uses its orbit only once. Then
+\begin{equation}
+                       E_T\ge PH_\infty-18m .
+ \label{eq:badtriples}
+\end{equation}
+In particular, a saving of $\epsilon$ per length forces at least $\epsilon P/18$ disjoint failures for \emph{every} such assignment, even one chosen to minimize the count. No labels have to be propagated around long circuits in this test.
+
+Indeed the failure family is finite modulo the period. Remove every orbit used by a maximum disjoint family. No failure survives, because a surviving failure could be added to the family. The hypotheses are inherited on removing sites. Use Section 191 at cost at most six per orbit, then AS. This proves \eqref{eq:badtriples}. For a direct test avoiding the triples altogether we give a separate estimate in Section 277.
+
+\head{Remaining issue.}
+The two positions of a close pair cannot be given unrelated increments on adjacent triangles. A rotation of the discrete frame on going around a hole can still prevent consistency. Our result distinguishes this issue from a net translation of the labels.
+
+\topic{abstractlinks}{276. Partial unit links without an origin}
+
+\noindent We prove a more general estimate. Choose any periodic undirected subgraph of the physical pairs. Give the outgoing links at each vertex distinct names from $\{\pm e,\pm f,\pm g\}$, using opposite names on reversal. Link lengths lie in the unit interval of the chosen rule. Require the ordinary lattice links with their usual names sufficiently deep. The sole local completion rule is
+\begin{equation}
+ x\xrightarrow{a}y,\quad x\xrightarrow{b'}z,\quad |b'-a|=1
+                 \quad\Longrightarrow\quad y\xrightarrow{b'-a}z .
+ \label{eq:localfan}
+\end{equation}
+In particular two links with a given name have different endpoints when their starts differ. No names are required on the other physical pairs. The names determine combinatorial directions and do not constrain absolute angles. Sections 278--285 use these hypotheses alone.
+
+For the application to AS select the pairs with unit increments. Two coincident outgoing names would give zero on the pair of endpoints, since all three distances are at most $2.04$. The same triple argument gives \eqref{eq:localfan}. Thus this is an admissible graph.
+
+\head{Counts.}
+Denote the number of missing links with name $a$ by $D_a$ per repeat. Write $C_a=D_{-a}$, and take
+\[
+ M=C_e+D_e,\qquad N=D_f,\qquad N'=D_g .
+\]
+Reflect horizontally, including the names and the period convention, if necessary to have $N\le N'$. This can reverse the sign of $K$. Section 133 gives $C_e-D_e=-K$, $C_f-D_f=P-K/2$, and $C_g-D_g=P+K/2$. It uses only injectivity and the indexing at depth.
+
+Follow $-f$ until it stops, and let the number of steps be the rank $n_x$. A cycle modulo the period has rank $\infty$. These are the only infinite backward paths, since $-f$ leads out at depth and the maps are injective. Use $g_\infty=d_a(\infty)=0$ for the excess gaps and shifts of Section 138. For $a=e,f,g$ put
+\[
+ w_a(x)=\tfrac12(\ell_a(x)^2-1),\qquad
+ \mathcal B=\sum_{x,a}(w_a(x)-d_a(n_x))^2 ,
+\]
+with $\ell_a=1$ at a missing link. Finite rank multiplicities decrease from $P-K/2+N$ to $P-K/2$. Indeed there are $N$ finite chains ending in a missing $f$ link and $P-K/2$ tails continuing to depth. Cycles contribute to none of these counts.
+
+\topic{unpaidgraph}{277. The attraction that the unit links must explain}
+
+\noindent Use one of each pair of opposite steps $p=je+kf$ as in Section 254. For $r=|p|>1$ start from a particle $x$ and attempt to build the rectangle of Section 255 by following its named links. For the first two short rectangles start along the first axis, then follow the second from every site of the first row. In the middle rectangle start along $g$, then follow $f$. For $r>60$ start both ways along $e$, then follow $f$. Success gives a \emph{good} step with a specific endpoint. Otherwise call the step blocked. Repeated particles in a large rectangle are permitted. See Section 278.
+
+\head{A test using the unit graph only.}
+Take $c=0.79$ in I and $c=0.9655$ in II. Write $\phi=-V$. For a physical pair at distance $d$ without a link, look for good steps from either endpoint to the other with $1<r\le4d$. Use
+\[
+ A(x,y)=\max\big(\{0\}\cup\{\phi(\max(d,cr)):\text{such a step}\}\big),
+ \qquad U(x,y)=[\phi(d)-A(x,y)]_+ .
+\]
+Let $\mathcal U_{<}$ be the sum of $U$ on these unlinked pairs with $d<R_*$, once per unordered pair per period. It is finite. The definition uses no increment on a nonlinked pair.
+
+\head{Theorem AU.}
+Write $K_+=\max(K,0)$. With the constants below we have
+\begin{align}
+ E_T\ge {}&PH_\infty+\mu M+\eta(N+N')+\lambda\mathcal B-0.04K_+
+                    -\mathcal U_{<}\notag\\
+          &+\sum_{\rm blocked}\big(\phi(r)-a_0r^{-6}\big).
+ \label{eq:onlylinks}
+\end{align}
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rule & $\mu$ & $\eta$ & $\lambda$ & $a_0$\\\midrule
+I & $0.162$ & $0.347$ & $7.56$ & $0.230$\\
+II & $0.078$ & $0.264$ & $3.94$ & $0.458$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every term of the blocked sum is positive since $r^6\phi(r)>2.08$ for $r\ge\sqrt3$. One may keep any finite part of it. Thus a finite test is possible even if the increments of AS cannot be supplied. A new physical attraction only has to be paid for once, even if two routes through the graph reach the same endpoint.
+
+\topic{localgrid}{278. Rectangles can be continued without choosing labels}
+
+\noindent Suppose two neighbouring vertices in a row both have a link to the next row in the same prescribed direction. If the two axes are at $60^\circ$, apply \eqref{eq:localfan} at one end to get the short diagonal and at the other end to get the edge of the next row. For axes at $120^\circ$ start at the other end. Thus a successful construction by the tree in Section 277 carries every unit edge of the rectangle with its prescribed name. Interchanging the two growth orders gives the same result whenever both orders begin at a corner. The test is therefore independent of this choice. The argument applies to $-f$ steps as well.
+
+Each fixed path of names acts by a partial injection, including on the periodic quotient. This proves that the count in Section 258 still applies. Indeed each failed tree edge can be charged to a missing link after an injective prefix. The two orders in the middle rectangle may be averaged. In particular,
+\begin{equation}
+ W=\sum_{\rm blocked}r^{-6}\le0.107M+0.326N+0.271N' .
+ \label{eq:chartblocked}
+\end{equation}
+No list of globally unoccupied sites is involved.
+
+\head{Local triangles.}
+Within a successful rectangle, interpolate the physical positions on the nominal triangles. Across a common edge the two opposite vertices are distinct, by the two different names at a shared vertex. The physical triangles lie on opposite sides, by separation and the argument of Section 231. Thus the affine gradients have the same determinant sign at adjacent faces. Each complete inner fan is locally one-to-one. Indeed the six distinct neighbours, in their cyclic order of names, go around in one sense and each angle is close to $60^\circ$ (in particular between $50^\circ$ and $70^\circ$). They make exactly one turn. The interpolation is a local homeomorphism at every interior point.
+
+The map of the entire rectangle need not be one-to-one. Nevertheless, if two triangle images in any of the constructions have overlapping interiors, their three physical vertices coincide as a set. Otherwise there is an edge crossing, an overlap of two edges past a common vertex or a vertex on or inside another triangle. The first and last possibilities are excluded by Section 231 with $1.02$ as upper length. Two collinear edges from one vertex in the same sense would have endpoints at most $0.04$ apart. On coincident triangles the names on corresponding edges are the same. Consequently their two nominal coordinates differ by a translation throughout that triangle.
+
+\topic{accountcharts}{279. An energy comparison allowing repeated endpoints}
+
+\noindent At each start use every outgoing step. For a unit step put $\Phi=\phi(d)$ on a link and $\Phi=0$ otherwise. For longer steps set
+\[
+ \Phi=\phi(\max(d,cr))\quad\text{on a good step},\qquad
+ \Phi=0\quad\text{on a blocked step}.
+\]
+Here $d$ is the distance to the endpoint of the construction and may even be zero, in which case use $\phi(cr)$. All these numbers are nonnegative. Put $\mathcal U=\sum U(x,y)$ over unlinked pairs at all distances. We claim
+\begin{equation}
+ E_T\ge PH_0-\frac K2\sum_{j\ge1}j\phi(j)
+           +\sum_{x,p}\big(\phi(r)-\Phi\big)-\mathcal U .
+ \label{eq:accountcharts}
+\end{equation}
+
+\head{Truncate far inside the solid.}
+Retain all sites above a line parallel to $T$ between two deep lattice layers. Use the bulk credit $|e_*|=\sum_p\phi(r)$ at each retained site. For internal pairs the sum of $\Phi$ with both ends retained, plus $\mathcal U$, bounds all their attractions from above. Indeed use the link if present and otherwise the best good step of Section 277. Each such choice is specific to a single pair. Additional nonnegative terms can only increase this upper bound. This also treats contacts with periodic copies. Interactions crossing the deep cut enter the truncated sum of site energies with half weight.
+
+Consequently in using all outgoing $\Phi$ from retained starts we may add back each one going across the cut. For fixed $p=(h,kb)$ this credit tends to $\phi(r)[Pk-hK]_+$ by the ordinary lattice count. The physical attractions across the cut tend in total to $\sum_p\phi(r)|Pk-hK|$. For this last limit, pairs up to any fixed length converge by the deep indexing. Those at distances in $[L,2L)$ have $O_T(L)$ possible starts per repeat in a band at the cut, each with $O(L^2)$ partners by separation, at cost $O(L^{-6})$ each. This gives a uniform dyadic tail. For the credits use the lower limit of nonnegative sums. Thus the combined lower contribution is
+\[
+ \tfrac12\sum_p \phi(r)(Pk-hK)
+        = PH_0-\tfrac12K\sum_{j\ge1}j\phi(j).
+\]
+This proves \eqref{eq:accountcharts}. The convergences of the two other sums are detailed below.
+
+\topic{bookcharts}{280. Beginning the strain estimate}
+
+\noindent For fixed $p$, only $O_X(1+r)$ starts per repeat lie within reach of the nonbulk region, since the construction takes $O(1+r)$ unit steps of bounded length. For $r>1$ each summand $\phi(r)-\Phi$ is $O(r^{-6})$. Deeper in the solid the change in potential is bounded by a constant times $r^{-7}$ times the sum of the endpoint displacements, by the mean value theorem and the cutoff $cr$. The displacements are measured after the common translation. This gives absolute convergence in \eqref{eq:accountcharts}. The bound on $\mathcal U$ is in Sections 284--285.
+
+\head{Missing units and comparison profile.}
+For the calculation assign nominal final potential $V(1)$ to a missing unit link. Its extra credit in \eqref{eq:accountcharts} is $\phi(1)$. Since $2D_e=M+K$, the horizontal term at $j=1$ cancels its signed part. Thus in doubled units the unit credit is at least $0.996M+1.992(N+N')$. The remaining tilt loss in ordinary units is at most $0.04K_+$, since
+\[
+ \tfrac12\sum_{j\ge2} j\phi(j)\le1.061\sum_{j\ge2}j^{-5}<0.04 .
+\]
+Use the equilibrium comparison of Section 254 at each start, with the flat profile for rank $\infty$. The cost in doubled units relative to $2PH_\infty$ is at most $0.020M+0.040N$ by the multiplicity count in Section 276.
+
+\head{Longer steps.}
+At a blocked step retain the extra credit $\phi(r)$ in ordinary units and first calculate with nominal final potential $V(r)$. Keep its linear term from Section 259. For each of the required side bases take the path of Section 281 to that offset. Put $w=0$ if the path or the final edge is missing. The list need not be an actual deformation. The doubled error bound from Section 259 is now only
+\[
+               (0.008+25.48(1.76)u)r^{-6}\le 2a_0r^{-6}.
+\]
+On good steps use the comparison segment of Section 257 in the developed rectangle. The potential at $\max(d,cr)$ satisfies the same lower bound there, even at a coincidence. Indeed replace $y$ by $\max(y,y_0)$ if needed, then use monotonicity above the potential minimum. The strain and direction estimates use only the actual interpolated map on the rectangle. Nothing requires the physical chord to be a link.
+
+\topic{wordtransport}{281. Moving coefficients along words}
+
+\noindent On vertex fields write $T_a h(x)=h(x_a)$ if the link exists, zero otherwise. For each side base $d=j'e+\ell f$ use the following paths, whether or not the rectangle succeeds.
+\begin{itemize}
+\item In the first two rectangles of Section 255 follow $e$ or $-e$ first, then the indicated downward axis. In the large rectangle use signed horizontal steps followed by $f$.
+\item In the middle rectangle take $g$ first, then $f$.
+\end{itemize}
+Thus the number of horizontal steps plus $g$ steps is $|j'|$, and $g$ occurs before any $f$. The number of $g$ steps is at most
+\[
+ m_p=\begin{cases}\min(k,(-j)_+)&r\le60,\\0&r>60.\end{cases}
+\]
+In particular each field on a blocked step is well defined by its individual path.
+
+\head{Level boundaries.}
+Set $X_i=\{x:n_x\ge i\}$, including cycles. For a set $S$ let $V_e(S)$ count missing $e,-e$ neighbours within $S$, including neighbours absent in the whole graph. Then
+\[
+ V_e(X_i)\le M+2iN .
+\]
+Indeed $X_{i+1}$ is the $f$ image of $X_i$ after at most $N$ deletions, each costing at most two. Horizontal adjacencies survive the image by Section 278. This argument counts actual ends and works also on infinite rows. The rank comparison along present horizontal links in Section 140 remains valid. Trace the two linked sites backwards together. Their predecessors, when present, are linked. At a discrepancy one more predecessor on the longer side lacks the corresponding horizontal link, by \eqref{eq:localfan}. For this failure each shorter rank occurs at most once, with fixed rank difference, possibly infinite.
+
+\head{One horizontal translation.}
+For the normalized scalar coefficient $F=F_{d,a}$ of Section 139 write $F_i(x)=\ind_{X_i}(x) F(n_x-i)$, with the limiting value at infinity. For $|h|\le u$ and summable fields as used here, replacing $\sum F_i T_{\pm e} h$ by $\sum F_i h$ costs at most
+\[
+ u\left[(M+2iN)\sup|F|+2M\sum_n|F(n)-F^\circ|\right].
+\]
+Indeed use the boundary count for unmatched terms and the preceding comparison restricted to shorter ranks at least $i$ for the rest.
+
+\topic{movingg}{282. An exact vertical transfer and its error for the other diagonal}
+
+\noindent We have $\sum F_i T_f h=\sum F_{i+1}h$ exactly. For $g$ one has
+\[
+                   T_g h=T_f T_{-e}h
+          \quad\text{wherever the first $f$ link exists}.
+\]
+Either additional link forces the other by \eqref{eq:localfan}. Consequently at the $g$ step after $i$ downward steps pay at most $uN\sup|F|$ and then use the horizontal estimate at level $i+1$. After $m$ such steps the extra coefficient of $uN\sup|F|$ is
+\[
+                  \sum_{i=0}^{m-1}(1+2(i+1))=m(m+2).
+\]
+The remaining parts of the horizontal estimate use $|j'|$ as in Section 260. For the pure shifts $d_a$ the comparison by multiplicity costs the same $d_*N\sup|F|$ as there, with $d_*=0.00477$.
+
+\head{Summing over steps.}
+The horizontal coefficient of $M$ in doubled units is unchanged, at most $0.076$ in I and $0.153$ in II. With $\lambda_a,L_p$ as in Section 260 the coefficient of $N$ is at most
+\[
+ 25.48\sum_{r>1} r^{-6}
+       \big(d_*+u\,m_p(m_p+2)\big)
+             \left(\sum_a|\lambda_a|+L_p\right)
+ \le
+ \begin{cases}0.248&\text{I},\\0.461&\text{II}.\end{cases}
+\]
+For $r>60$ only the $d_*$ term remains. See \texttt{charts.py}. There is no separate $ku$ term since an interrupted path already evaluates to zero.
+
+\head{What remains.}
+After this transfer the side evaluation at the target uses its own rank, and a coefficient from starting rank $n$ and offset level $\ell$ occurs at every target of rank $n+\ell$. Thus Section 143 cancels both diagonal coefficients and leaves the same horizontal stress $2\sum\beta_{n_x}w_e(x)$. At infinite rank use the whole-plane coefficients, zero in each direction by optimal spacing and symmetry. Indeed every finite offset contributes there with the flat gaps. The fields $w$ are summable by the deep hypothesis and so are the shifts by rank multiplicity. Section 260 and the present bounds also control absolute values before the transfer.
+
+\topic{graphangular}{283. Why the quadratic estimates still hold}
+
+\head{Triangle squares.}
+For every fixed offset in a successful rectangle, the map from the start to the vertex there is a partial injection, being a fixed word. In Section 262 compare along the paths of Section 281. Each $g$ step can be replaced by $f,-e$ when $f$ exists, with at most $N$ exceptions, as in Section 282. This gives the same bound $4T_0d_*J(M+N)$ in \eqref{eq:newtransfer}. The estimate also covers the three local triangles in the projection formula, by following $e$ and then $f$.
+
+\head{Angular averaging.}
+For a fixed triangle offset map starts into actual complete fans of the required type, by sending the triangle to its corner with outgoing $e,f$ or $-e,-f$. This is injective, and the two named sides determine the whole triangle. The three proxy values $t^\circ$ therefore depend only on the image triangle. In the sum of their squared directional evaluations, add all missing translates by including all complete fans of that type. Among the fans of one type each side of a given name is used at most once, since the opposite corner is forced. This supplies the fixed arrays of triples in Section 265. Half times, axial evaluations and the fourth moment hold as there, giving $(0.188/3)\mathcal B$. The crossing lists and variance estimates are internal to each developed rectangle. In particular the estimate for an individual jump uses adjacent triangles of the same sign and needs no inverse on the entire rectangle.
+
+\head{Projection.}
+Use $Q$ where the paths $e,e^2,f,ef$ exist. The three required triangles follow by Section 278. On the horizontal chains of $X_i$ the first two tests trim only right ends. A missing $f$ removes at most two consecutive candidates and creates at most two ends. Thus $V_e(Q\cap X_i)\le M+2(i+1)N$ and the complement of $Q$ has size at most $2M+2N$. This also holds on cycles. The chain summation of Section 264 uses $W_\infty=\sum_i\xi_i$ and $\xi_\infty=0$, since the difference sum on each $f$ cycle vanishes. This proves that the stress, mean and variance rows of Section 267 apply unchanged, including their boundary costs.
+
+\head{A second use of projection.}
+The estimates for $\Theta,F_e,F_f$ in Section 270 carry over. For the orientation count a nonterminating $f$ chain from a finite rank goes to depth. If both chains continue forever their triangles are adjacent to the positive tail. If only the neighbouring chain terminates, after the first meeting with a chain going to depth the horizontal adjacency persists until termination by Section 278. Thus there are still at most $7RN$ occurrences of this kind in the first $7R$ ranks.
+
+\topic{graphdisks}{284. Overlap when the coordinates need not agree}
+
+\noindent For a physical shell $R\le d<2R$ with $R=4096\cdot2^i$, mark missing $e,-e,f,g$ links as in Section 271. Pay first for every endpoint within \emph{physical} distance $12R$ of a mark. There are at most $800R^2(M+N+N')$ such endpoints by separation. Each costs at most $50R^{-4}$, as in Section 271.
+
+\head{Boxes.}
+From each remaining endpoint build the box $[-4R,4R]\times[0,4R]$ in coordinates $e,f$, horizontally first and then down. All paths have physical length below $12R$. They give the whole box by Section 278. For an endpoint of rank at least $3R$ start also at its $3R$-th predecessor with box $[-3R,3R]\times[0,6R]$. This box contains the original endpoint at $(0,3R)$. Build this second box in two stages to keep all paths short. Start by forming the row $[-3R,3R]$ at level $-3R$ relative to the original endpoint, then the columns through level zero. These paths cost at most $9R$ steps. The row at zero agrees with the one already constructed by uniqueness of the horizontal steps through the centre. Continue with the first box for the lower half.
+
+\head{Lifting a ray.}
+The nominal disk of radius $2.5R$ at a deep endpoint, or of radius $1.72R$ after $2R$ forward steps at a shallow one, is thus available, including the triangles it meets. Its image contains the open disk of $0.9655$ times its radius at the image centre. Lift a ray starting at the centre, using the local homeomorphism of Section 278. The lifted length is bounded by the image length divided by $0.9655$, by the least stretch on each triangle. A lift remaining in a smaller closed disk can always continue, since it converges at a finite end by this length bound. Global injectivity is unnecessary. At a deep endpoint this finds the other particle as a vertex of the box at nominal distance at most $d/0.9655$.
+
+\topic{graphshell}{285. From a common triangle to a step}
+
+\noindent For two shallow endpoints $x,y$ discard failed descents as in Section 272, at total cost at most $500R^{-4}F_f$. The two image disks overlap. Pick a point of their open intersection off all edges. The two preimages lie in triangles with identical physical vertices, with the same names by Section 278. The difference $p$ of their nominal coordinates relative to the two original starts is therefore a lattice vector. The identical offsets $2Rf$ to the disk centres cancel, so $|p|\le3.44R$.
+
+\head{Which endpoint is reached?}
+Take the order so $p=je+kf$ is outgoing. A common vertex has coordinates $(u,v)$ in the box from $x$ and $(u',v')$ from $y$, with $(u-u',v-v')=(j,k)$. Start at $(j,k)$ in the first box and follow the path that went from $y$ to the common vertex, horizontally and then by $f$. The horizontal range between $j$ and $u$ and the levels from $k$ to $v$ are in the first box. The two paths now have identical names and identical final particle. By injectivity their starts agree, so the vertex at $(j,k)$ is $y$. For the deep case of Section 284 one already has the other vertex in the extended box. If its offset points backwards, follow the reverse path starting from that vertex, using the forward box there. All the rectangles in question fit since $1.155(3.44)R+3<4R$. Thus the step is good in either case. Distinct endpoints give $p\ne0$ and unlinked endpoints give $r>1$.
+
+\head{The remaining cost.}
+Here $r\le4d$ so the step is eligible in Section 277. In the deep case $U=0$. In the shallow case apply the polarization estimate of Section 272 in the first box, since $c\le0.9655$. The rank bound there uses only paths of at most $8R$ steps, so a missing link in the backward comparison would have been marked. For a fixed $p$ each offset is still an injection on starts. A start and step can serve only one pair. Thus the remaining charge is at most $336R^{-4}(10\mathcal B+F_e+2F_f)$. Summing the three charges by Section 273, with $40000$ replacing $22500$, gives
+\[
+ \mathcal U-\mathcal U_{<}\le
+             0.001\mathcal B+0.004M+0.052N+0.004N'.
+\]
+This derivation uses a translation on just one shared triangle at a time. No choices at two different overlaps need agree.
+
+\topic{graphsum}{286. Combining the link estimates}
+
+\noindent In \eqref{eq:accountcharts} retain $\sum_{\rm blocked}(\phi(r)-a_0r^{-6})$ as in Section 280, the tilt loss $0.04K_+$ and the charge $\mathcal U_{<}$. The rest of the lower estimate above $PH_\infty$ is at least
+\begin{align*}
+ &\tfrac12\big[(70-b_1)\mathcal B+(0.996-0.020-b_2)M\\
+ &\hspace{33mm}+(1.992-0.040-b_3)N+1.992N'\big]\\
+ &\hspace{8mm} -0.001\mathcal B-0.004M-0.052N-0.004N' .
+\end{align*}
+Use the sums $(b_1,b_2,b_3)$ of the stress, mean and variance rows in Section 267 and the replacement transfer row $(0,0.076,0.248)$ for I or $(0,0.153,0.461)$ for II. Pair the $N$ coefficient with the first $N$ of the $N'$ terms as in Section 267. This gives exactly the lower bounds in \eqref{eq:onlylinks}, proving AU. \qed
+
+\head{The short pairs of AS.}
+We now have increments satisfying \eqref{eq:localadd}. For every unlinked pair at distance $d<R_*$ use its unique outgoing order. Then $1<r\le d/c_b$ where $c_b=0.95$ in I and $0.985$ in II. For fixed start and step there is at most one such partner. Two would have zero increment between them, since their distance is less than $2R_*$. If this step is good, its endpoint is the partner. Indeed the construction path has at most $2r+2$ steps. All its vertices are within $1.02(2r+2)$ of the start, and within $4R_*$ of the partner. Addition along the path gives the prescribed increment, hence the same endpoint. Here one can extend the increment to zero on equal arguments, so the induction covers a repeated site. Thus $U=0$ on this pair.
+
+Otherwise charge the pair to this particular blocked step. Its cost is at most $\phi(c_b r)$ since $d\ge c_br$ is above the potential minimum. This gives
+\[
+                  \mathcal U_{<}\le\sum_{\rm blocked}\phi(c_br).
+\]
+The bound can be sharpened for a positive tilt, as we do next.
+
+\topic{incrementend}{287. The horizontal flux and the cost of a cut}
+
+\head{Recovering the tilt.}
+Look only at ordered pairs with increment $2e$ and $d<R_*$. They form a partial injection, again by the triple test and reversal. It is the usual translation at depth. If $D$ sources and $C$ targets are missing per repeat, Section 133 gives $C-D=-2K$, hence $D\ge2K_+$. At each of these missing sources the $2e$ step must be blocked. Otherwise the two successive links give increment $2e$ to an endpoint at distance at most $2.04$. This blocked step was never charged in Section 286. Consequently
+\[
+              \mathcal U_{<}\le
+       \sum_{\rm blocked}\phi(c_b r)-2K_+\phi(2c_b).
+\]
+Since $2\phi(2c_b)\ge2\phi(2)>0.04$, this pays the entire tilt loss.
+
+\head{Conclusion.}
+In \eqref{eq:onlylinks} the remaining cost per blocked step is at most
+\[
+ \phi(c_b r)-\phi(r)+a_0r^{-6}
+ \le\big(2.122(c_b^{-6}-1)+a_0\big)r^{-6}.
+\]
+The coefficient is below $0.995$ in I and $0.660$ in II. Use \eqref{eq:chartblocked} and $0.326N+0.271N'\le0.597(N+N')/2$. This proves \eqref{eq:localincrement}, and hence AS and AT. \qed
+
+\head{An alternative finite test.}
+The same proof works with no increments on the nonlinks if one can do the following. For a horizontal strip, discard unlinked pairs with $U=0$. Assign each remaining pair at $d<R_*$ to any blocked step based at either endpoint with $c_b r\le d$, using a step at most once. This is a finite matching problem after taking the period quotient. Count different images as different pairs when required by the quotient. No additivity of the assignments is needed. At nonzero tilt just reserve at least $2K_+$ unused blocked $2e$ steps. More generally the sum of $\phi(d)_+$ on unassigned pairs may be subtracted on the right of \eqref{eq:localincrement}. Thus \eqref{eq:onlylinks} gives a way to evaluate a proposed unit graph without extending the names to all nearby pairs.
+
+\topic{twocuts}{288. A strip with nonzero circulation}
+
+\noindent Here is a family to which AS applies but AR cannot apply, even after removing $o(P)$ particles per repeat. It tests the difference between the hypotheses. We make no claim that this family has small energy.
+
+\head{Two openings in a periodic strip.}
+Take an even integer $S\ge16384$, with $P=16S$. Extend the following function periodically from $[-8S,8S]$,
+\[
+           h(s)=\min\big(1,\max(0,(4S+64-|s|)/128)\big).
+\]
+Use physical points $(s,bk)$ in the rows $k\ge-5S$, $k\in\Z$, with
+\[
+ \begin{cases}
+              s-h(s)-k/2\in\Z & (k<0),\\
+              s-k/2\in\Z & (k\ge0).
+ \end{cases}
+\]
+In each repeat remove the two rectangles $|k|\le2S$, $\big||s|-4S\big|\le S$, including their boundaries. The transition in the upper crystal takes place across each opening. The lower crystal is unchanged below the openings.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.42cm,every node/.style={font=\small}]
+ \fill[navy!5] (-8,-4.6) rectangle (8,5);
+ \fill[sea!10] (-4,0) rectangle (4,5);
+ \draw[navy] (-8,5)--(8,5);
+ \draw[muted,dashed] (-8,0)--(8,0);
+ \foreach \x in {-4,4}{
+  \draw[rust,very thick] (\x,5)--(\x,2);
+  \draw[muted,fill=white] (\x-1,-2) rectangle (\x+1,2);
+  \node[muted] at (\x,0) {hole};
+ }
+ \draw[sea,thick,->] (-6,3)--(-2,3)--(-2,-3)--(-6,-3)--(-6,3)--(-5,3);
+ \node[sea] at (0,3.8) {$h=1$};
+ \node[navy] at (-6.5,3.95) {$h=0$};
+ \node[navy] at (6.5,3.95) {$h=0$};
+ \node[navy] at (0,-3.5) {ordinary rows};
+ \node[muted,right] at (8,0) {$k=0$};
+\end{tikzpicture}
+
+{\small\color{muted}One period. The two ramps are drawn as vertical strokes.}
+\end{center}
+
+\head{Local differences.}
+Above the cut take differences of $(s-h(s),bk)$ and below it differences of $(s,bk)$. For mixed pairs in range take the actual difference. A site involved in a mixed pair has $|k|<2S$, so each upper endpoint is on a plateau where $h$ is integral. The two upper sites of a mixed triple must lie on the same plateau, since different plateaux here are separated by at least $2S$. This proves \eqref{eq:localadd}. The function $s-h(s)$ is strictly increasing with slopes between $127/128$ and $129/128$. Consequently $128/129\le d/r\le128/127$ in all three cases. This proves separation and rule I.
+
+\topic{forcedcuts}{289. Why every global assignment fails on many circuits}
+
+\head{The circuit about the left opening.}
+For $0\le i<\lfloor S/10\rfloor$ take
+\[
+       L_i=-6S-4i,\qquad R_i=-2S+4i,\qquad m_i=3S+4i .
+\]
+Cross from left to right on row $-m_i$ and return on row $m_i$ between the same two abscissae. Descend on the right and ascend on the left by alternating slanted unit links. Use the specified abscissa at even levels and add $1/2$ at odd levels. The endpoint rows are even, the side paths are entirely on plateaux, and all sites on the circuit have full fans of six neighbours, including a layer of triangles on both sides of the circuit.
+
+On the top the horizontal count is
+\[
+        (R_i-h(R_i))-(L_i-h(L_i))=4S+8i-1 .
+\]
+On the bottom it is $4S+8i$. Each vertical path has zero net horizontal increment. The sum of the increments of AS around the circuit is therefore $-e$. The other opening has the opposite sign. Across an entire period there is no discrepancy.
+
+\head{Rigidity on the circuit.}
+Suppose the particles have distinct lattice labels satisfying AR in either row of its table. Each edge of every triangle in the fans just described must have labels at distance one. Its physical length is at most $128/127$ and the nonunit alternative would require at least $0.95\sqrt3$. On one triangle the label differences are thus the images of our increments under a single orthogonal map. Across a shared edge the map is forced to continue. Of the two possible third vertices of an equilateral triangle the old one is excluded by injectivity. The fans form a connected family under this adjacency, so the circuit would have label sum of norm one, which is impossible.
+
+\head{Many distinct obstructions.}
+These circuits together with their fans are disjoint in particle orbits. Consecutive horizontal paths are four levels apart, and the two nested side paths on either side are separated horizontally by at least $3.5$. This also separates each outer side from the ends of the inner horizontal paths, while an outer horizontal path is four levels beyond the inner sides. One layer adds at most one level and $1.01$ horizontally. All the supports stay inside the same period. Thus at least $\lfloor S/10\rfloor$ deletions are necessary for AR. The obstruction persists at arbitrarily large periods while the consistency test of AS has fixed radius. \qed
+
+\topic{stripforces}{290. Part XVI. A distance test at every period}
+
+\noindent Return to the horizontal problem of Section 228. In the following statements take an integer period $P\ge1$ and either a realization of $c(P)$ with summable tail as in Section 157 or a finite reconstruction satisfying $E_T-Pc(P)<10^{-9}$. Use the planar lift, including images. Put
+\[
+    l=0.9957,\qquad u=1.0043,\qquad D=1.64 .
+\]
+Call a pair regular if its distance belongs to $[l,u]\cup[D,\infty)$ and call a site regular if all pairs incident to it are regular. Pairs in $[l,u]$ are contacts.
+
+\head{Theorem AV.}
+If every pair is regular, the contacts give the full half-lattice indexing of AK, and with the squared length errors of that theorem
+\begin{equation}
+             \boxed{\qquad E_T\ge PH_\infty+4\mathcal B .\qquad}
+ \label{eq:firststep}
+\end{equation}
+Equality requires the period-one equilibrium up to translation. There is no input about the degrees, holes, number of layers or correspondence of particles to lattice sites. The period-one solution passes this test by Section 137.
+
+\head{Why look at the first break?}
+Start from the known rows at depth and extend them towards the surface. The first partly covered row has either a gap of a single edge where an insertion is favourable, or a longer gap. In the latter case the first site inside the gap feels an outward pull from the last covering triangle. The complete mesh on the other side determines enough of the opposing attraction to prove a strictly positive outward force. We need no description of the rest of the surface.
+
+\head{Consequences.}
+If $h(0,1)<H_\infty$, the first strict dyadic drop of Section 166 occurs at $P\ge4$, by the period-two result. Each realizing surface there must contain a pair with
+\[
+                r<0.9957\qquad\text{or}\qquad 1.0043<r<1.64 .
+\]
+At $P=4$ combine this with the different exclusion and the height test on page 230. These witnesses may be different. We have not ruled out either kind of irregular pair. Section 291 makes the location of the test precise. The numerical inequalities in this part are checked in \texttt{stepforce.py}.
+
+\topic{stoptest}{291. How far towards the surface must one check?}
+
+\head{A local version of AV.}
+The following procedure either gives the conclusion of AV or exhibits an irregular pair. Only separation $0.855$ is assumed outside the region tested. Begin sufficiently deep to have the usual rows and regular sites throughout the lower half, by the tail hypothesis. Test the current row for regularity. Stop with the offending pair if any site fails. Mark a row edge when it has a contact triangle on the upper side, opposite its lower triangle.
+\begin{itemize}
+\item With all edges marked, check the pairs of consecutive upper tips. If regular they are contacts. Continue with their row.
+\item With no marks the indexing is complete.
+\item With some but not all edges marked, every run of unmarked edges has length one. At each such edge there is an irregular pair between one of the two flanking tips and a particle in the proposed insertion disk of Section 293.
+\end{itemize}
+In particular the third case cannot occur under the hypothesis of AV.
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,every node/.style={font=\small}]
+ \foreach \x in {-4,-3,...,3}{
+  \fill[navy!6] (\x,0)--(\x+.5,-.866)--(\x+1,0)--cycle;
+  \draw[muted!70] (\x,0)--(\x+.5,-.866)--(\x+1,0);
+ }
+ \draw[muted!70] (-3.5,-.866)--(3.5,-.866);
+ \foreach \x in {-4,-2,2,3}{
+  \fill[sea!12] (\x,0)--(\x+.5,.866)--(\x+1,0)--cycle;
+  \draw[sea,thick] (\x,0)--(\x+.5,.866)--(\x+1,0)--cycle;
+  \fill[sea] (\x+.5,.866) circle(1.4pt);
+ }
+ \draw[sea] (2.5,.866)--(3.5,.866);
+ \draw[rust,very thick] (-3,0)--(-2,0) (-1,0)--(2,0);
+ \foreach \x in {-4,-3,...,4} \fill[navy] (\x,0) circle(1.5pt);
+ \draw[rust,thick,dashed] (-2.5,.82) circle(.105);
+ \node[rust,above] at (-2.5,.93) {insert};
+ \node[sea,above] at (-1.5,.89) {$Q$};
+ \node[navy,below] at (-1,0) {$A$};
+ \node[navy,below] at (0,0) {$B$};
+ \node[navy,below] at (1,0) {$C$};
+ \draw[->,very thick,rust] (0,0)--(0,.9) node[above] {outward};
+\end{tikzpicture}
+
+\parbox{.91\linewidth}{\small\color{muted}Two possible gaps, shown on the nominal mesh. The force test at $B$ uses the tip $Q$ and the lower mesh. The dashed circle marks an insertion site in the other gap.}
+\end{center}
+
+\head{Which changes are available?}
+Sections 160 and 179 give connectivity by steps shorter than $1.20$. By Sections 165 and 238 no admissible change on finitely many orbits saves more than $10^{-9}$ per repeat. In particular we may use an insertion, or move one orbit. Neither change has to preserve the regularity tests. We use no stationarity assumption for finite reconstructions.
+
+\topic{fanstep}{292. The sectors at the last complete row}
+
+\noindent Write $X=\pi/3$ and $\delta=0.01$ in radians. A contact triangle has all angles in $[X-\delta,X+\delta]$ by the cosine rule. Contact edges are embedded and triangles empty by Section 231, since $u^2/2<0.855^2$. There cannot be two tips on the same side of an edge. In fact the rays from a base vertex to such tips would differ by at most $2\delta$, giving distance at most $u-l+2u\delta$.
+
+\head{Three triangles on the lower side.}
+At a current vertex we have these three triangles between the row edges. Their total angle is $\Theta\in[\pi-3\delta,\pi+3\delta]$. The upper sector consequently has width at most $\pi+3\delta$. If two incident contacts have tips at distance at least $D$, the smaller angle between them exceeds $(\pi+3\delta)/2$, since
+\[
+           D^2>2u^2(1+3\delta/2).
+\]
+With neither edge marked, any additional contact in the upper sector must have its tip at distance at least $D$ from both row neighbours. Indeed these neighbours are regular, and a contact with one would give a mark. This would require two of the large angles in the upper sector, impossible. With one mark its tip makes an angle within $4\delta$ of $2X$ with the unmarked ray, measured across the remaining sector.
+
+With two marks the residual angle between their tips lies in $[X-5\delta,X+5\delta]$. Their squared distance is at most
+\[
+                   2u^2-2l^2\cos(X+5\delta)<D^2 .
+\]
+Thus when their pair is regular they give the final triangle. The next row in the all-marked case has the three required lower triangles at each vertex.
+
+\head{Termination and indexing.}
+The construction is periodic. Each full step increases mean height by more than $0.8$, since each upward side differs from the fixed $60^\circ$ rotation of its base by at most $u-l+u\delta$ and the bases average to $(1,0)$. Height is bounded above. At a row with no marks we now have all fans, full below and straight on top. All steps shorter than $1.20$ incident to these sites are contacts. The map onto the connected graph of short steps is locally bijective, and a sufficiently deep vertex has only one preimage. Lifting paths as in Section 243 gives bijectivity and the given tail up to a translation. Apply AK.
+
+\topic{singleinsert}{293. One uncovered edge between two covered ones}
+
+\noindent Place the endpoints at $(\pm s/2,0)$, with $l\le s\le u$ and positive height outward. By Section 292 the two flanking tips have coordinates $(-a_1,b_1)$ and $(a_2,b_2)$ with
+\[
+       0.96\le a_i\le1.04,\qquad 0.841\le b_i\le0.89 .
+\]
+Indeed $a_i=s/2-v\cos\gamma$, $b_i=v\sin\gamma$ for $v\in[l,u]$ and $|\gamma-2X|\le4\delta$.
+
+\head{Propose $w=(0,0.82)$.}
+There is no intervening contact ray between the uncovered edge and a flanking tip at either endpoint. Such a contact would need angular distance greater than $(\pi+3\delta)/2$ from the uncovered edge by regularity of its other endpoint. The distance in angle to the flanking ray would then be at most $2X+4\delta-\pi/2<0.57$. Two contact tips that close are less than $0.855$ apart. The projection of the vector to $w$ on any contact ray is at most $u/2$, by checking the sector boundaries. Hence the closed disk of radius $0.90$ about $w$ contains no contact of either endpoint, since $(l/2)^2+0.82^2+l^2-u^2>0.90^2$. The endpoints themselves are outside it.
+
+\head{A particle in the disk.}
+Take its absolute abscissa in $[a,c]=[i,i+1]/1000$, $0\le i<900$. Its height is positive by the nearer endpoint's distance bound $D$. Thus its height lies between
+\[
+ v_-=\sqrt{D^2-\max(|u/2-a|,|c-l/2|)^2},
+ \qquad v_+=0.82+\sqrt{0.90^2-a^2}.
+\]
+On each interval with $v_-\le v_+$ we have $v_->0.89$ and either
+\begin{align*}
+  &(1.04-a)^2+(v_+-0.841)^2<l^2,\quad\text{or}\\
+  &u^2<(0.96+a)^2+(v_--0.89)^2\le(1.04+c)^2+(v_+-0.841)^2<D^2 .
+\end{align*}
+So one of the two pairs to the tips is irregular.
+
+If the disk is empty, insert the orbit of $w$. The four attractions exceed $3.48$ in sum, by checking $2(1.06091)r^{-6}-1.061^2r^{-12}$ at both ends of each squared distance range $[(l/2)^2+0.82^2,(u/2)^2+0.82^2]$ and $[0.96^2,1.04^2+0.07^2]$. All remaining terms including images help. The cost is below $3.4$, a contradiction.
+
+\topic{stepforce}{294. Two or more uncovered edges}
+
+\noindent Take three consecutive row sites $A,B,C$ with $AB,BC$ the first two uncovered edges after a mark. Let $Q$ be the upper tip immediately before this gap, as on page 293. There are precisely four contacts at $B$ by Section 292. Place the origin at $B$ and point the positive $y$ axis \emph{inwards}, along the bisector of its three lower triangles. Both horizontal contact directions, meaning the rays towards $A,C$, have signed $y$ component
+\[
+                 s=\cos(\Theta/2),\qquad |s|\le 3\delta/2 .
+\]
+Put $s_+=\max(s,0)$. The other two contacts are called the inner arms. We estimate force in the \emph{outward} direction.
+
+\head{Pair law.}
+Write $L=1.06091\le\alpha\le1.061=U$. A contact contributes its inward direction cosine times the positive repulsion $p(r)$. A noncontact contributes $-yF(r)$, where
+\[
+ p(r)=\frac{12\alpha}{r^7}\left(\frac{\alpha}{r^6}-1\right),
+ \qquad F(r)=\frac{12\alpha}{r^8}\left(1-\frac{\alpha}{r^6}\right).
+\]
+Use $p_L,p_U$ for the two endpoint values in the parameter. Repulsion decreases on the contact interval. On $r\ge D$ use the lower and upper bounds
+\[
+ F_-(r)=12L(1-U/r^6)r^{-8},\qquad
+ F_+(r)=12U(1-L/r^6)r^{-8}.
+\]
+Both decrease, as do their products with $r$.
+
+\head{The tip beyond $A$.}
+At $A$ the angle between $AB$ and $AQ$ on the upper side is within $4\delta$ of $2X$. The direction of $AB$ is within $3\delta/2$ of the horizontal in our frame. Hence
+\begin{align*}
+ D<r_-&=2l\sin(X-2\delta)\le |BQ|\le 2u\sin(X+2\delta)=r_+,\\
+                  -y_Q&\ge l\sin(X-11\delta/2)-u s_+>0 .
+\end{align*}
+Here the distance is increasing in both legs by obtuseness. Keep this one favourable noncontact, at a gain of at least
+\[
+              0.1115-uF_+(r_-)\,s_+
+\]
+since $l\sin(X-11\delta/2)F_-(r_+)>0.1115$. We may discard the other noncontacts with $y\le0$.
+
+\topic{arms}{295. The four repulsions}
+
+\noindent Let $t=1.0036$. In either of the two cases below we keep the favourable part $2p_L(u)s_+$ from the horizontal contacts separate.
+
+\head{One inner arm shorter than $t$.}
+In the bisecting frame each inner arm makes angle at most $X/2+3\delta/2$ with the inward axis. Indeed its angle is obtained by subtracting one outer triangle angle from half the sum of all three. Thus after reserving the favourable part, the four repulsions give at least
+\[
+          (p_L(u)+p_L(t))\cos(X/2+3\delta/2)-3\delta p_U(l)
+                         >0.7330 .
+\]
+
+\head{Both inner arms at least $t$.}
+The two outside angles in the lower fan are now at most $X+a$ and the middle angle at most $X+a'$ with
+\[
+                         a=0.00535,\qquad a'=0.000806.
+\]
+For the first bound take adjacent lengths $l,t$ and opposite length $u$ in the cosine rule. For the second take $t,t,u$. All triangles with lengths in $[l,u]$ are acute, so these endpoint choices maximize the respective angles. Thus $s\ge-(a+a'/2)$. The bisector of the two inner arms differs from the inward direction by at most $\delta$, half the difference of the outside angles in absolute value. Summing the two inner direction cosines first gives the improved lower bound
+\[
+       2p_L(u)\cos((X+a')/2)\cos\delta-2p_U(l)(a+a'/2)
+                    >0.7127 .
+\]
+In this case we will also improve the distances to the next sites beyond the inner arms. Using the smaller repulsion with the shorter distances of the first case loses the sign of the resulting estimate.
+
+\head{The calculation left to do.}
+On the inward side, a fixed list of particles will suffice out to radius $4.48$. We first justify this list. We then use the lengths of the arms in a two-triangle estimate. The term in $s_+$ absorbs the initial horizontal step in the closest contributions and the possible height loss for $Q$. All sums below are taken at a single particle of the lift, with no factor of $1/2$.
+
+\topic{halfdisk}{296. Identifying particles in the inward half-disk}
+
+\noindent Use the nominal lattice with $e$ pointing to the right in the bisecting frame and $f=(1/2,b)$. The complete rows constructed so far give a map of all the nominal lower triangles at $B$ and beyond. The map preserves the orientation on every triangle and every vertex in its image is regular. Only this part of the mesh has been checked.
+
+\head{Short paths.}
+Write $p=je+kf$, $k\ge0$, $n=|p|^2=j^2+jk+k^2$ and $m=\max(|j|,k,|j+k|)$. Use $m-k$ horizontal steps first, followed by $k$ slanted steps. For $-k\le j\le0$ there are just the slanted steps, $-j$ along $g$ and the rest along $f$. The direction of step $i$, numbered from zero, differs from its nominal direction by at most
+\[
+                             (3i+3/2)\delta.
+\]
+The initial bound is Section 295. Continuing straight uses the three intervening triangles at the next vertex. Turning from a horizontal step to a slanted one uses just two on the lower side, as does changing between $f$ and $g$ at an interior vertex. After the first turn one can therefore replace $3/2$ by $1/2$. The accumulated position error is at most
+\[
+                      (u-1)m+\tfrac32\delta m^2 .
+\]
+
+\head{No unaccounted particles in this region.}
+Every point of $y\ge0$ has a nearest nominal lower vertex within $1/\sqrt3<0.578$, by the triangular subdivision. For a physical particle of radius at most $R=4.48$ here, that vertex satisfies
+\[
+             m\le(2/\sqrt3)\sqrt n\le1.155(R+0.578)<6.
+\]
+Its actual image is within $0.3965$ of the nominal vertex. Since $0.578+0.3965<l$, regularity of the image forces it to be the particle in question. Hence $n\le(R+0.3965)^2<24$. The origin and the four contacts are already accounted for. For the noncontacts it suffices to sum over $2\le m\le5$, $n<24$, $k\ge0$. All the charges are nonnegative. Repetition of a particle would only increase this upper bound. The favourable tip $Q$ is outside the half-disk.
+
+\topic{inwardchord}{297. Lower bounds on the opposing distances}
+
+\head{Three to five steps.}
+For the interpolated map let $G$ be its derivative on one nominal triangle and set $\epsilon=5(u^2-1)/3$. Then $\|G^\top G-I\|\le\epsilon$ by Section 231. Across a side write $G-G'=a\otimes\nu$ with $\nu$ a unit normal. The mean $\bar G$ has least singular value at least $\sqrt{1-\epsilon}$ by the determinant and adjugate argument of Section 236. Thus
+\[
+ \sqrt{1-\epsilon}\,|a|\le|\bar G^\top a|
+       \le\|G^\top G-(G')^\top G'\|\le2\epsilon .
+\]
+For the middle inequality the matrix is $v\otimes\nu+\nu\otimes v$ with $v=\bar G^\top a$. Apply it to $\nu$.
+
+The segment to $p$ crosses at most $2m-2$ sides with multiplicities. Indeed the three integer speeds $k,|j|,|j+k|$ sum to $2m$, with at least two nonzero. Each positive speed $d$ gives $d-1$ crossings. Resolve vertex crossings with zero intervening times as in Section 148, using two jumps per interior vertex on a lattice axis. The successive vectors $Gp/|p|$ lie on a polygonal path of length at most $4(m-1)\epsilon/\sqrt{1-\epsilon}$. Measuring from its arclength midpoint bounds their variance by a quarter of the length squared. Hence for the physical chord of length $r$,
+\[
+           r^2\ge n\left(1-\epsilon-
+                     \frac{4(m-1)^2\epsilon^2}{1-\epsilon}\right).
+\]
+
+\head{Two steps.}
+For $n=4$ use $r\ge2l\cos(3\delta/2)$ from the turn bound. In the second case of Section 295 with $k=2$ replace $2l$ by $t+l$. For $n=3$ use the two triangles on either side of their common edge. Set
+\[
+        H(x,z)=\sqrt{x^2-\big((x^2-z^2+u^2)/(2u)\big)^2}.
+\]
+The altitude increases with either leg and decreases with the base, by acuteness or differentiation. Add the two altitudes. This gives $r\ge2H(l,l)$. In the second case replace one summand by $H(t,t)$ at $k=2$ and $H(l,t)$ at $k=1$, using the legs out of $B$.
+
+\topic{inwardtotal}{298. How much of the outward force can be cancelled?}
+
+\noindent Use $r_0$ for the lower bound on $r$ from Section 297 for each $(j,k)$ on the list of Section 296. All these bounds exceed $D$. Set $h=m-k$ and let $\sigma=1/2$ if $h>0$, $\sigma=3/2$ otherwise. Use
+\[
+ Y=u\left[\sum_{i=0}^{h-1}(3i+3/2)\delta+
+       \sum_{i=h}^{m-1}\left(b+(3i+\sigma)\delta/2\right)\right].
+\]
+Omit the $i=0$ term of the first sum if $m=2$. By the path estimate of Section 296 and the tangent bounds for sine, $Y$ bounds $y_+$ except for an additional $us_+$ in those omitted cases. Since both $F_+$ and $rF_+$ decrease, charge each step
+\[
+                      F_+(r_0)\min(r_0,Y),
+\]
+plus $u s_+F_+(r_0)$ when appropriate. The minimum uses $y_+\le r$ at the \emph{actual} radius.
+
+\head{The horizontal reserve.}
+The four omissions are the two side chords at $n=3$ and the two horizontal chords at $n=4$. Together with the height loss of $Q$ their coefficient of $s_+$ is covered by Section 295, since
+\[
+ 2p_L(u)-u\left[F_+(r_-)+2F_+(2H(l,l))
+                       +2F_+(2l\cos(3\delta/2))\right]>0.244 .
+\]
+
+\head{Sum of the remaining charges.}
+The entries are upper bounds in millionths. In the first column of estimates use the first case of Section 295.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}\toprule
+$m$ & Number of steps & One arm below $t$ & Both at least $t$\\\midrule
+2 & 7 & 741815 & 720918\\
+3 & 10 & 72903 & 72903\\
+4 & 13 & 13596 & 13596\\
+5 & 12 & 3359 & 3359\\\bottomrule
+\end{tabular}
+\end{center}
+These are just the integer loops $0\le k\le5$, $-5\le j\le5$, $2\le m\le5$, $n<24$. In \texttt{stepforce.py} square roots are rounded down in units of $10^{-10}$. For trigonometric bounds expand about $X$ with $0.866025403<b<0.866025404$. The degree five sine and degree six cosine expansions at zero have combined error below $10^{-9}$ for arguments of magnitude at most $0.16$.
+
+\topic{endstep}{299. A strict descent and the remaining obstruction}
+
+\head{All other particles.}
+Average $y_+r^{-8}$ on disjoint disks of radius $\rho$ as in Section 244. The function is subharmonic away from the origin, with nonnegative jump of normal derivative at $y=0$. Integrating first in angle gives, beyond $R=4.48$, the bound
+\[
+             \frac{12.74}{\pi\rho^2}\frac{2}{5(R-\rho)^5}
+\]
+for the adverse force. With $\rho=0.855/2$ this is below $0.008121$. Under regularity everywhere we may instead use $\rho=l/2$, giving less than $0.006536$.
+
+\head{Net outward force.}
+With just the local tests the two respective lower bounds are
+\begin{align*}
+  0.7330+0.1115-0.8399&=0.0046,\\
+  0.7127+0.1115-0.8190&=0.0052 .
+\end{align*}
+These are strict, using Section 298 and the larger tail. Under regularity everywhere both bounds exceed $0.006$, using $0.8383$ and $0.8174$ for the two total charges.
+
+Move the orbit of $B$ outwards by $\tau=5\cdot10^{-7}$. All pairs incident to the moved sites initially have length at least $l$. Thus separation is preserved and the Taylor remainder of Section 177 is at most $4500\tau^2$. Periodic images moving together produce no extra term. The total saving exceeds
+\[
+                 0.0046\tau-4500\tau^2>10^{-9}.
+\]
+This contradiction excludes a gap of two or more edges, even before testing the rest of the configuration. Section 293 treats every remaining gap. This proves the local procedure of Section 291 and Theorem AV. \qed
+
+\head{Scope.}
+There are two different reductions here. AS allows a competitor far from optimality and requires consistent local lattice increments. AV uses near optimality and reconstructs rows from distances alone. Its estimates are independent of how many exposed rows there might be. A strict drop can still begin with an irregular pair on a supported row, between two consecutive tips or between a flanking tip and a particle blocking an insertion. Excluding or realizing such a drop remains open, even for period four.
 
 \end{document}

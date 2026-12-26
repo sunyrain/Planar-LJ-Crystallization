@@ -1,6 +1,29 @@
 # 离格重构怎样才可能降低水平表面张力
 
-邱江杰 · 2026 年 12 月 26 日 · [275 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+邱江杰 · 2026 年 12 月 26 日 · [301 页工作稿](Triangular-Grids.pdf) · [最优表面的存在性](Triangular-Grids.pdf#page=159) · [有限厚度的代价](Triangular-Grids.pdf#page=160) · [4.5 格距检验](Triangular-Grids.pdf#page=182) · [定理 Z，第 134 页](Triangular-Grids.pdf#page=134) · [连通部分，第 158 页](Triangular-Grids.pdf#page=158) · [首次换层，第 99 页](Triangular-Grids.pdf#page=99) · [固定原子数，第 113 页](Triangular-Grids.pdf#page=113) · [显式双层稳定性，第 119 页](Triangular-Grids.pdf#page=119) · [可动基底，第 128 页](Triangular-Grids.pdf#page=128) · [任意条带，第 133 页](Triangular-Grids.pdf#page=133) · [复算方法](README.md)
+
+## 先找表面首次出现的缺边
+
+[定理 AV，第 292 页](Triangular-Grids.pdf#page=292)适用于任意正整数水平周期 $P$。取实现 $c(P)$ 且深处位移可求和的表面，或满足 $E_T-Pc(P)<10^{-9}$ 的有限重构。把周期复制的原子也算入，若所有原子间距均落在
+
+$$[0.9957,1.0043]\ \cup\ [1.64,\infty),$$
+
+则近邻关系自动给出完整半晶格，且 $E_T\ge PH_\infty+4\mathcal B$。这里 $\mathcal B$ 是[定理 AK 的应变平方和](Triangular-Grids.pdf#page=229)。等号只在周期一平衡表面的平移上成立。这个判据不要求预先编号、没有孔洞或给定配位数。
+
+[从晶体深处向外逐行检查](Triangular-Grids.pdf#page=293)，一条边上方有近邻三角形就给它做标记。若当前行和下方各行涉及的原子对都通过检验，首次出现部分标记时有两种可能。
+
+* **连续两条以上没有标记。** 缺口内第一个原子受到相邻三角形顶点向外的吸引。半径 4.48 内，朝晶体内部的半圆除去近邻后只有 42 个候选格点。计入全部远程吸引，向外合力仍严格大于 0.0046。移动一个周期轨道 $5\times10^{-7}$ 就能省下超过容差的能量，排除这种缺口。未查区域只用最小间距 0.855。
+* **仅一条边没有标记。** [插入检验](Triangular-Grids.pdf#page=295)给出一个可降能的补点位置。能挡住补点的原子与两侧顶点之一必有一对距离越界。若整行都有标记，还要检查相邻顶点之间的距离，再继续向上。
+
+如果存在首次严格下降，其实现者必须在这个过程中遇到越界距离。周期四还须同时满足[第 230 页的另一组必要条件](Triangular-Grids.pdf#page=230)，两种越界可发生在不同原子对上。尚未排除这些异常，$c(4)=H_\infty$ 和 $h(0,1)=H_\infty$ 都仍待解决。
+
+## 允许绕孔一周后相差一个格距
+
+[定理 AS，第 276 页](Triangular-Grids.pdf#page=276)对一般竞争构型也适用。在实际距离小于 16,384 的有向原子对上给出非零晶格步长，反向取负，范围内每个三角形上可加，深处取标准步长。步长符合周期性，并满足下节定理 AR 的两组距离规则之一。绕大孔一周的累计步长可以非零。相应受限水平张力仍等于 $H_\infty$。
+
+[第 290–291 页的例子](Triangular-Grids.pdf#page=290)在两个孔洞周围分别累积一个方向相反的晶格步长。它通过 AS，即使每周期删去 $o(P)$ 个原子也无法满足旧的全局编号条件。这个例子说明适用范围扩大，不能用它推断自由表面可以降能。[定理 AT](Triangular-Grids.pdf#page=277)还给出计数下界。若每单位长度节省 $\epsilon$，则每一种候选步长分配都至少有 $\epsilon P/18$ 处互不共用原子轨道的失败。
+
+[局部步长核算](charts.py) · [受力与补点核算](stepforce.py) · [Lean 引理](SurfaceBounds.lean)。新增 32 条引理，累计 200 条。程序只检查部分不等式和推论，整套几何与分析证明仍需独立审阅。
 
 ## 大孔洞与大转角能否一起降能
 
@@ -23,7 +46,7 @@
 
 **剩余问题是如何编号。** 若有严格降能的自由表面，每一种符合单位边条件的编号都要付出足够多的删点或[短距离吸引能差额](Triangular-Grids.pdf#page=275)。目前还没有从任意低能原子集推出足够好的编号，自由水平张力和 $c(4)$ 仍待解决。
 
-[有理数核算](holes.py)包括 6,525 个方向、556,464 次穿边和逐尺度求和。另以 18,648 组小周期占位检验通量、分层边界和穿孔计数。[Lean 文件](SurfaceBounds.lean)本轮新增 17 条引理，共 168 条。程序验证部分不等式，几何与分析证明仍需独立审阅。
+[有理数核算](holes.py)包括 6,525 个方向、556,464 次穿边和逐尺度求和。另以 18,648 组小周期占位检验通量、分层边界和穿孔计数。[Lean 文件](SurfaceBounds.lean)在第十四部分新增 17 条引理，至此共 168 条。程序验证部分不等式，几何与分析证明仍需独立审阅。
 
 ## 周期四现在可以只查原子间距
 

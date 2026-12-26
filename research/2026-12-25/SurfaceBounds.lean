@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to XIV. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to XVI. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -1055,6 +1055,161 @@ theorem holes_cutoff {V W B M N O : ℝ} (hB : 0 ≤ B) (hO : 0 ≤ O)
     (d : V+0.001*B+0.002*M+0.050*N+0.002*O ≥ W+3.5*B+0.01*M+0.14*(N+O)) :
     V ≥ W+3*B+0.008*M+0.09*(N+O) := by linarith
 
+/-- The same shared vertex can be reached in two charts.
+Only the difference of the two developed positions is used. -/
+theorem charts_meet (x z u v : ℝ) (h : x+u=z+v) :
+    z=x+(u-v) := by linarith
+
+theorem charts_cycle (a b c d : ℝ) :
+    (b-a)+(c-b)+(d-c)+(a-d)=0 := by ring
+
+theorem charts_pair {x y z : ℝ} (h : x+z=y) (g : x=y) :
+    z=0 := by linarith
+
+/-- Each g step passes the next level, with the extra missing f case. -/
+theorem charts_transport (i : ℝ) :
+    (i+1)*(i+1+2)-i*(i+2)=1+2*(i+1) := by ring
+
+theorem charts_flux (p q : ℝ) :
+    max p 0-q= p/2+(|p|/2-q) := by
+  rcases le_total p 0 with hp|hp
+  · rw [max_eq_right hp, abs_of_nonpos hp]
+    ring
+  · rw [max_eq_left hp, abs_of_nonneg hp]
+    ring
+
+theorem charts_unpaid {a b c : ℝ} (h : c ≤ b) :
+    max (a-b) 0 ≤ max (a-c) 0 := by
+  exact max_le_max (by linarith) le_rfl
+
+theorem charts_first {B M N O : ℝ} (hb : 0 ≤ B)
+    (hn : 0 ≤ N) (ho : N ≤ O) :
+    7.56*B+0.162*M+0.347*(N+O) ≤
+      ((70-19.031-9.216-26.606)*B+(0.996-0.020-0.499-0.076-0.019-0.050)*M+
+      (1.992-0.040-2.126-0.248-0.019-0.050)*N+1.992*O)/2-
+      (0.001*B+0.004*M+0.052*N+0.004*O) := by linarith
+
+theorem charts_second {B M N O : ℝ} (hb : 0 ≤ B)
+    (hn : 0 ≤ N) (ho : N ≤ O) :
+    3.94*B+0.078*M+0.264*(N+O) ≤
+      ((70-21.878-11.060-29.161)*B+(0.996-0.020-0.561-0.153-0.039-0.059)*M+
+      (1.992-0.040-2.216-0.461-0.039-0.059)*N+1.992*O)/2-
+      (0.001*B+0.004*M+0.052*N+0.004*O) := by linarith
+
+theorem charts_shell {B M N O : ℝ} (hb : 0 ≤ B) (hm : 0 ≤ M)
+    (hn : 0 ≤ N) (ho : 0 ≤ O) :
+    (40000*(M+N+O)+500*450*N+336*1130*N)*4/(3*4096^2)+
+    (500*(1320*B+250*M)+336*(3400*B+630*M))*8/(7*4096^3)
+    ≤ 0.001*B+0.004*M+0.052*N+0.004*O := by linarith
+
+theorem charts_tilt {A D K : ℝ} (a : 0 ≤ A) (d : 0 ≤ D) (h : A-D = -2*K) :
+    2*max K 0 ≤ D := by
+  rcases le_total K 0 with hk|hk
+  · rw [max_eq_right hk]
+    linarith
+  · rw [max_eq_left hk]
+    linarith
+
+theorem charts_short_first {B M N O W : ℝ} (hb : 0 ≤ B) (hm : 0 ≤ M)
+    (hn : 0 ≤ N) (ho : N ≤ O) (hw : W ≤ 0.107*M+0.326*N+0.271*O) :
+    7.5*B+0.05*M+0.049*(N+O) ≤
+    7.56*B+0.162*M+0.347*(N+O)-0.995*W := by linarith
+
+theorem charts_short_second {B M N O W : ℝ} (hb : 0 ≤ B) (hm : 0 ≤ M)
+    (hn : 0 ≤ N) (ho : N ≤ O) (hw : W ≤ 0.107*M+0.326*N+0.271*O) :
+    3.9*B+0.007*M+0.066*(N+O) ≤
+    3.94*B+0.078*M+0.264*(N+O)-0.660*W := by linarith
+
+theorem charts_count {p h d E s m : ℝ} (a : E ≤ p*(h-d))
+    (b : p*h ≤ E+6*s) (c : s ≤ 3*m) :
+    p*d ≤ 18*m := by linarith
+
+theorem charts_ramp :
+    (0.99:ℝ)<128/129 ∧ (128:ℝ)/127<1.01 ∧ (1:ℝ)/127>0.0055 := by
+  norm_num
+
+theorem charts_hole {x y a b : ℝ} (h₁ : a=b) (h₂ : x=y)
+    (loop : a-x=b-y-1) : False := by linarith
+
+/-- Part XVI. Strictly positive margins with the coarse separation of the strip. -/
+theorem step_fan {a b : ℝ} (h : a+b ≤ Real.pi+0.03)
+    (ha : (Real.pi+0.03)/2<a) (hb : (Real.pi+0.03)/2<b) : False := by
+  linarith
+
+theorem step_angle {a b c x : ℝ} (ha : |a-x|≤0.01) (hb : |b-x|≤0.01)
+    (hc : |c-x|≤0.01) : |(a+b+c)/2-a-x/2|≤0.015 ∧ |(a-c)/2|≤0.01 := by
+  rw [abs_le] at ha hb hc
+  constructor <;> rw [abs_le] <;> constructor <;> linarith
+
+theorem step_angle_long {a b c x : ℝ} (ha : a≤x+0.00535)
+    (hb : b≤x+0.000806) (hc : c≤x+0.00535) :
+    (a+b+c)/2 ≤ 3*x/2+0.005753 := by linarith
+
+theorem step_disk {q r d : ℝ} (hq : (0.9957/2)^2+0.82^2 ≤ q)
+    (hr : 0.9957^2 ≤ r) (hd : d≤1.0043^2) : 0.90^2 < q+r-d := by linarith
+
+theorem step_insert {gain cost : ℝ} (a : 3.48<gain) (b : cost≤3.4) :
+    0.08<gain-cost := by linarith
+
+theorem step_path (m : ℝ) :
+    (0.0043*m+0.015*m^2)+0.0043+(3*m+1.5)*0.01=
+    0.0043*(m+1)+0.015*(m+1)^2 := by ring
+
+theorem step_identify {x : ℝ} (h : x≤0.578+0.0043*5+0.015*5^2)
+    (sep : x=0 ∨ 0.9957≤x) : x=0 := by
+  rcases sep with hg|hg
+  · exact hg
+  · linarith
+
+theorem step_count {r m : ℝ} (hr : r ≤ 4.48+0.578) (h : m ≤ 1.155*r) :
+    m < 6 := by linarith
+
+theorem step_variance {q a v m e : ℝ} (h : q=a-v) (ha : 1-e≤a)
+    (hv : v≤(2*(m-1)*e)^2/(1-e)) :
+    1-e-4*(m-1)^2*e^2/(1-e)≤q := by
+  rw [show 4*(m-1)^2*e^2=(2*(m-1)*e)^2 by ring]
+  linarith
+
+theorem step_height {f g r y a Y : ℝ} (hf : 0≤f) (hg : f≤g)
+    (hr : f*y ≤ g*r) (hy : y≤Y+a) (h : 0≤Y+a) (ha : 0≤a) (hp : 0≤g) :
+    f*y ≤ g*min r Y+g*a := by
+  rcases le_total r Y with hh|hh
+  · rw [min_eq_left hh]
+    linarith [mul_nonneg hp ha]
+  · rw [min_eq_right hh]
+    linarith [mul_le_mul_of_nonneg_left hy hf, mul_le_mul_of_nonneg_right hg h]
+
+theorem step_booking {s R P : ℝ} (h : 0.244≤R-P) :
+    0.244*max s 0 ≤ R*max s 0-P*max s 0 := by
+  rw [← sub_mul]
+  exact mul_le_mul_of_nonneg_right h (le_max_right _ _)
+
+theorem step_sum_short {a b c d : ℝ} (ha : a≤0.741815) (hb : b≤0.072903)
+    (hc : c≤0.013596) (hd : d≤0.003359) :
+    a+b+c+d+0.008121<0.8399 ∧ a+b+c+d+0.006536<0.8383 := by
+  constructor <;> linarith
+
+theorem step_sum_long {a b c d : ℝ} (ha : a≤0.720918) (hb : b≤0.072903)
+    (hc : c≤0.013596) (hd : d≤0.003359) :
+    a+b+c+d+0.008121<0.819 ∧ a+b+c+d+0.006536<0.8174 := by
+  constructor <;> linarith
+
+theorem step_force {p q f : ℝ} (hq : 0.1115≤q)
+    (h : (0.733≤p ∧ f<0.8399) ∨ (0.7127≤p ∧ f<0.819)) :
+    0.0046<p+q-f := by
+  rcases h with ⟨a,b⟩|⟨a,b⟩ <;> linarith
+
+theorem step_force_all {p q f : ℝ} (hq : 0.1115≤q)
+    (h : (0.733≤p ∧ f<0.8383) ∨ (0.7127≤p ∧ f<0.8174)) :
+    0.006<p+q-f := by
+  rcases h with ⟨a,b⟩|⟨a,b⟩ <;> linarith
+
+theorem step_saving {f e : ℝ} (hf : 0.0046≤f)
+    (he : e≤4500*(0.0000005)^2) : 0.000000001<0.0000005*f-e := by linarith
+
+theorem step_exclusion {E E' P c : ℝ} (a : E-P*c<0.000000001)
+    (b : P*c≤E') (h : 0.000000001<E-E') : False := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -1236,3 +1391,36 @@ end SurfaceBounds
 #print axioms SurfaceBounds.holes_disks
 #print axioms SurfaceBounds.holes_shell
 #print axioms SurfaceBounds.holes_cutoff
+
+#print axioms SurfaceBounds.charts_meet
+#print axioms SurfaceBounds.charts_cycle
+#print axioms SurfaceBounds.charts_pair
+#print axioms SurfaceBounds.charts_transport
+#print axioms SurfaceBounds.charts_flux
+#print axioms SurfaceBounds.charts_unpaid
+#print axioms SurfaceBounds.charts_first
+#print axioms SurfaceBounds.charts_second
+#print axioms SurfaceBounds.charts_shell
+#print axioms SurfaceBounds.charts_tilt
+#print axioms SurfaceBounds.charts_short_first
+#print axioms SurfaceBounds.charts_short_second
+#print axioms SurfaceBounds.charts_count
+#print axioms SurfaceBounds.charts_ramp
+#print axioms SurfaceBounds.charts_hole
+#print axioms SurfaceBounds.step_fan
+#print axioms SurfaceBounds.step_angle
+#print axioms SurfaceBounds.step_angle_long
+#print axioms SurfaceBounds.step_disk
+#print axioms SurfaceBounds.step_insert
+#print axioms SurfaceBounds.step_path
+#print axioms SurfaceBounds.step_identify
+#print axioms SurfaceBounds.step_count
+#print axioms SurfaceBounds.step_variance
+#print axioms SurfaceBounds.step_height
+#print axioms SurfaceBounds.step_booking
+#print axioms SurfaceBounds.step_sum_short
+#print axioms SurfaceBounds.step_sum_long
+#print axioms SurfaceBounds.step_force
+#print axioms SurfaceBounds.step_force_all
+#print axioms SurfaceBounds.step_saving
+#print axioms SurfaceBounds.step_exclusion
