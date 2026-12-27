@@ -9,11 +9,11 @@
 \definecolor{muted}{HTML}{526779}
 \hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
 pdftitle={Refined triangular grids and surface relaxation for planar Lennard-Jones crystals},
-pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 26 December 2026},pdflang={en}}
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 27 December 2026},pdflang={en}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}\itshape Triangular grids and surface relaxation}
 \fancyhead[R]{\small\color{muted}Independent preprint \enspace $\cdot$ \enspace working revision}
-\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 26 December 2026}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 27 December 2026}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength\parindent{1.12em}
@@ -49,7 +49,7 @@ pdfauthor={Jiangjie Qiu},pdfsubject={Independent research note for review, 26 De
 \pdfbookmark[0]{Refined triangular grids and surface relaxation}{title}
 \noindent{\color{navy}\LARGE\bfseries Refined triangular grids and surface relaxation for planar Lennard--Jones crystals\par}
 \vspace{5pt}
-\noindent{\large Jiangjie Qiu}\hfill{\small Archived v4 \enspace\doi{25635207}}\hfill{\small\color{sea}\bfseries 26 December 2026}\par
+\noindent{\large Jiangjie Qiu}\hfill{\small Archived v4 \enspace\doi{25635207}}\hfill{\small\color{sea}\bfseries 27 December 2026}\par
 \vspace{6pt}
 \noindent How much can a free surface save by moving particles away from a triangular lattice? The first two parts compare the free problem with crystals constrained to grids. Part III, starting on page 28, estimates the relaxed tension directly. Relaxation confined to any fixed depth leaves a strictly positive cost. We compute the leading displacement at a periodic surface and solve the shortest tangential period.
 
@@ -82,7 +82,7 @@ Here $D_*$ weights the saving in each direction by the corresponding side length
 
 \head{Parts III--XIII.} $1.2888727119<H_\infty<1.2888727121$. Period two gives the same value. For period four see page 230.
 
-\head{Parts XIV--LI.} Vacancies (pp.~254, 276, 292), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). Holes and terraces (pp.~487, 495, 500), layers (pp.~505--544), separation (p.~545), six neighbours (p.~556), walks (pp.~572, 585), forward paths (p.~601).
+\head{Parts XIV--LII.} Vacancies (p.~254), period four (p.~321), heights and walks (pp.~342, 366), paired surfaces (pp.~385, 398), local estimates (pp.~412, 426), films (pp.~434--472). Holes and terraces (pp.~487, 495, 500), layers (pp.~505--544), separation (p.~545), six neighbours (p.~556), walks (pp.~572, 585), forward paths (pp.~601, 616).
 
 \medskip
 \noindent{\footnotesize\color{muted}Working revision after version 4. Mathematical review is pending. OpenAI Codex assisted with the derivations, verification code, writing and typesetting. The four-author preprint \cite{v4} retains its own authorship and scope. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
@@ -16691,5 +16691,455 @@ Summable displacements justify passing to the limit from finite depth as in Sect
 Under the contact and gap hypotheses of Section 600, a simple forward competitor below $PH_\infty$ must have a contact outside the narrower interval, three consecutive rises or falls, and an exposed pair violating CZ. By CV it must also have $h\ge P+5$ when there are no pores. Backward steps, repeated vertices and pores require other arguments. The general equality $c(P)=H_\infty$ remains open.
 
 The program \texttt{cones.py} checks the arithmetic of this part. Its optional \texttt{--audit} also checks the first missing site and detour bounds directly on short repeats. The proof for all repeats uses Section 610. The Lean checks concern selected scalar steps. The geometric and counting arguments and their use in the energy comparison require independent review.
+
+\topic{wedgeresults}{614. Part LII. All forward paths at two percent}
+
+\noindent A long interaction can cross a deep gap in the crystal. Two descending rays from its ends meet below the gap. We compare their images by following the angle on the material side, which can be as large as $300^\circ$ before deformation. A uniform margin below one full turn suffices. This removes the last boundary test in Part LI.
+
+\head{Theorem DA. Labelled surfaces.}
+Use Section 503 with $T=(P,bK)$, $P$ a positive integer, $K$ even and $P>|K|/2$. Take all sites on and below a periodic path of $e,f,-g$ steps. Assume the summable tail, positive orientation on each occupied elementary triangle and
+\[
+                 0.98\le\ell\le1.02\qquad (r=1).
+\]
+Here $r$ and $\ell$ are nominal and image distances respectively, in the planar lift. Check every occupied unit pair. With $M,\mathcal B$ of Section 254, choosing the ranks after reflection to $K\le0$, we have
+\begin{equation}
+              E_T\ \ge\ PH_\infty+5.4\mathcal B+0.033M .
+ \label{eq:wedgecost}
+\end{equation}
+Every nonunit pair has $\ell>1.59$. One can assume separation at least $0.855$ in place of the orientation hypothesis. No separation assumption is needed with the signs. Neither run length, total height, nor a distance across a notch is prescribed.
+
+At each horizontal period the infimum in this class per unit length is exactly $H_\infty$. Equality in $E_T\ge PH_\infty$ requires zero tilt and the flat relaxed crystal. In particular a horizontal repeat with $q$ rises on the reduced path costs at least $0.066q$ above $PH_\infty$.
+
+\head{Theorem DB. Recovery from contacts.}
+Let $P\ge3$ be a horizontal integer period. Use either tail of Section 157 and require
+\[
+    E_T-Pc(P)\le10^{-5},\qquad
+    \ell\in[0.98,1.02]\cup(1.22,\infty)
+                     \quad\text{on all pairs in the lift}.
+\]
+Draw contacts in the first interval. Assume no pores and a simple upper cycle whose equilateral development from depth runs forward. Then the contacts recover the full triangular half-mesh and $E_T\ge PH_\infty+13\mathcal B$. There is no restriction on the length of the cycle. The contact and topology assumptions here remain substantive.
+
+\head{An independent geometric conclusion.}
+For the affine interpolation on the reduced solid, Sections 615--625 give
+\[
+     .34\,|A-B|\le |Y(A)-Y(B)|\le 2.04\,|A-B|
+                          \qquad(A,B\in\Omega).
+\]
+This includes all points between sites. The unit and sign hypotheses suffice on any two-sided forward graph. Neither a period nor a condition at depth enters this assertion.
+
+\topic{wedgedomain}{615. What the local data give}
+
+\head{Reduction.}
+Replace each immediate $f,-g$ by $e$, including across a seam. This adds a triangle but no sites, and its third edge was tested. The reduced solid $\Omega$ is tiled by the occupied elementary triangles. In the nominal plane the depth graph has Lipschitz constant $\sqrt3$. With $z$ increasing into the crystal we therefore have
+\begin{equation}
+     A+C\subset\Omega\quad(A\in\Omega),\qquad
+     C=\{(x,z):z\ge\sqrt3\,|x|\}.
+ \label{eq:wedgedown}
+\end{equation}
+In particular $\Omega$ contains the sum of any segment it contains with $C$. This statement holds for points of faces and sides too. It only uses the graph in the lift.
+
+\head{A local substitute for orientation.}
+In fact it suffices to have distance at least $0.135$ between the two opposite vertices across each shared edge of two elementary triangles. To see this, take the image edge as horizontal with midpoint at the origin. The horizontal coordinates of the two other vertices satisfy
+\[
+    |x|\le\frac{1.02^2-0.98^2}{2(0.98)}<0.041 .
+\]
+Their absolute perpendicular coordinates are strictly between $0.810$ and $0.917$, since
+\[
+  0.98^2-0.551^2>0.810^2,\qquad 1.02^2-0.449^2<0.917^2 .
+\]
+If both lay on the same side their squared distance would be less than
+$0.082^2+0.107^2<0.135^2$. Thus signs agree across each shared edge. Every face connects by edges to the deep mesh, where the signs are positive by the tail. Conversely DA will give distance greater than $1.59$ on all such diagonals. This also explains the alternative separation assumption in DA.
+
+\head{Local inverse.}
+Interpolate $Y$ affinely on the triangles. Use
+\[
+ \epsilon=\tfrac53(0.0404),\qquad \rho=0.380,\qquad
+ m=0.9657<\sqrt{1-\epsilon},\qquad L=1.0332>\sqrt{1+\epsilon}.
+\]
+Sections 231 and 504 give the singular value bounds $\sqrt{1\pm\epsilon}$ and local invertibility in the interior from the signs alone. We do not use a global inverse or a separation bound in the distance proof.
+
+\topic{wedgetools}{616. Three tests for chords}
+
+\head{Upper test.}
+In a frame with the horizontal along a lattice direction write $v=(x,by)$ with $b=\sqrt3/2$, $n=x^2+3y^2/4$. Define
+\[
+ \lambda(v)=\tfrac13\big((2x)^2-n,\ (x+3y/2)^2-n,\ (-x+3y/2)^2-n\big),
+ \qquad
+ U(v)=1.0004n+0.04\sum_{a=1}^3|\lambda_a(v)|.
+\]
+For a segment of vector $v$ contained in $\Omega$ the squared image chord is at most $U(v)$, in particular at most $(1+\epsilon)n$. Indeed on each face $|\nabla Y v|^2$ is the sum of the three squared unit lengths with weights $\lambda_a$ by expansion. These sum to $n$ and their absolute sum is at most $5n/3$. The endpoints of the squared length interval are $1.0004\pm0.04$. Integrate the length estimate along the segment. In a lattice direction the upper length factor is $1.02$.
+
+The function $U$ is convex. It is the maximum over eight choices of the squared unit lengths at their endpoints. Each resulting quadratic form is bounded below by $(1-\epsilon)n$. Reflections preserving the lattice permute the weights.
+
+\head{Lower test.}
+Section 505 applies since $2\epsilon<(1-\epsilon)\rho^2$. For foci at distance $d$, enclose the ellipse of focal sum $d\sqrt{1+\rho^2}$ in the interior of the solid. Then the image distance is at least $\sqrt{1-\epsilon}\,d$. In a convex polygon it suffices on each supporting line to check positive inward distances $u,v$ at the two foci and $4uv>\rho^2d^2$.
+
+\head{Angle test.}
+For two image vectors with lengths at least $a,b'$ respectively, take $a\ge b'$ by exchange. Let $Q$ bound the squared distance of their tips from above. To prove the unsigned angle is less than $\alpha\in(0,\pi)$ it suffices, with $c$ an upper bound for $\cos\alpha$ in $[-1,1]$, to check
+\begin{equation}
+            Q<a^2+y^2-2cay,\qquad y=\max(b',ca).
+ \label{eq:wedgeangle}
+\end{equation}
+Indeed the convex quadratic on lengths $s\ge a,t\ge b'$ is minimized at $(a,y)$. Both partial derivatives are nonnegative there, and the second vanishes if $y>b'$. This test allows quite unequal radii.
+
+\topic{wedgebars}{617. Reaching the vertex of a sector}
+
+\noindent Along an axis from a vertex take points $X_i$ at radii $Rp^i$ for $i\ge0$. For $u_i=(Y(X_i)-Y(X_{i+1}))/((1-p)Rp^i)$ we need control on $u_i-u_{i+1}$. Write $s$ for an upper bound on the cotangent of the half-angle of an available sector about the axis.
+
+\head{Comparison at one join.}
+In units of the radius at $X_{i+1}$ take the three axial points $1/p,1,p$ and the ends $(T,\pm w)$ of a transverse bar. Use the ten ellipse tests of Section 508 in the sector. When there is a further supporting line it must be checked separately. The following rows use the estimates in Sections 508--509 with $g=1/p$ and $f_0$ as given.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & $p$ & $s$ & $T$ & $w$ & $f_0$ & $J$ up & Turn up\\ \midrule
+ I & .34 &1.7322&1.08&.44&.014&.297443&.310\\
+ II& .21 &.57736&1.08&1.09&.013&.289257&\\
+ III&.44 &2.44&1.04&.31&.016&.289412&.302\\
+ IV&.54 &3.733&1&.20&.016&.302663&\\ \bottomrule
+\end{tabular}
+\end{center}
+Thus $|u_i-u_{i+1}|\le J$. The turn bounds in radians use $J<2m\sin(\eta/2)$ for the indicated $\eta$, since each vector has length at least $m$. The radii and the transverse width may be scaled together arbitrarily.
+
+\head{The whole radius.}
+For independent indices $I_1,I_2$ with probabilities $(1-p)p^i$ the normalized image radius vector is the mean of $u_{I_1}$ by telescoping and continuity. Its squared norm is at least
+\begin{align*}
+ \mathbb E|u_{I_1}|^2-\tfrac12 J^2\mathbb E(I_1-I_2)^2
+        &\ge 1-\epsilon-J^2 p/(1-p)^2 .
+\end{align*}
+We used $|u_i-u_j|\le J|i-j|$ and the variance identity for the squared norm of a mean. Here the half mean square index difference is the variance of the geometric distribution. The radius factors obtained this way exceed $0.929,0.951,0.835$ in rows I, II and IV respectively. For the sides of triangles we will instead project each vector on a common direction.
+
+\topic{wedgehinge}{618. Determining the first turn}
+
+\noindent Work in a closed triangle contained in $\Omega$ with base from $A$ to $B$, normalized to length one. Choose interior points $E,F$ symmetric about the perpendicular bisector with $EF$ parallel to the base. We project the path
+\[
+                           A,\ldots,pE,E,F,\ldots,B
+\]
+on the image direction from $E$ to $F$, writing $A=0$ at the first end. Section 617 controls later turns on moving from $E$ to $A$. For the first one we need to distinguish the two ways around $E$.
+
+\head{A signed angle argument.}
+From $E$ use two lists of nonzero vectors, both beginning with $F-E$ and ending with $(p-1)E$. Together, going out along the first list and back along the second, the directions make one positive turn in nominal coordinates. Each radial segment passes the lower test of Section 616. Bound consecutive angles from above by \eqref{eq:wedgeangle} with the tip chord upper test. In the examples all bounds are below $160^\circ$.
+
+Shrink every vector by the same factor in $(0,1]$ about $E$. The focal ellipses shrink by that factor and stay inside the triangle by convexity. Every angle test scales, so image vectors stay nonzero and consecutive directions never become opposite. The sum of the principal signed increments around the circuit is continuous and an integer multiple of $360^\circ$.
+
+At small scale the local piecewise linear map sends the circle of directions once around, in the positive sense by Section 504. On each linear piece the angular derivative is $\det D/|Dv|^2$ at a unit vector $v$ for derivative matrix $D$, hence at most $L/m$. Each nominal gap is below $160^\circ$ by the same tests applied to the identity. Its small-scale image therefore spans less than $180^\circ$, so the principal increments give exactly one turn. This works on an edge or at a vertex as well. The sum remains $360^\circ$ at full size.
+
+\head{First projection.}
+If the unsigned sums on the two lists are at most $S$ and $200^\circ$, the first signed sweep lies in $[160^\circ,S]$. Reversing the last vector to return from $pE$ to $E$ gives an angle at most $\max(20^\circ,S-180^\circ)$ to the image of $EF$. Reflect the construction at the other end, reversing the frame also in the image.
+
+\topic{wedgeside}{619. The base of an equilateral triangle}
+
+\head{Lemma.}
+If an equilateral triangle with sides in lattice directions lies in $\Omega$, its base has image length at least $0.812$ times its length. No vertex has to be a site.
+
+\head{Proof.}
+Use the coordinates $(x,by)$ of Section 616, writing the pair $(x,y)$ below. Put $A=(0,0)$, $B=(1,0)$ and the third vertex at $(1/2,1)$. Use row I with $p=0.34$ along the bisector from $A$ through $E=(0.19875,0.1325)$. All foci are within radius $0.23$ of $A$ since $p^2(T^2+w^2)<1$. The opposite support passes the test since $4(b-0.23)^2>\rho^2(0.46)^2$.
+
+\begin{center}
+\begin{tikzpicture}[scale=8.7]
+ \fill[sea!5] (0,0)--(1,0)--(.5,.866025)--cycle;
+ \draw[navy] (0,0) node[below] {$A$}--(1,0) node[below] {$B$}--(.5,.866025)--cycle;
+ \coordinate (E) at (.19875,.114748); \coordinate (F) at (.80125,.114748);
+ \draw[sea,very thick] (0,0)--(E)--(F)--(1,0);
+ \foreach \x/\y in {.64775/.349787,.22245/.349787,.11475/.18871,.05775/.084748}{
+   \draw[rust,thick] (E)--(\x,\y); \fill[rust] (\x,\y) circle(.20pt);}
+ \draw[muted,dashed,thick] (E)--(.19875,.036806);
+ \fill[navy] (.067575,.03901) circle(.20pt) node[below=7pt,font=\small] {$pE$};
+ \fill[navy] (E) circle(.22pt) node[below right] {$E$};
+ \fill[navy] (F) circle(.22pt) node[below left] {$F$};
+\end{tikzpicture}
+\end{center}
+
+\noindent The four red rays and the dashed ray give the two routes in Section 618. Between the two fixed vectors of Section 618 insert, in order,
+\[
+ (.449,.2714),\quad (.0237,.2714),\quad(-.084,.0854),\quad(-.141,-.03464)
+\]
+on the first list and $(0,-.09)$ on the second. The supporting distances at $(x,y)$ are $b$ times $y,x-y/2,1-x-y/2$. The radial tests pass, and consecutive angle bounds in degrees are
+\[
+ (29.56,62.43,60.32,56.96,19.25),\qquad(120.02,65.52).
+\]
+Thus $48.60^\circ$ suffices at the first turn. With $D(t)=\min_{m\le v\le L}v\cos(\min(t,\pi))$, the projection is at least
+\[
+ .6025m+4b(.1325)\left[
+    \sum_{i=0}^{11}(1-p)p^i D(48.60\pi/180+.310i)-Lp^{12}\right]>.81230 .
+\]
+The last term pays for all further steps at both ends. \qed
+
+\topic{wedgestraight}{620. Any segment in the solid}
+
+\head{Lemma.}
+For any segment contained in $\Omega$, including fractional endpoints, its image chord has length at least $0.75$ times the nominal length.
+
+\head{Where to fit the triangle.}
+Order the endpoints from shallower to deeper and reflect horizontally if necessary. The direction makes an angle $\alpha\in[0,90^\circ]$ to the horizontal, measured towards depth. If $\alpha\ge75^\circ$, the sector at the first point with half-angle $15^\circ$ around the segment lies in the descending cone. Row IV of Section 617 gives factor $0.835$.
+
+For $\alpha\le60^\circ$ the equilateral triangle on the deeper side lies in the solid. Its third vertex is in direction $\alpha+60^\circ$ from the first point and the convex set formed by adding $C$ to the base contains the triangle. It contains also the isosceles right triangle with this hypotenuse, whose apex is closer to the midpoint. For $60^\circ\le\alpha\le75^\circ$ that apex is in direction $\alpha+45^\circ$ from the first point, so the same convex set contains the right triangle directly.
+
+\head{The right triangle.}
+Normalize its hypotenuse to $[0,1]$ with third vertex $(1/2,1/2)$, now in Cartesian coordinates. Take $E=(.24,.10)$ and row III. Both sides of the corner allow this sector since $2.44>\max(24/10,34/14)$. The foci are within $0.26$ of the left corner and the opposite support is at distance at least $1/\sqrt2-0.26$ from each. Use Section 618 with the following intermediate vectors on the two lists,
+\[
+    (.135,.190),\quad(-.035,.098),\quad(-.106,.025)
+                  \qquad\text{and}\qquad (0,-.08).
+\]
+Use supporting distances $y,(x-y)/\sqrt2,(1-x-y)/\sqrt2$. For squared tip chords use the generic upper factor $1+\epsilon$ since the axes may be rotated. The resulting angle bounds in degrees are
+\[
+       (62.05,62.53,61.49,39.11),\qquad(118.74,74.40).
+\]
+With $p=0.44$ and the function $D$ of Section 619 the projection is at least
+\[
+ .52m+.52\left[
+    \sum_{i=0}^{11}(1-p)p^i D(45.18\pi/180+.302i)-Lp^{12}\right]>.75252 .
+\]
+This proves the lemma without any regularity of the graph beyond \eqref{eq:wedgedown}. \qed
+
+\topic{wedgemeeting}{621. Meeting below a gap}
+
+\head{Distance lemma.}
+For any two distinct points of the closed reduced solid, whether sites or not,
+\begin{equation}
+                            0.34r\le\ell\le2.04r .
+ \label{eq:wedgedistance}
+\end{equation}
+We use the unit bounds, the signs and the forward geometry throughout.
+
+\head{Two cones suffice.}
+On a contained chord use Sections 616 and 620. Otherwise its inclination to the horizontal is less than $60^\circ$, by \eqref{eq:wedgedown}. The inward sloping rays from its ends $A,B$, directed towards each other, meet at a point $O$ below both ends. It is an interior point. Indeed if $O$ were on the graph, the Lipschitz bound on its height would force the graph to coincide with both rays all the way back to $A,B$. At each intervening abscissa it must lie at least as deep as the ray by that bound and at most as deep by containment. Thus an $f$ step would be followed immediately by $-g$ at $O$, contrary to reduction.
+
+For sites there is a second check. Since $f,g$ form a lattice basis, $O$ is a site and both $O-f,O-g$ are occupied. Descent gives all six neighbours. This works however deep the notch.
+
+Use $O$ as origin and the longer radius as unit. Exchange ends if necessary and rotate or reflect coordinates, keeping orientation consistent in the two planes. In Cartesian coordinates we now have
+\[
+      A=(1,0),\qquad B=x(1/2,-b),\qquad
+      0<x\le1,\qquad r^2=1-x+x^2\le1 .
+\]
+The two descending cones known to be in the solid are precisely the following sets in this frame. Write $\sigma$ for reflection across the line at angle $150^\circ$ and put
+\[
+      D_A=\{(u,v):v\ge0,\ bu+v/2\le b\},\qquad D_B=x\sigma D_A .
+\]
+These have the same recession cone. No further information on the part of the graph between $A$ and $B$ will be used.
+
+\head{End radii.}
+Each cone contains an equilateral triangle built on its radius, with third vertex at angle $60^\circ$ from $OA$ or its reflected counterpart. By Sections 616 and 619 the two image radii have factors in $[0.812,1.02]$. The upper bound follows from $\ell\le1.02(1+x)$ and $4r^2-(1+x)^2=3(1-x)^2$. If $x\le0.82^4$, then
+\[
+                \ell\ge0.812-1.02x>0.34\ge0.34r .
+\]
+For the remaining cases set $\lambda=x^{1/4}\in[0.82,1]$. The following construction bounds the angle between the two image radii from both sides.
+
+\topic{wedgespokes}{622. Ten angular intervals}
+
+\noindent Around $O$ take $P_0=A$, $P_{10}=B$ and nine intermediate points. The angle of $OP_i$ is $30i$ degrees, going round through the material. With $H=0.947$ set
+\[
+   d_i=\min(4,\max(0,i-3)),\qquad
+   R_i=|OP_i|=H\lambda^{d_i}
+       \begin{cases} b&i\text{ odd},\\ 1&i\text{ even}\end{cases}
+             \qquad (1\le i\le9).
+\]
+The radius change occurs in the four middle intervals. In the coordinates $(u,bv)$ the list $P_i/\lambda^{d_i}$ for $1\le i\le9$ is $H$ times the following rational pairs.
+\begin{align*}
+ &(3/4,1/2),\ (1/2,1),\ (0,1),\ (-1/2,1),\ (-3/4,1/2),\\
+ &(-1,0),\ (-3/4,-1/2),\ (-1/2,-1),\ (0,-1).
+\end{align*}
+
+\begin{center}
+\begin{tikzpicture}[scale=3.28]
+ \fill[sea!7] (0,0)--(1,0)--(.5,.866025)--(-1.15,.866025)--(-1.15,-.866025)--(.5,-.866025)--cycle;
+ \draw[muted] (-1.15,.866025)--(.5,.866025)--(1,0)--(0,0)--(.5,-.866025)--(-1.15,-.866025);
+ \draw[rust,thick,dashed] (1,0)--(.5,-.866025);
+ \foreach \i/\r in {0/1,1/.820126,2/.947,3/.820126,4/.947,5/.820126,6/.947,7/.820126,8/.947,9/.820126,10/1}{
+  \coordinate (p\i) at ({30*\i}:\r);
+  \draw[navy!60] (0,0)--(p\i);
+  \fill[navy] (p\i) circle(.46pt);
+  }
+ \draw[sea,very thick] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--(p10);
+ \fill[navy] (0,0) circle(.49pt);
+ \node[navy] at (.17,-.099) {$O$};
+ \node[right] at (p0) {$A$}; \node[below right] at (p10) {$B$};
+ \node[above] at (p2) {$P_2$}; \node[above] at (p4) {$P_4$};
+ \node[left] at (p6) {$P_6$}; \node[below] at (p8) {$P_8$};
+ \node[anchor=west,text width=5.15cm,text=muted,font=\small] at (1.32,0)
+ {Equal radii at the ends. The dashed segment can leave the solid. Each green segment and each chord between successive even indices stays in one of the two cones.};
+\end{tikzpicture}
+\end{center}
+
+\head{Which segments are available.}
+The points $P_0$ through $P_6$ lie in $D_A$, and $P_4$ through $P_{10}$ in $D_B$. For example at angles from $120^\circ$ through $180^\circ$ the second constraint of $D_A$ is automatic. In the first three interior directions the left side is at most $bH$. Reflection gives the other assertion since the last three interior radii scale by $x$. Convexity now gives all adjacent chords and all chords of two consecutive intervals with even endpoints. These facts persist on shrinking about $O$.
+
+\topic{wedgesupport}{623. Protecting the intermediate radii}
+
+\head{Radial estimates.}
+The image radius factors have the following lower bounds.
+\[
+ (c_0,\ldots,c_{10})=(.812,.929,.951,.951,.951,.951,.951,.951,.951,.929,.812).
+\]
+The end factors follow from Section 621. For $P_1$ use row I in the sector $[0^\circ,60^\circ]$. For $P_2,P_3,P_4$ use row II in the sectors of half-angle $60^\circ$ centred on their respective directions. These sectors are in the upper half-plane $v\ge0$. Use reflection and scaling by $x$ for $P_9,P_8,P_7,P_6$.
+
+\head{Outer supporting line.}
+In units of the radius $R_i$, use axial and transverse coordinates $(z,w')$. The inward distance to the remaining line $bu+v/2=b$ in these units is at least
+\[
+      b/R_{\max}-az-c|w'|,\qquad
+\begin{array}{c|ccc}
+ i&R_{\max}&a&c\\ \hline
+ 1& bH&1&0\\
+ 2& H&b&1/2\\
+ 3& bH&1/2&b\\
+ 4& H&0&1
+\end{array}
+\]
+by projection of its unit normal. Use the relevant row of Section 617. The five foci for the first join are
+\[
+                (1,0),\quad(p,0),\quad(p^2,0),\quad(pT,\pm pw).
+\]
+All lower distances are positive. Each of the ten products passes the half-plane test of Section 616. Later ellipses scale towards $O$, preserving the strict test. The sector tests already apply by Section 617.
+
+\head{Central radius.}
+For $P_5$ take row II in the sector $[90^\circ,210^\circ]$. Its radius is $R=bH\sqrt x$. All foci have norm at most $R$. Every ellipse lies within radius $(1+\rho)R$, since an ellipse is within its minor semiaxis of its focal segment, as is seen by projecting on any line. Indeed for focal half-distance $c$ and minor semiaxis $d$ the support relative to the centre is $\sqrt{c^2\cos^2 t+d^2}\le c|\cos t|+d$ at normal angle $t$ to the axis. On $[90^\circ,150^\circ]$ the projection on the outer normal of $D_A$ is at most half the norm. Use $D_B$ on the other half. Both supports are safe since
+\[
+                 (1+\rho)R/2<bx,\qquad (1+\rho)H<2(0.82)^2 .
+\]
+Thus each full ellipse lies in the interior of the union. All the radial estimates remain true on any common contraction about $O$.
+
+\topic{wedgeorder}{624. Keeping track of the sense of rotation}
+
+\noindent Let $v_i=Y(P_i)-Y(O)$ and take the principal signed increments from $v_i$ to $v_{i+1}$. The danger in using unsigned upper bounds alone is that the entire sweep might be close to zero. We control the sense two intervals at a time.
+
+\head{Separated even directions.}
+Normalize the longer of two successive even radii to one. For the first and last pair the shorter nominal radius is $H$. In the middle three pairs its ratio is $\lambda,\lambda^2,\lambda$, respectively. The absolute difference of the physical lengths is at most
+\[
+        \max(L-.812,\ L-.951H,\ L-.951(0.82)^2)<.40 .
+\]
+The nominal chord has length at least $\sqrt{3/4}$ by the cosine rule at $60^\circ$. It is contained in one cone by Section 622. For a conservative check use $0.54$ of its length, allowed by Section 620. If the unsigned image angle were at most $0.20$ radians, the squared tip distance would give
+\[
+       (.54)^2(3/4)\le |v_i-v_{i+2}|^2
+                  \le (.40)^2+L^2(.20)^2 ,
+\]
+which is false. Here $2(1-\cos t)\le t^2$.
+
+\head{No change of sense.}
+Section 625 bounds each unsigned single increment by less than $60^\circ$. All tests hold at every common scale down to arbitrarily small positive radii. Each two-increment signed sum therefore lies in $(-120^\circ,120^\circ)$, varies continuously and cannot pass through zero. At small scale it is positive by the angular derivative argument of Section 618 at the interior point $O$, since the nominal pair spans $60^\circ$. Hence each of the five sums exceeds $0.20$ radians.
+
+\head{Using both bounds.}
+Let the upper bound on the sum of the ten absolute increments be $360^\circ-\Delta$ on a given parameter interval. We will have $0<\Delta<50^\circ$. The signed sweep from $v_0$ to $v_{10}$ lies between one radian and $360^\circ-\Delta$. Thus the smaller angle between these vectors is at least $\Delta$. This reasoning allows individual signed increments to change sign, and uses no global injectivity of $Y$.
+
+\topic{wedgeinterval}{625. Closing the angular gap}
+
+\head{Uniform calculation.}
+For $8200\le j<10000$ use the closed interval $[a,d]=[j,j+1]/10000$ for $\lambda$. In a consecutive pair divide out $\lambda^{d_i}$ and write $p_i=P_i/\lambda^{d_i}$, including the ends. For $i=3,4,5,6$ the normalized nominal tips are $p_i,\lambda p_{i+1}$. Use
+\[
+   c_i|p_i|,\quad ac_{i+1}|p_{i+1}|,\qquad
+   Q=\max_{t\in\{a,d\}}U(p_i-t p_{i+1})
+\]
+as the two lower lengths and upper squared tip distance in \eqref{eq:wedgeangle}. This works on the whole interval by convexity of $U$. On the six other pairs set $a=d=1$ for this angle test. The first three bounds are $37.97^\circ,32.44^\circ,32.41^\circ$, and the last three occur in reverse order.
+
+Find passing angles in hundredths of a degree by bisection up to $160^\circ$. Every entry is below $60^\circ$. The largest total is $340.10^\circ$. Use the actual total for each interval to get $\Delta$ as in Section 624.
+
+\head{Distance from the angle.}
+With $C_0=.812$, $X=a^4$ and $Z=d^4$, each of the following is a lower bound on $\ell^2$.
+\begin{align*}
+   &C_0^2\sin^2\Delta,\\
+   &(C_0-1.02Z)_+^2+4C_0^2 X\sin^2(\Delta/2).
+\end{align*}
+For the first minimize over the other radius at angle $\Delta$ by projection. For the second keep the difference of the radii in the cosine rule. Divide the larger bound by $\max_{t=X,Z}(1-t+t^2)$, an upper bound for $r^2$. The least resulting value is greater than $(.34552)^2$. Together with the small-radius case in Section 621, this proves \eqref{eq:wedgedistance}. \qed
+
+\head{Arithmetic.}
+The program \texttt{wedge.py} uses rational endpoints and rounds square roots down for lower lengths. For angle tests it uses the cosine bounds of \texttt{corners.py} through degrees 18 and 20, with $3.14159265<\pi<3.14159266$. The two projections use Section 511. The intervals cover the continuum. Thus the interpolated map is globally bi-Lipschitz onto its image. This conclusion holds for a nonperiodic graph extending in both horizontal directions as well. Each construction uses bounded subsets of the lift, including the limits towards the vertices of the sectors.
+
+\topic{wedgepaired}{626. Cancelling angles on a short detour}
+
+\noindent For short distances we can do better than \eqref{eq:wedgedistance}. Use exactly the paths of Section 605, with steps $f^{k+t}e^{j-t}(-g)^t$ and the reflected paths. Lift the physical headings successively as in that section. Put $\theta=0.048$ in radians.
+
+\head{Two ends of the same edge.}
+Between steps $i$ and $j'$ write $n=j'-i$ and let $a$ count changes of heading. The fans of Section 511 on the material side have $3n+a$ angles in all. The residual heading difference, after subtracting the nominal change, is up to a common sign the sum of their angle errors. Here the same side is used throughout, including the fan of four angles at each change.
+
+Each of the $n-1$ intermediate edges has on that side a triangle contributing one angle at each end of the edge. Their two errors add to the negative of the error at the third vertex. These pairs of angle occurrences are disjoint. At a join the first and last triangles of the fan are distinct since the fan has at least three triangles. No independence of the errors is required. Thus for residual headings $\beta_i$,
+\[
+      |\beta_i-\beta_{j'}|\le\theta\big(3n+a-(n-1)\big)
+                                 =\theta(2n+a+1).
+\]
+
+\head{One frame for every step.}
+Start $d_1=0$, adding two at a straight join and three at a turn. Write $D=d_{\rm last}/2$. The intervals with centres $\beta_i$ and radii $\theta(|d_i-D|+1/2)$ intersect pairwise by the last estimate. Their common intersection supplies a single rotation of the frame. This gives the projection bound
+\[
+  \mathcal P_t=\max_{s=0,5,\ldots,60}
+   \sum_i p_{.02}\left(\frac{\pi}{180}|h_i-s|
+                        +.048\big(|d_i-D|+1/2\big)\right)
+\]
+with $h_i$ and $p_\delta$ from Section 605. Use this alone as the short-path improvement. For every $1<r<25$ take $L_t=\max(.34r,\mathcal P_t)$, with the indicated downward rounding. For $r\ge25$ use $L_t=.34r$. The tests of Section 627 give $L_t>1.59$ throughout. On good steps use Section 528 for $r<12$ and Section 620 thereafter. This proves nonunit separation before the energy argument.
+
+\topic{wedgeintegers}{627. Applying the count at a missing site}
+
+\head{Blocked interactions.}
+Use Sections 607--610 for an unrestricted reduced path, with $\delta=.02$, the new $L_t$ of Section 626 and no clipping. In particular there is no omission of a positive detour on account of spacing. Use the drop $d(n)=n$, a record capped at 34, the window $0\le m<14$, $0\le k\le20$ and all directions through radius 60. For the axial steps $j=0$ take $t=0$. In units of $10^{-10}$, rounding prices up and credits down, the calculation gives
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+States & $F_0(0,0)$ & Axis & Outside window through 60\\ \midrule
+3480 & 3292936965 & 206838742 & 299715582\\ \bottomrule
+\end{tabular}
+\end{center}
+The remaining coefficient of $M$ from Section 611 with $c=.34$ is below $.020887$. The total blocked loss in doubled energy is therefore at most $.401M$.
+
+\head{Why a short period works.}
+Work first in the infinite lift. For one orientation a blocked start with $j>0$ selects a unique first missing site in its row. Translation by $T$ translates the entire assignment. Fix a representative of that failure, including its level. For given $j,k,m$ the start is uniquely fixed at column $b_0+m-j$ and that level. The certain start when $j=m+1$ is its left neighbour. Thus passage to a repeat counts orbits of interactions, even if the same column class occurs several times within the window. The heights in the window are the actual lifted heights, with any period shift. Section 610 only enlarges the list of possibilities by allowing records not compatible with the repeat.
+
+\head{Good interactions.}
+The nominal segment is in the occupied rectangle. Use $c_g(r)=.75$ on every triple in Sections 527--528 by Section 620, including beyond 60. The following bounds use the same normalization as Section 611.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Variance loss & Coefficient of $\mathcal B$ & Coefficient of $M$\\ \midrule
+Through 60 &21.423801&.031742\\
+Including the tail &22.517264&.036611\\ \bottomrule
+\end{tabular}
+\end{center}
+The different distance factors are important. The larger one enters the variance of the good interactions and the smaller one suffices for the blocked tail.
+
+\topic{wedgebalance}{628. Tilt, excess and attainment}
+
+\head{Tilt.}
+Write $\tau=|K|$ after the preliminary reflection to $K\le0$. The two lifted column counts are $P-K/2$ and $P+K/2$, both positive. The same radial and projection estimates apply after reflection. The two numbers of failures are $D_e,C_e$, with sum $M$. A horizontal detour upon reversal and reflection has the same $t$ and the same price. Its two half weights therefore count the interaction once.
+
+At a missing horizontal end of length $j\ge2$, Section 612 retains
+$1.567(C_{je}+D_{je})j^{-6}$ for the two sides together and an extra $.433j\tau j^{-6}$. The $j=2$ extra and the discarded starts in the stress estimate pay for the change of rank multiplicity, since
+\[
+               .866/64+2(.247)(.03)>.020 .
+\]
+This uses the very same two percent constants. All ranks in the linear sum are taken in the original, fixed basis after the preliminary reflection.
+
+\head{Summation.}
+As in Section 613 the equilibrium linear terms cancel. Use the two percent transfer, stress and squared mean bounds there. Here the potential is used at the true distances at every radius, so there is no clipping charge. The balance in doubled units gives
+\begin{align*}
+  2(E_T-PH_\infty)
+    &\ge (70-23.928-12.624-22.518)\mathcal B\\
+    &\quad+(.996-.127-.348-.016-.037-.401)M\\
+    &=10.930\mathcal B+.067M .
+\end{align*}
+Pass to the limit by summability as in Section 517. This proves \eqref{eq:wedgecost}. Since $M\ge\tau$, equality at $PH_\infty$ forces $K=0$, $M=\mathcal B=0$ and hence the relaxed flat crystal by the same section.
+
+\head{Every horizontal period.}
+The primitive equilibrium repeated $P$ times is admissible. Its diagonal lengths are between $1$ and $1+g_i$, with $g_i<0.00466$ and summable displacements by Section 137. Truncating its gaps gives the same infimum with exact deep rows. Conversely in the horizontal case $M=2q$ by the column argument of Section 584, giving the claimed step cost. This proves DA. \qed
+
+\topic{wedgerecovery}{629. Returning to a surface without labels}
+
+\head{Proof of DB.}
+Under the hypotheses of DB the graph of contacts is connected and embedded by Section 565. Its contact triangles are empty. Take the cut in complete rows sufficiently far down. With no pores and a simple upper cycle the intervening band is a triangulated annulus. Interior vertices have degree six by the angle bounds. As in Section 501, develop its equilateral metric from depth. The deck translation in the development is $Pe$. None of these steps needs a bound on the upper length $h$.
+
+By hypothesis the developed cycle runs forward. At any upper vertex at most four triangles meet on the solid side by Section 565. An immediate $f,-g$ would have five. Thus the path is reduced. Section 518 identifies the band by counting developed faces, extending the bottom first if needed. Every occupied unit edge is a contact, the triangles have positive orientation, and the tail has the required indexing. This use of the contact test precedes any appeal to DA.
+
+Write $q$ for the number of rises in the developed path. There are $q$ falls and $h=P+q$. If $q>0$, DA gives
+\[
+    0.066\le0.066q\le E_T-PH_\infty
+                          \le E_T-Pc(P)\le10^{-5},
+\]
+a contradiction. Thus all steps are horizontal. We have recovered the complete half-mesh. The stronger estimate of Section 528 applies to it. \qed
+
+\head{A necessary alternative for a strict improvement.}
+Suppose $c(P)<H_\infty$ for some integer $P\ge3$. Take any sufficiently far member of an infimizing sequence so that the total gap is at most $10^{-5}$ and $E_T<PH_\infty$. At least one of the following must then occur.
+\begin{itemize}
+ \item The short-distance rule in DB fails.
+ \item It holds and the contacts have a pore.
+ \item It holds without pores, $h\ge P+5$, and the upper walk either repeats a vertex or has a backward step in the development of a simple cycle.
+\end{itemize}
+Indeed CV gives the bound on $h$ and DB excludes every simple forward cycle. To conclude $c(P)=H_\infty$ one still needs to exclude these alternatives or to obtain the energy bound directly for them. No existence of an optimizer at this period was used.
+
+The checks in \texttt{wedge.py} concern the quantitative bounds. The Lean file covers selected scalar implications. The geometry, contact recovery and energy argument remain subject to independent review.
 
 \end{document}

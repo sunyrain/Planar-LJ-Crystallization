@@ -1,8 +1,22 @@
 # Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 26 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
+**Jiangjie Qiu · 27 December 2026 · Working revision** · [Archived version 4](https://doi.org/10.5281/zenodo.25635207) · [Version 3](https://doi.org/10.5281/zenodo.25633557) · [Version 2](https://doi.org/10.5281/zenodo.25632048) · [Version 1](https://doi.org/10.5281/zenodo.25628332)
 
-[中文导读](Surface.zh-CN.md) · [PDF, 615 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+[中文导读](Surface.zh-CN.md) · [PDF, 631 pages](Triangular-Grids.pdf) · [LaTeX](Triangular-Grids.tex) · [Exact inequalities](selection.py) · [Small sets](growth.py) · [Finite comparisons](finite.py) · [Dilation coefficient](strain.py)
+
+## All forward paths at two percent
+
+[Theorem DA, pp. 616–630](Triangular-Grids.pdf#page=616) treats **labelled** crystals with period $(P,\sqrt3 K/2)$ as in Section 503, including tilt. Take all sites on and below a forward path, summable displacements at depth, all occupied unit lengths in $[0.98,1.02]$ and positive triangle orientations. Separation at least $0.855$ can replace orientation. With the signs, no separation assumption is needed. The [local alternative](Triangular-Grids.pdf#page=617) tests only the two opposite vertices across each shared edge.
+
+$$
+E_T-PH_\infty\ge5.4\mathcal B+0.033M .
+$$
+
+Here $\mathcal B$ is the squared strain relative to the relaxed profile and $M$ counts missing horizontal neighbours on both sides. No run length, height or exposed chord test remains. Every nonunit distance exceeds $1.59$. At any horizontal period the infimum per length **within this class** is $H_\infty$. Each rise of the reduced path costs at least $0.066$ per repeat.
+
+The [distance bound](Triangular-Grids.pdf#page=623) applies also to nonperiodic forward graphs. The affine interpolation has global distance factors between $0.34$ and $2.04$ on the closed solid. For [segments in the solid](Triangular-Grids.pdf#page=622) the lower factor is $0.75$. For gaps, the proof tracks the signed angle in ten intervals around the meeting point of two descending rays. The [short-path estimate](Triangular-Grids.pdf#page=628) pairs the two angles of a common triangle.
+
+[Theorem DB, p. 631](Triangular-Grids.pdf#page=631) starts from **particles without labels**. Assume a horizontal integer period $P\ge3$, either tail of Section 157, total gap $E_T-Pc(P)\le10^{-5}$, all distances up to $1.22$ in $[0.98,1.02]$, no pores, and a simple upper cycle with forward development. Then the contacts recover the complete triangular half-mesh, with $E_T\ge PH_\infty+13\mathcal B$. This removes all three additional alternatives of Section 600. For the unrestricted equality one must still handle violations of the short-distance rule, pores, and longer walks with repeated vertices or backward steps.
 
 ## Forward boundaries with no height or length limit
 
@@ -363,7 +377,7 @@ The value at period one is an **upper bound** on the unrestricted horizontal ten
 
 ### Reproduce the new checks
 
-Run from this directory with Python 3.12 and assertions enabled. The forty-three Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
+Run from this directory with Python 3.12 and assertions enabled. The forty-four Python programs below use only the standard library. Parts XXII, XXVII and XXVIII also require a C11 compiler with assertions enabled. Typesetting the complete article takes two pdfLaTeX passes with the packages in the preamble.
 
 ~~~sh
 python -B surface.py
@@ -409,6 +423,7 @@ python -B coordination.py
 python -B tips.py
 python -B notch.py
 python -B cones.py
+python -B wedge.py
 cc -std=c11 -O3 -UNDEBUG joint.c -o joint
 ./joint
 cc -std=c11 -O3 -UNDEBUG deficit.c -o deficit
@@ -419,7 +434,9 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[cones.py](cones.py) checks Part LI using integer and rational arithmetic. Run `python -B cones.py --audit` to also check the counting argument directly on short repeats. The 22 new [Lean lemmas](SurfaceBounds.lean) bring the total to 597.
+[wedge.py](wedge.py) checks Part LII. It tests the sector supports, all 1,800 closed parameter intervals, the short paths, the 3,480 recurrence states and both tails. The 24 new [Lean lemmas](SurfaceBounds.lean) bring the total to 621.
+
+[cones.py](cones.py) checks Part LI using integer and rational arithmetic. Run `python -B cones.py --audit` to also check the counting argument directly on short repeats. The 22 new [Lean lemmas](SurfaceBounds.lean) bring the total through Part LI to 597.
 
 [notch.py](notch.py) checks Part L, including the window counts, angular linearization, chord bounds, upper words and attachment prices. The 22 additional [Lean lemmas](SurfaceBounds.lean) bring the total through Part L to 575.
 
@@ -558,7 +575,7 @@ python -B audit.py
 - [finite.py](finite.py) directly compares mixed configurations with explicit single-class competitors at the interval endpoints. The test domain contains 13,322 independent subsets of a five-by-five rhombus. This calculation uses a separate energy implementation and no projection argument.
 - [strain.py](strain.py) encloses the area and its derivative using integer prefix sums over 118,860 representatives, followed by rational tail bounds. The displayed decimal endpoints are rounded outwards.
 
-The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to LI.
+The scripts verify arithmetic or finite examples. The analytic, geometric and combinatorial arguments require independent review. The separate Lean file covers selected scalar and finite summation steps in Parts III to LII.
 
 ## Results retained from version 1
 

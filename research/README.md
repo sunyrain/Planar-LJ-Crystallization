@@ -4,7 +4,9 @@
 
 ## Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
-**Jiangjie Qiu · 26 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
+**Jiangjie Qiu · 27 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
+
+[Part LII, pp. 616–631](2026-12-25/Triangular-Grids.pdf#page=616) removes the exposed-pair test at two percent for all forward paths. The proof gives a global distance estimate on the interpolated solid, then a positive cost per rise for every horizontal period. [Arithmetic checks](2026-12-25/wedge.py) · [Remaining cases without labels](2026-12-25/Triangular-Grids.pdf#page=631)
 
 [Part LI, pp. 601–615](2026-12-25/Triangular-Grids.pdf#page=601) treats forward paths without a height or walk length bound. The proof tracks the first missing site, separates chords inside the solid from those across a gap and allows tilted repeats. [Arithmetic checks and optional short-period audit](2026-12-25/cones.py)
 

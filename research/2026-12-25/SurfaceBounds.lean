@@ -5,7 +5,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
-/- Scalar steps in Parts III to LI. The geometric and analytic hypotheses are
+/- Scalar steps in Parts III to LII. The geometric and analytic hypotheses are
    established in the paper, including the matrix and lattice arguments. -/
 namespace SurfaceBounds
 
@@ -2852,6 +2852,109 @@ theorem cone_exposed {x m d : ℝ} (a : 0 ≤ x) (b : 0 ≤ m)
 theorem cone_flat {d m x : ℝ} (a : 0 ≤ x) (b : 2 ≤ m)
     (p : 0.008*m+x ≤ d) : 0.00001 < d := by linarith
 
+/- Part LII. Scalar identities for the two endpoint cones. -/
+theorem wedge_weights (x y : ℝ) :
+    let n := x^2 + 3*y^2/4
+    ((2*x)^2-n)/3 + ((x+3*y/2)^2-n)/3 + ((-x+3*y/2)^2-n)/3 = n := by
+  dsimp
+  ring
+
+theorem wedge_ellipse :
+    (0.9657:ℝ)^2 < 1-5/3*0.0404 ∧ 1+5/3*0.0404 < (1.0332:ℝ)^2 ∧
+    2*(5/3*0.0404:ℝ) < (1-5/3*0.0404)*0.380^2 := by
+  norm_num
+
+theorem wedge_cosine (x y c : ℝ) :
+    x^2+y^2-2*c*x*y = (x-y)^2 + 2*(1-c)*x*y := by ring
+
+theorem wedge_minimum {x y a b c : ℝ} (h : a ≤ x) (k : b ≤ y)
+    (p : 0 ≤ a-c*b) (q : 0 ≤ b-c*a) (s : c ≤ 1) :
+    a^2+b^2-2*c*a*b ≤ x^2+y^2-2*c*x*y := by
+  have h₁ := mul_nonneg (sub_nonneg.mpr h) p
+  have h₂ := mul_nonneg (sub_nonneg.mpr k) q
+  have h₃ := mul_nonneg (sub_nonneg.mpr s) (mul_nonneg (sub_nonneg.mpr h) (sub_nonneg.mpr k))
+  linarith [sq_nonneg ((x-a)-(y-b))]
+
+theorem wedge_clamp {a b c : ℝ} (p : 0 ≤ a) (q : b ≤ a)
+    (t : c ≤ 1) (u : 0 ≤ b) : 0 ≤ a - c*max b (c*a) := by
+  have h := max_le q (mul_le_of_le_one_left p t)
+  have h' := u.trans (le_max_left b (c*a))
+  exact sub_nonneg.mpr ((mul_le_of_le_one_left h' t).trans h)
+
+theorem wedge_mixed (x y a b : ℝ) :
+    (x^2+y^2)*(a^2+b^2)-(x*a+y*b)^2 = (x*b-y*a)^2 := by ring
+
+theorem wedge_geometric (p : ℝ) :
+    p*(1+p)/(1-p)^2 - (p/(1-p))^2 = p/(1-p)^2 := by
+  rw [div_pow, ← sub_div]
+  ring
+
+theorem wedge_bar_one :
+    (0.929:ℝ)^2 < 1-5/3*0.0404-0.297443^2*0.34/(1-0.34)^2 := by norm_num
+
+theorem wedge_bar_two :
+    (0.951:ℝ)^2 < 1-5/3*0.0404-0.289257^2*0.21/(1-0.21)^2 := by norm_num
+
+theorem wedge_signed {a b : ℝ} (p : a+b = 360)
+    (q : a ≤ 228.60) (r : b ≤ 200) :
+    -48.60 ≤ a-180 ∧ a-180 ≤ 48.60 := by constructor <;> linarith
+
+theorem wedge_turn {x y d : ℝ} (p : 0 ≤ d) (q : 0.9657 ≤ x) (r : 0.9657 ≤ y) :
+    4*0.9657^2*d ≤ (x-y)^2+4*x*y*d := by
+  have h : 0.9657^2 ≤ x*y := by nlinarith
+  linarith [mul_le_mul_of_nonneg_right h p, sq_nonneg (x-y)]
+
+theorem wedge_sector {x : ℝ} (h : 0.82^2 ≤ x) :
+    (1+0.380)*0.947 < 2*x := by linarith
+
+theorem wedge_small {x r : ℝ} (p : x ≤ 0.82^4) (q : r ≤ 1) :
+    0.34*r < 0.812-1.02*x := by linarith
+
+theorem wedge_chord (x : ℝ) :
+    1-x+x^2 = 3/4+(x-1/2)^2 := by ring
+
+theorem wedge_interval {x a b : ℝ} (p : a ≤ x) (q : x ≤ b) :
+    1-x+x^2 ≤ max (1-a+a^2) (1-b+b^2) := by
+  by_cases h : 1 ≤ b+x
+  · apply le_max_of_le_right
+    nlinarith [mul_nonneg (sub_nonneg.mpr q) (sub_nonneg.mpr h)]
+  · apply le_max_of_le_left
+    have h₁ : a+x ≤ 1 := by linarith
+    nlinarith [mul_nonneg (sub_nonneg.mpr p) (sub_nonneg.mpr h₁)]
+
+theorem wedge_nocollapse {s d : ℝ} (p : 0.54^2*0.75 ≤ s)
+    (q : s ≤ 0.40^2+1.0332^2*d) : 0.20^2 < d := by linarith
+
+theorem wedge_projection (x y c : ℝ) :
+    x^2+y^2-2*x*y*c = x^2*(1-c^2)+(y-x*c)^2 := by ring
+
+theorem wedge_radial {x y z t : ℝ} (p : 0.812 ≤ x)
+    (q : 0.812*z ≤ y) (r : 0 ≤ z) (s : 0 ≤ t) :
+    4*0.812^2*z*t ≤ 4*x*y*t := by
+  have h : 0.812^2*z ≤ x*y := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr p) (show 0 ≤ y by linarith)]
+  linarith [mul_le_mul_of_nonneg_right h s]
+
+theorem wedge_angles (n a : ℝ) :
+    3*n+a-(n-1) = 2*n+a+1 := by ring
+
+theorem wedge_frame {u v x y z : ℝ} (p : u-v ≤ 0.048*(y-x+1)) :
+    u-0.048*(z-x+1/2) ≤ v+0.048*(y-z+1/2) := by linarith
+
+theorem wedge_sum :
+    (3292936965+206838742+299715582:ℝ)/10^10+0.020887 < 0.401 := by norm_num
+
+theorem wedge_balance {B M E : ℝ} (p : 0 ≤ B) (q : 0 ≤ M)
+    (r : (70-23.928-12.624-22.518)*B +
+      (0.996-0.127-0.348-0.016-0.037-0.401)*M ≤ 2*E) :
+    5.4*B+0.033*M ≤ E := by linarith
+
+theorem wedge_rise {q G : ℝ} (p : 0.066*q ≤ G) (h : G ≤ 0.00001) :
+    q < 1 := by linarith
+
+theorem wedge_cost {P h E H : ℝ} (p : P+1 ≤ h)
+    (q : P*H+0.033*(2*(h-P)) ≤ E) : P*H+0.066 ≤ E := by linarith
+
 end SurfaceBounds
 
 #print axioms SurfaceBounds.two_gap_test
@@ -3471,3 +3574,27 @@ end SurfaceBounds
 #print axioms SurfaceBounds.cone_double
 #print axioms SurfaceBounds.cone_exposed
 #print axioms SurfaceBounds.cone_flat
+#print axioms SurfaceBounds.wedge_weights
+#print axioms SurfaceBounds.wedge_ellipse
+#print axioms SurfaceBounds.wedge_cosine
+#print axioms SurfaceBounds.wedge_minimum
+#print axioms SurfaceBounds.wedge_clamp
+#print axioms SurfaceBounds.wedge_mixed
+#print axioms SurfaceBounds.wedge_geometric
+#print axioms SurfaceBounds.wedge_bar_one
+#print axioms SurfaceBounds.wedge_bar_two
+#print axioms SurfaceBounds.wedge_signed
+#print axioms SurfaceBounds.wedge_turn
+#print axioms SurfaceBounds.wedge_sector
+#print axioms SurfaceBounds.wedge_small
+#print axioms SurfaceBounds.wedge_chord
+#print axioms SurfaceBounds.wedge_interval
+#print axioms SurfaceBounds.wedge_nocollapse
+#print axioms SurfaceBounds.wedge_projection
+#print axioms SurfaceBounds.wedge_radial
+#print axioms SurfaceBounds.wedge_angles
+#print axioms SurfaceBounds.wedge_frame
+#print axioms SurfaceBounds.wedge_sum
+#print axioms SurfaceBounds.wedge_balance
+#print axioms SurfaceBounds.wedge_rise
+#print axioms SurfaceBounds.wedge_cost
