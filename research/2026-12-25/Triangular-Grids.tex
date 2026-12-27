@@ -17019,28 +17019,39 @@ Section 625 bounds each unsigned single increment by less than $60^\circ$. All t
 \head{Using both bounds.}
 Let the upper bound on the sum of the ten absolute increments be $360^\circ-\Delta$ on a given parameter interval. We will have $0<\Delta<50^\circ$. The signed sweep from $v_0$ to $v_{10}$ lies between one radian and $360^\circ-\Delta$. Thus the smaller angle between these vectors is at least $\Delta$. This reasoning allows individual signed increments to change sign, and uses no global injectivity of $Y$.
 
-\topic{wedgeinterval}{625. Closing the angular gap}
+\topic{wedgeinterval}{625. Closing the angular gap in four intervals}
 
-\head{Uniform calculation.}
-For $8200\le j<10000$ use the closed interval $[a,d]=[j,j+1]/10000$ for $\lambda$. In a consecutive pair divide out $\lambda^{d_i}$ and write $p_i=P_i/\lambda^{d_i}$, including the ends. For $i=3,4,5,6$ the normalized nominal tips are $p_i,\lambda p_{i+1}$. Use
+\head{Straight to the endpoints.}
+Set $p_i=P_i/\lambda^{d_i}$, including the ends. In the four varying pairs $i=3,4,5,6$ the nominal tips after scaling are $p_i,t p_{i+1}$ with $t=\lambda$. Put $a=c_i|p_i|$, $b'=c_{i+1}|p_{i+1}|$. For a proposed angle cap with cosine $k\in(0,1)$ define
 \[
-   c_i|p_i|,\quad ac_{i+1}|p_{i+1}|,\qquad
-   Q=\max_{t\in\{a,d\}}U(p_i-t p_{i+1})
+ F(t)=\min_{s\ge a,\,u\ge tb'}(s^2+u^2-2ksu).
 \]
-as the two lower lengths and upper squared tip distance in \eqref{eq:wedgeangle}. This works on the whole interval by convexity of $U$. On the six other pairs set $a=d=1$ for this angle test. The first three bounds are $37.97^\circ,32.44^\circ,32.41^\circ$, and the last three occur in reverse order.
+We need $U(p_i-t p_{i+1})<F(t)$. It suffices to check both endpoints of each interval. Indeed for $z=tb'$ the successive formulas for $F$ are
+\[
+ a^2(1-k^2)\quad(z\le ka),\qquad
+ a^2+z^2-2kaz\quad(ka\le z\le a/k),\qquad z^2(1-k^2)\quad(z\ge a/k).
+\]
+They agree to first order at the joins. Their quadratic coefficients in $t$ are at most $(b')^2$. Each of the eight forms in $U$ has coefficient at least $(1-\epsilon)|p_{i+1}|^2>(b')^2$. Thus the difference $U-F$ is convex.
 
-Find passing angles in hundredths of a degree by bisection up to $160^\circ$. Every entry is below $60^\circ$. The largest total is $340.10^\circ$. Use the actual total for each interval to get $\Delta$ as in Section 624.
+\head{Four checks.}
+For the fixed first three pairs use \eqref{eq:wedgeangle} at $t=1$, obtaining $37.97^\circ,32.44^\circ,32.41^\circ$. The last three have the reverse bounds. The middle four use $f,g,f,g$ below. Subtract the total from $360^\circ$ to get $\Delta$ in Section 624.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$t$ interval & $f$ in degrees & $g$ in degrees & $\Delta$ in degrees & $\ell/r$ exceeds\\ \midrule
+$[.82,.89]$ &32.65&34.58&19.90&.3458\\
+$[.89,.94]$ &32.51&33.36&22.62&.3430\\
+$[.94,.975]$&32.45&32.79&23.88&.3440\\
+$[.975,1]$&32.42&32.54&24.44&.3419\\ \bottomrule
+\end{tabular}
+\end{center}
 
-\head{Distance from the angle.}
-With $C_0=.812$, $X=a^4$ and $Z=d^4$, each of the following is a lower bound on $\ell^2$.
-\begin{align*}
-   &C_0^2\sin^2\Delta,\\
-   &(C_0-1.02Z)_+^2+4C_0^2 X\sin^2(\Delta/2).
-\end{align*}
-For the first minimize over the other radius at angle $\Delta$ by projection. For the second keep the difference of the radii in the cosine rule. Divide the larger bound by $\max_{t=X,Z}(1-t+t^2)$, an upper bound for $r^2$. The least resulting value is greater than $(.34552)^2$. Together with the small-radius case in Section 621, this proves \eqref{eq:wedgedistance}. \qed
-
-\head{Arithmetic.}
-The program \texttt{wedge.py} uses rational endpoints and rounds square roots down for lower lengths. For angle tests it uses the cosine bounds of \texttt{corners.py} through degrees 18 and 20, with $3.14159265<\pi<3.14159266$. The two projections use Section 511. The intervals cover the continuum. Thus the interpolated map is globally bi-Lipschitz onto its image. This conclusion holds for a nonperiodic graph extending in both horizontal directions as well. Each construction uses bounded subsets of the lift, including the limits towards the vertices of the sectors.
+\head{Last column.}
+Put $C_0=.812$ and let $X,Z$ be the fourth powers of the left and right endpoints. In the first row the shorter image radius is at most $z=1.02Z<C_0\cos\Delta$. Thus $\ell^2\ge C_0^2+z^2-2C_0z\cos\Delta$ by minimization. In rows two and three use $\ell^2\ge C_0^2\sin^2\Delta$ by projection. In all three use $r^2\le\max_{x=X,Z}(1-x+x^2)$. In the last row divide both squares by $x$ and use
+\[
+    \ell^2/x\ge2C_0^2(1-\cos\Delta),\qquad r^2/x\le1/X-1+X .
+\]
+This proves \eqref{eq:wedgedistance}. The argument also applies without periodicity. The function \texttt{four} in \texttt{wedge.py} checks this table with rational cosine bounds from \texttt{corners.py}. A separate finer subdivision gives factor $.34552$ on $[.82,1]$ without using convexity of the difference. \qed
 
 \topic{wedgepaired}{626. Cancelling angles on a short detour}
 

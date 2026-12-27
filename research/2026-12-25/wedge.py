@@ -200,6 +200,55 @@ def fan():
     assert largest == 34010 and best > F(".34552")**2
 
 
+def four():
+    # Section 625. Keep the varying length in the angle test.
+    # The quadratic upper forms all dominate its second derivative.
+    assert 1-F(5, 3)*F(".0404") > F(".951")**2
+    A = F(".812")
+    h, u = F(1, 2), F(3, 4)
+    p = [(F(1), F(0))]+[times(v, H) for v in
+         [(u, h), (h, 1), (0, 1), (-h, 1), (-u, h), (-1, 0),
+          (-u, -h), (-h, -1), (0, -1)]]+[(h, -1)]
+    c = [A, F(".929")]+[F(".951")]*7+[F(".929"), A]
+
+
+    def test(i, t, degrees100):
+        v, w = p[i], times(p[i+1], t)
+        q = upper(sub(v, w))
+        a, b = sorted((c[i]*downroot(sq(v)), c[i+1]*downroot(sq(w))), reverse=True)
+        z = cosdeg(F(degrees100, 100))[1]
+        assert 0 < z < 1
+        b = max(b, a*z)
+        assert q < a*a+b*b-2*a*b*z
+
+
+    for i, deg in zip((0, 1, 2, 7, 8, 9), (3797, 3244, 3241, 3241, 3244, 3797)):
+        test(i, F(1), deg)
+    for j, (a, d, f, g, target) in enumerate([
+            (820, 890, 3265, 3458, 3458), (890, 940, 3251, 3336, 3430),
+            (940, 975, 3245, 3279, 3440), (975, 1000, 3242, 3254, 3419)]):
+        a, d = F(a, 1000), F(d, 1000)
+        for i in range(3, 7):
+            for t in (a, d):
+                test(i, t, f if i%2 else g)
+        gap = 360-2*F(3797+3244+3241+f+g, 100)
+        assert 0 < gap < 50
+        X, Z = a**4, d**4
+        lo, hi = cosdeg(gap)
+        z = F("1.02")*Z
+        if j == 0:
+            assert z < A*lo
+            q = A*A+z*z-2*A*z*hi
+        elif j <= 2:
+            q = A*A*(1-hi*hi)
+        else:
+            q = 2*A*A*(1-hi)
+        n = max(1-x+x*x for x in (X, Z)) if j < 3 else 1/X-1+X
+        assert q/n > F(target, 10000)**2 > F(".34")**2
+        print('four intervals, endpoints, gap and lower millionths',
+              a, d, gap, int(downroot(q/n)*10**6))
+
+
 def straight():
     # Cartesian coordinates in an isosceles right triangle.
     E = F(".24"), F(".10")
@@ -382,6 +431,7 @@ if __name__ == "__main__":
     side()
     shields()
     fan()
+    four()
     straight()
     V, M = variance(inventory(R))
     w = blocked()

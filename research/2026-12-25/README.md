@@ -14,7 +14,7 @@ $$
 
 Here $\mathcal B$ is the squared strain relative to the relaxed profile and $M$ counts missing horizontal neighbours on both sides. No run length, height or exposed chord test remains. Every nonunit distance exceeds $1.59$. At any horizontal period the infimum per length **within this class** is $H_\infty$. Each rise of the reduced path costs at least $0.066$ per repeat.
 
-The [distance bound](Triangular-Grids.pdf#page=623) applies also to nonperiodic forward graphs. The affine interpolation has global distance factors between $0.34$ and $2.04$ on the closed solid. For [segments in the solid](Triangular-Grids.pdf#page=622) the lower factor is $0.75$. For gaps, the proof tracks the signed angle in ten intervals around the meeting point of two descending rays. The [short-path estimate](Triangular-Grids.pdf#page=628) pairs the two angles of a common triangle.
+The [distance bound](Triangular-Grids.pdf#page=623) applies also to nonperiodic forward graphs. The affine interpolation has global distance factors between $0.34$ and $2.04$ on the closed solid. For [segments in the solid](Triangular-Grids.pdf#page=622) the lower factor is $0.75$. For gaps, the proof tracks the signed angle in ten intervals around the meeting point of two descending rays. The [four-interval proof](Triangular-Grids.pdf#page=627) keeps the changing radius in the angle test. Subtraction leaves a convex function, so only endpoint checks are needed. The [short-path estimate](Triangular-Grids.pdf#page=628) pairs the two angles of a common triangle.
 
 [Theorem DB, p. 631](Triangular-Grids.pdf#page=631) starts from **particles without labels**. Assume a horizontal integer period $P\ge3$, either tail of Section 157, total gap $E_T-Pc(P)\le10^{-5}$, all distances up to $1.22$ in $[0.98,1.02]$, no pores, and a simple upper cycle with forward development. Then the contacts recover the complete triangular half-mesh, with $E_T\ge PH_\infty+13\mathcal B$. This removes all three additional alternatives of Section 600. For the unrestricted equality one must still handle violations of the short-distance rule, pores, and longer walks with repeated vertices or backward steps.
 
@@ -434,7 +434,7 @@ pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 pdflatex -no-shell-escape -halt-on-error Triangular-Grids.tex
 ~~~
 
-[wedge.py](wedge.py) checks Part LII. It tests the sector supports, all 1,800 closed parameter intervals, the short paths, the 3,480 recurrence states and both tails. The 24 new [Lean lemmas](SurfaceBounds.lean) bring the total to 621.
+[wedge.py](wedge.py) checks Part LII. It tests the sector supports, the four-interval angular bound on p. 627, the short paths, the 3,480 recurrence states and both tails. The separate 1,800-interval calculation in the same program gives a slightly stronger distance bound and does not use the convexity of the difference. The 24 new [Lean lemmas](SurfaceBounds.lean) bring the total to 621.
 
 [cones.py](cones.py) checks Part LI using integer and rational arithmetic. Run `python -B cones.py --audit` to also check the counting argument directly on short repeats. The 22 new [Lean lemmas](SurfaceBounds.lean) bring the total through Part LI to 597.
 
