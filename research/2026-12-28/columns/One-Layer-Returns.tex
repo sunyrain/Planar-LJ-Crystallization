@@ -1,0 +1,504 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={One-layer returns in a triangular crystal},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape One-layer returns in a triangular crystal}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.50}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\Vcal}{\mathcal V}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\om}{\omega}
+\newcommand{\sk}{s_K}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\bs}{\mathbf b}
+\newcommand{\len}{\ell}
+\newcommand{\GG}{\textup{[G]}}
+\pdfbookmark[0]{One-layer returns in a triangular crystal}{title}
+{\color{navy}\LARGE\bfseries One-layer returns in a triangular crystal\par}
+{\color{sea}\large An all-period estimate without spacing between backward steps\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+
+Consider a triangular surface which is solid along one descending lattice direction. Some of the top sites can extend beyond the region solid along \emph{both} descending directions. We allow one such extra site in each column. A return may persist along any number of columns, and successive returns need no separation.
+
+\head{Main bound}
+In the setting of Section 1, test just the unit lengths and the signs of the elementary triangles. All nonunit distances then exceed $1.22$. With $M$ the total variation of the column thresholds, $K$ their signed change and $\Bcal$ the squared strain relative to the relaxed profile, we prove
+\[
+\boxed{\displaystyle
+ E_T-P\HH\ \ge\ 3.61\Bcal+.003 M+.011(M-|K|).}
+\]
+The result includes either sign of tilt. In particular the horizontal bound charges at least $.028$ per unit of positive variation.
+
+\head{Recovery}
+Section 2 gives the separate contact version. For horizontal period $P\ge3$ it rules out near-minimal surfaces in a family of nonforward walks with no upper bound on their length. Neither the short-distance rule nor the topology of a general near-minimal surface is proved here.
+
+\head{Reason for the bound}
+A costly chord requires a high excursion \emph{early} in its interval of columns. The allowed prefix shrinks as the right end gets higher. Charging only this prefix controls whole trains of returns. At short distances we also use a logarithmic correction to each direction and a sharp four-edge inequality.
+
+
+\topic{setting}{1. The labelled theorem}
+Use the planar normalization and surface energy of \GG, \S\S1,28,46,137--139,252, with
+\[
+ V(t)=\alpha^2t^{-12}-2\alpha t^{-6},\quad 1.060911<\alpha<1.060912 .
+\]
+\[
+ e=(1,0),\quad f=(1/2,b),\quad g=f-e,\quad b=\sqrt3/2 .
+\]
+Depth increases downwards. Write $(i,n)$ for $ie+nf$. Take $T=(P,bK)$ with $P$ a positive integer, $K$ even and $P>|K|/2$. Set $L=P-K/2$. The occupied labels are
+\[
+ X=\{(i,n):n\ge b_i\},\qquad b_{i+L}=b_i+K,\qquad b_i\in\mathbb Z .
+\]
+The actual positions $Y$ respect $T$ and have summable displacements over one repeat after a common translation. All geometry and distances are in the lift, including different translates of a site.
+
+\head{Column hypotheses}
+Define
+\[
+ c_i=\max_{j\le i}(b_j+j-i),\quad d_i=b_i-b_{i-1},\quad
+ H_i=c_i-b_i .
+\]
+Since $L+K>0$ the maximum is finite. Require
+\[
+ \boxed{H_i\le1,\qquad d_i=-2\ \Longrightarrow\ d_{i+1}\le0.}
+\]
+The recurrence $H_i=\max(0,H_{i-1}-1-d_i)$ implies $d_i\ge-2$. The second rule excludes a top attached by just one edge.
+
+\head{Theorem 1}
+Suppose all occupied nominal unit edges have lengths in $[.98,1.02]$ and all occupied elementary triangles preserve orientation. Then distinct nonunit labels have image distance greater than $1.22$ and the main bound on page 1 holds. No chord bound or minimum separation is needed as input. The reference $\HH$ is the horizontally relaxed half-plane energy per unit period of \GG. Section 9 specifies $\Bcal$. Equality at $P\HH$ forces the horizontal relaxed flat crystal.
+
+
+\topic{contacts}{2. A contact theorem without assigned labels}
+\head{Theorem 2}
+Let $P\ge3$ be a horizontal integer period and use either tail of \GG, \S157. Suppose
+\[
+ E_T-Pc(P)\le10^{-5},\qquad
+ \ell\in[.98,1.02]\cup(1.22,\infty)
+ \quad\text{for all pairs in the lift}.
+\]
+Use the first interval as contacts. Assume no pores and a simple upper cycle after cutting at depth. Develop the equilateral contact annulus from depth, orienting the upper cycle to have displacement $Pe$. It suffices that in one of the two mirror conventions
+\begin{itemize}
+ \item all steps belong to $\{e,f,-g,-f\}$,
+ \item each interval between consecutive $e$ steps has at most one $-f$.
+\end{itemize}
+Then one recovers the full triangular half-mesh and $E_T\ge P\HH+13\Bcal$. In fact the geometric argument in Section 16 gives $E_T-P\HH\ge .018(h-P)$ for an upper walk of length $h$ under these structural hypotheses.
+
+\head{Example}
+The allowed geometry includes a block of increments $(2,-2,0)$. It gives the upper word
+\[
+                         f\,f\,e\,(-g)\,(-f)\,e .
+\]
+Repeat this block $m$ times and add a single zero increment. The periods are $3m+1$, the walks have $6m+1$ edges, and there are $m$ backward steps. The undeformed array realizes these contacts and the distance rule. Its energy fails the near-minimality requirement. The theorem also permits an arbitrarily large positive jump balanced by a long run of $-1$ increments.
+
+\head{Scope}
+The \href{https://github.com/sunyrain/Planar-LJ-Crystallization/tree/0769b6c1bfed1839fe575f0a7fd5cf27813ec009/research/2026-12-28/peaks}{earlier peak comparison} already excludes this horizontal word class near the infimum and also treats returns in both directions. It uses a force alternative. Here the gain is a direct bound relative to $P\HH$ on the original mesh, proportional to the excess length. The labelled result also works at nonzero tilt and supplies its own separation.
+
+
+\topic{core}{3. Translation into the forward region}
+\head{The core}
+The labels with $n\ge c_i$ form the greatest subset of $X$ closed under both $f$ and $g$. Indeed $c_i\ge c_{i-1}-1$, and closure under $g$ forces $n\ge b_j+j-i$ at column $i$ for all $j\le i$. Its boundary is a reduced forward path. Across each strip it uses a single $-g$ if $c_{i+1}=c_i-1$, and $f^{c_{i+1}-c_i}e$ otherwise. In particular the forbidden immediate $f,-g$ does not occur.
+
+The geometric part of \GG, \S\S615--625, applies to the piecewise affine map on this core, using just orientations and unit lengths. The factors for arbitrary chords and for contained segments are $.34$ and $.75$, respectively. Since $X+f$ lies in the core, all distances obey
+\[
+             \ell\ge .34r-2.04,\qquad r=|p| .
+\]
+If the endpoints can be moved into the core by $\xi,\eta\in\{0,1\}$ steps along $f$, use the stronger form
+\[
+          \ell\ge .34|p+(\eta-\xi)f|-1.02(\xi+\eta).
+\]
+
+\head{Full rectangles}
+Choose a displacement $p=ae+kf$ with $a>0$ or with $a=0,k>0$. For the rectangles of \GG, \S255, reverse endpoints when $k<0$. The normalization in the energy comparison always points towards depth. If every vertex of the rectangle is occupied, the translated segment with both ends moved by $f$ lies in the core. Indeed the translated elementary triangles all belong to it. Hence
+\[
+                         \ell\ge .75r-2.04 .
+\]
+This also holds for $a=0$ or $k\le-a$, even at a blocked rectangle, because the translated endpoints are comparable in the cone generated by $f,g$. For $r<12$ on full rectangles use the direct nominal bound of \GG, \S528, giving $\ell>1.59$ for nonunit steps. At $r\ge12$ the last displayed inequality suffices.
+
+
+\topic{paths}{4. Paths across a missing rectangle}
+Take $a\ge1$, $k>-a$, local columns $0,\ldots,a$ and endpoints $(0,l),(a,l+k)$. Put
+\[
+ B=\max_{0\le i\le a} b_i,\quad C=\max_{0\le i\le a}(b_i+i-a),\quad
+ U=B-b_0,\quad Z=B-b_a,\quad H=C-b_a .
+\]
+Here $0\le H\le1$, $2H\le Z\le a+H$. If $U>0$, a maximum occurs at an index $i\ge1$, giving $Z-H\le a-1$. These records use just this interval. In particular $H$ need not equal $H_a$ from Section 1.
+
+\head{Where a vertex can be missing}
+For $k\ge0$ use the $e,f$ rectangle of spans $a,\max(k,1)$. It fails exactly at $l<B$. For $k<0$ start at the right end and use the $-e,g$ rectangle of spans $a+k,-k$. Its least depth at column $i$ is $l-\min(i,-k)$. Thus failure means
+\[
+                l<\max_{0\le i\le a}\big(b_i+\min(i,-k)\big).
+\]
+In particular $l+k<B$. Require both ends present for the following construction.
+
+\head{An occupied detour}
+Write $u=B-l$, $z=u-k$, and set
+\[
+ v=H\ind_{\{z=Z\}},\quad w=\max(u,k,0),\quad t=w-v-k .
+\]
+Then $0\le t<a$, and $t\ge1$ when $v=1$. For $w=u>0$ use $t=z-v\le Z-H$ and $U>0$. For $w=0$ use $k>-a$, and if $v=1$ then $z=Z\ge2$. For $w=k>0$ we have $v=t=0$. The path
+\[
+                      f^w\,e^{a-t}\,(-g)^t\,(-f)^v
+\]
+is occupied. Between the legs parallel to $f$ its depth in column $i$ equals $\min(l+w,l+k+v+a-i)$, at least $b_i$ by $B,C$. Use $\xi=\ind_{\{u=U\}}$, $\eta=v$ in Section 3. Earlier columns contribute at most $b_0+1-a\le l+k$ at the right end.
+
+
+\topic{fans}{5. The remaining paths and their triangles}
+\head{Other sectors}
+For $a=0$ use $f^k$. For $k=-a$ and both ends present try $(-g)^a$. If this fails, $C>l-a$ in the notation of Section 4, so $C=l-a+1$ and $e(-g)^{a-1}(-f)$ is occupied. For $k<-a$ use $(-g)^a(-f)^{-a-k}$, which is occupied because $C\le b_a+1\le l-a$. Here and on the axes use $\xi=\eta=1$.
+
+\head{Consecutive fans}
+Use heading integers $1,0,-1,-2$ for $f,e,-g,-f$. The headings stay the same or drop by one. At a join from $d$ to $d'$ take the sectors from $d'$ to $d+3$ in increasing order, with all directions read modulo six. This gives three triangles at a straight join and four at a change. The straight $e$ and $-g$ runs and their common turn have these fans by descent along $f$ from adjacent path vertices.
+
+For an initial $f$ run these fans are present if $b_{-1}\le l+1$. Otherwise $b_{-1}=b_0+2$ and $b_1\le b_0$ by the second rule of Section 1. Use the opposite side along the run and at its final turn. The latter then has two sectors through $-g$. This also handles the $f$ axis.
+
+For a final $-f$ run the first choice works when $b_{a+1}\le l+k$. Otherwise $b_{a-1}\le b_a+1$, again by the second rule, and we use the opposite side from the turn onwards. Its two sectors go through $-e$. Thus a switch always uses a two-sector turn. Assign the usual side to the $e,-g$ edges and the indicated side to each run parallel to $f$. At a switch exactly one of the two path edges has the fan on its assigned side.
+
+\head{Angular input}
+By \GG, \S504, each angle differs from $\pi/3$ by less than $.048$. The positive deviation is below $.0475$. All cotangents are between $.51$ and $.65$.
+
+
+\topic{angle}{6. A corrected direction on each edge}
+\head{One triangle}
+For angle $\theta$ between lengths $r,s$ with opposite length $o$, write
+\[
+       \theta-\pi/3=\frac{2\log o-\log r-\log s}{\sqrt3}+\epsilon,
+                 \qquad |\epsilon|<.00136 .
+\]
+Indeed $x=\log(o/\sqrt{rs})$, $y=\tfrac12\log(r/s)$ give $\cos\theta=\cosh(2y)-e^{2x}/2$. Both $|x|$ and $2|y|$ are at most $L_0=\log(51/49)<.040006$. At $y=0$ the angle is $2\arcsin(e^x/2)$, with derivative $2/\sqrt3$ at zero and second derivative between zero and $1.68$. The remainder is in $[0,.84 L_0^2]$. Reinstating $y$ decreases the angle by at most $.000801/.83$, using $\cosh L_0-1<.000801$ and the sine bound. The errors have opposite signs.
+
+\head{Correction}
+Use lifted heading errors $\beta_i$ so that $\beta_i-\beta_{i+1}$ is the sum of fan angle errors, times $\sigma=1$ for the first choice or $-1$ for the opposite side. Lift successively using the triangle signs. On each oriented edge $A B$ take the adjacent triangle on its assigned side, with third vertex $Q$. Use the corresponding sign in
+\[
+        D_i=\frac{2\sigma}{\sqrt3}\log\frac{|Y_A-Y_Q|}{|Y_B-Y_Q|},
+ \qquad \psi_i=\beta_i-D_i,\qquad |D_i|<.047.
+\]
+At a two-sector switch the edge assigned to the other side uses its own triangle. An edge between two ordinary joins uses the same adjacent triangle at both. At a switch the edge parallel to $f$ agrees with its fan. The $e$ or $-g$ edge there has a triangle on the usual side by descent. These observations also cover one-edge runs at either end. Only paths with at least two edges are used.
+
+
+\topic{clock}{7. A projection with a linear angular budget}
+\head{Cancellation at a join}
+Let $m=3,4$ and write $R_0,\ldots,R_m$ for the logarithms of radial lengths at the join, in order from the incoming edge to the outgoing edge. Write $O_1,\ldots,O_m$ for logs of the opposite lengths. Subtracting $D_i-D_{i+1}$ from the fan error leaves, up to sign and the factor $1/\sqrt3$, the linear expression
+\[
+       -R_0-R_m+2\sum_{j=2}^{m-1}O_j-2\sum_{j=2}^{m-2}R_j .
+\]
+Its absolute value is at most $2(m-2)L_0$. Including $m$ remainders costs less than $.0505(m-2)$ in total after the factor on the linear terms. At $m=2$ keep only the one matching correction. The remaining expression is $-R_0-R_2+2O_j$, for the opposite length at the other end. Including the unmatched correction costs at most $4L_0/\sqrt3+2(.00136)<.101$.
+
+\head{The clock}
+Give the first edge time $s_1=0$ and add one at a straight join and two at a turn. The piecewise linear interpolation $\psi$ is $.0505$-Lipschitz in this time. For any reference time $s$ on the clock, rotate the nominal chord direction by $\psi(s)$. The physical length is at least
+\[
+ \sum_i (y_i-.02|y_i|),\qquad
+ y_i=\cos\big(\min\{\pi,\alpha_i+.047+.0505|s_i-s|\}\big),
+\]
+where $\alpha_i\in[0,\pi]$ is the nominal angle from the chord to the $i$th edge, taken unsigned. This follows by projection, including negative projections. Maximize over the midpoint of the time interval, its end and the first time of each run.
+
+On two-edge paths of squared length $3$ use also $1.96\cos(\pi/6+.096)>1.59$. At squared length $4$ use $1.96\cos(.072)>1.954$. One four-edge path requires separate treatment.
+
+
+\topic{four}{8. Four edges around a narrow gap}
+For $f,e,-g,-f$ in Section 4, $b_1=l+1$, $b_2=l-1$, $b_0\le l$. Both outer turns therefore use four sectors. Denote by $A,B,C$ the three sums of angle errors and by $p_i$ the four edge lengths. Projection onto the bisector of the middle headings gives
+\[
+ (p_2+p_3)\cos(\pi/6+B/2)
+       -p_1\sin(A+B/2)-p_4\sin(C+B/2).
+\]
+It decreases in all three errors. The absolute derivatives for $A,C$ are at most $1.02$, while that for $B$ exceeds $.98(.414+.958)>1.34$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.10]
+\coordinate (X) at (0,0); \coordinate (U) at (.5,-.866);
+\coordinate (V) at (1.5,-.866); \coordinate (W) at (2,0);
+\coordinate (Y) at (1.5,.866);
+\fill[sea!7] (X)--(U)--(V)--(W)--(Y)--(2.5,.866)--(3,0)--(2.5,-.866)--(2,-1.732)--(0,-1.732)--(-.5,-.866)--cycle;
+\draw[muted] (X)--(-.5,-.866)--(0,-1.732)--(2,-1.732)--(2.5,-.866)--(3,0)--(2.5,.866)--(Y);
+\fill[sea!30] (U)--(1,-1.732)--(V)--cycle (V)--(W)--(2.5,-.866)--cycle;
+\draw[muted] (-.5,-.866)--(U)--(0,-1.732) (U)--(1,-1.732)--(V)--(2,-1.732) (V)--(2.5,-.866)--(W)--(3,0) (W)--(2.5,.866);
+\draw[navy,very thick] (X)--(U)--(V)--(W)--(Y);
+\draw[rust,thick,dashed] (X)--(Y);
+\foreach \p in {X,U,V,W,Y} \fill[navy] (\p) circle (.05);
+\node[navy,left] at (X) {$x$}; \node[navy,above] at (Y) {$y$};
+\node[navy] at (1,.02) {\scriptsize gap};
+\node[text width=8.4cm,align=left,right,muted] at (3.45,-.38) {\small The four dark edges surround a gap. Each shaded triangle belongs to two consecutive fans. Its nonpath edges influence two turns with opposite signs. The dashed chord has nominal length $\sqrt3$.};
+\end{tikzpicture}
+\end{center}
+\head{Optimizing lengths}
+Vary the log lengths of the fan edges in the entire box, retaining the shared triangles. Each angle has derivative minus a cotangent on either radial edge and the sum of two cotangents on the opposite edge, by the cosine law. The path edges all minimize the expression at $.98$. For $p_1,p_4$ use $.51\cos(.288)>.288$ to dominate the possible direct loss. The middle lengths have positive direct derivatives and decrease the incident angles.
+
+In each common triangle, apart from the path edge, one side is opposite the middle join and radial at the outer join. The other is radial at the middle join and opposite the outer. Each such radial side enters two angles in its fan. Thus $1.34(.51)>1.02(.65)$ makes the middle derivative decisive. Maximize its opposite sides and minimize its radial sides. All other free sides are monotone in just one fan. This accounts for both common triangles, even when periodic relations would restrict the box.
+
+\head{Value at the corner}
+Write $\pi/3+\lambda,\pi/3-\mu$ for the largest and smallest triangle angles. Then $B=4\lambda$ and $A=C=(3\lambda+\mu)/2$ by the base angles of the two isosceles triangles adjoining the shared side in each outer fan. Thus the projection exceeds
+\[
+            1.96\,[\cos(\pi/6+.095)-\sin(.19025)]>1.226 .
+\]
+
+
+\topic{ledger}{9. Comparison with the relaxed half-plane}
+Write $x=\sum_i(d_i)_+$, $y=\sum_i(-d_i)_+$, $S=\#\{i:d_i=-2\}$, counting one period. Then
+\[
+ D_e=x,\quad C_e=y,\quad M=x+y,\quad K=x-y,\quad
+ D_f=0,\quad D_g=S,\quad 2S\le y .
+\]
+Here $D_a$ counts occupied starts with missing $a$-end, and $C_a=D_{-a}$. At $z=(i,n)$ put $n_z=n-b_i$ and
+\[
+ w_a(z)=\tfrac12(|Y_{z+a}-Y_z|^2-1),\qquad
+ \Bcal=\sum_{z\in X}\sum_{a=e,f,g}(w_a(z)-d_a(n_z))^2.
+\]
+Use $w=0$ on missing edges. The offsets $d_e(j)=0$, $d_f(j)=d_g(j)=((b+g_j)^2-b^2)/2$ use the equilibrium gap increments $g_j$ of \GG, \S137. These functions are distinct from the column increments $d_i$.
+
+\head{Inputs in doubled energy units}
+Use the comparison of \GG, \S\S254--267, with the following losses before pricing blocked steps. The tilt terms are treated on the next page.
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+&$\Bcal$&$M$&$S$&\GG\\ \midrule
+Unit contributions&70&.996&1.992&\S\S254,257,488\\
+Transfer&0&.127&0&\S513\\
+Stress&23.928&.348&0&\S\S529--531\\
+Squared mean&12.624&.016&0&\S488\\
+Variance&26.220&.059&0&\S611, CY\\ \midrule
+Available&7.228&.446&1.992&\\ \bottomrule
+\end{tabular}
+\end{center}
+The linear comparison is retained on \emph{all} steps. At missing ends start with the nominal potential, as in \GG, \S254. The transfer onto $f$-ranks cancels the diagonal linear terms. The remaining horizontal stress is included in the table.
+
+
+\topic{reuse}{10. Why the comparison survives a return}
+\head{Only the $f$ rays need be full}
+The improved transfer in \GG, \S513, is a translation of coefficient lists on these rays using $\sum|d_i|=M$. The comparison of a diagonal at offset $j'e+\ell f$ in \S526 compares the ranks $n_z+\ell$ and $n_z+\ell+b_i-b_{i+j'}$. The two gap lists differ in absolute sum by at most $.00406|b_i-b_{i+j'}|$ on their overlap. Hence the bound $.00406|j'|M$ holds after summation. This applies on complete rectangles and at the stress starts. The covariance averaging over rotations in \S527 rotates the inventory of crossings after enlarging the nonnegative square sums. It requires no symmetry of $X$.
+
+Section 3 on full rectangles supplies the CY ratio $(.66-1.80/r)_+$ whenever positive, since then $r>2.72$. The local squared ratio of \GG, \S512, is unchanged. Use the same two percent variance inventory as CY, including its tail. The mean and transfer estimates need the rank errors or unit bounds just described. No continuation along a missing $g$ edge is used.
+
+\head{Signed terms}
+The rank multiplicity is exactly $L$ at every level, costing $.020|K|$ by \GG, \S254. In \S530 replace $1.5\delta M$ by $3\delta x$ for the two horizontal failures, and in \S531 use $\delta x$ for the first one in $J$. All $f$ successors exist. With $\delta=.02$ this adds $2(.247)\delta(1.5+2(.062))K$ to the stress loss, retaining its sign. With the horizontal nonunit flux the combined coefficient is
+\[
+ .093<s=2(.247)\delta(1.5+2(.062))+\sum_{j\ge2}j[-V(j)]<.095 .
+\]
+Thus the resource in $M$ after both tilt effects is at least
+\[
+  .446M-.020|K|-sK
+  \ \ge\ .331x+.519y+.042\min(x,y).
+\]
+
+
+\topic{prices}{11. Prices and the directions outside the two sides}
+Let $q=r^2>1$. For a blocked step with both ends present take the best lower length $l_*$ of Sections 3--8, capped at $r$. Its price in doubled units is at most
+\[
+          B_0q^{-3}+4.244(l_*^{-6}-q^{-3})-2.25(l_*^{-12}-q^{-6}).
+\]
+Indeed \GG, \S491, bounds the linear cost by $.866q^{-3}$, and the rest bounds the change in $-2V$ once $l_*>1.22$. At a missing end the price is at most $-3.134q^{-3}$.
+
+\head{The coefficient}
+Use $B_0=.866$ with three improvements as in \GG, \S\S514,532. For $q=3$ in the two side sectors use $.352$. In a blocked unit rhombus at most one intermediate vertex survives, so at most the two outer half-time evaluations of coefficient $2/3$ remain. For $(a,k)=(2,0)$ use zero, since both horizontal edges are missing and there is no reference correction. For $a=0$ or $k=-a$ use $.557$ from the single nominal axial direction.
+
+\head{Axes and middle}
+For $a=0$ the first horizontal neighbour may fail at $x$ starts, after which descent is automatic if present. For $k=-a$, start from the right end, take $-e$, then $a$ steps $g$. This fills the width-one rectangle by $f$ descent, apart from its given start. Hence at most $y+aS$ starts fail. Charge the straight path price on this count and the entire detour price on another $aS$ starts, since the direct $g$ run fails at most that often. For $k<-a$ the rectangle is generated by $a$ steps $g$ from the right end followed by $f$ descent throughout. At most $aS$ starts fail. These bounds through $r=60$ total at most
+\[
+                  .0204(x+y)+.494S .
+\]
+No missing-end credits are included here. They will be used once in the short-column test.
+
+
+\topic{records}{12. A record for each interval of columns}
+For $1\le a\le69$ let $F_a(U,Z,H)$ sum the following upper prices over $1<q\le3600$. In the side sectors $k>-a$, use the possible occupied blocked ends indexed by
+\[
+  \begin{cases}
+       1\le u\le\min(U,Z+k),& k\ge0,\\
+       k+1\le u\le\min(U,Z+k),& -a<k<0 .
+  \end{cases}
+\]
+For each such $u$, use exactly the path parameters and the core shifts of Section 4. These are upper lists. We need the path only for a term which actually occurs. The angle estimates, including the four-edge bound on its particular word, give positive prices on the enlarged lists.
+
+\head{Credits}
+For $a\le3$ subtract the credits for missing ends at this column separation, including the other sectors. With $D=U-Z=b_a-b_0$, their number at a given $k$ is
+\[
+ \begin{cases}
+ (D-k)_+,&k\ge0,\\
+ (k-D)_+,&k<0 .
+ \end{cases}
+\]
+This follows by subtracting the two starting levels in the orientation of \GG, \S254. For $k<0$ the starting site is on the right. Thus the counts use a single orientation, including for horizontal endpoints.
+
+\head{Finite ranges}
+The quadratic form $q=a^2+ak+k^2$ gives $a\le69$ and $a+k\le69$ through radius $60$. Also $u\le Z+k\le70$. For $U\ge71$ the occupied list and the left shift test are constant. Only the credits could change. For $a\le3$ the negative-$k$ credits already vanish at $U=71$, and all other credits are nondecreasing. We may therefore use $71$ for all larger values when obtaining upper bounds.
+
+The test of $F_a$ includes $H=1$ only at $Z\ge2$, and $U>0$ only at $Z-H<a$. In particular $F_a(0,0,0)=0$.
+
+
+\topic{small}{13. The first three separations together}
+Take the increments $d_1,d_2,d_3$ to the right of a starting column. Replace $d_i\ge4$ by a marker $4$. Reject any $-2$ followed by a positive increment and any word for which the recurrence $H\gets\max(0,H-d_i-1)$ from zero ever exceeds one. These are only necessary tests. Exactly 277 words remain.
+
+\head{Prefix bounds}
+At prefix $a=1,2,3$, use the corresponding record. When there is no marker in the prefix, tighten the lower limit $k+1$ at $k<0$ to
+\[
+        1+B-\max_{0\le i\le a}\big(b_i+\min(i,-k)\big)
+\]
+by Section 4. When a marker occurs take the largest untightened $F_a$ over $U$ from its marked value through $71$. Indeed $Z\gets\max(0,Z-d_i)$ from zero. At a marker $Z$ before updating is at most three. Both $Z,H$ reset to zero for every represented increment. Hence the final $Z,H$ are exact and $U=Z+\sum_{i=1}^a d_i$ can only increase.
+
+\head{Short-column certificate}
+The sum of these three bounds is at most
+\begin{align*}
+ &.086(d_1)_+ +.289\ind_{\{d_2=-1\}}+2.037\ind_{\{d_2=-2\}}\\
+ &\hspace{22mm}+.039\ind_{\{d_3=-1\}}+.119\ind_{\{d_3=-2\}} .
+\end{align*}
+This finite inequality is checked by direct substitution in \texttt{local}. Among words with a positive right side the smallest slack exceeds $.0007806$, attained at $(1,0,0)$. The right side is nondecreasing under replacement of a marker by a larger value.
+
+On summing over one repeat, each of the three positions sees each increment once. Since the number of $-1$ increments is $y-2S$, the total cost is at most
+\[
+                .086x+.328y+1.500S .
+\]
+
+
+\topic{long}{14. Charging only the forced prefix}
+For $4\le a\le69$ choose $\gamma_a$ at least
+\[
+ \max\left(0,\max_{Z>0,H}\frac{F_a(0,Z,H)}{Z}\right)
+                  +\frac{4}{5a^4} .
+\]
+For this choice and $1\le j\le a$ take nonincreasing $w_{a,j}$ at least
+\[
+ \max\left(0,\max_{\substack{U>0,Z,H\\a-Z+H\ge j}}
+           \frac{F_a(U,Z,H)-\gamma_a Z}{U}\right).
+\]
+Use the ranges of Section 12. The small explicit addition in $\gamma_a$ distributes cost between the two signs of tilt.
+
+\head{The key restriction}
+If $U>0$, take any position $i$ at which the interval maximum $B$ is reached. Then $C\ge B+i-a$ gives
+\[
+        1\le i\le a-Z+H,\qquad
+        U\le \sum_{j=1}^{a-Z+H}(d_j)_+ .
+\]
+Consequently, for every interval, including $U=0$,
+\[
+ F_a(U,Z,H)\le \gamma_a Z+\sum_{j=1}^a w_{a,j}(d_j)_+ .
+\]
+In particular an interaction with $Z-H=a-1$ can charge a positive increment at the \emph{first} position only. A cap on $U$ preserves the inequality since all weights are nonnegative.
+
+\head{Summation}
+Since $Z\le\sum_{j=1}^a(-d_j)_+$, summing gives the long-column cost at most
+\[
+        \left(\sum_{a,j}w_{a,j}\right)x+
+        \left(\sum_a a\gamma_a\right)y
+                     \le .179x+.120y .
+\]
+Use upward prices, then round the two terms of $\gamma_a$ up separately. With this $\gamma_a$ recompute the weights, round up and take backward maxima. For $342\,276$ records these feasible coefficients give the sums, scaled by $10^{14}$, of $17\,879\,918\,902\,195$ and $11\,972\,497\,293\,898$.
+
+
+\topic{sum}{15. Summation at every period}
+\head{Beyond the finite inventory}
+Use the larger rectangles of \GG, \S258. Since $D_f=0$, for each step at most $1.19 rM$ starts are blocked there. Section 3 gives $\ell\ge .306r$ for $r>60$. The cost in doubled units is at most
+\[
+  1.19(4.244)(.306)^{-6} M
+       \frac{(22/7)(61/60)^5}{.866(3)59^3}<.0395 M
+\]
+by the half-lattice sum of \GG, \S149. At complete rectangles the variance estimate already includes its own tail.
+
+\head{Repeats shorter than a window}
+Choose the left column in the lift, one representative for each class modulo $L$. A fixed $a,k$ specifies relative translation even if the two ends belong to the same class. Each starting level is counted separately. All differences and prefix sums use the extended thresholds $b_{i+L}=b_i+K$. Thus even a window crossing multiple repeats has precisely the record used in the proof. Shifts of the index in sums of $d_i$ or their positive and negative parts are valid by periodicity. The same argument applies to the axis and middle counts, which assign each failure by a fixed translation of a missing directed edge.
+
+\head{Conclusion of Theorem 1}
+The bounds in Sections 11, 13 and 14 with the tail cost at most
+\[
+       .3249x+.5079y+1.994S .
+\]
+The separation test is part of the finite calculation in Section 17. Together with Sections 3 and 8 and the tail estimate, all nonunit distances exceed $1.22$. The resource in Sections 9--10 now gives
+\[
+ 2(E_T-P\HH)\ge7.228\Bcal+.0061x+.0111y
+                         +.042\min(x,y)-.002 S.
+\]
+Use $2S\le y$ and $2\min(x,y)=M-|K|$. Summability allows the limit from finite depth as in \GG, \S517. If $M=\Bcal=0$ the same section gives the relaxed flat crystal. \sq
+
+
+\topic{recover}{16. Proof of the unlabelled theorem}
+As in \GG, \S\S565,629, the contact assumptions and near-minimality give the embedded connected graph with empty contact triangles. Without pores and with a simple upper cycle the band to a deep cut is a triangulated annulus. The development has period $Pe$ by the complete rows and degree six in the interior. There are at most four incident triangles on the solid side at an upper vertex.
+
+\head{Columns from the word}
+Only $e,-g$ advance a column. All intervening steps lie along $f$ and cannot reverse in a column. The changes $e,-f$ and $f,-g$ would use five triangles, so are forbidden. An $e$ must occur since otherwise an $f$ could never reach a crossing, and without $f$ the depth change would be negative. Let $b_i$ be the least depth visited in column $i$. The crossing from $i$ to $i+1$ is either
+\[
+    f^{d_{i+1}}e\quad(d_{i+1}\ge0),\qquad
+    (-g)(-f)^{-1-d_{i+1}}\quad(d_{i+1}<0)
+\]
+between the two top sites. Thus the developed path is simple, including runs parallel to $f$. Every $-f$ immediately follows $-g$ and is the sole $-f$ between the two surrounding $e$ steps. It gives $d_{i+1}=-2$ and the next increment is nonpositive. The recurrence in Section 1 resets to zero at each $e$, is unchanged at a lone $-g$, and gains one at the only possible $-f$. This is the required one-layer geometry.
+
+\head{Recovering all sites}
+Extend the bottom below the developed upper walk. The face multiplicity argument of \GG, \S502, identifies the band, since the simple boundary has exactly the indicated interior side. All occupied horizontal and slant edges across a strip lie on or below its crossing edge. The $f$ edges are on the boundary or in the band. Hence every occupied unit edge is a contact and the orientations agree.
+
+There are $P$ crossings, $x$ extra $f$ and $S$ extra $-f$ steps. Thus $h=P+x+S$. Theorem 1 gives $.028x\ge .018(h-P)$ as a lower bound on the excess. Since $c(P)\le\HH$, near-minimality forces $x=0$. The complete mesh bound of \GG, \S528, finishes the proof. \sq
+
+
+\topic{verification}{17. Independent reproduction}
+Run in the accompanying directory with Python 3.10 or later and assertions enabled. No external packages are needed.
+\begin{quote}\ttfamily
+python -I -B verify\_columns.py\\
+python -I -B check\_lifts.py
+\end{quote}
+The first program checks the new inequalities with integers and fractions. Lengths use scale $10^{10}$ and prices $10^{14}$. The second program is a consistency check, separate from the certificate.
+
+\head{Angles}
+Use twice the clock and integer distances $j$ to the reference. The error budget is $\delta=(188+101j)/4000$. For an edge $xe+yf$ let $h=(2a+k)x+(a+2k)y$, $m=|xk-ya|$. The nominal cosine and sine are $h/(2\sqrt q)$ and $\sqrt3\,m/(2\sqrt q)$. Use $-1$ unless $\delta<3.14159$ and the nominal cosine plus $\cos\delta$ is certified positive. Otherwise apply the addition formula, bounding the cosine below. Taylor polynomials through degrees $26,28$ for cosine and $27,29$ for sine bound the functions on this interval. Square roots use integer square roots, adding one grid unit for upper endpoints. Sum along each constant heading by prefix sums on both parities.
+
+Use this projection at $a,|k|\le42$ and Section 3 throughout. Every occupied price call checks the lower length strictly above $1.22$, including the one special path of Section 8. The test includes both core shifts on the left where used. Unit steps are skipped.
+
+\head{Inventory}
+For $k=u-z$, one grid entry depends on $u,z$ and two flags, the last row $u=U$ and the event $z=Z,H=1$. Use $2-a\le u\le71$ and $1-60\le z\le a+1$, adjoining $u=0$ for totals if needed. The first lower bound follows from $k>-a$, $z\ge1$ when $k<0$. Each prefix sum is its interior plus final row, final column and corner evaluated with the appropriate flags. Credits use downward rounding. Every positive charge uses upward rounding.
+
+
+\topic{scope}{18. Checks, dependencies and limits}
+\head{Counts}
+The five contributions of Section 11, multiplied by $10^{14}$, are
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Term & Integer upper coefficient\\ \midrule
+$f$ axis on $x$&$2\,035\,516\,145\,558$\\
+$g$ axis on $y$&$2\,035\,516\,145\,558$\\
+$g$ axis on $S$, straight&$4\,350\,676\,662\,191$\\
+$g$ axis on $S$, detour&$26\,315\,020\,538\,367$\\
+Middle on $S$&$18\,552\,988\,693\,984$\\ \bottomrule
+\end{tabular}
+\end{center}
+The primary program supplies all integer totals for Sections 13 and 14. It uses no linear-program output.
+
+\head{Cross-check}
+The second program checks $1\,071$ short repeats, including $257$ negative and $535$ positive tilts, by constructing the rectangles as sets. It checks every fan on $178\,206$ individual blocked chords and tests the counts. It compares $5\,921$ direct sums against the prefix inventory. A separate floating evaluation of $93\,089$ projections checks the clock, reference times and direction of rounding. These finite checks supplement the proof in the lift.
+
+\head{Inputs}
+\GG\ is the \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex}{pinned manuscript on planar Lennard--Jones crystallization}. The geometric, rank and variance inputs retain their original proof obligations. Its programs include \texttt{holes.py}, \texttt{corners.py}, \texttt{cones.py} and \texttt{wedge.py}. The two programs here do not reprove those results.
+
+\head{Open problem}
+The unconditional identity $c(P)=\HH$ still needs a bound for general competitors. The short-distance rule may fail, there may be pores, and a simple developed top can use both backward slopes or deeper returns. Repeated visits also need separate treatment. The present proof and its inputs await independent mathematical review.
+
+\end{document}

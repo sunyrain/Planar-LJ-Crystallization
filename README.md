@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [One-layer returns in a triangular crystal](research/2026-12-28/columns/One-Layer-Returns.pdf)** · [Proof and integer checks · 中文](research/2026-12-28/columns/README.md)
+
+For a one-sided column graph with at most one extra site per column over its forward core and no dangling tip, the unit lengths and triangle signs alone give a quantitative lower bound at either tilt. The argument allows arbitrarily many returns with no spacing condition. For horizontal period $P\ge3$, it yields a separate unlabelled recovery theorem under the contact, annulus and developed word tests. There is no bound on the upper length $h$. The estimate charges at least $0.018(h-P)$ before recovery. General contact graphs and the unconditional value of $c(P)$ remain open.
+
 **28 December 2026 · [Boundary chords and arbitrary vacancies](research/2026-12-28/boundary/Boundary-Chords.pdf)** · [Proof and integer certificates · 中文](research/2026-12-28/boundary/README.md)
 
 For compatible injective labels, a local edge test and a chord test on the boundary give $E_T\ge PH_\infty+4.43\mathcal B+0.0119(M+N+N')$, with no bound on the number or size of pores or returns. Each boundary orbit pair needs just two candidate translates. A second version charges failed tests explicitly. This gives a conditional recovery theorem at all periods. Finding labels with sufficiently small charges for every potential improvement remains open.
