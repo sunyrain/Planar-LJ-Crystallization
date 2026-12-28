@@ -1,0 +1,514 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Boundary chords and arbitrary vacancies},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Boundary chords and arbitrary vacancies}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.38}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\Vcal}{\mathcal V}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\om}{\omega}
+\newcommand{\sk}{s_K}
+\newcommand{\GG}{\textup{[G]}}
+\pdfbookmark[0]{Boundary chords and arbitrary vacancies}{title}
+{\color{navy}\LARGE\bfseries Boundary chords and arbitrary vacancies\par}
+{\color{sea}\large An all-period bound from two finite occupancy certificates\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+
+For the planar Lennard--Jones lattice we give a lower bound independent of the length, number and shape of the boundary walks. The new cost for a blocked interaction is compared with the missing interactions on the \emph{same} sixteen-site pattern. Two finite differences of integer functions then cancel the local errors over the period. No solver is required to check the certificates.
+
+\head{Theorem 1}
+Use the labelled setting of Section 1. The period may be horizontal or tilted. Bounds on unit distances are required only on the sides and short diagonals of occupied elementary rhombi. Write $r,\ell$ for nominal and physical distance in the lift and set
+\[
+ \partial X=\{x\in X:\text{some nominal unit neighbour is absent}\}.
+\]
+Use either of these two rules.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rule & Occupancy condition & On pairs in $\partial X$\\
+\midrule
+A & arbitrary & $\ell\ge .90r$\\
+B & a single fan at each site & $\ell\ge .84r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Then the energy per period, without dividing by length, satisfies
+\[
+ \boxed{\quad E_T\ge P\HH +4.43\Bcal+.0119(M+N+N') .\quad}
+\]
+Here $M,N,N'$ count missing horizontal and inward neighbours, and $\Bcal$ measures the squared error relative to the relaxed gaps, restarting after interruptions. A pair of boundary orbits needs at most two relative translates. There is no small-energy premise.
+
+\head{Scope}
+This includes overhangs and pores with compatible labels. Section 2 gives open and closed slots that contract to $.85$ of a nominal chord. Section 4 allows errors in the tests. At horizontal period the small-gap result recovers the whole half-mesh with the strain estimate in Section 13. The proof still needs a global assignment or control of its errors. It leaves unrestricted $c(P)=\HH$ open.
+
+
+\topic{setting}{1. Labels and the two tests}
+Take the triangular lattice in coordinates increasing towards depth,
+\[
+ e=(1,0),\quad f=(1/2,b),\quad g=f-e,\quad b=\sqrt3/2.
+\]
+Use a period $T=(P,bK)$ for integer $P\ge1$, even $K$ and $P>|K|/2$. As in \GG, \S\S46,252, let $X$ be a periodic set of occupied labels, full at depth and empty above a band, with no multiplicities. $Y_x$ gives the physical positions, respects $T$ and has summable displacement per period after a common translation. Different particles have separation at least $.855$ throughout the lift. Keep the potential, surface excess $E_T$ and horizontal relaxed value $\HH$ of \GG, \S\S1,28,137--139.
+
+\head{Unit test}
+An elementary rhombus consists of two adjacent nominal unit triangles. Whenever all four corners are occupied require each of its five unit edges to have image length in $[.98,1.02]$. In particular the two incident triangles have the same orientation sign. Indeed the two possible third vertices on the same side would be at distance less than $.135$ by \GG, \S615. The sign can vary between disconnected patches.
+
+\head{Single fan}
+Under rule B the occupied nominal neighbours of each occupied site must be all six or a single cyclic interval of at least two directions. The set need not be connected. Under rule A we make no fan assumption, even at isolated sites. The tests concern assigned labels.
+
+\head{Counts}
+Let $D_a$ count missing $a$ steps from occupied sites per period and write $C_a=D_{-a}$. Use horizontal reflection, reversing the period convention as needed, to arrange
+\[
+ M=D_e+C_e,\quad N=D_f\le N'=D_g,\qquad
+ D_e-C_e=K,\quad |K|\le M .
+\]
+The signed identity is the flux of \GG, \S254. All comparisons use this choice of ranks. The order of the two diagonal counts matters in the proof.
+
+\head{Relative to the previous tests}
+The uniform test II of \GG, \S252, asks for $\ell\ge .985r$ on all nonunit pairs. Its flexible version in \S255 uses $.9655$ on complete rectangles. Here even the general rule A only tests the boundary at $.90$. The constants multiplying the defect counts have also changed.
+
+
+\topic{slots}{2. An open slot or a long pore}
+Write $x=ie+nf$, choose an integer $L\ge4$ and put $P=42L$, $K=0$. Start from $n\ge0$ or from $n\ge-8$. Remove, in each repeat, precisely
+\[
+ 0\le n<120L,\qquad
+ \begin{cases}
+   0<i<2L,& n<90L,\\
+   -L<i<2L,&n\ge90L .
+ \end{cases}
+\]
+The first choice leaves an open slot and a horizontal overhang. The second leaves a pore. Both have a single fan everywhere. One way to check this is to list the six neighbours at every intersection of the straight cuts. Their occupancies only use the side and equality tests against $-L,0,2L$ and the levels $-8,0,90L,120L$, with offsets at most one. The gaps between successive cut values are at least four, so $L=4$ gives all such tests. The check in \texttt{check\_windows.py} includes this case.
+
+\head{Deformation}
+Use the periodic continuous function $\eta$ increasing with slope 1 from zero to $2L$ on $[0,2L]$ and returning to zero with slope $-1/20$ on $[2L,42L]$. Put
+\[
+ \chi(n)=\max\{0,\min(1,n/(40L),(120L-n)/(40L))\},
+ \qquad \nu=(b,-1/2),
+\]
+and set $Y_x=x-.15b\,\eta(i)\chi(n)\nu$. Since $b|\Delta i|,b|\Delta n|\le r$, the difference of displacements is at most
+\[
+           .15b(|\Delta i|+.05|\Delta n|)\le .1575r .
+\]
+For occupied unit pairs the change in $\eta\chi$ is at most $.10$. Indeed on the return interval the contributions are at most $.05$ each. Inside the increasing interval adjacent columns cannot both be occupied at positive cutoff. On a transition from zero cutoff use $\chi\le1/(40L)$ at the other end. Same-column steps use only the change of cutoff. Thus all unit lengths pass and the separation requirement follows as well.
+
+\head{A compressed pair}
+Take $(i,n)=(0,60L),(2L,59L)$. Their difference is $2Lb\,\nu$ and its image is $.85$ times this vector. Rule B applies for every $L$, even though the general $.90$ test fails on these two boundary sites. This family satisfies the two-interval distance rule of \GG, \S565, since $.8425\sqrt3>1.22$.
+
+
+\topic{diagram}{2.1. What a periodic slot permits}
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=-.75cm,thick,font=\small]
+\foreach \off/\deep/\desc in {0/0/Open,8/-1/Closed}{
+  \begin{scope}[xshift=\off cm]
+  \path[fill=sea!9] (-3.6,\deep) rectangle (4.1,7.9);
+  \path[fill=white] (0,0)--(2,0)--(2,7)--(-1,7)--(-1,5)--(0,5)--cycle;
+  \draw[navy] (0,0)--(0,5)--(-1,5)--(-1,7)--(2,7)--(2,0);
+  \ifnum\deep=0
+    \draw[navy] (-3.6,0)--(0,0) (2,0)--(4.1,0);
+    \draw[rust,->,very thick] (-.08,5)--(-.92,5);
+  \else
+    \draw[navy] (-3.6,-1)--(4.1,-1) (0,0)--(2,0);
+  \fi
+  \draw[sea,dashed] (0,0)--(0,7);
+  \draw[sea,->] (-2.9,1)--(-1.5,1) node[right] {$i$};
+  \draw[sea,->] (-2.9,1)--(-2.9,2.4) node[below] {$n$};
+  \draw[rust,very thick] (0,3.65)--(2,3.5);
+  \foreach \v in {(0,3.65),(2,3.5)} \fill[rust] \v circle (2.3pt);
+  \node[navy,font=\bfseries] at (.25,-1.7) {\desc};
+  \node[navy] at (-1.7,6.2) {$X$};
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\textcolor{muted}{The figures use the index axes $i,n$ with depth compressed. They show cuts in the occupancy array. The actual triangular boundary includes short diagonal corners. The red chord joins the sites in Section 2. Its physical length is $.85\sqrt3 L$.}
+
+\head{Backward horizontal edges}
+In the open example every horizontal edge on level $90L-1$ with starting index $-L+1\le i\le -1$ has an occupied triangle above and no occupied triangle below. These $L-1$ consecutive boundary edges are traversed to the left. The turn is permitted without separating the slot from the rest of the crystal by a straight forward patch. Pinching the slot further is a genuine issue for this proof.
+
+\head{A different freedom}
+In rule A, take a flat half-lattice and add a pair of horizontally adjacent labels ten rows above it, with horizontal period ten. Move the two added sites away from each other by $.15$ each. No unit test applies to their common edge. All other pairs involving these sites between different components have length ratio greater than $.90$, by their nominal separations and the displacement bound. The actual length $1.30$ of the assigned unit pair is allowed. This illustrates why untested edges require some care in the energy comparison.
+
+
+\topic{boundary}{3. From boundary chords to all pairs}
+\head{Lemma}
+With the unit test of Section 1 and $c=.84$ or $.90$, the bound $\ell\ge cr$ on $\partial X$ implies the same bound for every pair of occupied labels.
+
+\head{Available triangles}
+Use the triangles belonging to at least one full elementary rhombus. Their affine maps have singular values at least $m=.9657$ by \GG, \S615. The six triangles about any site outside $\partial X$ are available. Their signs agree and the fan maps locally one-to-one. Indeed the six angles are in $[57.42,62.72]$ degrees by \GG, \S309, and the signed total is a multiple of $360$ degrees. A pair of available faces sharing an edge also gives a local inverse at its open edge.
+
+\head{Induction}
+Prove the bound first for one interior endpoint and then for two. Start at an interior site $x$, draw the physical segment to $Y_y$ and continue its inverse up to a boundary vertex or an edge with no second available face. Continuation uses only local inverses. At a limiting time the inverse path has a limit by its speed bound $1/m$ in physical arclength. The complex is locally finite and closed. If the endpoint is reached, the inverse ends at $y$ because no other site can lie in an image triangle, since every point of the triangle is within $1.02/\sqrt3$ of a corner by averaging squared distances. The inverse length then suffices.
+
+Otherwise let the first exit occur at a point $Z$ after length $s$ and let $d=|Z-Y_y|$. Its nominal preimage $z$ is on an exposed edge or at a boundary vertex. Both ends of an exposed edge are in $\partial X$. Also $s\ge m b>.836$, by the full starting star. If $y$ belongs to the exit edge, use the unit bound along that edge. In every other edge case
+\[
+                      d^2\ge .855^2-1.02^2/4>.686^2 .
+\]
+With the barycentric weights of $Z$, average the squared inductive bounds from the two edge ends to $y$. Subtracting the nominal variance gives
+\[
+ c^2|z-y|^2\le d^2+(1.02^2-c^2)/4
+                      \le\big[d+(1-c/m)s\big]^2 .
+\]
+The last inequality uses the two lower bounds on $s,d$. At a vertex use induction directly. Adding $c|x-z|\le cs/m$ proves the claim. \sq
+
+
+\topic{debits}{4. A version allowing failures}
+For a pair put $r=|x-y|,\ \ell=|Y_x-Y_y|$. Use
+\[
+ V(t)=\alpha^2t^{-12}-2\alpha t^{-6},\qquad
+        1.060911<\alpha<1.060912,\quad\phi=-V .
+\]
+For a nominal unit edge let $\ell^\circ$ be $\ell$ clipped to $[.98,1.02]$. Set $w_a(x)=((\ell^\circ)^2-1)/2$ for a present step $a=e,f,g$, zero for an absent one. As in \GG, \S254, $n_x$ counts consecutive occupied $-f$ steps from $x$ and $d_a(n_x)$ is the reference shift of squared length divided by two. Put
+\[
+ \Bcal=\sum_{x\in X}\sum_{a=e,f,g}(w_a(x)-d_a(n_x))^2.
+\]
+Count per period. Write $\Jcal$ for the number of different unit edges failing the rhombus test, counting each such edge only once.
+
+\head{Price for shorter chords}
+For $r>1$ use the threshold $l_p=cr$. In B, whenever a common nominal unit neighbour of both endpoints is occupied, raise this threshold to $1.59$ for $r^2=3$ or $1.954$ for $r=2$. Set
+\[
+ \Vcal=\sum_{r>1}[V(l_p)-V(\ell)]_+ .
+\]
+Count unordered pairs modulo simultaneous translation, retaining every relative image. Bounded displacements limit the nominal lengths of all contributing terms. At depth the common limit of the displacements then leaves only finitely many such terms.
+
+\head{Theorem 2}
+Keep the label, period, separation, tail and occupancy assumptions. Without the unit or boundary tests, in rules A and B respectively,
+\[
+ \boxed{\ E_T+\Vcal+\lambda\Jcal\ \ge\
+        P\HH+4.43\Bcal+.0119(M+N+N'),\quad
+         \lambda=2.13,\ 3.14 .\ }
+\]
+Under Theorem 1 the unit edges already give $\Jcal=0$. For the raised thresholds the two unit directions at the common neighbour are separated by two or three nominal sectors. One intervening fan of two, three or four triangles is complete. Each triangle belongs to an adjacent rhombus. The angle at the centre gives $\ell\ge1.59$ for two or four sectors and $\ell\ge1.954$ for three. Thus Section 3 gives $\Vcal=0$.
+
+
+\topic{ledger}{5. The energy comparison}
+Use doubled energy units through Section 12. Take one member of each opposite pair in the form $p=je+kf$ with $k>0$, or $k=0$ and $j>0$. Use $r^2=j^2+jk+k^2$. For every start in $X$ replace the unit length by $\ell^\circ$ and use $\max(V(\ell),V(l_p))$ at longer occupied steps. This gives a lower bound for $2(E_T+\Vcal)$ since clipping a unit length to an interval containing the minimum can only decrease the potential. At missing ends use $V(r)$ as in \GG, \S254.
+
+\head{Rectangles}
+The following are the \GG, \S255, rectangles for $1<r\le60$. Include both endpoints of the integer intervals from zero, and all intervening lattice vertices.
+\[
+\begin{array}{c|ccc}
+ &\text{basis}& w & l\\ \hline
+ j\ge0 &(e,f)&\max(j,1)&\max(k,1)\\
+ j\le-k,\ k>0 &(-e,g)&\max(-j-k,1)&k\\
+ -k<j<0 &(f,g)&j+k&-j
+\end{array}
+\]
+Beyond 60 use $e,f$ on $[\min(j,0)-1,\max(j,0)+1]\times[0,\max(k,1)]$. For now call a step blocked when the rectangle is missing a vertex. Full rectangles with a failed unit edge will be charged separately.
+
+\head{Linear comparison}
+Keep the strain linear term on every chord, including a blocked one. Use the comparison profile at rank $n_x$, with the coefficients $F_{d,a}$ and the times of \GG, \S\S139,257. The field $w$ can be zero-extended over vacancies. The transfer proof of \GG, \S260, uses its bound $|w|\le .0202$ and no absolute orientations. The transported sum is $2\sum_x\beta_{n_x}w_e(x)$ by \GG, \S261.
+
+The unit contributions after linearization supply $70\Bcal$. Missing units supply $.996 M+1.992(N+N')$, including the horizontal unit flux. Rank multiplicities cost $.020M+.040N$. The nonunit horizontal flux left over in the lower bound is
+\[
+        -K\sum_{j\ge2}j\phi(j)
+\]
+by \GG, \S254. We retain its sign.
+
+
+\topic{strain}{6. Complete rectangles and shifted ranks}
+Here use only rectangles with all vertices and valid unit edges. Every unit edge of a rectangle belongs to a rhombus in it. Compute the actual gradient relative to the relaxed reference mesh of \GG, \S257. Adjacent triangles have the same determinant sign. Absolute positions outside the rectangle play no role.
+
+\head{Variance and mean}
+Use the squared-mean bound of \GG, \S488, in the form
+\[
+                 12.624\Bcal+.016(M+N).
+\]
+For the variance use the two percent bound of \GG, \S\S526--528,611, with the ratio $.65$ of the CX row. We justify two details of this reuse.
+
+First, the modified potential already gives the lower cutoff $cr\ge .84r$ on length. On a complete rectangle the improved squared ratio $a-.0092 Z$ of \GG, \S512, remains available, with $a=.919$ and $Z$ the crossing sum there. One may therefore use
+\[
+                    Y_p=\max\{(.65/1.007)^2,a-.0092 Z\}
+\]
+through radius 60. If the actual squared ratio $y$ to reference length is too small, replace $y$ by $\max(y,(.65/1.007)^2)$. If this passes the squared mean stretch, stop at the mean stretch. The decrease from the mean stretch is at most the actual variance. This is the secant argument of \GG, \S257. Beyond radius 60 use the first cutoff alone.
+
+Second, for interrupted rays use the AP path estimate of \GG, \S262, and the two estimates of \S488. Thus in the sums of \S\S526--528 replace $M$ by $M+N$ and use
+\[
+ h_0=4(.0243)(.00477),\qquad h_2=2(.00406)(.00477).
+\]
+The error is still per remaining diagonal. Omitting the shared side gives the same factor $3/4$ on the rank term after rotation, since the $J_p$ and weights have not changed. The strain factor is still $2/3$. One only enlarges sums of nonnegative squares to all translated sites, without rotating the occupied set.
+
+Consequently the variance bound is
+\[
+ 24.585\Bcal+.049\,\frac{.00477}{.00406}(M+N)
+      \le24.585\Bcal+.058(M+N).
+\]
+The ratio also covers $h_2$ in the tail. CX uses a smaller unit tolerance elsewhere. Only its two percent variance computation is used here.
+
+
+\topic{stress}{7. Stress with terminations and either sign}
+The projected identity of \GG, \S529, can be used on the interrupted chains of \GG, \S\S261--265. We give the changes explicitly. Write $H=.247$, $H_1=.321$ for upper bounds on $\sum|\beta_i|$ and $\sum i|\beta_i|$ from \GG, \S261. Let $\delta=.02$, $h=1.02$. For a present horizontal step use the actual direction $\tau_x$ at clipped length, with angle $\theta_x$ to $e$. Use length one and direction $e$ for a missing step. For $z=0,.70$ write
+\[
+ c_z(\theta)=(1-z)\cos\theta+z\cos2\theta,\qquad
+ W_z(\theta)=(1-z)\sin\theta+(z/2)\sin2\theta .
+\]
+Use $A_x=c_z(\theta_x)(\ell^\circ_x-1)$ and $D_x=\ell^\circ_x\cos\theta_x-1$ for the horizontal length.
+
+\head{Where to apply the identity}
+Take the starts $Q$ with $x,x+e,x+2e,x+f,x+e+f$ occupied. Omit those with a failed unit test on their three triangles. At most $3\Jcal$ are lost, since the counts of edges in the three directions are $3,2,2$. On the rest use \GG, \S529. When the face sign is negative, replace $W_z$ throughout the primitive and its differences by $-W_z$. Indeed reflection changes $\theta$ to $-\theta$ and keeps $c_z$ unchanged. The three faces have common sign. In particular both appearances of $W_z$ in the row difference carry the common sign, and the remaining absolute error bounds are unchanged by reflection. On overlapping tests the signed field at a site is determined by the single triangle $x,x+e,x+f$. Set it to zero where unavailable.
+
+\head{Quadratic terms}
+Put $C=1.62$, $C_0=1.95$, $Z_0=\Bcal+2h_0(M+N)$. The absolute errors other than differences of bounded fields are bounded in sum by $R_zZ_0$ with
+\begin{align*}
+ R_z={}&9C^2[.503(1-z)+.935z]+.51(4C^2)\\
+       &+(1+z)(3CC_0+1.011(2C)).
+\end{align*}
+This uses the three-angle bound for the row join, the two-angle bound across rows and the radial error of \GG, \S\S487,530. The rank comparison on $Q$ uses \GG, \S262, with extent two. The row turn in these formulas has magnitude below $.195$ radians by the three angles alone.
+
+
+\topic{pressure}{8. Summation with signed horizontal flux}
+Write $T_0=HM+2(H+H_1)N$, $G_0=.87$, $G_{.70}=.506$. For $\xi_i=\beta_i$ or $|\beta_i|$ an upper bound on $|\sum_x\xi_{n_x}A_x|$ is
+\begin{align*}
+ L_z={}& HR_z Z_0+(G_z+.00932)T_0+2(.00548)HN\\
+       &+\delta H(3D_e+4N)+3H(2G_z+2(.00466)+2\delta)\Jcal .
+\end{align*}
+In fact the primitive and $W_z$ have norms at most $G_z$ and 1 by \GG, \S529. Sum their differences over all $Q$ using cumulative weights and the level variation $M+2(i+1)N$ of \GG, \S261. The second difference has the additional gap factor $g_i$ and uses \GG, \S264. For each newly omitted start we pay the two differences directly with $g_i\le .00466$, and $2\delta$ for $A_x-A'$. Use the signed primitive and signed $W_z$ on the first triangle and its right translate at every retained start. Extend both fields by zero elsewhere. The original first and second horizontal failures cost $\delta,2\delta$ at most $D_e$ times each. At most $2N$ further starts are omitted. Successor values at a termination are zero.
+
+\head{One-sided estimate}
+We also have $\sum_x|\beta_{n_x}|D_x\ge-J$ with
+\[
+             J=hT_0+\delta H D_e+4hHN+8hH\Jcal.
+\]
+Use only $x,x+e,x+f,x+e+f$ in the test of \GG, \S531. Trimming a single horizontal end obeys the same level variation proof. A missing first horizontal edge costs at most $\delta$ in this direction of the inequality. Up to $2N$ further starts cost at most $2h$ each. On the parallelogram use the horizontal difference of the $f$ vectors projected onto $e$, extended by zero where unavailable. Each of at most $2\Jcal$ damaged parallelograms costs $2h$ for the difference and $2h$ for the omission.
+
+\head{Total}
+The doubled absolute stress is at most
+\[
+     2[L_{.70}+.062(L_0+J)+.52H\Bcal]
+\]
+by \GG, \S531. This uses $A_x-D_x=1-\cos\theta_x$ at $z=0$ and $1-c_{.70}(\theta)\le3.10(1-\cos\theta)$, also valid on clipped edges. All sums can first be truncated at depth as in \GG, \S267.
+
+
+\topic{blocked}{9. Prices and remaining resources}
+Insert $D_e=(M+K)/2$ in Section 8. The stress bound is at most
+\[
+ 23.928\Bcal+.351M+1.633N+s_K K+2(.994)\Jcal,\qquad
+ s_K=2\delta H(1.5+2(.062)).
+\]
+Keep $s_K$ exact for either sign. Summing the horizontal nonunit flux through $60$ and bounding its tail by an integral gives
+\[
+     .0938<s_K+\sum_{j\ge2}j\phi(j)<.0942 .
+\]
+Since $|K|\le M$, use $.094K+.0002M$ as an upper bound for the combined signed cost. The following table uses doubled units, before the signed cost, the exceptional edges and the blocked steps.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $\Bcal$ & $M$ & $N$ & $N'$\\
+\midrule
+Initial, less rank change &70&.976&1.952&1.992\\
+Transfer &0&.153&.276&0\\
+Stress &23.928&.351&1.633&0\\
+Mean &12.624&.016&.016&0\\
+Variance &24.585&.058&.058&0\\ \midrule
+Available &8.863&.398&$-.031$&1.992\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Per blocked start}
+Write $q=r^2$ and $t=l_p^2$. A missing endpoint costs at most $-3.134/q^3$. At an occupied end the upper price is
+\[
+ B(q,t)=.866q^{-3}+4.244(t^{-3}-q^{-3})-2.25(t^{-6}-q^{-6})
+ \le h_c q^{-3},\quad h_c=.866+4.244(c^{-6}-1).
+\]
+Indeed \GG, \S491, costs $.866q^{-3}$ for the linear comparison, using only the bound on $w$. At a missing end $2\phi(r)>4q^{-3}$ is saved. Otherwise the increase in attraction is at most $2(\phi(\sqrt t)-\phi(r))$ after the modification in Section 5. Use $2\alpha^2>2.25$ in the repulsive term. The same occupied price is available on a full rectangle skipped in Section 6 because of a bad unit edge.
+
+
+\topic{separate}{10. The exceptions and the large rectangles}
+Call a rectangle local if $r\le60$ and both its spans in the $e,f$ coordinates are at most three. Exactly 20 of the 6,525 steps through 60 qualify. The full rectangles skipped for bad unit edges are treated at every size.
+
+\head{Bad unit edges}
+For a fixed bad edge of direction $a$ the number of full rectangles of one step containing it is at most the count of edges of that direction in the rectangle. Through 60 this is $wl$ plus $l$ if parallel to the first basis vector, or plus $w$ if parallel to the second. Indeed each cell has one short diagonal. Counting parallel rows gives the other two bounds. Beyond 60 use $1.5r^2$. Summing these numbers with weights $r^{-6}$ gives less than $.492$ for each direction. In ordinary energy units these exceptions together with the stress term cost at most $(.994+.246h_c)\Jcal<\lambda\Jcal$ when $\Jcal>0$.
+
+\head{Nonlocal blocked steps}
+Use only the cost at occupied ends, dropping all credits here. Through radius 60 the multipliers of $D_e,C_e,N,N'$ from \GG, \S491, are
+\[
+\begin{array}{c|rrrr}
+ &D_e&C_e&N&N'\\ \hline
+ k=0& j-1&0&j+1&0\\
+ k>0,\ j\ge0 & w&0&(w+1)k-1&0\\
+ j\le-k,\ k>0&0&w&0&(w+1)k-1\\
+ -k<j<0&0&0&\frac{w(l+2)-1}2&\frac{l(w+2)-1}2
+\end{array}
+\]
+The tree starts at an occupied site. Each first failure charges a missing step after a fixed translation. The edge leading to the occupied endpoint cannot fail. In the middle sector average the two tree orders.
+
+Beyond 60 use $1.19rM+1.431r^2N$ by \GG, \S258. For each tail use the half-lattice estimate of \GG, \S149,
+\[
+  \sum_{r>60}r^{-p}\le
+      \frac{(22/7)(61/60)^p}{.866(p-2)59^{p-2}} .
+\]
+The four summed coefficients with weights $r^{-6}$ are below $.00361,.00761,.02389,.03732$. The resulting upper cost is
+\[
+          h_c\big(.00561M-.002K+.02389N+.03732N'\big).
+\]
+
+
+\topic{patterns}{11. A price on a four by four square}
+Take a binary pattern $s=(s_{ij})_{0\le i,j\le3}$ in coordinates $ie+jf$. A one means occupied. In A allow every pattern. In B test the single fan rule just at the occupied sites among the four interior positions $(1,1),(1,2),(2,1),(2,2)$. All six neighbours used in each test are inside the square.
+
+\head{Local steps}
+Translate each local rectangle so its least first and second coordinates are zero. The start and endpoint translate with it. Use the following charges.
+\begin{itemize}
+\item If the start is absent or the rectangle full, use zero.
+\item With present start and absent end use $-3.134/q^3$.
+\item Otherwise use $B(q,t)$ of Section 9. For the two raised thresholds under B, every common nominal unit neighbour is inside the rectangle. Use the raised threshold if at least one is occupied.
+\end{itemize}
+Let $C(s)$ sum these charges over the 20 steps. A full rectangle omitted at the first item was already counted if necessary in Section 10.
+
+\head{Local counts}
+Write $a=s_{00}$, $d=s_{10}$, $u=s_{01}$. Define
+\[
+    m=|a-d|,\qquad k_0=a-d,\qquad n=a(1-u),\qquad n'=d(1-u).
+\]
+These four terms sum to $M,K,N,N'$ on translating the square over the lattice per period. Define
+\begin{align*}
+ \Psi(s)={}&C(s)+(.00561h_c-.374)m+(.094-.002h_c)k_0\\
+       &+(.02389h_c+.055)n+(.03732h_c-1.968)n'.
+\end{align*}
+The terms include the nonlocal steps and signed flux. Subtracting the indicated budget leaves $.024$ of each of the three counts in Section 9, before the $.0002M$ rounding allowance.
+
+\head{Why add these charges together?}
+The same absence can block a rectangle with both endpoints occupied and remove the endpoint of another rectangle. Treating the most expensive configuration for each step independently discards this information. An estimate on each entire pattern keeps it. The next section also compares two neighbouring positions of a smaller window.
+
+
+\topic{potentials}{12. Two telescoping differences}
+Let $L,R$ take the first and last three columns, and $U,D$ the first and last three rows. Encode each subpattern by reading rows with increasing $j$, then increasing $i$ within each row. The first bit has weight one. Use the two functions $H,V_0$ and the nonnegative constant $Q_0$ specified below. The finite certificate gives
+\[
+ \boxed{\quad
+ \Psi(s)\le H(Ls)-H(Rs)+V_0(Us)-V_0(Ds)+Q_0(n-n').\quad}
+\]
+Here $H$ is a function on three columns of height four, unrelated to the stress bound of Section 7. Both functions vanish on both constant patterns.
+
+\head{Exact files}
+Use scale $S=10^{10}$. The first line gives $SQ_0$. Each other line gives an index $j$ and one signed integer. For $0\le j<4095$ the value is $S H(j+1)$. For $4095\le j<8189$ it is $S V_0(j-4094)$. Unlisted entries are zero.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Rule & File & $SQ_0$ & Entries & Patterns\\ \midrule
+A & \texttt{general.tsv} & 7707105767 & 7498 & 65536\\
+B & \texttt{connected.tsv} & 10638689463 & 2756 & 17588\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Rounding}
+The verifier rounds each rectangle charge and each of the four coefficient terms in $S\Psi$ \emph{up} to an integer, including negative credits. The two signs of the $k_0$ term are rounded separately. The right side at scale $S$ is integral. There are five equalities in each check. The smallest strictly positive differences are $49995$ and $49997$ units of $1/S$, respectively. The functions were found by linear programming. Only the displayed inequality needs to be verified.
+
+\head{Summation}
+On translating the windows, the two differences telescope. Every field being differenced has finite support modulo $T$ since it vanishes on constant patterns. Also $Q_0(N-N')\le0$. The translates of each rectangle test every start precisely once. These arguments hold when the square contains multiple representatives of one orbit. The occupation bits then have extra equalities, while each relative displacement of a pair is retained.
+
+This proves $\sum_s\Psi(s)\le0$ with the sum taken over translates. Sections 9--11 leave at least $8.863\Bcal+.0238M+.024(N+N')$ in doubled units. Section 10 covers the exceptional edges. This proves Theorem 2 and hence Theorem 1. \sq
+
+
+\topic{recover}{13. Recovery and a finite check}
+\head{Only two possible translates}
+In Theorem 1 the boundary orbits are finite. For each pair of representatives let $p$ be the nominal separation vector and $v$ its physical counterpart. Minimize over integers $j$ the quadratic
+\[
+                 |v+jT|^2-c^2|p+jT|^2 .
+\]
+Its leading coefficient is $(1-c^2)|T|^2>0$. Thus it suffices to test the floor and ceiling of the real minimizer. Images of a site against itself satisfy the bound directly. This finite test, unlike the energy sum, needs no inventory of all image distances.
+
+\head{Horizontal periods}
+Take $P\ge3$, $K=0$, with the original deep orientation of \GG, \S157. A hypothetical improvement of $\epsilon=(P\HH-E_T)/P>0$ forces every assignment satisfying the setting of Theorem 2 to pay
+\[
+ \Vcal+\lambda\Jcal\ \ge\ P\epsilon+4.43\Bcal+.0119(M+N+N').
+\]
+At total gap $E_T-Pc(P)\le10^{-5}$ suppose just that
+\[
+                  \Vcal+\lambda\Jcal<.01189 .
+\]
+Since $c(P)\le\HH$, all three counts vanish. A full row has no missing inward neighbour and every row is full or empty. The tails force an unbroken half-lattice. Here the bound on the debits implies $\Jcal=0$, so all units pass. The complete mesh estimate of \GG, \S528, now gives $E_T\ge P\HH+13\Bcal$. At equality with $\HH$ per length the relaxed profile is recovered by \GG, \S517.
+
+\head{Without initial labels}
+Under the short-distance, no-pore and simple-cycle assumptions of \GG, \S629, develop the annulus from depth. If the resulting assignment is injective and passes the boundary and rhombus tests, the conclusion above applies with zero debits. This does not require the upper word to run forward. An injective development alone need not fill every nominal rhombus. Its five physical unit tests must still be checked. With pores or repeated visits, a consistent assignment must be supplied separately.
+
+
+\topic{cell}{14. Square cells at arbitrary angles}
+Use the labelled square of \GG, \S253, with the same exterior, separation $.855$, and collar of width $\sqrt l-1$ in label and physical space. Write $Q_l$ for the energy of side $l$. Impose no further tests for now. Let $\Jcal_l,\Vcal_l$ be the two debits of rule A in the square including its prescribed exterior, counting unordered pairs once.
+
+\head{Corollary}
+With $b=\sqrt3/2$, for every unit normal $\nu$,
+\[
+ Q_l+\Vcal_l+2.13\Jcal_l
+ \ \ge\ l\big(\HH|\nu_y|+(.0119/b)|\nu_x|\big)-O(1).
+\]
+In particular the class with the rhombus and boundary tests A has horizontal tension $\HH$ and the corresponding intersection of supporting half-planes has a horizontal facet of length at least $.0238/b$.
+
+\head{Proof}
+First take the normal within $\pi/6$ of the upward vertical. Join the cell into the rounded period of \GG, \S\S52,268. Then
+\[
+ P=l\nu_y+O(1),\qquad b|K|=l|\nu_x|+O(1),\qquad
+                         E_T=Q_l+O(1)
+\]
+in the original upward convention. The collar puts all altered sites away from the seams. Thus no new rhombus failure is created. The prices on nonunit pairs from the original square and exterior agree wherever both positions are retained. A new positive price requires an altered endpoint at physical distance at least $\sqrt l-O(1)$ from any seam. Since $\phi(.90r)>0$, the new price is bounded by $2.122\ell^{-6}$. Packing costs $O(l^{-2})$ per altered endpoint and there are $O(l^2)$ such endpoints. Thus $\Vcal\le\Vcal_l+O(1)$. Apply Theorem 2 and $M\ge|K|$.
+
+The six rotations and the support point comparison of \GG, \S268, give the stated estimate at all angles. Rule A is invariant under these rotations. The boundary lemma applies unchanged in the plane. The truncated horizontal profiles with empty join used in \GG, \S52, pass A by the displacement range $.00548$ there and in \S268. This gives the upper bound and the facet claim. \sq
+
+
+\topic{check}{15. Verification and dependencies}
+\head{Primary check}
+In this directory use Python 3.10 or later with assertions enabled.
+\begin{quote}\ttfamily
+python -I -B verify\_boundary.py\\
+python -I -B check\_windows.py
+\end{quote}
+The primary program uses exact fractions for the analytic estimates and integers for the two pattern tables. It regenerates the rectangle and bridge masks. Rounding each summand upwards in trillionths, the nonlocal coefficients in the order $D_e,C_e,N,N'$ are
+\[
+ 3594265129,\quad7609273673,\quad23882038616,\quad37315590620 .
+\]
+In particular the coefficient on $C_e$ is below $.00761$. The incidences of a damaged edge, including the tail estimate, are bounded in trillionths by
+\[
+               491377293603,\quad454449557117,\quad417521820631 .
+\]
+
+\head{Cross-check}
+The second implementation reads the two files independently. It uses coordinate sets for the 20 rectangles, enumerates every binary square again and compares the strict minima in Section 12. It also tests cancellation and the signed flux on 1,256 short periodic arrays, including both signs of tilt, and checks 3,039,050 occupied unit pairs in six versions of the slot example. These finite examples illustrate the geometric arguments. Coverage of all periods follows from telescoping the local inequalities.
+
+\head{Source}
+\GG\ is the \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex}{pinned manuscript on planar Lennard--Jones crystallization}. The numerical inputs from Sections 261--267, 487--491, 526--531 and 611 can be checked with \texttt{holes.py}, \texttt{corners.py} and \texttt{cones.py} in that source directory and their dependencies. They are not recomputed by the two programs above.
+
+\head{Status}
+This working supplement and the earlier inputs await independent mathematical review. No certificate here establishes the existence of a suitable assignment for every near-minimizing surface.
+
+\end{document}

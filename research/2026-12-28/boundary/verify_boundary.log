@@ -1,0 +1,13 @@
+combined tilt enclosure per million 93842 93844
+stress ceilings per million 23927231 350735 1632985
+available in doubled units per thousand 8863 398 -31 1992
+edge charges per trillion 491377293603 454449557117 417521820631
+steps, local steps 6525 20
+remote coefficients per trillion 3594265129 7609273673 23882038616 37315590620
+general.tsv flux multiplier 7707105767 entries 7498
+local flux coefficients -3481500471 1650811720 -17960356075 847843306 -847843305
+checked, equal, strict 65536 5 65531 smallest positive slack 49995
+connected.tsv flux multiplier 10638689463 entries 2756
+local flux coefficients -3251766733 2629125265 -16432073885 765941795 -765941794
+checked, equal, strict 17588 5 17583 smallest positive slack 49997
+PASS

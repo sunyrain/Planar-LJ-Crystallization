@@ -4,6 +4,8 @@
 
 Jiangjie Qiu，2026 年 12 月 28 日独立工作稿，数学审读待定。OpenAI Codex 协助推导、核算、撰写及排版。本稿沿用 [d2e8539 的第 157、518、565、614 至 629 节](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex) 的归一化与几何约定。既有存档及其署名不变。
 
+**任意孔洞与回折的边界弦长判据**　[17 页论文](boundary/Boundary-Chords.pdf) · [中文导读与两套整数复算](boundary/README.md)。允许任意长的后退边和任意孔洞。需有相容单射标号，且局部边长及边界弦长通过，或相应修正足够小。
+
 **同一斜坡上的任意多次回折**　[19 页论文](layers/Nested-Returns.pdf) · [中文导读与两组复算](layers/README.md)。在共峰稿的边界上，对满足坡端留距的叠层，新增能量至少为 $0.33 I-0.121 W$，其中 $I$ 为各层区间总数，$W$ 为首层点数。去掉面积限制后，同一次严格上升可连续后退任意多步。保留原距离和拓扑前提，仍未覆盖无条件任意周期。
 
 **共顶点孔群**　[14 页英文稿](merged-pores/Merged-Pores.pdf) · [中文导读及复算](merged-pores/README.md)。任意水平整数周期 $P\ge3$，在双窗和每周期总近优误差 $10^{-5}$ 下，边界只共一个顶点的孔也合并。每个在平面提升中有限且不碰上方无界面的极大孔群，外周长至少九，总超额 $Q\ge6$。任意长度都满足 $|2Q-\sum_X(6-d_X)|<V/11$，包含重复访问、包围三角形或其他孔群的情形。

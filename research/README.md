@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Boundary chords · 28 December 2026
+
+**[Boundary chords and arbitrary vacancies](2026-12-28/boundary/Boundary-Chords.pdf)** · [Proof and integer certificates · 中文](2026-12-28/boundary/README.md)
+
+For compatible injective labels, a local edge test and a chord test on the boundary give $E_T\ge PH_\infty+4.43\mathcal B+0.0119(M+N+N')$, with no bound on the number or size of pores or returns. Each boundary orbit pair needs just two candidate translates. A second version charges failed tests explicitly. This gives a conditional recovery theorem at all periods. Finding labels with sufficiently small charges for every potential improvement remains open.
+
 ## Nested returns · 28 December 2026
 
 **[Nested returns on periodic crystal slopes](2026-12-28/layers/Nested-Returns.pdf)** · [Proof and rational checks · 中文](2026-12-28/layers/README.md)

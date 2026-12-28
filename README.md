@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [Boundary chords and arbitrary vacancies](research/2026-12-28/boundary/Boundary-Chords.pdf)** · [Proof and integer certificates · 中文](research/2026-12-28/boundary/README.md)
+
+For compatible injective labels, a local edge test and a chord test on the boundary give $E_T\ge PH_\infty+4.43\mathcal B+0.0119(M+N+N')$, with no bound on the number or size of pores or returns. Each boundary orbit pair needs just two candidate translates. A second version charges failed tests explicitly. This gives a conditional recovery theorem at all periods. Finding labels with sufficiently small charges for every potential improvement remains open.
+
 **28 December 2026 · [Nested returns on periodic crystal slopes](research/2026-12-28/layers/Nested-Returns.pdf)** · [Proof and rational checks · 中文](research/2026-12-28/layers/README.md)
 
 A single strict ascent can contain arbitrarily many consecutive backward steps. On the marked slopes of the shared-peak theorem, supported layers satisfying the stated clearance cost at least $0.33I-0.121W$ above the base per mark, where $I$ counts their row intervals and $W$ is the first-layer size. No area bound is needed. The base pays this cost, so all-period recovery continues to hold under the distance and topology assumptions. This still leaves the general equality $c(P)=H_\infty$ open.
