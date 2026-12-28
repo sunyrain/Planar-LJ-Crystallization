@@ -1,0 +1,594 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Short pores in a two-window Lennard-Jones surface},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent working supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Short pores in a two-window surface}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.17}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\G}{\textup{[G]}}
+\newcommand{\aL}{\ell}
+\newcommand{\hi}{h}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\ssq}{\hfill$\square$}
+\newcommand{\degm}{^{\circ}}
+\newcommand{\code}{\texttt{verify\_pores.py}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Short pores in a two-window Lennard-Jones surface}{title}
+{\color{navy}\LARGE\bfseries Short pores in a two-window\\[3pt] Lennard--Jones surface\par}
+{\color{sea}\large Local insertions at every horizontal period\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement. Mathematical review is pending. OpenAI Codex assisted with derivations, proof checks, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+A bounded empty face in the contact graph can prevent development of a triangular lattice from depth. We obtain an obstruction by editing at most four existing particle orbits and inserting one orbit. The calculation uses the angles of the triangles outside the face. All distances are physical.
+
+\head{Theorem}
+In the horizontal problem of \G, \S157, take any integer period $P\ge3$ and either tail specified in Section 1 below. Assume
+\begin{equation}
+ E_T-Pc(P)\le10^{-5},\qquad
+ |X-Y|\in[.98,1.02]\cup(1.22,\infty)
+ \quad\text{for distinct sites in the lift}.
+ \label{env}
+\end{equation}
+Use all pairs in the first interval as contacts. An isolated pore is a bounded nontriangular face for which, at every visit, all other sectors are contact triangles. Write $k$ for their number.
+\begin{enumerate}
+ \item Every isolated pore has at least \textbf{ten edge sides}.
+ \item At any perimeter, an exposed walk cannot contain four consecutive $k=4$ visits flanked by two more visits with all other sectors triangular. This applies also to the upper walk.
+ \item If an isolated pore has only $k=3,4$, write $r$ for the number of fours and $n$ for its perimeter. Then $r\le(2\pi+.04994 n)/1.00220$. In particular long such pores require many adjacent threes.
+\end{enumerate}
+The second conclusion is local. It makes no assumption on sectors elsewhere. The first and third leave open pores sharing vertices with another exposed sector.
+
+\begin{center}
+\begin{tikzpicture}[scale=.79]
+\foreach \x/\lab/\k in {0/{six}/0,6.0/{eight}/1,12.1/{nine}/2}{
+ \begin{scope}[shift={(\x,0)}]
+ \ifcase\k
+ \draw[sea,thick,fill=sea!6] (0:1) \foreach \i in {1,...,5} {--(60*\i:1)} --cycle;
+ \foreach \i in {0,...,5} \fill[navy] (60*\i:1) circle(.072);
+ \fill[rust] (0,0) circle(.10);
+ \or
+ \draw[sea,thick,fill=sea!6] (0,-.866)--(1,-.866)--(1.5,0)--(1,.866)--(0,.866)--(-1,.866)--(-1.5,0)--(-1,-.866)--cycle;
+ \foreach \i/\j in {0/-.866,1/-.866,1.5/0,1/.866,0/.866,-1/.866,-1.5/0,-1/-.866}
+  \fill[navy] (\i,\j) circle(.072);
+ \draw[muted,dashed] (0,-.866)--(0,.866);
+ \fill[rust] (.5,0) circle(.10);
+ \else
+ \draw[sea,thick,fill=sea!6] (0,-1.1547)--(1,-1.1547)--(1.5,-.2887)--(1,.5774)--(.5,1.4434)--(-.5,1.4434)--(-1,.5774)--(-1.5,-.2887)--(-1,-1.1547)--cycle;
+ \foreach \i/\j in {0/-1.1547,1/-1.1547,1.5/-.2887,1/.5774,.5/1.4434,-.5/1.4434,-1/.5774,-1.5/-.2887,-1/-1.1547}
+  \fill[navy] (\i,\j) circle(.072);
+ \draw[muted,dashed] (0,-1.1547)--(1,.5774)--(-1,.5774)--cycle;
+ \fill[rust] (.5,-.2887) circle(.10);
+ \fi
+ \node[muted] at (0,-1.6) {\small \lab\ sides};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}Three nominal examples. Red marks a single prospective insertion. Dashed chords divide the longer faces into arcs for comparison. The estimates allow distorted bonds and do not assume these examples exhaust the geometry.}
+
+\topic{setup}{1. The local comparison}
+Use the potential, bulk energy and horizontal normalization of \G. With $e_*<0$ the energy per site of the bulk lattice, the bounds needed here are
+\[
+ V(s)=\alpha^2s^{-12}-2\alpha s^{-6},\qquad
+ 1.06091<\alpha<1.060912,\qquad |e_*|<3.385 .
+\]
+Write $\phi=-V$ for attraction. The period vector is $(P,0)$, with vacuum sufficiently far above and the standard horizontal triangular lattice of unit spacing at depth. The tail can also be a summable displacement per period of a translate of that lattice below a finite band. Here $E_T$ is the excess energy per repeat and $c(P)$ is the infimum per length for the exact tail with separation $.855$.
+
+\head{Inputs from the working revision}
+The bounds and comparisons used below are those of \G, \S\S157, 306, 348, 540, 544 and 571. A finite edit per repeat preserving separation $.855$ competes with $Pc(P)$, by truncation at depth for a summable tail. Inserting the orbit of $w$ costs $|e_*|$ less its total attraction to the old lift, with additional self-image attraction at half weight. The latter helps. Each distinct old point counts, even when two represent one orbit. Moves of old sites are charged per repeat before insertion. The original two-window rule need only hold before all these edits.
+
+For the graph we use \G, \S\S552 and 565. At the given tolerance the graph on pairs closer than $1.147$ is connected and plane in the lift. By \eqref{env} it is exactly the contact graph, with empty contact triangles. The graph is locally finite. There is no need to truncate it in the arguments below. A repeated visit of a bounded face gives another exposed sector at the same vertex. A pendant excursion would repeat its attachment. Thus an isolated pore is a simple polygon. We take exposed faces to include the free side along the top.
+
+\head{Orientations}
+Traverse a face with the exposed side on the left. At a visit with just one exposed sector and $k$ triangles elsewhere, the signed turn is
+\[
+ \tau=\sum_{j=1}^k\theta_j-\pi .
+\]
+An isolated pore has $k\ge1$ since its walk is simple. Along a run of such visits a tip of degree one is impossible when its incident edge bounds a triangle. Each exposed angle between distinct neighbouring edges exceeds $73\degm$ by \G, \S565. Indeed at a smaller opening the opposite distance is below $1.22$, so the triangle would be closed. Five triangles leave at most $72.90\degm$. Consequently $k\le4$. All subsequent angles are in radians unless marked otherwise.
+
+\head{Scope}
+The earlier seven-side and eleven-side bounds in \G, \S\S498--500 and 537--540, use noncontacts at least $1.72$, with tolerance $.009$. The present tolerance is smaller. The proof keeps the $1.22$ gap of \G, \S629, and does not require a minimum contact degree three, global lattice labels or an attained infimum.
+
+\topic{angles}{2. Two ends of a shared triangle}
+Put $\ell=.98$, $h=1.02$ and let $\sa(a,b;c)$ be the triangle angle with arms $a,b$ and opposite side $c$. For contact triangles write
+\[
+ m=\sa(h,h;\ell),\qquad M=\sa(\ell,\ell;h),\qquad
+ u=M-\pi/3,\qquad v=\pi/3-m.
+\]
+The cosine rule gives $1.00220357<m<1.00220358$ and $1.09465774<M<1.09465775$. In particular each angle differs from $\pi/3$ by less than $.048$.
+
+\head{Pairing}
+At the ends of a boundary contact of length $s$ let $a,b$ be the distances to its opposite vertex in the filled triangle. The two boundary angles have sum $\pi-\sa(a,b;s)$. Include one neighbouring fan angle at each end. The sum of all four lies between
+\begin{equation}
+ H_-+1.06(h-s),\qquad H_+-1.06(s-\ell),
+ \qquad H_-=2\pi-2M,\quad H_+=2\pi/3+2M .
+ \label{pair}
+\end{equation}
+Indeed the extra angles are bounded by $G_\pm(a),G_\pm(b)$, where
+$G_-(a)=\sa(a,h;\ell)$ and $G_+(a)=\sa(a,\ell;h)$. The derivative $\sa_c$ is the reciprocal altitude on the opposite side, at least $(h^2-\ell^2/4)^{-1/2}>1.06$. It remains to take $s=h$ for the lower bound and $s=\ell$ for the upper.
+
+With $D^2=4a^2b^2-(a^2+b^2-c^2)^2$, differentiation gives
+\[
+ \sa_{ab}=8abc^2/D^3>0,\qquad
+ \sa_{ac}=4ac(a^2-b^2-c^2)/D^3<0 .
+\]
+Thus $\pi-\sa(a,b;h)+G_-(a)+G_-(b)$ is increasing in each arm, and the corresponding upper expression at $s=\ell$ is decreasing. Substituting $a=b=\ell$ gives \eqref{pair}. We also use $-G_-'(a)\ge .52$ and $-G_+'(a)\ge .62$. The code verifies these two bounds directly using $-\sa_a=(a^2-b^2+c^2)/(aD)$.
+
+\head{Runs of fours}
+For $j$ consecutive fours on $j+1$ edges of lengths $s_0,\ldots,s_j$, assign \eqref{pair} to all $j-1$ shared edges. They use disjoint angles. Four angles remain, two at each end for $j\ge2$. When $j=1$ all four remain at one vertex. Let $R$ be the sum of the $j$ turns. Then
+\begin{align}
+ R&\ge (j-1)H_-+4m-j\pi+.52(2h-s_0-s_j)+1.06\sum_{i=1}^{j-1}(h-s_i),\notag\\
+ R&\le (j-1)H_++4M-j\pi-.62(s_0+s_j-2\ell)-1.06\sum_{i=1}^{j-1}(s_i-\ell).
+ \label{run}
+\end{align}
+The endpoint terms come from the two angles incident to the extreme boundary edges. The same reasoning applies to a proper subarc of a longer run.
+
+\topic{projection}{3. How far can a run return?}
+The following outward bounds on $R$ omit the length corrections of \eqref{run}.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}\toprule
+$j$&1&2&3&4\\ \midrule
+Lower & .8672 &1.8194&2.7717&3.7240\\
+Upper &1.2371&2.3792&3.5213&4.6640\\ \bottomrule
+\end{tabular}
+\end{center}
+A five-edge path with four internal fours has chord shorter than $1.76$. A six-edge path with five internal fours has chord shorter than $.951$ and must return to its first vertex.
+
+\head{Paired projections}
+Number the edges from zero with continuous headings $\theta_i$. Pair $i$ with $i+3$ whenever both occur. Let $j=2$ or $3$ count these pairs, and set $\gamma_i=(\theta_i+\theta_{i+3})/2$. Each heading difference in a pair is within $.38$ of $\pi$. For the projection along any direction $z$ a pair contributes at most
+\[
+ .386|\cos(z-\gamma_i)|+.04|\sin(z-\gamma_i)| .
+\]
+Use $2h\sin(.19)<.386$ for the sum of the lengths times the half-angle cosine, and $.04$ for their difference. Put $S=\sum_i|\cos(z-\gamma_i)|$. All pairs together contribute at most $.386 S+.04\sqrt{j^2-S^2}$ by Cauchy--Schwarz.
+
+Bound $S$ by the maximum norm of a signed sum of unit vectors of directions $\gamma_i$. The consecutive separations are in $[.867,1.238]$, and for three pairs the extreme separation is in $[1.819,2.38]$, by averaging the corresponding turns. For two pairs $S\le2\cos(.4335)<1.816$. For three put $a=\cos(1.238)$, $b=\cos(.867)$, $c=\cos(2.38)$ and $d=\cos(1.819)$. Then
+\[
+ S^2\le3+2\max\{2b+d,\ b-a-c,\ -2a-c\}<2.258^2.
+\]
+The projection bound is increasing up to the respective cutoffs. For two pairs add the remaining edge of length at most $h$. This proves the chord estimates.
+
+\head{A forced six-face}
+In the six-edge return the five turns have sum $R$ with $\pi<R<2\pi$. From the first edge to the reverse of the last the counterclockwise angle is $R-\pi\in(0,\pi)$. The chord between their other ends is shorter than $1.76$ by the five-edge estimate. As $2\ell\sin73\degm>1.76$, the angle is below $146\degm$. A ray between them would leave two exposed sectors, each wider than $73\degm$, since both end edges were followed along this face. Thus the next directed edge is the first one. The walk is a bounded six-face, with all turns positive and a single rotation. For example every edge supports the polygon by summing the successive normal projections. In particular this cannot occur on a winding walk.
+
+\topic{hex}{4. A distorted six-face}
+For an isolated pore the turns sum to $2\pi$. Five visits cannot suffice since $5(4M-\pi)<2\pi$. On six sides all visits must have $k=4$. With two missing angles the raw upper bound is already too small. With one missing angle replace two angles on one shared edge by their sum at most $\pi-m$, saving $2M+m-\pi$. Indeed
+\[
+             23M-6\pi-(2M+m-\pi)<2\pi .
+\]
+We prove that the mean $w$ of the vertices has every radius in $[.908,1.082]$.
+
+\head{Two arms}
+From a chosen vertex follow two three-edge arms to the opposite vertex. Use the inward angle bisector for the real axis. The respective headings can be written
+\[
+ (a,\ b+d,\ -a'+e),\qquad(-a,\ -b+d,\ a'+e).
+\]
+Here $a,a'$ are the interior half-angles. The headings are obtained by subtracting turns on the first arm and adding them on the second. Their last difference is $2a'$ by the total turn. Denote the two lengths at position $j$ by $t_j\pm D_j$ in order, where $|D_j|\le.02$. By the single-turn estimate,
+\[
+ .952\le a,a'\le1.138,\qquad |d|\le .186,\quad
+ |b|\le.271,\quad |e-d|\le.186.
+\]
+Indeed the first two intervening turns are $a-b\mp d$ and the next are $b+a'\pm(d-e)$. Retaining the endpoint terms gives
+\[
+ .9522+.62(t_1-\ell)\le a\le1.1373-.52(h-t_1),
+ \qquad .428<t_1\cos a<.571.
+\]
+For the last bounds insert the two affine expressions. The lower comparison $t\cos(1.1373-.52(h-t))$ decreases and the upper comparison increases, by checking the derivative at the appropriate endpoint. The same holds for $a'$ with $t_3$.
+
+\head{Closure}
+Put $S=t_1\sin a$ and $S'=t_3\sin a'$. Both exceed $.798$ and $|S-S'|<.128$. Equality of the two arm sums, after subtraction and division by $2i$, gives
+\[
+ S-iD_1\cos a + e^{id}(t_2\sin b-iD_2\cos b)
+                 + e^{ie}(-S'-iD_3\cos a')=0 .
+\]
+First $|e|\le.372$. The imaginary part yields
+\[
+ .798|\sin e|\le .02(1+2\cdot.581)+h\sin(.271)\sin(.186),
+ \qquad |e|<.125 .
+\]
+The real part then gives
+\[
+ |t_2\sin b\cos d-S'\cos e+S|
+ \le .02(\sin(.186)+.581\sin(.125)).
+\]
+Consequently $|b|<.15$. For $a\ge1.105$ and $b\ge0$ use $S'-S<.051$ to get $b<.065$. For $a\ge1.105$ and $b<0$, the first two turns give $|b|+|d|\le1.238-a\le.133$.
+
+\topic{hexgain}{5. A moment estimate pays for the six-face}
+The vector from the chosen vertex to the mean has coefficients $(2.5,1.5,.5)/6$ on each arm. The norm of the average of the two first edges is at most
+$\sqrt{.571^2+.0182^2}<.572$, using $|D_1\sin a|\le.0182$. The same holds for the last pair. Thus the radius is at most $.572+.51=1.082$.
+
+\head{Lower projection}
+Project onto the direction $d/2$. For bounds $A\le t_1\cos a$, $|b|\le B$, $|d|\le D$, set $E=.125+D/2$. Six times this projection is bounded below by
+\[
+ 5(A\cos(D/2)-.0182\sin(D/2))
+ +3\ell\cos B\cos(D/2)+.428\cos E-.0182\sin E .
+\]
+On the middle pair use each length at least $\ell$. The two cosines are positive. The three choices from Section 4 give a lower bound greater than $6(.908)$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Case & $A$ & $B$ & $D$ \\ \midrule
+$a<1.105$ & $\ell\cos(1.105)$& .150 &.186\\
+$a\ge1.105,\ b\ge0$& .428&.065&.186\\
+$a\ge1.105,\ b<0$& .428&.133&.133\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\head{The second moment}
+Write $v_i$ for the vertices and $r_i=|w-v_i|$. The two triples of alternating vertices give
+\[
+ 3\sum_i r_i^2\ \ge\ \sum_i|v_{i+2}-v_i|^2
+ \ \ge\ 2\ell^2\sum_i(1+\cos\tau_i).
+\]
+For the first inequality use the sum of squared sides of a triangle about its own centroid. For the second use positive turn cosines. With $x_i=\tau_i-\pi/3$, Taylor's bound
+$\cos\tau_i\ge1/2-\sqrt3\,x_i/2-.34x_i^2$, $\sum x_i=0$ and $|x_i|<.19$ give $\sum r_i^2>6(.952)$.
+
+\head{Attraction}
+Use the lower function
+\[
+ f(r)=2(1.06091)r^{-6}-1.060912^2r^{-12}.
+\]
+It is concave in $r^2$ on this radius interval. Over the box of squared radii cut by $\sum r_i^2\ge6(.952)$ a minimum of $\sum f$ occurs at a vertex. There are at most three lower endpoints and $f(.908)<f(1.082)$. A fractional coordinate requires three lows and two highs, leaving a radius above $.947$.
+
+Each of the six outer triangle vertices is within $1.87$ of $w$ by the two midpoint bounds $\sqrt{1.082^2-\ell^2/4}$ and $\sqrt{h^2-\ell^2/4}$. They are distinct by the support lines of the convex polygon. On each line all nonincident vertices have inward height at least $\ell\sin(.867)$, while the outer apex has outward height above $.836$. All other sites lie outside. The segment estimate in Section 6 applies. The attraction is at least
+\[
+ 3f(.908)+2f(1.082)+\min\{f(.947),f(1.082)\}+6f(1.87)>3.449 .
+\]
+Here the outer distances are above $1.5$. This insertion contradicts \eqref{env}.
+
+\topic{motion}{6. Clearance and the cost of pushing sites}
+\head{Crossing a side}
+If a segment from $w$ to a site $Z$ crosses a side of length $s$ at an intermediate point, and the endpoint distances from $w$ are at least $r$, then
+\[
+ |w-Z|\ge\sqrt{r^2-s^2/4}+\sqrt{\ell^2-s^2/4}
+\]
+when $Z$ differs from the two endpoints and both radicands are nonnegative. At the crossing take the barycentric mean of squared distances to the two endpoints and subtract the product of the two sublengths. For $s\le h$ and $r\ge.86$ the bound exceeds $1.5$. For insertion it suffices that each uncounted attraction be nonnegative, which holds at distances at least $.90$.
+
+\head{One or more moves}
+Move each chosen orbit radially away from $w$ by $d_i\le.03$, with one representative near $w$. The representatives to be moved have initial radii at most $.98$. Hence their orbits are distinct, and any contact between these orbits joins the displayed representatives, since $3-2(.98)>h$. Old separations stay at least $.92$. All changes of old pair energy below are bounded after subtraction of the first variation.
+
+At an old contact of length $s$ let $D$ be the relative displacement and $p$ its signed component along the old bond, positive for extension. For one moving end we have the upper bound
+\begin{equation}
+                    79p^2+2|D|^2.
+ \label{contact}
+\end{equation}
+Indeed $V''$ decreases on $[.95,1.08]$. The Taylor integral for $V(s+p)$ is bounded by its largest contraction coefficient
+\[
+ \frac{V(\ell-.03)-V(\ell)+.03V'(\ell)}{.03^2}<79 .
+\]
+For $p\ge0$ the coefficient is at most $V''(\ell)/2<65$, also when both ends move and $|D|\le.06$. The remaining increase in length is at most $|D|^2/(2(s+p))$. Use $V'\le3$ and $s+p\ge.92$.
+
+\head{All noncontacts together}
+Here the new distance is at least $1.16$. The potential is increasing and concave there. The tangent inequality for the norm squared followed by that for $V$ bounds the remainder by
+\[
+                     \frac{V'(s)}{2s}|D|^2\le 6.37s^{-8}|D|^2 .
+\]
+Charge $12.74s^{-8}d_i^2$ to each moving end. This counts a pair once with both contributions if both ends move. Images of a single orbit move identically.
+
+With $j$ contacts at one end the coefficient of $d_i^2$ from noncontacts is at most
+\[
+ 12.74\left((10-j)1.22^{-8}
+        +\frac{1}{3(.49)^2(1.15)^6}\right).
+\]
+There are at most ten neighbours within $1.64$. At angle $.575$ check the four radial corners in $[\ell,1.64]^2$ by separate convexity. The corner distances are below $\ell$ and $11(.575)>2\pi$. For the rest average the subharmonic function $|x|^{-8}$ over disjoint disks of radius $.49$ and integrate beyond $1.15$. The bound is below $30,27,24,21$ for $j=2,3,4,5$ respectively.
+
+\topic{prices}{7. Directional force and joint edits}
+\head{A single fan}
+At a $k$-visit with only the displayed sector exposed, let $S$ be the sum of squared projections of the $j=k+1$ unit spokes onto the direction of motion. For $k=1,2,3,4$ one has respectively
+\[
+ S\le 1.548,\qquad 1.596,\qquad 2.692,\qquad 3.288.
+\]
+To see this, compare consecutive rays with an exactly equiangular fan anchored at a middle ray. Each step changes the angular error by at most $.048$, and $\cos^2$ has slope bounded by one. The ideal maxima are $1.5,1.5,2.5,3$. Thus \eqref{contact} and Section 6 give a coefficient below $245$ for $k\le3$ and below $295$ for $k=4$ when the moved orbits have no mutual contacts.
+
+\head{First variation}
+A one-orbit displacement of length $t=.00018$ in any direction is admissible. The quadratic price is below $300t^2$. The total tolerance in \eqref{env} therefore gives
+\[
+                   |F_i|\le10^{-5}/t+300t<.12
+\]
+for the force at each such site. First variations add for a joint move. Absolute convergence follows from separation and decay, and forces from self-images cancel.
+
+\head{An adjacent pair}
+We will also move sites in a list $A,B,C,D,E$ with $k=3,4,4,4,3$ in order. Keep $C$ fixed. The only possible contacts among movers are $AB$ and $DE$. All five radii from $w$ lie in $[.86,1.22]$, and the ray towards $w$ at $B,D$ lies in the exposed opening. At any moved site the cosine to a listed contact as measured from the ray to $w$ is in $(0,.64)$. Indeed in
+\[
+            c=(r_i^2+s^2-r_j^2)/(2r_i s)
+\]
+use $.86\le r_i\le.98$, $\ell\le s\le h$, $.86\le r_j\le1.22$. The upper value is attained at $(.98,h,.86)$ by differentiation.
+
+At a moved endpoint the comparison anchored on its contact towards the list gives $S\le1.5+.64^2+6(.048)$. At $B,D$ the smaller angle from the ray to $w$ to the two bounding contacts lies between $\arccos(.64)$ and $1.138$. It differs from $\pi/3$ by less than $.172$. Hence the middle spoke is within $.268$ of the direction away from $w$. Using it as anchor gives
+\[
+                         S\le 3-\cos^2(.268)+6(.048).
+\]
+On a moving pair $p=c_i d_i+c_j d_j\ge0$. Replace $79$ by $65$ and use $p^2\le2(c_i^2d_i^2+c_j^2d_j^2)$. Relative to the single charge this adds at most $51(.64)^2+2$ per site in the quadratic coefficient, including $|D|^2\le2(d_i^2+d_j^2)$. Section 6 now gives a coefficient below $245$ at each moving site. The total price allowed is
+\begin{equation}
+                   \sum_i (245d_i^2+.12d_i).
+ \label{push}
+\end{equation}
+
+\topic{pocket}{8. Four consecutive fours at any perimeter}
+Suppose $A,B,C,D,E,F$ occur successively on an exposed walk. At $B,C,D,E$ there are four filled triangles in the complementary fan, and $A,F$ also have only one exposed sector each at these visits. Each endpoint must have $k\le3$. Otherwise Section 3 closes a six-face with all sectors elsewhere at these visits triangular, excluded by Section 5. The possibilities with a degree-one endpoint are excluded by its incident triangle.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.56]
+\coordinate (A) at (-.76,1.77);
+\coordinate (B) at (-1.083,.815);
+\coordinate (C) at (-.50,0);
+\coordinate (D) at (.50,0);
+\coordinate (E) at (1.10,.80);
+\coordinate (F) at (.82,1.76);
+\fill[sea!7] (A)--(B)--(C)--(D)--(E)--(F)--cycle;
+\draw[very thick,sea] (A)--(B)--(C)--(D)--(E)--(F);
+\draw[thick,muted,dashed] (A)--(F);
+\foreach \i/\pos in {A/above left,B/left,C/below,D/below,E/right,F/above right}
+ \fill[navy] (\i) circle(.037) node[\pos] {$\i$};
+\draw[thin,rust] (0,.86)--(A) (0,.86)--(D);
+\fill[rust] (0,.86) circle(.045) node[above right] {$w$};
+\draw[muted,->] (A)--++(.07,.65);
+\draw[muted,->] (F)--++(-.05,.65);
+\node[anchor=west,text width=7.1cm,align=left,muted] at (1.8,.98) {The dashed segment closes a local polygon. Its length prevents an unseen contact from crossing it. If the old sites must move, one end and the opposite middle site move away from the proposed insertion.};
+\end{tikzpicture}
+\end{center}
+
+\head{The closing chord}
+Put $C=(-s/2,0)$, $D=(s/2,0)$, $s=|CD|$. On the left use
+\[
+ B=(-s/2-t\cos a,t\sin a),\qquad
+ A=B+(-u_0\cos b,u_0\sin b),\qquad
+ a=\tau_C,\quad b=\tau_B+\tau_C.
+\]
+Use $r,v_0,c,d$ in place of $t,u_0,a,b$ on the right, reflecting horizontally, so $c=\tau_D$, $d=\tau_D+\tau_E$. Both extreme heights are in $[1.42,1.96]$, with horizontal coordinates beyond $\pm.07$ on their own sides. Thus $A,F$ are distinct. The chord $AF$ has inclination $\omega$ from the positive horizontal with $|\omega|<.59$, by separation. The two end angles $b+\omega,d-\omega$ are positive and below $2.97$. This closes a strictly convex hexagon. Indeed these end angles are less than $\pi$ and the positive exterior turns add to $2\pi$.
+
+The exposed openings at $A,F$ are at least $2\pi-3M>2.97$. Thus no contact can go into this polygon from either end, including the chord. At the four other vertices its interior angles are precisely exposed. Hence $1.22<|AF|<1.76$.
+
+\head{Nothing can enter}
+A contact $GH$ crossing $AF$ properly would have each part longer than $.43$ since $\ell^2-.88^2>.43^2$. Each part of $AF$ would exceed $.836$ by the same argument. Weight the two endpoints of each segment barycentrically at the crossing. Each product of weights exceeds $.20$. The mean squared distance between the two endpoint distributions is below $(1.76^2+h^2)/4$. If one of the four distances were a noncontact the mean would be at least $\ell^2+.20(1.22^2-\ell^2)$, larger. All four would be contacts. The end entering the polygon would then have a contact to $A$, impossible. In fact it cannot leave through another side by planarity, or terminate at one of the other four vertices through its exposed opening. A site strictly on $AF$ is also impossible by separation. By connectedness the polygon is empty.
+
+\topic{four}{9. Insertion in the closed polygon}
+We specify the exact finite checks used here and for two shorter runs. Section 16 describes their implementation. Write
+\[
+        f_*(a,b)=\min\{f(a),f(b)\}.
+\]
+This is a lower bound on attraction throughout $[a,b]$ by concavity in $r^{-6}$. We require at least $3.390$ in counted attractions less the upper price of moving old sites. Since $|e_*|<3.385$, the decrease exceeds $.005$, contradicting \eqref{env}.
+
+\head{Four-corner check}
+Use the nine coordinates
+\[
+            (a,b,c,d,s,t,u_0,r,v_0)
+\]
+of Section 8, reflecting the whole arc if needed so that $b\ge d$. Give every consecutive subrun of the four turns the bounds \eqref{run}, and retain $|AF|\ge1.22$. A finite cover in \code, function \texttt{four}, proves the following assertion.
+
+For each remaining point in this box there is a choice of $w=(x,y)$, $|x|\le.20$, $.81\le y\le.91$, with either no move or one of the pairs $(A,D)$, $(C,F)$ moved outwards from $w$ by $.03$ each. The original radii of movers are at most $.955$. All six final radii lie in $[.90,1.47]$. Their six attractions alone, less $.5$ in case of a move, reach the stated target.
+
+\head{Admissibility}
+Both pairs have a three-edge separation with projection along the middle edge at least $\ell(1+2\cos(1.238))>1.22$. So the mutual charge is the noncontact one, including images by Section 6. The price for pushing both is at most
+\[
+                    (245+295)(.03)^2+.12(.06)<.5.
+\]
+The six displayed sites lie in different orbits since their distances before the move are at most $2(1.47)<3$. A shift of one displayed site therefore does not alter the assigned position of another.
+
+The proposed point is inside the polygon. The two base vertices have absolute horizontal coordinate at least $.49$, and the next two exceed $.81$. On the last segments to the top endpoints the absolute horizontal coordinate is still above $.20$ at height $.91$. This follows by interpolation using the lower heights $.74$ at $B,E$ and $1.42$ at $A,F$. A segment to any other site crossing a contact side has the clearance of Section 6 with original radii at least $.87$. If it leaves through $AF$ it travels at least $1.42-.91$ before crossing and more than $.43$ afterwards. A moved image outside the displayed six stays at least $3-.955-.03$ from $w$.
+
+Thus every other interaction helps. The orbit can be inserted, proving the second assertion of the theorem.
+
+\head{A consequence for long pores}
+For an isolated pore the conclusion forbids every cyclic occurrence of $4444$. The proof uses no thickness condition on the surrounding solid and no bound on the length of the upper walk.
+
+\topic{sharing}{10. Splitting an angle between two arcs}
+Consider an isolated pore with only threes and fours. Break it at all the threes, with each endpoint shared by the two arcs to which it belongs. An arc with $j$ internal fours is denoted $3\,4^j\,3$. We allow $j=0$.
+
+\head{Lower contributions}
+At a shared endpoint let the incident boundary edges have lengths $s,s'$ and let $p,p'$ be the lengths from the endpoint to the respective opposite vertices of the two outside triangles. Write $F,F'$ for the two angles of those triangles at the endpoint. The intervening angle is at least
+\[
+       \sa(p,p';\ell)\ge G_-(p)+G_-(p')-m
+\]
+by integrating $\sa_{ab}>0$ over $[p,h]\times[p',h]$. Assign to the end on the side of $s$ the number
+\[
+                   \lambda=F+G_-(p)-(m+\pi)/2 .
+\]
+The two assignments add to at most the turn at that endpoint. Consequently the sum over all arcs of the internal turns plus the two assignments is at most $2\pi$. In particular a pore made of two equal-size arcs has one such sum at most $\pi$, and one made of three equal-size arcs has one at most $2\pi/3$.
+
+\head{Using only the selected arc}
+Let $s_0,\ldots,s_j$ be the edge lengths measured from an endpoint, and let $R_i$ be the sum of the first $i$ turns from that end, $R_0=0$. For $i=0,1,2$ with $i\le j$ we may use
+\begin{equation}
+ \lambda\ \ge\
+ L_i+.52(h-s_i)+1.06\sum_{p=0}^{i-1}(h-s_p)-R_i,
+ \quad
+ (L_0,L_1,L_2)=(-.0675,.8847,1.8370).
+ \label{half}
+\end{equation}
+For $i=0$ use $F\ge m+.52(h-s_0)$. Otherwise combine the extra $G_-(p)$ with the angles on the first edge as in \eqref{pair}. Then use the next $i-1$ pairs, leaving two angles at the far end of this part of the arc. This gives the constant
+$iH_-+3m/2-(i+1/2)\pi$, rounded down in \eqref{half}. Take the maximum of the available bounds from each end. They apply separately even if the two derivations use overlapping parts of the arc.
+
+\head{Long pores}
+For $r$ fours and $n-r$ threes, apply the split simultaneously around the pore. Each edge receives its two adjacent angles, real for a four and $G_-$ for a three. The sum satisfies
+\[
+ 2\pi\ge n(H_--\pi)-(n-r)m
+      =r(\pi-2M)-(n-r)(2M+m-\pi)
+      \ge 1.00220\,r-.04994\,n .
+\]
+For the last inequality equivalently use $m>1.00220$ and $2M+m-\pi<.04994$. This proves the third assertion. For example at least $n-2r$ edges join two threes. Once the ten-side bound is proved, there must be at least four threes in every such pore.
+
+\topic{triple}{11. Three fours between two threes}
+Write $A,B,C,D,E$ for an arc $34443$. It bounds a convex pentagon on closing by $AE$. Put $C=(0,0)$ with the exposed bisector pointing up. With $2a=\tau_C$, $b=a+\tau_B$ and $c=a+\tau_D$, take
+\[
+ B=(-t\cos a,t\sin a),\qquad
+ A=B+(-u_0\cos b,u_0\sin b).
+\]
+The other side is the reflection of these formulas using $r,v_0,c$. We may assume $b\ge c$. The bounds \eqref{run} give
+\[
+ .4336\le a\le.61855,\qquad
+ 1.34\le b,c\le1.82 .
+\]
+The two extreme horizontal coordinates extend past $\pm.54$, with heights above $1.36$. The middle side vertices have height below $.60$ and are past $\pm.79$. The chord has inclination of magnitude below $.30$, using the upper extreme height $h(1+\sin(.619))<1.62$. The closing angles are between zero and $\pi$, as follows also from $b,c$ and the inclination.
+
+\head{Two tests}
+In each application the open chord lies inside the pore, with all remaining boundary vertices strictly across the chord. Thus $AE$ is a noncontact. The check \texttt{triple} uses the variables $(a,b,c,t,u_0,r,v_0)$ and \eqref{run}. It gives an insertion if either of the following holds.
+\begin{enumerate}
+\item The internal turns plus the two maxima in \eqref{half} sum to at most $\pi$.
+\item $|AE|\ge1.78$.
+\end{enumerate}
+The point $w=(x,y)$ is in $[0,.145]\times[.99,1.03]$, inside this pentagon. The original radii are all in $[.86,1.22]$. The middle vertex $C$ stays fixed. One may push $A,B,D,E$ according to \eqref{push}. Only adjacent movers can be contacts. Indeed $BD$ has horizontal extent at least $2\ell\cos(.619)>1.22$. Use the three-step bound of Section 9 for $AD,BE$.
+
+\head{Clearance}
+To use the tests we will check that the other boundary vertices stay more than $.90$ from $w$. Sites off the boundary are outside the empty face and have the clearance of Section 6. Distinct displayed sites occupy distinct orbits. Any other image of a moved site stays at distance at least $3-.98-.03$. The quantitative reward credited in both tests is specified on the next page.
+
+\head{The octagon}
+For $34443444$ the two arcs bound the two pentagons on opposite sides of $AE$. They have disjoint interiors by convexity and opposite traversal of the common chord. Section 10 selects one for the first test. The other three vertices are at distance greater than $.90$ from the proposed $w$. To see this, for the opposite pentagon the two side heights are below $.60$ and the middle one is zero in its own frame. Over these side positions the line of its closing chord must still be sufficiently high. The detailed bounds follow in Section 12.
+
+\topic{payment}{12. Extra attractions and two clearances}
+\head{The rewards used by the shorter arcs}
+For a vertex with possible radius in $[l,H]$, a fixed move $d$ earns at least
+\[
+               f_*(l+d,H+d)-245d^2-.12d.
+\]
+Allow $d=0,.005,\ldots,.030$ at a mobile site on the part of the interval below $.98$, and keep it fixed on the rest. The code takes the larger guaranteed reward over the seven choices on the first part and then the lesser bound across the two parts. This permits a choice from the actual radius alone. For a fixed site use $f_*(l,H)$.
+
+Across every arc edge there is an outer triangle apex. If the upper radii of the two endpoints are $H_i,H_j$, its final distance is at most
+\[
+                  .925+\sqrt{\max(H_i,H_j)^2-.49^2}.
+\]
+This uses the original edge midpoint, adds $.895$ for the triangle height vector from the midpoint and $.03$ for any subsequent movement. In the three-corner test also count the central exterior spoke at each of $B,C,D$, at final distance at most $1.05+H_i$. For each extra site use $f$ at this upper distance.
+
+These sites are distinct. From the support line of an arc edge all other arc vertices have inward heights greater than $.70$. The immediate height is at least $\ell\sin(.867)$, and a second step adds at least $\ell\sin(2.38)$, with any third loss at most $h\sin(.381)$. The triangle apex is outward by more than $.836$ and cannot be a contact of a further arc vertex. A central exterior spoke makes angles at least $2m>\pi/2$ with every ray into the sector. All other arc vertices lie on such rays by convexity of the local polygon. Its end therefore contacts no other arc vertex. In each application below the extra sites lie outside the open pore. A boundary site elsewhere could in principle be one of them. We justify the use of the decreasing branch of $f$ below.
+
+\head{Across a second pentagon}
+In its own coordinates the absolute inclination of $AE$ is below $.30$. Each site adjacent to an endpoint on the opposite pentagon has perpendicular distance at least $\ell\min\{\sin(1.04),\sin(2.12)\}>.83$ from $AE$, using the closing angles. The middle one has distance above $1.36\cos(.30)$. The proposed $w$ has distance at least $.33\cos(.30)$ on the first side. Thus the three opposite sites are at distance greater than $1.14$, as needed even for an extra site after a move. This completes the octagon comparison.
+
+\head{Why a separate apex bound is needed}
+For a triangle meeting the arc the foot of the perpendicular from $w$ may fall outside its base. We use the uniform estimate of Section 13, which only requires that $w$ be on the inward side of the edge. The apex's projection from either endpoint along the edge exceeds $(2\ell^2-h^2)/(2h)>.43$, by the cosine rule.
+
+\topic{double}{13. Two fours between two threes}
+\head{Lower branch check for every extra site}
+An outer apex projects to the interior of the counted edge, by the acute triangle angles. If the projection of $w$ lies in the edge, the two heights sum to more than $.836+\sqrt{.86^2-.51^2}>1.5$. If the projection is beyond an endpoint, write $x,y\ge0$ for the outward excess along the line and the inward height, so $x^2+y^2\ge.86^2$. The squared distance to the apex is at least
+\[
+             (x+.43)^2+(y+.836)^2 > 1.27^2.
+\]
+For a middle spoke the angle argument of Section 12 gives a distance at least $\sqrt{.86^2+\ell^2}$. These estimates exceed $1.2$ after movement. Thus $f$ at the upper bound is a lower bound in every use. No other vertex across the face is additionally charged.
+
+\head{The word $344344344$}
+Section 10 selects one arc $A,B,C,D$ by the test with upper bound $2\pi/3$. Use
+\[
+ B=(-t/2,0),\quad C=(t/2,0),\quad
+ A=B+(-u_0\cos b,u_0\sin b),\quad D=C+(v_0\cos c,v_0\sin c)
+\]
+where $b=\tau_B$, $c=\tau_C$, reflecting so $b\ge c$. The function \texttt{double} covers $(b,c,t,u_0,v_0)$ with \eqref{run} and both maxima in \eqref{half}. The proposal has $0\le x\le.145$, $.86\le y\le.92$, and all four radii in $[.86,1.22]$. Only $A,D$ may move. Their mutual distance exceeds $1.22$ by the three-step bound. Use \eqref{push} and the three outer apices. The total reaches $3.390$.
+
+\head{The other five vertices}
+On continuing past $A$ away from $B$, the next segment has heading $\pi-b-\tau_A$. Here $|\tau_A|<.143$ and $b+\tau_A\le\pi/3+5u<1.285$ by \eqref{pair} on a $34$ arc. The next site has height at least
+\[
+ \ell\big(\sin(.867)+\sin(.724)\big)>1.39
+\]
+and absolute horizontal coordinate at least $\ell/2+\ell\cos(1.238)+\ell\cos(1.285)>1.08$. It is more than one from $w$. The next step changes the subtracted angle by a four-turn, leaving it between $1.59$ and $2.523$, so its vertical gain exceeds $\ell\sin(2.523)$. Reflect at the other end. The two last steps lead to the same opposite three. Their subtracted angles add to $2\pi$ minus the turn there. At least one is at most $\pi+.068$, so the common height exceeds $1.89$. All five sites are clear.
+
+The vertical segment from $(x,0)$ to $w$ enters the pore and meets no other edge by these same coordinates. The point is also on the inward side on $AB,CD$ by the displayed bounds. This justifies both insertion and the height argument for the extra sites.
+
+\topic{words}{14. Exhausting the short words}
+Let $n\le9$ and write $q=\sum(k_i-3)$. We have excluded $n\le6$ and four consecutive fours. Thus at most $\lfloor3n/4\rfloor\le6$ visits are fours, so $q\le6$. We have
+\[
+                  2\pi\le q\pi/3+(3n+q)u .
+\]
+As $31u<2\pi/3$, $q\ge5$. A one would force $q\le4$. For $q=5$, every edge has a shared triangle using distinct angle incidences at all visits. Each edge saves $2u-v$ from the raw upper bound. There are at least five fours, hence two adjacent ones. On their shared edge we may use \eqref{pair} with the two extra angles, saving a further $v$. Those two angles are internal to their respective fans and have not been counted. This gives
+\[
+      2\pi\le5\pi/3+(3n+5)u-n(2u-v)-v
+      \le5\pi/3+32u-9(2u-v)-v <2\pi.
+\]
+Consequently $q=6$ with exactly six fours and all other visits threes. Seven sides are impossible. With eight sides there is just $34443444$, already excluded. For nine, the lengths between successive threes are $(2,2,2)$, $(0,3,3)$ or $(1,2,3)$ up to cyclic order and reversal, counting only the fours. Section 13 treated the first.
+
+\head{The word $334443444$}
+Number visits from zero. Give edge $i$ leaving visit $i$ its nominal heading $\theta_i$ in the following list, and write its true heading as $\theta_i+\beta_i$. Use $\beta_0=0$ and accumulate signed turn errors, which sum to zero. The list is
+\[
+             (\theta_i)_{i=0}^8=\tfrac{\pi}{3}(0,0,1,2,3,3,4,5,6).
+\]
+Then $|\beta_1|,|\beta_8|<.143$ and $|\beta_2|,|\beta_7|<.238$ by the $34$ bounds from \eqref{pair}. Moreover
+\[
+ \beta_2-\beta_7\le8u+v<.425,\qquad
+ \beta_3-\beta_6\le5v+3u<.370.
+\]
+For the first use the arc $4334$ with two applications of \eqref{pair} and one ordinary angle pair at the central edge. For the second use the lower bound on $434$ with one application of \eqref{pair} and one ordinary pair. Also $|\beta_3|,|\beta_6|<.43$ by adding one turn.
+
+Pair $2$ with $7$, and $3$ with $6$, adding cosines. The second pair uses a nonpositive lower bound for its half-difference cosine and a positive mean-angle cosine after reducing the nominal angles to opposite signs. The horizontal sum of all actual edges is at least
+\[
+ 1+2\cos(.143)+2\cos(\pi/3+.425/2)\cos(.238)
+   +2\cos(2\pi/3+.370/2)-2-.18>.09 .
+\]
+Here $.18$ pays for the nine length errors. This contradicts closure.
+
+\topic{last}{15. The last nine-sided shape}
+For $343443444$, take the three-corner arc $34443$ beginning at the third three. Its complementary chain has five edges and internal visits $4344$. Denote its four turns by $t_1,t_2,t_3,t_4$ in that order. We show that Section 11 applies by width, independently of the endpoint charges.
+
+\head{The length of the shared chord}
+Use the mean heading of the second and third edges as axis. Both headings are within $.072$ of this axis. For the first and fourth edges use
+\[
+     0<t_i+t_2/2<1.262\quad(i=1,3).
+\]
+Indeed average the single-four upper bound $1.238$ with the $34$ bound $1.285$. For the fifth edge use
+\[
+     0<t_3+t_4+t_2/2<2.404 ,
+\]
+by averaging $2.38$ with $2\pi/3+7u<2.427$ on $344$. The latter uses two instances of \eqref{pair}. The projection of the chain exceeds
+\[
+             2\ell\big(\cos(.072)+\cos(1.262)\big)+h\cos(2.404)>1.79.
+\]
+In particular the chord exceeds the required $1.78$.
+
+\head{The side of the chord}
+For any internal vertex let $U,V$ be the displacement vectors of the prefix and suffix there. The oriented area product $U\times V$ is a sum over pairs of edges from opposite parts. It is positive with an explicit margin. When the indices differ by two, the sine of the heading difference is at least $.66$. Use $[.732,1.381]$ for a mixed pair of turns and $[1.819,2.38]$ for two fours. When the indices differ by three, the sine is at least $.57$ by the bounds $[1.59,2.523]$ on the corresponding turn sum. With difference four it is at least $-.51$ since the total lies between zero and $1.285+2.38$. With difference one it is at least $.76$ at a four and at least $-.15$ at a three.
+
+For the first and last internal vertices these bounds give
+\[
+ U\times V\ge\ell^2(.76+.66+.57)-h^2(.51)>1.38.
+\]
+For the other two use two terms of difference two and two of difference three, giving the still larger lower bound $\ell^2(2\cdot.66+2\cdot.57)-h^2(.15+.51)$. By Section 11 the chord length is at most
+\[
+ \sqrt{\big(2h(\cos(.433)+\cos(1.34))\big)^2+.26^2}<2.34.
+\]
+Thus the complementary sites all lie on the far side at distance above $1.38/2.34$. Indeed the signed height of each from the directed chord is $-(U\times V)/|U+V|$. The other arc is a convex pentagon traversing the closing line in the opposite direction. Its proposal has height at least $.33\cos(.30)$ on the near side. The two distances add to more than $.90$. This completes the second three-corner test and the proof of the theorem. \ssq
+
+\topic{check}{16. Exact covers and reproducibility}
+For each of the four tests, \code\ starts with the displayed coordinate intervals. For each consecutive subrun the constant parts of \eqref{run} use the table in Section 3. All length corrections are retained. The shared tests impose every combination of left and right affine lower bounds in \eqref{half}. Reflection exchanges the two ends of each arc. The two- and three-corner checks take the larger accumulated angle on the left, as does the four-corner check.
+
+\head{Real boxes}
+One unit of an integer coordinate represents $10^{-6}$ in length or radians. In a row $\sum a_i x_i\le c$, subtract the minimum of the left side over the box from $c$. Negative slack discards the box. Otherwise the distance of $x_i$ from its minimizing end is at most the slack divided by $|a_i|$ for $a_i\ne0$. Round this distance up. Two sweeps only accelerate the search. When the upper chord bound is too small the box is also discarded. Each remaining box is certified by a single proposal and the interval prices, or bisected into two closed children covering the parent. A failure to certify at the minimum width would abort the check.
+
+Sines and cosines are bounded by Taylor polynomials through degree 36 with error at most $4^{37}/37!$. Projection rectangles use monotonicity and include the possible sine maximum at $\pi/2$. The coordinate arithmetic, integer square roots, radii, prices and rewards round outward. The estimates refer to all real parameters in the covered sets. They use no numerical optimizer or stored list of samples.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Test & Nodes & Empty or short & Certified & Max depth\\ \midrule
+Four corners &49\,319&8\,140&16\,520&42\\
+Three, shared &10\,397&24&5\,175&26\\
+Three, wide &173&32&55&13\\
+Two, shared &195&0&98&15\\ \bottomrule
+\end{tabular}
+\end{center}
+Of the four-corner certified boxes, $12\,455$ use just insertion and $4\,065$ use two moves. A certificate using moves makes no claim they are indispensable.
+
+\head{Run}
+Use \texttt{python -B verify\_pores.py} with Python 3.10 or later and the standard library. The expected output is in \texttt{verify\_pores.log}. The code also checks the scalar bounds, including the six-face lower sum $3.449982$. This is a computer-assisted proof subject to review. Its geometric deductions and the reduction to the covers require mathematical checking.
+
+\head{What remains}
+For a hypothetical strict improvement in \G, \S629, an isolated pore has at least ten sides and obeys the local restriction of this paper. General pores, the two-window hypothesis itself and the unrestricted surface problem remain open here.
+
+\head{Reference}
+\G\ J.~Qiu, \emph{Refined triangular grids and surface relaxation},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539/research/2026-12-25/Triangular-Grids.tex}{revision \texttt{d2e8539}}, 27 December 2026.
+\href{https://doi.org/10.5281/zenodo.25635207}{Archived working revision v4}.
+\end{document}

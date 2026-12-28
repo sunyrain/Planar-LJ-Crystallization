@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Short pores · 28 December 2026
+
+**[Short pores in a two-window Lennard-Jones surface](2026-12-28/pores/Short-Pores.pdf)** · [Proof, scope and reproducible checks · 中文](2026-12-28/pores/README.md)
+
+Every isolated pore of a near-minimizer in the stated distance windows has at least ten sides, at every horizontal integer period $P\ge3$. A second local exclusion applies to four successive fans of four triangles each, with single exposed sectors at both flanking visits on a single exposed walk, including the upper boundary. Isolation means all other sectors at every pore vertex are contact triangles. Long pores and vertices with multiple exposed sectors remain open.
+
 ## Shared peaks · 28 December 2026
 
 **[Opposing slopes at a shared peak](2026-12-28/peaks/Peak-Recovery.pdf)** · [Proof, scope and reproducible checks · 中文](2026-12-28/peaks/README.md)

@@ -1,0 +1,6 @@
+PASS scalar inequalities. Six-face attraction >= 1724991/500000 = 3.449982
+PASS 4 noncontact {'nodes': 49319, 'insert': 12455, 'short chord': 8140, 'push': 4065} max depth 42
+PASS 3 share {'nodes': 10397, 'trial': 5175, 'infeasible': 24} max depth 26
+PASS 3 wide {'nodes': 173, 'trial': 55, 'short chord': 32} max depth 13
+PASS 2 share {'nodes': 195, 'trial': 98} max depth 15
+PASS all local inequalities and complete covers

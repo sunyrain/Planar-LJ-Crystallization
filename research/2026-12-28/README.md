@@ -4,6 +4,8 @@
 
 Jiangjie Qiu，2026 年 12 月 28 日独立工作稿，数学审读待定。OpenAI Codex 协助推导、核算、撰写及排版。本稿沿用 [d2e8539 的第 157、518、565、614 至 629 节](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex) 的归一化与几何约定。既有存档及其署名不变。
 
+**孤立短孔**　[17 页英文稿](pores/Short-Pores.pdf) · [中文导读及精确核验](pores/README.md)。独立于下文的无孔前提。原两窗及总近优误差 $10^{-5}$ 下，所有周期 $P\ge3$ 的孤立孔至少十边。任意暴露面包括上边界也有一条局部禁形。这里孤立指每个孔边顶点的其他扇区均为接触三角形。
+
 **两侧共峰**　[15 页英文稿](peaks/Peak-Recovery.pdf) · [中文导读与证明核算](peaks/README.md)。最新结果去掉了下述长回折稿的第三条检验。只要无后退水平边且每一严格升降段至多有一条后退斜边，峰顶宽度可以为零或一，周期和总长度仍不限。沿用短距、深尾和简单无孔环带等前提。
 
 **长回折扩展**　[英文补稿](strips/Strip-Recovery.pdf) · [新定理、假设与证书](strips/README.md)。上环唯一的后退步若为斜边，现已覆盖任意长度。多段同时出现时使用第 14 节的三条判据。下文保留专门针对三角形回折的证明与较强能隙。

@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [Short pores in a two-window Lennard-Jones surface](research/2026-12-28/pores/Short-Pores.pdf)** · [Proof, scope and reproducible checks · 中文](research/2026-12-28/pores/README.md)
+
+Every isolated pore of a near-minimizer in the stated distance windows has at least ten sides, at every horizontal integer period $P\ge3$. A second local exclusion applies to four successive fans of four triangles each, with single exposed sectors at both flanking visits on a single exposed walk, including the upper boundary. Isolation means all other sectors at every pore vertex are contact triangles. Long pores and vertices with multiple exposed sectors remain open.
+
 **28 December 2026 · [Opposing slopes at a shared peak](research/2026-12-28/peaks/Peak-Recovery.pdf)** · [Proof, scope and reproducible checks · 中文](research/2026-12-28/peaks/README.md)
 
 The summit-width restriction is removed. At any horizontal integer period $P\ge3$, the new theorem allows at most one backward diagonal per strict rise or fall, with no backward horizontal edge. It retains the short-distance, tail, simple-cycle and no-pore assumptions. At total excess at most $10^{-5}$ above the period infimum it recovers the full triangular half-mesh. The unrestricted equality $c(P)=H_\infty$ remains open.
