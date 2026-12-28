@@ -1,0 +1,486 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Return strips on periodic Lennard-Jones surfaces},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Return strips on periodic surfaces}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.16}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\Ear}{\textup{[E]}}
+\newcommand{\Wing}{\mathsf W}
+\newcommand{\CapB}{\mathsf C}
+\newcommand{\hatt}[1]{\overline{#1}}
+\pdfbookmark[0]{Return strips}{title}
+{\color{navy}\LARGE\bfseries Return strips on periodic\\Lennard--Jones surfaces\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+A boundary can turn back, climb arbitrarily far along another column and return to the main solid. We remove an arbitrary number of these strips at once. A difficult case occurs when the two sides of an opening start their returns one step apart. The deficit at one side is paid by the surplus at the other.
+
+\head{Assumptions}
+Use the horizontal surface of \revs, \S157, with integer period $P\ge3$ and either deep tail convention. Write
+\[
+ \delta=E_T-Pc(P)\ \ge\ \Delta=E_T-P\HH,\qquad \delta\ge0.
+\]
+Every distinct pair in the lift has distance in $[.98,1.02]\cup(1.22,\infty)$. All pairs in the first interval are contacts. Above a deep cut these contacts form an embedded triangulated annulus with simple upper cycle. Develop its equilateral triangles from depth, using headings $0,\ldots,5$ from the right towards depth in units of $60\ang$. The mirror of a word is read backwards with headings negated modulo six.
+
+\head{Theorem}
+Assume the upper word has a cyclic decomposition into single steps $0,1,5$ and the following blocks and their mirrors, with arbitrary integers $k\ge2$:
+\[
+ \boxed{\qquad \Wing_k=54\,5^{\,k-2}0,\qquad
+                  \CapB_k=54\,5^{\,k-1}1 .\qquad}\tag{1}
+\]
+If there is a block, then $\delta>.0000116$. At $\delta\le10^{-5}$ one recovers the complete triangular half-mesh and $\Delta\ge13\Bcal$ with the recovered labels of \revs, \S254. In particular the result handles every simple top with just one backward step when that step is diagonal.
+
+There is no bound on the period, the number or length of blocks, the vertical span or the upper length minus $P$. No separation of blocks is imposed. All the hypotheses concerning contacts, the tail and the annulus remain in force. At the small gap in the theorem one can use the no-pore and simple-cycle assumptions of \revs, \S629, in place of the annulus hypothesis.
+
+\topic{cut}{1. A single cut}
+Use labels $(x,n)$ for $(x/2,\sqrt3 n/2)$, with depth $n$ increasing downwards. The increments are
+\[
+      (2,0),\ (1,1),\ (-1,1),\ (-2,0),\ (-1,-1),\ (1,-1).
+\]
+Interior degrees are six. Boundary fans have one to four triangles, by the angle and distance tests of \revs, \S565. Thus the signed turn in sixths of a circle is three minus the number of triangles. In particular $15$ is impossible.
+
+For $\Wing_k$ put $u=0$, and for $\CapB_k$ put $u=1$. Write $m=k-1+u$. In the coordinates of an ascending block set
+\[
+ B=(0,2),\quad C=(1,1),\quad E_i=(i+2,-i),\quad X_i=(i,-i).
+\]
+The path runs through $B,C,X_0,\ldots,X_{m-1},F$, with $F=E_{k-2}$. Delete all $X_i$ and replace the word by $5^k$ through $B,C,E_0,\ldots,F$. A descending block is the mirror and becomes $1^k$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,thick]
+\foreach \u/\xs/\nam in {0/0/{\Wing_4},1/5.85/{\CapB_4}}{
+\begin{scope}[xshift=\xs cm]
+\fill[sea!8] (0,-1.732)--(2,1.732)--(2.5,.866)--(.5,-2.598)--cycle;
+\foreach \j in {0,1,2,3}{
+ \draw[muted!65] (.5*\j,{.866*(\j-2)})--({.5*\j+1},{.866*(\j-2)})--({.5*\j+.5},{.866*(\j-3)})--cycle;
+}
+\fill[rust!11] (.5,-.866)--(0,0)--(1,1.732)--(2,1.732)--cycle;
+\foreach \j in {0,1,2}{
+  \draw[muted] ({.5*\j},{.866*\j})--({.5*\j+.5},{.866*(\j-1)})--({.5*\j+1},{.866*\j})--cycle;
+}
+\draw[sea,line width=1.2pt] (0,-1.732)--(.5,-.866);
+\draw[sea,dashed] (.5,-.866)--(2,1.732);
+\draw[rust,line width=1.1pt] (.5,-.866)--(0,0)--(1,1.732);
+\ifnum\u=0
+ \draw[rust,line width=1.1pt] (1,1.732)--(2,1.732);
+\else
+ \fill[rust!11] (1,1.732)--(1.5,2.598)--(2,1.732)--cycle;
+ \draw[rust,line width=1.1pt] (1,1.732)--(1.5,2.598)--(2,1.732);
+ \fill[rust] (1.5,2.598) circle(1.5pt) node[above] {$X_3$};
+\fi
+\foreach \j in {0,1,2}{
+ \fill[rust] ({.5*\j},{.866*\j}) circle(1.5pt) node[left] {$X_{\j}$};
+}
+\foreach \lab/\a/\b in {B/0/-1.732,C/.5/-.866,{E_0}/1/0,{E_1}/1.5/.866,F/2/1.732}{
+ \fill[navy] (\a,\b) circle(1.5pt) node[right=2pt,fill=white,inner sep=1pt,text=navy,font=\small] {$\lab$};
+}
+\node[navy] at (2.85,-1.85) {$\nam$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+Here $E_{-1}=C$. Each regular site $X_i$ has the core contacts $E_{i-1},E_i$. The extra last site of $\CapB_k$ is called a cap and has only $E_{i-1}$ in the core. Consecutive deleted sites have a contact. There are no further contacts at these sites. Indeed the fan at $X_0$ starts with $CX_0E_0$, followed by $X_0X_1E_0$ if $m>1$. At each next site continue through $X_i E_{i-1} E_i$ unless it is the cap, and through $X_i X_{i+1}E_i$ if there is a next site. The turns prescribe exactly these triangles. On the common edge the next triangle forces the next vertex in the actual graph.
+
+
+\topic{global}{2. Simultaneous cuts and labels}
+In the lift an ascending block has displacement $(k,-k)$. The horizontal ranges of successive blocks and single steps have disjoint interiors. All vertices of a block lie in its closed range. At the initial abscissa of an ascending block, $B$ and $X_0$ differ by two rows. Its far endpoint is alone at its abscissa. The mirror has the reversed convention. This applies across periods as well.
+
+\head{No identification along a cut}
+For $0\le i< k-2$, the newly exposed $E_i$ has abscissa strictly inside the block. Any original upper vertex there has a different depth. Thus $E_i$ was an interior vertex. These vertices of distinct cuts are disjoint. At $C$ the cut removes one end triangle of its fan. At $F$ it removes one for a wing and two for a cap. Three triangles remain at each newly exposed interior vertex. At a common endpoint cuts remove only end portions of its fan.
+
+The new word contains no $15$. A block ending in a core $1$ has original last letter $1$, and a block starting with a core $5$ has original first letter $5$. The claim follows also for single letters. The remaining fan sizes at old boundary vertices on the replacement path are three minus the new turns. Indeed each cut increases the turn by the number of triangles removed. At a common peak the new turn is $51$, leaving one triangle. At a common trough a transition $15$ was already impossible. No fan disappears. Each removed disk was attached along its replacement path from $C$ to $F$. Cutting all the disks leaves a simple triangulated annulus.
+
+\head{Forward core}
+The face count of \revs, \S518, identifies the entire remaining mesh with all sites on and below the forward path. Every occupied unit pair of the core is linked. Occupation is closed under descent in directions $1,2$. Each deleted label $X_i$ and its neighbour $(-1,1)+X_i$ are absent from the core. For $i\ge1$ the neighbour is $X_{i-1}$, and for $i=0$ use the exclusion of $15$ just before $B$. At a cap $(2,0)+X_i$ is absent as well, since the original last $1$ cannot be followed by a core $5$.
+
+Two marks cannot give the same deleted label. On the same slope the deleted abscissas occupy disjoint half-open intervals. A regular site or cap of the opposite slope at the same label would require the missing core neighbour just described. All these tests precede any use of a developed label in a physical price.
+
+
+\topic{account}{3. Energy and the original forces}
+Let $\orb$ consist of all deleted sites in the lift. Assign half weight to targets in $\orb$ and full weight to the others. In the normalization of \revs,
+\[
+ V(r)=\alpha^2 r^{-12}-2\alpha r^{-6},\qquad
+ \phi=-V,\quad 1.060911<\alpha<1.060912,\quad |e_*|>3.382120 .
+\]
+Write $Y$ for the physical position. In the following sums $r=|Y_T-Y_X|$ and $h_T$ denotes the weight just defined:
+\[
+ D_X=\sum_{T\ne X}h_T\phi(r),\quad
+ F_X=\sum_{T\ne X} V'(r)(Y_T-Y_X)/r,\quad
+ \Delta=\Delta_{\rm core}+\sum_{X\in\orb/T_{\rm per}} (|e_*|-D_X).\tag{2}
+\]
+Here $T_{\rm per}$ denotes the translations by periods. This is the deletion identity of \revs, \S571. Each nonzero self-image is retained with half energy weight. Its force cancels against the opposite image.
+
+\head{One orbit}
+Our test uses only $F_{X_0}$ in selected strips, always in the original surface. When its length exceeds $.11$, move the whole orbit by $.98t$ in the force direction with $t=.00021$. Separation remains above $.855$. The second derivative of energy in $t$ is at most $500$. Indeed with $z=\alpha/u^6$ at a current distance $u$, the radial and transverse eigenvalues are
+\[
+  (.98/u)^2(156z^2-84z),\qquad (.98/u)^2\,12z(1-z).
+\]
+As in \Ear, \S3, each contact costs at most $128$ using $z\le1.20/(1-t)^6$. There are at most three. For original distances above $1.22$ the radial eigenvalue is negative and the transverse eigenvalue is at most $14.58(.98/r)^8$. Disjoint radius-$1/2$ disks in coordinates divided by $.98$ and subharmonicity give $\sum(.98/r)^8\le(4/3)(1.22/.98-1/2)^{-6}<7.81$ over these targets. The improvement exceeds
+\[
+                .98(.11)t-250t^2=.000011613.
+\]
+A summable tail may be truncated far below for this comparison. The discarded $\ell^1$ norm tends to zero, separation stays above $.855$ and the row sums of the absolute derivatives are uniformly bounded. Thus $\delta>.0000116$ in the large-force case, irrespective of $\Delta$.
+
+\head{Small forces}
+We may assume all tested force lengths are at most $.11$. Each strip has $3m-1-u$ lost contacts. We pay one unit for each and price the other attractions and the optional force correction below. We will obtain $\Delta>.04$ times the number of blocks if there is at least one.
+
+
+\topic{angular}{4. A linear constraint shared by adjacent triangles}
+We include the joint projection estimate from \Ear, \S\S4--5. Assign to each undirected unit edge $e$ a length change $s_e$ and a residual angle $w_e/\sqrt3$ in radians. The latter is the physical direction minus its nominal direction after a common rotation. Reversal leaves this difference unchanged. Choose one base edge with $w=0$.
+
+\head{Consistent lifting}
+Pass between edges through oriented triangle corners, using the signed angle error. These increments sum to zero around a triangle, and around an interior vertex with six triangles. These cycles suffice on the simply connected lifted band. Indeed the graph joining edge midpoints in each triangle has as bounded cells the midpoint triangles and polygons about interior vertices. The remaining pieces meet the exterior along the boundary. Equivalently, any finite loop may be considered in a larger finite triangulated disk of the lifted band. Thus the residual angles lift consistently to real numbers. They restrict to any patch used below.
+
+\head{A uniform estimate}
+For consecutive outgoing rays in increasing order let the adjacent edges be $a,b$ and the opposite edge $c$. Then
+\[
+ |s_e|\le .02,\qquad
+   |w_b-w_a+s_a+s_b-2s_c|\le \epsilon,\qquad \epsilon=.00225.       \tag{3}
+\]
+To check the second inequality, take $u,v,z$ to be the lengths of $c,a,b$. If $A$ is the included angle and $y=\sqrt3(A-\pi/3)$, then
+\[
+ f(y)=1-2\cos(\pi/3+y/\sqrt3)=(u^2-v^2-z^2+vz)/(vz).
+\]
+For $|y|\le .08225$, Taylor's formula gives
+$|f(y)-y-y^2/6|\le |y|^3/(9\sqrt3)<.00004$.
+For each $\sigma=\pm1$ put $t=2u-v-z+\sigma\epsilon$. The polynomial
+\[
+ \sigma\left[(t+t^2/6)vz-(u^2-v^2-z^2+vz)\right]-.00004vz
+\]
+is positive on $[.98,1.02]^3$. Its tensor Bernstein coefficients in degrees $(2,3,3)$ have minimum $8962801/240000000000$. The verifier converts values on the equally spaced grid by rational elimination. The Bernstein basis is nonnegative and sums to one. Monotonicity of $f$ on the relevant angles proves (3).
+
+Every adjacent difference is therefore bounded by $.08225<.083$. A crude bound for $|w_e|$ is $.083$ times graph distance to the base in the edge midpoint graph of the patch. Connectivity is checked in every instance.
+
+\topic{dual}{5. Verifying projections without trusting an optimizer}
+Let $A$ be the matrix with one row for each signed expression in (3), in variable order $(w,s)$. Put $b_e=.083$ times the graph distance just described. Every real vector $v$ indexed by rows gives a rigorous lower bound on any linear objective. With $\rho=c-A^\top v$,
+\[
+  c\cdot(w,s)\ \ge\ -\epsilon\sum_j|v_j|
+              -\sum_e b_e|\rho_{w,e}|-.02\sum_e|\rho_{s,e}| .       \tag{4}
+\]
+This follows by expansion. The dual vectors in the accompanying file are signed integers divided by $10^{10}$. No equality or optimality of a solver output is needed. By symmetry a lower bound on $w_e$ supplies an upper bound on $|w_e|$ after negation.
+
+\head{One edge}
+Choose a projection axis $\gamma$ after aligning the base edge. Let $\beta=60\ang j-\gamma$ for nominal heading $j$, $c=\cos\beta$, $d=-\sin\beta/\sqrt3$. Obtain $a\ge |w_e|/\sqrt3$ from (4), rounded up to a millionth. A lower bound for the projected displacement is
+\[
+            c(1+s_e)+d w_e
+            -\max(c,0)a^2/2-a^3/6-.02a .                        \tag{5}
+\]
+Use $\cos t\ge1-t^2/2$, $\cos t\le1$, $|\sin t-t|\le |t|^3/6$ and the Lipschitz bound for cosine on the length perturbation. For a path, sum the affine parts first and apply (4) once. Several axes or bases can be used independently. Each lower projection bounds the distance from below.
+
+\head{Rounding}
+Let $K=10^{10}$. The program verifies $|Kc-u|,|Kd-v|\le1$ for the chosen integers $u,v$ using alternating series for cosines and Machin's formula for $\pi$. In (5) it uses $\max(0,(u+1)/K)$ in the penalty. The subtracted $6/K$ per edge covers both coefficient errors since $|1+s_e|\le1.02$ and $|w_e|\le2\sqrt3$ by the checked $a\le2$. All projections are rounded down in millionths. For upper projections the axis is reversed.
+
+\head{A projection under a constraint}
+Suppose one path has a projection at most $-1.17$ in a specified direction. Let its affine lower bound from (5) be $b+a\cdot(w,s)$. For any $\lambda\ge0$, the affine lower bound $g+c\cdot(w,s)$ for a second path can be replaced by
+\[
+           g+\lambda(1.17+b)+(c+\lambda a)\cdot(w,s).
+\]
+The added term is nonpositive at the true variables. Both use the same base edge. We apply (4) to the combined objective once. The effect is to rule out simultaneous extreme errors incompatible with the observed gap. Section 9 uses only fixed rational multipliers $\lambda$, with no optimization required in the verification.
+
+
+\topic{fork}{6. A chord estimate for the core}
+For core sites differing by $(x,n)$ put $r_0=\sqrt{x^2+3n^2}/2$. We use $\ell\ge.34r_0$ by \revs, \S621, and $\ell\ge.75r_0$ for $|x|\le|n|$ by the contained segment bound of \S620. Here $\ell$ denotes physical distance.
+
+For $|x|>|n|$ follow a descending arm, a horizontal edge and an ascending arm. Exchange endpoints and reflect to put
+\[
+       a=(|x|+|n|-2)/2,\qquad b=a-|n|,\qquad a\ge b\ge0 .
+\]
+Take the horizontal edge to join $(0,0)$ to $(2,0)$. The ends are $(-a,-a)$ and $(2+b,-b)$. The two downward cones are present and carry all their core unit edges. The following table from \Ear, \S\S6--7, is verified afresh by (3)--(5) using the cones truncated at depth 2 and the horizontal edge as base.
+
+\head{Errors and central projections}
+For the $i$th arm edge from the centre, use the two cones with arm lengths $i,0$, reflecting if needed. The resulting angular upper bounds in quarter degrees through $i=17$ are
+\[
+ 44,\ 55,\ 66,\ 73,\ 78,\ 83,\ 87,\ 91,\ 95,\ 100,\ 104,\
+ 107,\ 110,\ 112,\ 115,\ 118,\ 121 .
+\]
+For the middle path with $i$ steps on each arm retain a joint horizontal projection, in millionths:
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$i$&0&1&2&3&4\\
+Projection&979999&1684202&2402495&3001487&3584327\\
+\midrule
+$i$&5&6&7&8&\\
+Projection&4143725&4683780&5140764&5582859&\\
+\bottomrule
+\end{tabular}
+\end{center}
+All smaller patches are contained in the pair of cones in use. Take $i=\min(b,8)$ and add the horizontal projections of the remaining edges separately, retaining any negative lower bounds. Also sum individual projections for the whole path on axes $0,5,\ldots,90$ degrees. Each individual term is the minimum over lengths $.98,1.02$ of length times the cosine of the nominal circular angle to the axis plus the angular bound, capped at $180\ang$. The central edge has zero angular error. Write $L(a,b)$ for the largest of these lower bounds for $a\le17$.
+
+
+\topic{reserve}{7. A reserve for consecutive rises and falls}
+In the forward comparison DA the two sides of the core each have one horizontal failure per rise, counted over one period. An entire run of $r$ consecutive falls contributes the first heights $1,\ldots,r$ at one column jump on the right, and a run of rises does the same on the left. Indeed in the $e,f$ basis each $1$ keeps the column and increases depth by one. A maximal run is followed by a horizontal edge because $15$ is excluded. Thus exactly $r$ consecutive levels fail at the jump. Reflect to see the other side.
+
+\head{Refining one entry of \revs, \S627}
+Use \revs, \S\S607--610 and 626--628, with the same weights, positive detours and angular bounds, window $14$ by $21$, record cap $34$ and radius $60$. For $j\ge1$, height increment $k'\ge0$ and $j+k'-1\le17$ take the larger of the old bound on the distance of occupied ends and
+\[
+               L(j+k'-1,j-1).
+\]
+Their nominal displacement is $(2j+k',k')$ on the right. The left formula is its reflection. This improvement is independent of the detour. No credit for a missing end is changed. For first height $d$ retain the first column $R_0(d,0)$ and then the old recursion with the improved prices. The record uses $\min(d,34)$ as before.
+
+The maxima used for the inside, axis and outside sums in units $10^{-10}$ are $2875034389$, $206838742$ and $290131117$. The distant loss stays below $.020887$. Subtract the resulting loss at each fixed first height from $.468$ in doubled units, and divide by two. The ordinary credits, dropping the nonnegative strain term, are bounded below as follows:
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$d$ &1 &2&3&$\ge4$\\
+\midrule
+Verified floor in millionths, minimum&54956&199407&234218&248043\\
+Credit used&.054&.199&.234&.247\\
+\bottomrule
+\end{tabular}
+\end{center}
+The check runs through all 34 first states. For each direction and each first failure choose its representative in the lift as in \revs, \S627. Keep every relative translation separately, even when the two ends project to the same orbit. The run count and the record estimate therefore allow several copies of a period in the same window.
+
+Consequently each maximal run of length $r\ge2$ contributes at least
+\[
+         G(r)=.253+.234\,\mathbf1_{\{r\ge3\}}+.247(r-3)_+ .
+\]
+Each one-step run still contributes $.054$. All these are simultaneous contributions to $\Delta_{\rm core}$.
+
+
+\topic{patch}{8. A finite set of interactions in the lift}
+Orient each tested strip as an ascent. Translate its source $X_i$ to the origin. A target $(x,n)$ is either in the core (type 0), regular (type $1$ or $-1$) or a cap (type $2$ or $-2$). Positive signs refer to ascending strips. The source has type $1$ or $2$. Each site has the following core supports relative to itself:
+\[
+\begin{array}{c|l}
+ 0&(0,0)\\
+ \sigma=\pm1 &(2\sigma,0),\ (\sigma,1)\\
+ 2\sigma,\ \sigma=\pm1 &(\sigma,1)
+\end{array}
+\]
+For a pair at distance below $3.5$, every pair of supports has distance less than $3.5+1.02l$, where $l$ is the number of deleted ends. By Section 6 it suffices to try $|x|\le38$, $|n|\le22$, with $x+n$ even. For an arm test $a\le17$ since $r_0^2=(a+1)^2-(a+1)(b+1)+(b+1)^2$ and $.34r_0<5.54$.
+
+\head{Forced patch}
+Use the first support of each end. For each regular site include the two core contacts and forbid the core at the site and at its offset $(-\sigma,1)$. For a cap include the previous regular site at $(-\sigma,1)$ and its contacts, join the cap to it and to the cap support, and forbid the core at the cap and at $(2\sigma,0)$. Include the descending cones of the supports. Take every core unit edge. No other edges across an opening are assumed.
+
+Connect the first supports by the arms of Section 6 or by the contained route of the two descending steps in a suitable order, reversed if necessary. Truncate the cones two rows below the deepest path vertex, including at least two rows below each end. Reject conflicts between required and forbidden core sites, coincident ends and the listed contacts. The path can shorten two steps to one when the direct edge is present. The code checks the resulting route and connectivity of the midpoint graph.
+
+\head{Distances}
+Use (5) with the middle edge aligned and axes near the nominal displacement. Take at least $1.22$ for noncontacts. For two deleted ends use the greater distance bound from both directions. Of 1,087 patches, 380 directed tests survive the cutoff. All have $|x|\le14$ and $|n|\le4$. Sites of the same orbit at different relative translations retain separate charges.
+
+
+\topic{seam}{9. Opposing strips at one horizontal edge}
+Suppose $A=(-2,2)$ and $B=(0,2)$ lie between descending and ascending marked runs, with no other intervening step. In this section coordinates are relative to $X_0$, and $X'_j=(-2-j,-j)$ denotes an opposing deleted label of negative type, whenever present. Write $L_j=(-2-j,2-j)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.11,thick]
+\fill[sea!7] (-2,0)--(-1,-1.732)--(0,-1.732)--(1,0)--(1.5,-.866)--(.5,-2.598)--(-1.5,-2.598)--(-2.5,-.866)--cycle;
+\foreach \q in {0,1}{
+\begin{scope}[xshift=-\q cm,xscale={1-2*\q}]
+ \fill[rust!9] (.5,-.866)--(0,0)--(.5,.866)--(1,0)--cycle;
+ \draw[muted] (0,0)--(1,0)--(.5,-.866) (.5,-.866)--(1.5,-.866)--(1,0) (.5,-.866)--(1,-1.732)--(0,-1.732);
+ \draw[navy!65] (.5,.866)--(1,0);
+ \draw[sea] (0,-1.732)--(.5,-.866)--(1,0);
+ \draw[rust] (.5,-.866)--(0,0)--(.5,.866);
+\end{scope}}
+\draw[sea] (-1,-1.732)--(0,-1.732);
+\draw[navy,dashed] (-1,0)--(0,0);
+\foreach \lab/\a/\b/\pos in {{X'_0}/-1/0/above,{X_0}/0/0/above,A/-1/-1.732/below,B/0/-1.732/below,{L_1}/-1.5/-.866/below,{L_2}/-2/0/left,C/.5/-.866/below,{X'_1}/-1.5/.866/above,{X_1}/.5/.866/above}{
+ \fill[navy] (\a,\b) circle (1.6pt) node[\pos=2pt,fill=white,inner sep=1.2pt,text=navy,font=\small] {$\lab$};
+}
+\node[anchor=west,text width=7.7cm,muted] at (2,-.58) {\small The dashed chord is a noncontact. The two arms must open far enough to separate its endpoints. The drawing shows both second sites when present.};
+\end{tikzpicture}
+\end{center}
+Align $AB$ to the right. Along the actual path $12345$ from $X_0$ to $X'_0$, (5) gives leftward displacement at least $.383562$ and vertical displacement of absolute value at most $.339475$. Since the distance exceeds $1.22$, its rightward projection is at most $-1.17$.
+
+Apply the last paragraph of Section 5 to each listed chord, using this common constraint. The table includes every possible regular or cap status.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pair & Axis in degrees & $\lambda$ & Minimum in millionths & Used\\
+\midrule
+$X_0,L_1$ &150&.8&1525381&1.52\\
+$X_0,L_2$ &180&1&2019919&2.00\\
+$X_0,X'_1$ &210&1&1465562&1.465\\
+$X_1,X'_1$ &180&1.5&1777917&1.77\\
+$X_1,X'_2$ &210&1.4&2088531&2.08\\
+$X_2,X'_1$ &150&1.4&2254173&2.08\\
+$X_2,X'_2$ &180&2&2395678&2.39\\
+\bottomrule
+\end{tabular}
+\end{center}
+The source patch includes its entire prefix back to $X_0$. Add the regular $X'_0$. An $X'_1$ belongs to the first opposing strip by the abscissa range, hence is joined to $X'_0$. An $X'_2$ could already be in another strip. Only its own contacts of Section 8 are needed, including the predecessor if it is a cap. The verifier extends the cone cutoff by $\max(i,1)$ rows. For the reverse pair $X_1,X'_0$ use reflection. These are the only special cross-gap prices.
+
+
+\topic{prices}{10. Contact and noncontact prices}
+No force correction is used for a strip in Section 9. On every other strip apply it at $X_0$ only. Use the physical direction of $CB$ rotated by $-120\ang$ as the unit vector $\nu$, with the rule reflected for descending strips. Put $\lambda=.24$ there, zero elsewhere. In the small-force case
+\[
+              D_X\le (D_X+\lambda\nu\cdot F_X)+.11\lambda .
+\]
+
+\head{Contacts}
+With the base $CB$ at $120\ang$, the contact $X_0 C$ has direction $60\ang\pm11\ang$ by the four-triangle fan at $C$. The directions of $X_0 E_0$ and, when present, $X_0 X_1$ are $0\ang\pm13.75\ang$ and $-60\ang\pm16.5\ang$. Every triangle angle is within $2.75\ang$ of $60\ang$. The projections are positive and $V'\le.643$. Beyond unit contact prices the total correction is at most
+\[
+       \lambda\big(.11+.643(1+.657+.726\,\mathbf1_{\{m>1\}})\big).
+\]
+
+\head{Within the cutoff}
+For $r<3.5$ take lower distance $d$ from Sections 8 and 9. Also take $d\ge1.673$ across two triangles sharing an edge, by adding their altitudes. The verifier uses this for a regular source $X_i$ at offsets $(3,1)$, $(0,2)$ if $i>0$, and $(3,-1)$ when $k-i\ge3$. The common edges are respectively $E_{i-1}E_i$, $X_{i-1}E_{i-1}$ and $X_{i+1}E_i$. Indeed the squared chord is at least $4(.98)^2-(1.02)^2$. On the same strip two sites two indices apart have distance at least $2(.98)\cos(4.125\ang)>1.954$ by the three intervening angles at their common neighbour.
+
+Use the upper projection $p$ of the displacement on $\nu$ by reversing the axis in (5). The charge is any nonnegative upper bound on
+\[
+       h_T\phi(r)+\lambda V'(r)\min(1,p/r),\qquad d\le r<3.5 .
+\]
+Both $\phi,V'$ are positive decreasing here. For $p\ge0$ take the left endpoint. For $p<0$ split at increments $.001$ from $d$, bounding $\phi$ on the left and $V'(r)/r$ below on the right by its monotonicity. Each directed charge is rounded up in millionths.
+
+
+\topic{count}{11. Exterior, neighbours and allocation}
+For $r\ge3.5$ each directed charge is bounded by $2U(1+6\lambda/3.5)r^{-6}$ with $U=1.060912$. By \revs, \S\S547 and 571, or \Ear, \S3, the exterior sum is at most
+\[
+ \frac{2U}{.98^6}\big(1+6\lambda/3.5\big)\,2w^{-4}
+               \big(1-1/(2w^2)\big),\qquad w=3.5/.98-1/2 .
+\]
+This bound applies to every subset and uses full weights. Adding Section 10's contact correction, the per-site charges in millionths are $50977$ when uncorrected, $354059$ for a corrected singleton and $466095$ at the corrected bottom of a longer strip.
+
+\head{Reading outwards}
+View the current mark as ascending. Read the remaining core outwards on either side, reflecting and reversing the left side. The alphabet consists of unmarked $0,1,5$ and whole marks $a$ for an ascent or $d$ for a descent, regardless of length or cap. The first steps on the left give exactly these cases. Brackets allow any one of their letters.
+\begin{center}
+\begin{tabular}{@{}clclclcl@{}}
+\toprule
+1&$0a$ & 2&$05a$ & 3&$05[015d]$ &4&$0[01d]$\\
+5&$10a$&6&$10[015d]$&7&$1[1d]$ &8&$d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the last core step before reading the left side is $1$, and $15$ is forbidden. Case 1 is exactly the situation of Section 9. On the right use groups $[a5]$ and $[01d]$. The first group is impossible after a cap, whose original final letter is $1$.
+
+\head{Assigning the core bound}
+Give a mark of length $k$ the credit $G(k)$ of Section 7. Add $.21$ if its right group is $[a5]$. Add $.21$ also in case 5. To check the budget orient each maximal sloping run upwards. Combining marked lengths $k,l\ge2$ gains $G(k+l)-G(k)-G(l)\ge.228$. Each added single step gains at least $.234$ once the run contains a mark. Thus a run with $g$ marks pays $g-1$ bonuses for marks followed by other marks in that run, even with intervening single steps. A final mark with a further step can use a trailing single. Case 5 uses a leading single before the first mark, distinct from any trailing one. No credit is required twice.
+
+
+\topic{window}{12. Maximizing without a period cutoff}
+A source $X_i$ in a mark of length $k$ has $t=k-i$ columns to its end. Translate it to the origin. The central contribution is the sum over columns $-i\le x\le t$ of all core charges at depths $2-x,4-x,\ldots$, and charges of the other deleted sites of this mark at $(j-i,i-j)$ with $|j-i|\ge2$. Section 10 already paid for contacts. Add the exterior and correction fee once per source.
+
+\head{The two independent continuations}
+Starting at $(i,2+i)$ on the reflected left or $(t,2-t)$ on the right, maximize the rest separately. On the left change the sign of the abscissa and of each target type when looking up a charge. Track the last core step and the last original step. Initially these are $(1,1)$ on the left and $(5,u)$ on the right. Exclude $15$ in either word and restrict the first few letters as in Section 11. The branches then continue without these prefix restrictions.
+
+From a current endpoint $(x,n)$ pay for every newly crossed core column through the new endpoint, excluding the starting one. At a horizontal edge the intermediate column begins at $n+1$. Otherwise each column begins on the path. Add the following deleted labels for a mark of length $b$:
+\[
+\begin{array}{c|c|c}
+&\text{regular sites}&\text{additional cap, if present}\\ \hline
+a &(x+j,n-2-j),\quad 0\le j\le b-2 &(x+b-1,n-b-1)\\
+d &(x+j,n+j-2),\quad 2\le j\le b &(x+1,n-1)
+\end{array}
+\]
+The original start and end letters are $(5,0)$ for an ascending wing, $(0,1)$ for a descending wing and $(5,1)$ for either cap block. The corresponding core pairs are $(5,5)$ and $(1,1)$ according to slope.
+
+\head{Finite recursion}
+The value is the maximum of this payment plus the continuation value. Stop at $x>14$. Each transition increases $x$. It suffices to try $2\le b\le14-x+4$. Any longer mark has the same visible sites as the longest tested one. In particular for a descending mark its cap at $x+1$ is still tested. If the window ends during a prefix test, forgetting the unseen restriction only enlarges the upper bound. The recursion uses relative positions in the lift, so a short repeat may occupy many columns of the test.
+
+
+\topic{finish}{13. The two strips that must be paired}
+Let $U_i$ be the maximal inner charge from Section 12 with its fee. By Sections 3 and 11 the contribution to the energy lower bound from this mark, in ordinary units, exceeds
+\[
+   1+u+.382120m+G(k)+\text{bonuses}-\sum_{i=0}^{m-1}U_i .           \tag{6}
+\]
+Indeed there are $3m-1-u$ lost contacts. Each pair of deleted sites is split equally in the energy. Each selected force uses its full directed sum.
+
+\head{Arbitrary mark length}
+Take $W=14$. At $k\ge2W+4$ the left boundary sites $i\le W$ see a fixed right continuation of their own mark throughout the window. The right boundary sites $t\le W+1$ likewise see a fixed left portion. These sets are disjoint. In particular the cap, if present, is at offset $t-1$ and its effect is accounted for. The remaining sites have the same inner window, with both continuations outside. Each extra step adds just one such site with $U_i=.541057$. Expression (6) therefore increases by
+\[
+                  .382120+.247-.541057=.088063 .
+\]
+The finite computation through $2W+8$ includes four extra differences as a check. The minima over lengths and both right groups are as follows in millionths, with a minimizing $k$.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Left case & Wing & $k$ & Cap block & $k$\\ \midrule
+1&46979&4&509244&3\\
+2&$-368897$&4&83557&3\\
+3&41611&4&497702&3\\
+4&292380&3&773621&3\\
+5&524956&3&1003692&2\\
+6&354747&3&835988&3\\
+7&543844&2&1094911&3\\
+8&533685&2&1081332&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+Case 2 reads $05a$ towards the opposing mark. From that mark the same two single steps and the original mark read $10a$, precisely case 5. The correspondence is inverted by the same operation, including on the quotient. The marks have opposite slopes and are distinct. Each pair contributes more than $.156059$ and every remaining mark more than $.041611$. This proves the small-force assertion of Section 3.
+
+
+\topic{recovery}{14. Reading the condition on an unmarked top}
+The estimates in Sections 3 and 13 give the stated bound on $\delta$ in both force cases. Thus at gap $10^{-5}$ there are no marks. A remaining forward word with a rise has $\Delta\ge.066$ by \revs, \S614, which is impossible. The flat word gives the recovered full contact mesh and $\Delta\ge13\Bcal$ by \revs, \S528. This completes the recovery proof. \sq
+
+\head{An equivalent condition}
+A strictly rising run consists of $4,5$, and a strictly falling run consists of $1,2$. Split at every horizontal step and at each reversal of vertical direction. On a simple top under the hypotheses of the theorem the block condition is equivalent to the following three tests.
+\begin{enumerate}
+ \item No horizontal backward step $3$ occurs.
+ \item Each strict run contains at most one backward diagonal.
+ \item When a rising and the next falling run both contain a backward diagonal and are separated only by horizontal steps, there are at least two such steps at this peak.
+\end{enumerate}
+Necessity follows by reading the blocks. Conversely, a $4$ must be preceded by $5$ unless $24$ occurs. A turn of $+2$ cannot occur twice in succession. Otherwise the edge between the two one-triangle fans belongs to the same triangle at both ends, forcing the first and last vertices of the three steps to coincide in the lift. This excludes $024$ and $240$. The turn list and the second test now extend $24$ to $1245$. For consecutive vertices $A,B,C,D,E$ on $1245$, the fan sizes at $B,C,D$ are $2,1,2$. Thus $BCD$ is an actual triangle, and $ABD$ and $EBD$ are both its neighbour on $BD$. This forces $A=E$, contradicting simplicity. This argument does not require an injective development.
+
+Start the ascending mark at the $5$ immediately before $4$. Read through all subsequent $5$ steps and take the first $0$ or $1$ that follows. The turn list forbids an immediate $41$. This gives a wing or cap block. For $2$ read the mirror. Within each strict run the choice is forced. At a peak both choices are disjoint by the third test. At a trough only the excluded $24$ could prevent the preceding or following required step. The unused letters are single steps, proving the equivalence.
+
+In particular if the only backward step is a diagonal of either sign, the word qualifies without a height or length test. This includes an arbitrarily long climb or descent next to that diagonal. At several peaks each can be treated independently for recognition, even though the energy proof must join some pairs.
+
+
+\topic{checks}{15. Examples, checks and remaining cases}
+\head{A simple example outside the class}
+Take the ideal lattice with period $P=3$. Give the columns modulo $6$ in the horizontal label. Use
+\[
+\begin{array}{c|cccc}
+ n&0&1&2& n\ge3\\ \hline
+ x&0,2&1,3&2,4&\text{all of the correct parity}
+\end{array}
+\]
+with no shallower sites. The upper walk starting at $(0,0)$ visits
+\[
+  (2,0),\ (3,1),\ (4,2),\ (5,3),\ (7,3),\ (8,2),\ (7,1),\ (6,0).
+\]
+Its word $01110544$ has two backward diagonals in one rising run. Each adjacent pair of the first three rows has two triangles per repeat, and there are three triangles between rows 2 and 3. All unit edges are actual contacts. Distinct noncontacts have length at least $\sqrt3$. Thus vertical span three alone does not force membership. Changing row 2 to $\{0,2\}$ gives $01210554$, whose two cuts compete for one horizontal peak edge. At period 4 the three partial rows $\{0,2\},\{7,1,3\},\{2,4\}$ modulo 8 give $0111005435$. This last word has one backward diagonal but also a backward horizontal edge. These examples are geometric and make no claim of small energy gap.
+
+\head{Verification}
+Run the following command with Python 3.10 or later beside the compressed witness list \texttt{strips.json.gz}.
+\begin{center}
+\texttt{python -I -B verify\_strips.py}
+\end{center}
+The verifier uses the standard library and checks 14,820 dual vectors with 398,121 nonzero multipliers. It reproduces the angular, cone, record, payment and final recurrence bounds. Optional regeneration with SciPy uses \texttt{--build fresh.json.gz} with a new filename. All generated vectors are tested by the same inequalities. Successful reproduction checks the numerical inferences. As a separate check run \texttt{python -I -B check\_strips.py}. It reconstructs the three examples above, the links and run budget for 2,260 formal cyclic block lists at periods 3 through 6, and compares the window bound with direct periodic sums using the same prices. The general proof still requires mathematical review.
+
+\head{Remaining cases}
+For an unrestricted strict improvement over $\HH$, \revs, \S629, leaves possible failures of the distance rule, pores, repeated upper vertices, or simple upper words that fail the tests in Section 14. This theorem treats the indicated part of the simple case. Unconditional equality $c(P)=\HH$ remains open.
+
+\head{References}
+\revs\ J.~Qiu, \emph{Refined triangular grids and surface relaxation},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539/research/2026-12-25/Triangular-Grids.tex}{revision \texttt{d2e8539}}, 27 December 2026.
+
+\Ear\ J.~Qiu, \emph{Triangular ears on periodic Lennard--Jones surfaces},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/9fea792/research/2026-12-28/Triangular-Ears.tex}{revision \texttt{9fea792}}, 28 December 2026.
+\end{document}

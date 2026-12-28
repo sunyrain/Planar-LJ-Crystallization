@@ -1,0 +1,23 @@
+ideal lattice, period 3 verified outer word 01110544
+ideal lattice, period 3 verified outer word 01210554
+ideal lattice, period 4 verified outer word 0111005435
+arm caps in quarter degrees [0, 44, 55, 66, 73, 78, 83, 87, 91, 95, 100, 104, 107, 110, 112, 115, 118, 121]
+central horizontal projections [979999, 1684202, 2402495, 3001487, 3584327, 4143725, 4683780, 5140764, 5582859]
+across the gap, horizontal and vertical lower projections [383562, -339475, -339475]
+opposite core -3 1 1525381
+opposite core -4 0 2019919
+opposite sites 0 1 1465562 [1484283, 1465562]
+opposite sites 1 1 1777917 [1780667, 1779292, 1779292, 1777917]
+opposite sites 1 2 2088531 [2119636, 2089906, 2118261, 2088531]
+opposite sites 2 1 2254173 [2257193, 2255818, 2255548, 2254173]
+opposite sites 2 2 2395678 [2473727, 2397323, 2472082, 2395678]
+patches, surviving directed estimates 1087 380
+dual witnesses, nonzero multipliers 14820 398121
+large-force improvement in billionths 11613
+tail and correction charges, in millionths [50977, 354059, 466095]
+period 3 cyclic lists 7 sources 14 repeated self images 56 tight windows 0
+period 4 cyclic lists 50 sources 126 repeated self images 252 tight windows 0
+period 5 cyclic lists 307 sources 938 repeated self images 1876 tight windows 0
+period 6 cyclic lists 1896 sources 6904 repeated self images 13808 tight windows 0
+counts by left case [924, 360, 740, 680, 360, 600, 490, 490]
+PASS

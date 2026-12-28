@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Return strips · 28 December 2026
+
+[Working supplement](2026-12-28/strips/Strip-Recovery.pdf) · [Source](2026-12-28/strips/Strip-Recovery.tex) · [中文范围与核算](2026-12-28/strips/README.md)
+
+Use any number of cyclic blocks $54\,5^{k-2}0$ and $54\,5^{k-1}1$ and their mirrors, with $k\ge2$, together with $0,1,5$. A simultaneous deletion, a projected chord estimate and a finite recursion give a total gap above the infimum larger than $0.0000116$ if a block occurs. The proof includes a pairing of two opposite returns. The stated contact and annulus assumptions apply. The unrestricted periodic problem remains open.
+
 ## Periodic triangular ears · 28 December 2026
 
 [Working supplement](2026-12-28/Triangular-Ears.pdf) · [Source](2026-12-28/Triangular-Ears.tex) · [Scope and reproducible inequalities](2026-12-28/README.md)

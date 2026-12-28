@@ -1,0 +1,28 @@
+angle slack 8962801/240000000000
+arm caps in quarter degrees [0, 44, 55, 66, 73, 78, 83, 87, 91, 95, 100, 104, 107, 110, 112, 115, 118, 121]
+central horizontal projections [979999, 1684202, 2402495, 3001487, 3584327, 4143725, 4683780, 5140764, 5582859]
+first record, axis, outside (1e-10), distant tail (1e-9) 2875034389 206838742 290131117 20886350
+core credits in millionths at first heights 1 through 34 [54956, 199407, 234218, 248043, 252313, 253130, 252736, 252731, 253574, 254576, 255936, 257812, 260105, 262749, 265425, 268013, 270468, 272778, 274998, 276789, 278244, 279402, 280326, 281068, 281657, 282118, 282475, 282745, 282943, 283081, 283175, 283235, 283269, 283284]
+across the gap, horizontal and vertical lower projections [383562, -339475, -339475]
+opposite core -3 1 1525381
+opposite core -4 0 2019919
+opposite sites 0 1 1465562 [1484283, 1465562]
+opposite sites 1 1 1777917 [1780667, 1779292, 1779292, 1777917]
+opposite sites 1 2 2088531 [2119636, 2089906, 2118261, 2088531]
+opposite sites 2 1 2254173 [2257193, 2255818, 2255548, 2254173]
+opposite sites 2 2 2395678 [2473727, 2397323, 2472082, 2395678]
+patches, surviving directed estimates 1087 380
+dual witnesses, nonzero multipliers 14820 398121
+large-force improvement in billionths 11613
+tail and correction charges, in millionths [50977, 354059, 466095]
+interior price, gain per extra step 541057 88063
+case 1 wing (46979, 4, '01d') cap (509244, 3, '01d')
+case 2 wing (-368897, 4, '01d') cap (83557, 3, '01d')
+case 3 wing (41611, 4, '01d') cap (497702, 3, '01d')
+case 4 wing (292380, 3, '01d') cap (773621, 3, '01d')
+case 5 wing (524956, 3, '01d') cap (1003692, 3, '01d')
+case 6 wing (354747, 3, '01d') cap (835988, 3, '01d')
+case 7 wing (543844, 2, 'a5') cap (1094911, 3, '01d')
+case 8 wing (533685, 2, 'a5') cap (1081332, 3, '01d')
+paired gain, remaining minimum 156059 41611
+PASS

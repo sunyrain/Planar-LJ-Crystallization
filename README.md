@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [Return strips of arbitrary length](research/2026-12-28/strips/Strip-Recovery.pdf)** · [中文导读与复算](research/2026-12-28/strips/README.md)
+
+At all horizontal integer periods $P\ge3$, contact recovery extends to arbitrarily many strips with no bound on their length. This covers any simple upper cycle whose only backward step is diagonal. For multiple returns the exact tests are on page 15. The tail, distance, topology and small-gap hypotheses remain essential to this argument. Independent mathematical review is pending.
+
 **28 December 2026 · [Triangular ears on periodic surfaces](research/2026-12-28/Triangular-Ears.pdf)** · [Proof guide and checks · 中文](research/2026-12-28/README.md)
 
 The contact recovery argument now covers arbitrarily many triangular turns back at any horizontal integer period $P\ge3$. The simple upper word may be built from $0,1,5,540,021$ without any height bound. It also suffices for the developed top to span at most two row spacings. The short-distance rule, tail, no-pore and small-gap hypotheses remain. This working supplement by Jiangjie Qiu is for review. The unrestricted periodic equality remains open.
