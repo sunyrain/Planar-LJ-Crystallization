@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Shared peaks · 28 December 2026
+
+**[Opposing slopes at a shared peak](2026-12-28/peaks/Peak-Recovery.pdf)** · [Proof, scope and reproducible checks · 中文](2026-12-28/peaks/README.md)
+
+The summit-width restriction is removed. At any horizontal integer period $P\ge3$, the new theorem allows at most one backward diagonal per strict rise or fall, with no backward horizontal edge. It retains the short-distance, tail, simple-cycle and no-pore assumptions. At total excess at most $10^{-5}$ above the period infimum it recovers the full triangular half-mesh. The unrestricted equality $c(P)=H_\infty$ remains open.
+
 ## Return strips · 28 December 2026
 
 [Working supplement](2026-12-28/strips/Strip-Recovery.pdf) · [Source](2026-12-28/strips/Strip-Recovery.tex) · [中文范围与核算](2026-12-28/strips/README.md)

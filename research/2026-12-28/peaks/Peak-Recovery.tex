@@ -1,0 +1,452 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Opposing slopes at a shared peak},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Opposing slopes at a shared peak}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.29}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\Ear}{\textup{[E]}}
+\newcommand{\Wing}{\mathsf W}
+\newcommand{\CapB}{\mathsf C}
+\newcommand{\hatt}[1]{\overline{#1}}
+\newcommand{\Strips}{\textup{[S]}}
+\pdfbookmark[0]{Opposing slopes at a shared peak}{title}
+{\color{navy}\LARGE\bfseries Opposing slopes at a shared peak\par}
+{\color{sea}\large All-period recovery for simple crystalline boundaries\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+The two sides of a hill may both turn backwards. When the summit has width zero or one, cutting each side separately would remove the same part of the boundary twice. We join the two cuts and keep track of the extra bonds between them. This removes the third word test of \Strips, \S14.
+
+\head{Assumptions}
+Use the horizontal surface of \revs, \S157, at any integer period $P\ge3$, with either deep tail convention. Distances of distinct sites in the lift belong to $[.98,1.02]\cup(1.22,\infty)$. Every pair in the first interval is a contact. Above a deep cut the contact graph triangulates an embedded annulus with simple upper cycle. Set
+\[
+ \delta=E_T-Pc(P)\ge\Delta=E_T-P\HH,\qquad \delta\ge0 .
+\]
+Develop the equilateral mesh from depth. Number the headings from the right towards depth in units of $60\ang$. Break the upper word at every horizontal step and at each reversal of vertical direction. A strict run is a resulting nonempty ascent or descent.
+
+\head{Theorem}
+Suppose
+\[
+ \boxed{\begin{array}{l}
+ \text{there is no backward horizontal step }3,\\
+ \text{each strict run has at most one backward diagonal }(4\text{ or }2).
+ \end{array}}
+\]
+If there is any backward step, $\delta>.0000116$. If $\delta\le10^{-5}$, the full triangular half-mesh is recovered and $\Delta\ge13\Bcal$ in the recovered labels of \revs, \S254. At this small gap the no-pore and simple-cycle hypotheses of \revs, \S629, suffice in place of the annulus hypothesis.
+
+There is no restriction on the number of peaks, their height, their width, the boundary length or the period apart from $P\ge3$. The proof retains the short-distance and topology assumptions.
+
+\head{Quantitative form}
+Count a joined peak as two marks and a single strip as one. With $b>0$ marks, either a move of one orbit lowers the energy by more than $.0000116$, or the original surface satisfies $\Delta>.031 b$. Only the second case gives a lower bound relative to $\HH$.
+
+
+\topic{words}{1. Two kinds of summit}
+Use coordinates $(x,n)$ for $(x/2,\sqrt3 n/2)$ with depth increasing downwards. The six directions in order are
+\[
+ (2,0),\quad(1,1),\quad(-1,1),\quad(-2,0),\quad(-1,-1),\quad(1,-1).
+\]
+The mirror operation reverses order and negates each heading modulo six. The number of triangles in a boundary fan lies in $\{1,2,3,4\}$ and equals three minus the signed turn by \revs, \S565. No $15$ occurs.
+
+\head{Single strips}
+Allow the words and their mirrors from \Strips, \S1,
+\[
+ W_k=54\,5^{k-2}0,\qquad C_k=54\,5^{k-1}1,\qquad k\ge2.
+\]
+The first removes $k-1$ sites, the second $k$ sites. In both cases the replacement is $5^k$, or $1^k$ for a mirror. Use single letters $0,1,5$ freely outside these words and the following longer blocks.
+
+\head{Joined strips}
+The new blocks have parameters $k,l\ge1$ and $k+l\ge3$,
+\[
+ J_{k,l}^{\omega}=54\,5^{k-1}\,M_\omega\,1^{l-1}\,21,
+ \qquad M_0=0,\quad M_1=51 .
+\]
+Use $5^k1^l$ as their replacement. The parameter $\omega$ counts the extra site above a horizontal edge. We call each side a mark, including when its length is one. A single strip also gives one mark.
+
+\head{Completeness}
+The proof in \Strips, \S14, excludes $24$ by the turns and actual triangle fans. Indeed $024,240$ have two successive one-triangle fans. The remaining $1245$ forces the first and last vertices to coincide across a common interior edge. Hence every $4$ is preceded by $5$, and every $2$ is followed by $1$.
+
+Read from $54$ up to and including the next $0$ or $1$. For $21$ do the same in the mirror. This gives the single strips except when both choices meet. They can meet only between an ascending and a descending run. With one horizontal step there the overlap gives $M_0$, and with none it gives $M_1$ since $41,42,52$ are forbidden. The case $k=l=1$ would give $54021$ or $545121$. It is impossible by the common triangle below. At a trough no overlap occurs. This gives a cyclic decomposition under the two tests.
+
+
+\topic{geometry}{2. The common triangle}
+Take a joined block in coordinates
+\[
+ B=(0,2),\quad C=(1,1),\quad X_i=(i,-i),\quad E_i=(i+2,-i).
+\]
+Its left side visits $B,C,X_0,\ldots,X_{k-1}$. The replacement passes through $B,C=E_{-1},\ldots,E_{k-2}=D$. Use the reflection $x\mapsto 2k-x$ and a translation in depth by $l-k$ on the corresponding length-$l$ diagram to label the right side with primes. Both replacements end at $D$. Write
+\[
+ L=X_{k-1},\qquad R=X'_{l-1},\qquad H=(k,-k).
+\]
+The original summit is $LR$ or $LHR$. Delete the two lists of $X$ sites, and $H$ when present.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.38,thick]
+\begin{scope}
+\coordinate (B) at (0,-1.732);
+\coordinate (C) at (.5,-.866);
+\coordinate (A) at (0,0);
+\coordinate (X) at (.5,.866);
+\coordinate (L) at (1,1.732);
+\coordinate (D) at (1.5,.866);
+\coordinate (E) at (1,0);
+\coordinate (R) at (2,1.732);
+\coordinate (Y) at (2.5,.866);
+\coordinate (Z) at (2,0);
+\coordinate (T) at (2.5,-.866);
+\fill[sea!9] (B)--(D)--(T)--(2,-1.732)--cycle;
+\fill[rust!9] (C)--(A)--(L)--(R)--(Y)--(Z)--(D)--cycle;
+\fill[rust!23] (D)--(L)--(R)--cycle;
+\draw[muted] (C)--(E)--(Z)--(Y)--(D)--(X)--(E)--(A);
+\draw[muted] (L)--(D)--(R) (C)--(1.5,-.866)--(E) (Z)--(1.5,-.866)--(1,-1.732)--(B);
+\draw[rust,line width=1.1pt] (B)--(C)--(A)--(L)--(R)--(Y)--(Z)--(T);
+\draw[sea,dashed,line width=1.3pt] (C)--(D)--(Z);
+\foreach \nodeid/\lab/\side in {B/B/below,C/C/left,A/X_0/left,X/X_1/left,L/L/above,D/D/below,E/E_0/right,R/R/above,Y/X'_0/right,Z/C'/right,T/B'/right}{
+\fill[navy] (\nodeid) circle(1.35pt) node[\side,font=\small,fill=white,fill opacity=.88,text opacity=1,inner sep=1pt] {$\lab$};}
+\end{scope}
+\begin{scope}[xshift=6.1cm,yshift=1.1cm]
+\coordinate (B) at (0,-1.732);
+\coordinate (C) at (.5,-.866);
+\coordinate (L) at (0,0);
+\coordinate (H) at (.5,.866);
+\coordinate (R) at (1,0);
+\coordinate (Y) at (1.5,-.866);
+\coordinate (Z) at (2,-1.732);
+\coordinate (E) at (1,-1.732);
+\coordinate (U) at (1.5,-2.598);
+\coordinate (T) at (2,-3.464);
+\fill[sea!9] (B)--(C)--(T)--(0,-3.464)--cycle;
+\fill[rust!9] (L)--(H)--(Z)--(U)--(C)--cycle;
+\fill[rust!23] (C)--(L)--(R)--cycle;
+\draw[muted] (L)--(R)--(C)--(Y)--(E)--(Z) (B)--(E) (B)--(.5,-2.598)--(E);
+\draw[rust,line width=1.1pt] (B)--(C)--(L)--(H)--(Z)--(U)--(T);
+\draw[sea,dashed,line width=1.3pt] (C)--(U);
+\foreach \nodeid/\lab/\side in {B/B/left,C/{D=C}/left,L/L/left,H/H/above,R/R/right,Y/X'_1/right,Z/X'_0/right,U/C'/right,T/B'/right}{
+\fill[navy] (\nodeid) circle(1.35pt) node[\side,font=\small,fill=white,fill opacity=.88,text opacity=1,inner sep=1pt] {$\lab$};}
+\end{scope}
+\node[anchor=north,navy] at (1.2,-2.28) {$J_{3,2}^0$};
+\node[anchor=north,navy] at (7.0,-2.28) {$J_{1,3}^1$};
+\end{tikzpicture}
+
+\small\color{muted}The solid red walk is the original boundary. The dashed path replaces the removed part. The dark triangle is common to both sides.
+\end{center}
+
+\head{Actual incidences}
+For $0\le i<k-1$, the strip has the two triangles $X_i E_{i-1}E_i$ and $X_i X_{i+1}E_i$. This follows by the fan construction of \Strips, \S1. If present, $H$ has just the triangle $LHR$. Whether $LR$ is a boundary edge or the opposite side of this triangle, the next triangle is $LRD$. Indeed at $L$ the fan has $1+\omega+\mathbf1_{\{k>1\}}$ triangles. The one attached to the preceding strip, if any, leaves the edge $LD$. At $k=1$ this edge is $LC$. The right fan gives the same third vertex across $LR$ in the actual mesh. In particular $k=l=1$ would identify $C,C'$ at distinct visits in the lift.
+
+
+\topic{core}{3. Simultaneous deletion}
+The construction in Section 2 also determines every incident edge at a deleted site. A regular $X_i$, $0\le i<k-1$, has two core contacts $E_{i-1},E_i$. The final site $L$ has just one core contact $D$. Consecutive sites in a list are joined. Across lists there is exactly $LR$ together with $LH,RH$ if $\omega=1$. All these statements have their reflected versions. They concern actual contacts in the lift.
+
+\head{Exposed vertices}
+A joined block has displacement $(k+l,l-k)$ and stays inside its closed horizontal interval. The replacement has the same endpoints. Each $E_i$ strictly between $C$ and $D$ has an abscissa strictly inside the left interval and a depth different from that of any upper vertex there. Thus it was interior. The same holds for $D$ if $k,l\ge2$. At $k=1$ or $l=1$ it was $C$ or $C'$ respectively. Newly exposed vertices are distinct, both within a block and across blocks, including translated copies.
+
+Each interior vertex strictly between $C,D$ loses three consecutive triangles. At $k>1$ the vertex $C$ loses one end triangle of its four. At $D$ the loss is
+\[
+  1+2\mathbf1_{\{k>1\}}+2\mathbf1_{\{l>1\}} .
+\]
+It retains one triangle, from six or four as appropriate. The extra triangle with vertex $H$ never touches $D$. The common triangle and the two strips therefore form a disk attached along the replacement path from $C$ to $C'$. Its deletion leaves all retained fans nonempty and connected.
+
+\head{The core}
+Perform these and the single cuts of \Strips, \S2, simultaneously. Each joined block has original first and last letters $5,1$, unchanged at its two ends. Thus no new $15$ is created. The fan and interval arguments of that section give a simple forward annulus. By \revs, \S518, the retained sites are exactly the sites on and below this forward path with every occupied unit edge linked.
+
+All deleted labels are missing from the core. They are distinct by the half-open abscissa intervals on each side, with $H$ exactly at the intervening abscissa. At a bottom endpoint common to two blocks, two opposite deleted sites there would require the excluded $15$. In coordinates oriented upwards, $X_i+(-1,1)$ is absent from the core, also for $i=0$ by the same turn restriction before $B$.
+
+
+\topic{energy}{4. Contact account and the force test}
+Let $\orb$ be the union of all deleted sites, including all summits $H$ that are present. For a source $X$ in this set and a target $T\ne X$ write $u=|Y_T-Y_X|$ in physical coordinates. Put $h_T=1/2$ for $T\in\orb$ and $h_T=1$ otherwise. Use
+\[
+ V(u)=\alpha^2 u^{-12}-2\alpha u^{-6},\qquad
+ 1.060911<\alpha<1.060912,\qquad |e_*|>3.382120.
+\]
+The energy identity and the force on the original surface are
+\begin{align*}
+ D_X&=\sum_{T\ne X} h_T(-V(u)),&
+ F_X&=\sum_{T\ne X} V'(u)(Y_T-Y_X)/u,\\
+ \Delta&=\Delta_{\rm core}+
+           \sum_{X\in\orb/T_{\rm per}}(|e_*|-D_X).
+\end{align*}
+Here $T_{\rm per}$ denotes period translations. All relative translations, including nonzero self-images, enter the sums. The latter have half weight in the energy and their forces cancel in opposite pairs.
+
+\head{Lost contacts}
+Reserve one unit per lost contact in the total, using $-V\le1$. For a single $W_k$ or $C_k$, put $u_0=0$ or $1$ and $m=k-1+u_0$. The count is $3m-1-u_0$. For each joined side of length $k$ take $m=k$, $u_0=1$ and the same count $3k-2$. Indeed there are $2(k-1)+1$ contacts to the core and $k-1$ along the list.
+
+Add the single contact $LR$ and, if present, both contacts at $H$. Thus beyond the side accounts, before noncontact charges, a joined summit contributes at least
+\[
+                    -1+1.382120\,\omega .
+\]
+
+\head{Original forces}
+Use only forces at selected $X_0$ in the indicated orientation, including a reflected side. Each has at most three contacts. If $|F_{X_0}|>.11$, the orbit move in \Strips, \S3, gives $\delta>.0000116$. This uses the original period class, where the perturbed configuration need only retain the prescribed minimum distance $.855$ and tail. Otherwise we can charge the small forces as in the next section.
+
+
+\topic{types}{5. Local contact data for prices}
+For one source orient its side upwards, reflecting if necessary. For a source $H$ orient a side of length at least two upwards. Give every possible target one of the following types. A positive sign refers to the left side of a peak, or an ascending single strip. Negate all types on reflection.
+\[
+\begin{array}{cll}
+ \text{type} & \text{site} & \text{required core offsets}\\ \hline
+ 0 &\text{core}& (0,0)\\
+ a=\pm1&\text{regular}&(2a,0),\ (a,1)\\
+ 2a&\text{final with a predecessor}&(a,1)\\
+ 3a&\text{only site on a length-one side}&(a,1)\\
+ 4a& H\text{ with the side of sign }a\text{ of length at least two}&(0,2)
+\end{array}
+\]
+For $H$ either available designation may be used. Type $2a$ includes the last site of a single $C_k$. In each row with a sign, $a\in\{-1,1\}$. Offsets of depth one and both regular offsets are linked to the site. The support of $H$ is two edges away.
+
+\head{Required triangles}
+Use the following rules at both ends of a candidate pair. All deleted sites mentioned are forbidden as core sites. At type $a$ forbid also $(-a,1)$ relative to the site. At type $2a$ require a type $a$ predecessor at $(-a,1)$ with its support rules. Join it to the current site. Forbid the core at $(2a,0)$. This last offset is the other final site at a joined summit, and is absent by \Strips, \S2, in the single case.
+
+At type $3a$ forbid the core at $(-a,1)$. Join the site to the type $-2a$ site at $(2a,0)$, with all its required data. Indeed the opposite side has length at least two. At type $4a$ add the whole $H,L,R,D$ configuration of Section 2. On the designated side add the data of type $2a$. There is no need to prescribe the length of the other side.
+
+\head{Forces}
+As in \Strips, \S10, use the physical $CB$ direction rotated by $-120\ang$ as $\nu$ at a tested $X_0$. Its first two contacts point to $C,E_0$, with $R$ replacing $E_0$ on a length-one side. The possible third is $X_1$, replaced by $H$ on that side. The same fans give exactly the same angular bounds.
+
+
+\topic{dist}{6. The enlarged distance test}
+Translate the source to the origin and write $(x,n)$ for the target. Reject coincident sites, contradictions among required and forbidden core sites, and pairs joined by the required data. Include the two descending cones of all core supports and their unit edges. All these rules are necessary conditions, so extra sites not required in a particular test do not have to be guessed.
+
+\head{Long separations}
+If a pair has physical length less than $3.5$, any selected core supports must have separation less than $3.5+1.02 b\le7.58$, with $b$ the total number of edges from the two sites to these supports. By the $.34$ chord bound of \revs, \S621, we need only $|x|\le50$, $|n|\le31$ and $x+n$ even. Indeed the support displacement differs by at most four in each coordinate, and $.34\min(46,27\sqrt3)/2>7.58$.
+
+For supports use also the $.75$ bound on contained segments of \revs, \S620, and the cone test of \Strips, \S6, now through arm length $26$, with a common central projection through $16$ steps on each side. To see sufficiency, if $j\ge i$ are the arms, the nominal squared distance is $(j+1)^2-(j+1)(i+1)+(i+1)^2\ge3(j+1)^2/4$.
+
+\head{Short separations}
+Join the first supports by the contained path or the two arms of \Strips, \S8. For $H$ use the two edges via the designated final site to reach its support. Truncate cones two rows below the deepest route vertex, including at least two rows below each end. Shorten two successive steps to one whenever the two endpoints are directly linked and the steps differ by two headings. Use the verified linear projections of \Strips, \S\S4--5, on this patch. Use the middle route edge as reference for distance and $CB$ for a force projection. Select a distance axis near the nominal displacement and also try offsets $\pm10,\pm20$ degrees.
+
+For two deleted ends use the greater of the two distance bounds. The force projection is directed. Contact weights and all retained charges have the same meaning as in \Strips, \S10. The verifier calculates every required bound using rational arithmetic and supplied integer dual vectors.
+
+This leaves $1\,499$ directed tests in a $|x|\le16$, $|n|\le4$ window. A deleted site in the same orbit at a different relative translation is a separate target. A surviving test is only a possible contribution.
+
+
+\topic{slit}{7. A horizontal edge between two marks}
+In the frame of the ascending side, suppose $A=(-2,2)$ and $B=(0,2)$ are joined by the single horizontal step between an opposing mark and ours. Let $Y=(-2,0)$ be its first deleted site, read outwards from $A$. Write $o=1$ if $Y$ is regular, $o=3$ if its side has length one. Thus $Y$ has type $-o$. The pair $X_0,Y$ is unlinked even though its developed distance is one. Its physical distance exceeds $1.22$.
+
+\head{The opening condition}
+Align the physical edge $AB$ horizontally to the right. The actual path $12345$ from $X_0$ to $Y$ has the following verified leftward projections in millionths. The two columns denote the two values of $o$.
+\[
+\begin{array}{crr}
+ \text{type of }X_0&1&3\\ \hline
+ 1&383562&305812\\
+ 3&305812&270312
+\end{array}
+\]
+The absolute vertical projection is at most $.339475$ in all four cases. Since $1.17^2+.34^2<1.22^2$, the rightward displacement is at most $-1.17$.
+
+\head{Which pairs use this condition?}
+For a source $X_i$ with $0\le i\le2$, test targets at offset $(-j,n)$ from $Y$, as listed below. The last column contains target types.
+\[
+\begin{array}{cccl}
+ o&j&n&\text{types}\\\hline
+ 1,3&0&0&-o\\
+ 1,3&1&1&0\\
+ 1&2&0&0\\
+ 3&2&0&2\\
+ 1&1&-1&-1,-2\\
+ 3&1&-1&4\\
+ 1&2&-2&-1,-2,4,-4
+\end{array}
+\]
+Include the whole prefix back to $X_0$ and the data for $Y$. At $(j,n)=(1,-1)$ the target is linked to $Y$. Indeed this column is still strictly inside the opposing side for $o=1$. For $o=3$ it is at its summit and the indicated site must be $H$. No such additional link is presumed at $j=2$.
+
+
+\topic{dual}{8. Conditioning the projection and pricing it}
+For each of the $78$ tests of Section 7, start with the support route of Section 6. Take the depth cutoff four rows below its deepest site. All required edges for the prefix and gap are then present in the patch. Use $AB$ as common reference. Let $p$ be the rightward displacement from $X_0$ to $Y$ and $q$ the projection of the target displacement from $X_i$ on a chosen axis. Since $p\le-1.17$,
+\[
+               q\ \ge\ (q+\xi p)+1.17\xi,\qquad \xi\ge0 .
+\]
+Bound the bracket from below by the joint linear estimate of \Strips, \S5, including its individual remainder terms. The verifier tries $\xi=.8,1.2,1.6,2$. With $d_n$ the target depth minus the source depth, try axes $180\ang-30\ang\operatorname{sign}(d_n)$ and their offsets $\pm12\ang$. Keep the best lower bound together with the unconditioned estimates. No force correction is needed at these openings.
+
+\head{Directed costs}
+At $X_0$ of a mark outside Section 7 take $\lambda=.24$. Elsewhere put $\lambda=0$. For a noncontact with $u<3.5$, let $p_\nu$ be an upper bound on its physical displacement along $\nu$. Use a nonnegative upper bound on
+\[
+      h_T(-V(u))+\lambda V'(u)\min(1,p_\nu/u).
+\]
+All prices use \Strips, \S10, including the two-triangle and two-step estimates within the same mark. In particular across two triangles one may use $1.673$, and at index difference two in a list one may use $1.954$. For clarity, the two-triangle rule is used at regular sites for core offsets $(3,1)$, $(0,2)$ if $i>0$, and $(3,-1)$ if $k-i\ge3$. All three have the common edges exhibited in \Strips, \S10, also in a joined block. For $\lambda>0$ the bound prices $D_X+\lambda\nu\cdot F_X$. Recover $D_X$ using $|F_X|\le.11$. The sums include the nonzero images at their separate relative translations.
+
+\head{Per-source addition}
+Combine the tail beyond $3.5$, the force error $.11\lambda$ and the contact force allowance, as in \Strips, \S\S10--11. In millionths the addition is $50977$ for $\lambda=0$. For $\lambda=.24$ it is $354059$ at two contacts and $466095$ at three contacts. The length-one side has two contacts at a horizontal summit and three when $H$ is present.
+
+
+\topic{neighbour}{9. Credits from the forward surface}
+Orient the marked side upwards. Read the rest of the word in either direction from its ends, reversing and reflecting on the left. Use $0,1,5$ for single letters. Write $a,d$ for single strips going up or down. When reading a whole joined block from either end write $a$ for its initial ascent of length at least two and $o$ for an initial ascent of length one. A joined block always starts with $5$ and ends with $1$.
+
+\head{The left side}
+The following nine prefixes partition the possibilities. A bracket allows any one of its letters.
+\[
+\begin{array}{clclcl}
+ 1&0a&2&05[ao]&3&05[015d]\\
+ 4&0[01d]&5&10[ao]&6&10[015d]\\
+ 7&1[1d]&8&d&9&0o
+\end{array}
+\]
+The preceding core and original letters when starting this reading are both $1$. Thus the exclusion of $15$ gives the list. Cases 1 and 9 are precisely the two openings of Section 7. On the right of a single strip use groups $[a5o]$ and $[01d]$. Only the second is possible after a $C_k$. For a joined side the other side completes its peak.
+
+\head{Run budget}
+Use the bound of \Strips, \S7, for each maximal run of $r$ sloping steps in the forward core,
+\[
+ G(1)=.054,\qquad
+ G(r)=.253+.234\mathbf1_{\{r\ge3\}}+.247(r-3)_+,\quad r\ge2 .
+\]
+It is also verified here with the central cone projections extended through $16$. Give each mark its own $G(k)$. Add $.18$ if its right group is $[a5o]$ and $.19$ in case 5.
+
+Orient a full run upwards. Only its last mark may have length one. Combining marks of lengths at least two gains at least $.228$ beyond their separate credits. Combining a length of at least two with a final length one gains at least $.234-.054=.18$. A further single step adds at least $.199$. Pay each right bonus by a merge or a trailing single step. Case 5 uses a leading single before the first mark, hence distinct from a trailing one. This accounts for every bonus without exceeding the core budget.
+
+
+\topic{window}{10. Maximizing the noncontact charge}
+All surviving directed estimates have $|x|\le W=16$, $|n|\le4$. Put a source at the origin. Within this window count the full core columns, that is, all sites from the first depth downwards in increments of two. As in \Strips, \S12, maximize the two outward contributions separately. Starting at a core vertex $(x,n)$ pay every newly crossed column through the next endpoint, excluding the starting column. At a horizontal step the intermediate column begins at $n+1$.
+
+\head{A whole joined block}
+Its rising end of length $k$ gives the following deleted labels in the current orientation.
+\[
+ (x+j,n-2-j),\qquad 0\le j<k .
+\]
+All but the last are regular. The last has type $2$ for $k\ge2$ and type $3$ for $k=1$. Its core summit is $(b,d)=(x+k,n-k)$. The descending side of length $l$ gives
+\[
+ (b+j,d+j-2),\qquad 1\le j\le l .
+\]
+The first site has type $-2$ or $-3$, the others type $-1$. Require $k+l\ge3$. If present, $H=(b,d-2)$ uses the largest charge over permitted designations. On an unrelated block include this last charge even if its presence is uncertain. It is nonnegative.
+
+\head{The recursion}
+For every allowed next single step, single strip or whole joined block, take this payment plus the continuation from the new endpoint. The maximum is the bound. Use the single-strip formulas of \Strips, \S12. Track the last original and core letters, excluding $15$ across blocks in both words. Test the prefixes of Section 9, dropping tests once the reading passes the window. The joined block consumes one prefix symbol. For the reflected reading change the signs of abscissas and types in every price.
+
+Stop beyond $W$. At outward abscissa $x\le W$ try lengths up to $W-x+4$ for the next mark, using the new abscissa at the summit for the second length. Longer choices have no new visible columns or sites. In particular the first descending deleted site is still counted even for a long descent. Each complete transition increases the abscissa. This argument works with any number of copies of the period in the window.
+
+
+\topic{centre}{11. The source and its own summit}
+A source $X_i$ in a mark of length $k$ sees its block summit $t=k-i$ columns to the right. The left and right core endpoints in this orientation are $(-i,2+i)$ and $(t,2-t)$. Count all core columns from $-i$ through $t$ inclusive, beginning at depth $2-x$. Add the other sites of its list at offsets $(j-i,i-j)$ with $|j-i|\ge2$. The left continuation uses the prescribed case of Section 9. The right continuation of a single strip uses the indicated group.
+
+\head{Joined side}
+For the right continuation now start at $(t,2-t)$ and take the descending part of Section 10. Fix whether the other side has length one or at least two and whether $H$ occurs. Maximize over the remaining freedom. When the source is the final site $L$, omit the first descending site $R$. The two share a contact. The test at $H$ already excludes its contacts with $L,R$. Continue below the other side from the final pair of letters $(1,1)$ in the original and core words.
+
+\head{The additional site}
+For a source $H$ choose coordinates with the left length at least two. Count the central core column from $(0,2)$. In both outward directions use the descending rule starting there, omitting the first deleted site. These are the two contacts. Fix the length category of each side and maximize each continuation separately. Add the uncorrected tail fee once. This gives the following bounds in millionths,
+\[
+\begin{array}{lr}
+ \text{both lengths at least two} & 1146603\\
+ \text{one length equal to one} & 1601335 .
+\end{array}
+\]
+
+\head{Long sides}
+After $k\ge2W+4=36$, the source ranges $i\le W$ and $t\le W+1$ are disjoint. Each sees the same windows as $k$ increases, with the same choice of the other length category. All other sites see one fixed interior window. An extra step adds one such site. Including the fee its charge is $.541057$. The net gain per extra step is
+\[
+                 .382120+.247-.541057=.088063.
+\]
+This reduction uses only relative positions and the prescribed finite tests. No independence between the choices of different sources is needed.
+
+
+\topic{balance}{12. Paying for a shared peak}
+Let $U_i$ be the bound at $X_i$ including its per-source addition. The side account before cross contacts is
+\[
+  1+u_0+.382120m+G(k)+\text{bonuses}-\sum_{i=0}^{m-1}U_i .
+\]
+This follows from Section 4. All estimates refer to the original forces, even when marks are adjacent. In particular the core receives no assumption of near optimality.
+
+\head{Pairing across a trough}
+Case 2 reads $05[ao]$ to the opposing mark. Reading back from that mark gives $10[ao]$, case 5, with the same two intervening single steps. This is an involution. It pairs different slopes and hence different marks also on the periodic quotient. Transfer $.426$ from each case 5 to its matching case 2.
+
+\head{Uniform bounds}
+The verifier minimizes over all nine cases after transfer and through $k=40$ using Section 11 for the remaining lengths. Use $+$ for a length at least two. In millionths, the resulting lower bounds are
+\[
+\begin{array}{lr@{\qquad}lr}
+ \text{single } W&31177&\text{single } C&478638\\ \hline
+  (k,l)&\omega=0&&\omega=1\\ \hline
+  (+,+)&889964&&799313\\
+  (+,1)&759855&&729530\\
+  (1,+)&1111686&&1089119
+\end{array}
+\]
+Here $k$ is the length of the side being priced. For a joined pair, add the two appropriate side accounts, subtract one and include $1.382120$ less the cost of $H$ when present. This gives, again in millionths,
+\[
+\begin{array}{lrr}
+ &\omega=0 &\omega=1\\ \hline
+ \text{two long sides} &779928&834143\\
+ \text{one short side} &871541&599434
+\end{array}
+\]
+Thus with $b>0$ marks the small-force case gives $\Delta>.031 b$. The other force case gives $\delta>.0000116$ directly. Since $\delta\ge\Delta$, both exclude marks at the stated small gap.
+
+
+\topic{finish}{13. Recovery and examples}
+At $\delta\le10^{-5}$ there are no backward steps. The remaining forward surface has $\Delta\ge.066$ if there is a rise by \revs, \S614. Otherwise the flat top gives the complete mesh and $\Delta\ge13\Bcal$ by \revs, \S528. The reduction from the no-pore simple case to the annulus was proved in \revs, \S629. This proves the theorem. \sq
+
+\head{Geometric examples}
+Take the ideal lattice at period $3$. Fill every row below those listed here and leave the region above row zero empty. Use abscissas modulo six.
+\[
+\begin{array}{lcccc}
+ \text{upper word}&n=0&1&2&3\\ \hline
+ 01210554&\{0,2\}&\{1,3\}&\{0,2\}&\text{full}\\
+ 112105545&\{0\}&\{1,5\}&\{0,2\}&\{1,5\}
+\end{array}
+\]
+Read from $(0,0)$. The two surfaces contain $J^0_{1,2}$ and $J^1_{1,2}$ respectively. Their lengths are $P+5$ and $P+6$. Neither passes the summit test of \Strips, \S14. Each has the indicated simple top and all its unit contacts. The script checks the complete fan of each site on these rows and the next two. This verifies geometry, with no assertion of small energy. To read off $J^0_{1,2}$, rotate the first word to $54012105$. For $J^1_{1,2}$ rotate the second to $545112105$.
+
+\head{Arbitrary heights}
+For $k\ge2$ take $J^\omega_{k,k}00$ with $P=k+2$. Fill all rows $n\ge2$, the odd labels from $1$ to $2k-1$ at $n=1$, and
+\[
+        i,i+2,\ldots,2k-i\qquad(n=-i,\quad 0\le i<k).
+\]
+Add $(k,-k)$ exactly for $\omega=1$. No higher sites occur. The left endpoints of the partial rows are the $X_i$ and their right endpoints the $X'_i$. Their contacts are exactly those in Sections 2--3, by inspecting the two adjacent rows. The two horizontal steps between blocks leave no unit edge across the opening. At depth two the upper walk uses the two edges between $2k$ and $2k+4$. The remaining sites lie below or on the two slopes. This gives $h-P=k+3+\omega$, unbounded in both families.
+
+\head{The remaining simple words}
+After this extension, an unrestricted strict improvement in the simple no-pore branch of \revs, \S629, under the short-distance rule would require a horizontal backward edge or two backward diagonals in the same strict run. Both are possible geometrically. For example the ideal words $0111005435$ at period four and $01110544$ at period three in \Strips, \S15, illustrate these two possibilities. This refinement has no upper length cutoff.
+
+The distance test may fail, and pores or a repeated upper vertex also remain outside the present theorem. No classification of these cases follows from the joined cuts. Unconditional equality $c(P)=\HH$ is open.
+
+
+\topic{audit}{14. Reproduction and dependencies}
+With Python 3.10 or later run these commands next to \texttt{peaks.json.gz}.
+\begin{center}
+\texttt{python -I -B verify\_peaks.py}\\
+\texttt{python -I -B check\_peaks.py}
+\end{center}
+The first script needs only the standard library. It verifies $97\,603$ dual vectors with $3\,668\,602$ nonzero integer multipliers. It checks $5\,600$ patches, retains $1\,499$ directed estimates in the window and makes $78$ additional tests at openings. It recomputes the forward run credits, the noncontact maxima and every number of Section 12. For optional regeneration use \texttt{--build fresh.json.gz} with an unused path. This search requires SciPy. The integer inequalities are checked in both modes.
+
+\head{Independent finite checks}
+The second script also uses only the standard library. At periods $3$ through $7$ it constructs the cyclic upper lists by two procedures. One uses blocks. The other starts at a horizontal edge and between consecutive horizontal edges allows a rise followed by a fall, either possibly empty. Every trough requires a horizontal edge. Each such run of $q$ letters spends $q$ or $q-2$ horizontal units. The latter requires $q\ge2$. At least two horizontal units are spent on the initial edge, so no run longer than $2P$ is needed. The two sets agree up to rotation.
+
+This produces $25\,569$ formal lists, including $11\,449$ with joined peaks. Among these, $11\,414$ have length greater than $P+5$. The script checks fan incidences, pairings, credits and periodic charge sums for $126\,838$ list sites and $6\,285$ additional summit sites. It does not assume all lists are realizable. These checks test the implementation. The infinite-length proof and the geometry require mathematical review.
+
+\head{References}
+\revs\ J.~Qiu, \emph{Refined triangular grids and surface relaxation},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539/research/2026-12-25/Triangular-Grids.tex}{revision \texttt{d2e8539}}, 27 December 2026.
+
+\Strips\ J.~Qiu, \emph{Return strips on periodic Lennard--Jones surfaces},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/67926fd/research/2026-12-28/strips/Strip-Recovery.tex}{revision \texttt{67926fd}}, 28 December 2026.
+\end{document}

@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [Opposing slopes at a shared peak](research/2026-12-28/peaks/Peak-Recovery.pdf)** · [Proof, scope and reproducible checks · 中文](research/2026-12-28/peaks/README.md)
+
+The summit-width restriction is removed. At any horizontal integer period $P\ge3$, the new theorem allows at most one backward diagonal per strict rise or fall, with no backward horizontal edge. It retains the short-distance, tail, simple-cycle and no-pore assumptions. At total excess at most $10^{-5}$ above the period infimum it recovers the full triangular half-mesh. The unrestricted equality $c(P)=H_\infty$ remains open.
+
 **28 December 2026 · [Return strips of arbitrary length](research/2026-12-28/strips/Strip-Recovery.pdf)** · [中文导读与复算](research/2026-12-28/strips/README.md)
 
 At all horizontal integer periods $P\ge3$, contact recovery extends to arbitrarily many strips with no bound on their length. This covers any simple upper cycle whose only backward step is diagonal. For multiple returns the exact tests are on page 15. The tail, distance, topology and small-gap hypotheses remain essential to this argument. Independent mathematical review is pending.

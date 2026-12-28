@@ -1,0 +1,41 @@
+ideal lattice, period 3 verified outer word 01110544
+ideal lattice, period 3 verified outer word 01210554
+ideal lattice, period 4 verified outer word 0111005435
+ideal lattice, period 3 verified outer word 112105545
+ideal lattice, period 4 verified outer word 012100545
+ideal lattice, period 4 verified outer word 1121005455
+ideal lattice, period 5 verified outer word 01121005455
+ideal lattice, period 5 verified outer word 111210054555
+ideal lattice, period 10 verified outer word ('length', 21)
+ideal lattice, period 10 verified outer word ('length', 22)
+ideal lattice, period 43 verified outer word ('length', 87)
+ideal lattice, period 43 verified outer word ('length', 88)
+ideal lattice, period 102 verified outer word ('length', 205)
+ideal lattice, period 102 verified outer word ('length', 206)
+angle slack 8962801/240000000000
+arm caps in quarter degrees [0, 44, 55, 66, 73, 78, 83, 87, 91, 95, 100, 104, 107, 110, 112, 115, 118, 121, 123, 126, 129, 131, 134, 136, 138, 140, 142]
+central horizontal projections [979999, 1684202, 2402495, 3001487, 3584327, 4143725, 4683780, 5140764, 5582859, 6002731, 6402041, 6780185, 7139000, 7424895, 7697346, 7949325, 8182804]
+first record, axis, outside (1e-10), distant tail (1e-9) 2847528368 206838742 283446625 20886350
+core credits in millionths at first heights 1 through 34 [56666, 201116, 235535, 248465, 253480, 255900, 256627, 256787, 257094, 257548, 258366, 259717, 261518, 263722, 266072, 268469, 270831, 273113, 275332, 277123, 278578, 279736, 280660, 281402, 281991, 282452, 282809, 283080, 283277, 283416, 283510, 283569, 283604, 283618]
+patches, surviving directed estimates 5600 1499
+opening 1 1 [383562, -339475, -339475]
+opening 1 3 [305812, -339475, -339475]
+opening 3 1 [305812, -339475, -339475]
+opening 3 3 [270312, -339475, -339475]
+opening estimates 78
+dual witnesses, nonzero multipliers 97603 3668602
+large-force improvement in billionths 11613
+tail and correction charges, in millionths [50977, 354059, 466095]
+period 3 cyclic lists 13 sources 34 repeated self images 136 tight windows 0
+joined lists 6 above P+5 3 extra summits 3
+period 4 cyclic lists 84 sources 262 repeated self images 1048 tight windows 0
+joined lists 34 above P+5 29 extra summits 17
+period 5 cyclic lists 511 sources 1890 repeated self images 3780 tight windows 2
+joined lists 204 above P+5 197 extra summits 104
+period 6 cyclic lists 3287 sources 14392 repeated self images 28784 tight windows 0
+joined lists 1391 above P+5 1382 extra summits 742
+period 7 cyclic lists 21674 sources 110260 repeated self images 220520 tight windows 0
+joined lists 9814 above P+5 9803 extra summits 5419
+counts by left case [12976, 5064, 9676, 10620, 5064, 8572, 9600, 9600, 1044]
+totals 25569 126838 6285 11449 11414
+PASS
