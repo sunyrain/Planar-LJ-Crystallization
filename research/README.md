@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## No terminal contacts · 28 December 2026
+
+**[No terminal contacts](2026-12-28/second-neighbour/No-Terminal-Contacts.pdf)** · [Proof and integer checks · 中文](2026-12-28/second-neighbour/README.md)
+
+At every horizontal integer period and total excess within $10^{-5}$ of the period infimum, each site in the lift has two distinct neighbours closer than $1.22$. The proof uses no contact window or surface labels. Under the two-window rule this excludes all degree-one contacts, even in the presence of holes. It leaves attached cycles and the unrestricted surface problem open.
+
 ## Two-layer returns · 28 December 2026
 
 **[Two-layer returns in a triangular crystal](2026-12-28/two-layers/Two-Layer-Returns.pdf)** · [Proof and integer checks · 中文](2026-12-28/two-layers/README.md)

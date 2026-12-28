@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [No terminal contacts](research/2026-12-28/second-neighbour/No-Terminal-Contacts.pdf)** · [Proof and integer checks · 中文](research/2026-12-28/second-neighbour/README.md)
+
+At every horizontal integer period and total excess within $10^{-5}$ of the period infimum, each site in the lift has two distinct neighbours closer than $1.22$. The proof uses no contact window or surface labels. Under the two-window rule this excludes all degree-one contacts, even in the presence of holes. It leaves attached cycles and the unrestricted surface problem open.
+
 **28 December 2026 · [Two-layer returns in a triangular crystal](research/2026-12-28/two-layers/Two-Layer-Returns.pdf)** · [Proof and integer checks · 中文](research/2026-12-28/two-layers/README.md)
 
 For column graphs with at most two extra sites per column beyond the forward core and no dangling tip, the labelled bound uses unit lengths, triangle signs and three short-path separation tests. Even adjacent backward steps can now occur on one ascent at either tilt. For every horizontal $P\ge3$, under the unlabelled contact, annulus and word hypotheses, the excess is at least $0.021(h-P)$ before recovery. The count of returns is unrestricted. General short distances, pores and other upper walks remain open.

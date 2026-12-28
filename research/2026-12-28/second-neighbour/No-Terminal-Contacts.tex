@@ -1,0 +1,185 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={No terminal contacts},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape No terminal contacts}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.43}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\Vcal}{\mathcal V}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\om}{\omega}
+\newcommand{\sk}{s_K}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\bs}{\mathbf b}
+\newcommand{\len}{\ell}
+\newcommand{\One}{\textup{[I]}}
+\newcommand{\GG}{\textup{[G]}}
+\pdfbookmark[0]{No terminal contacts}{title}
+{\color{navy}\LARGE\bfseries No terminal contacts\par}
+{\color{sea}\large A second neighbour at every period\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+Take the horizontal periodic surface of \GG, \S157, with integer period $P\ge1$, vacuum above and the specified horizontal triangular lattice below. Allow its summable displacement tail after translation. Use the normalized planar potential
+\[
+    V(r)=\alpha^2r^{-12}-2\alpha r^{-6},\qquad
+                 1.060911<\alpha<1.060912 .
+\]
+Write $E_T$ for the excess per repeat and $c(P)$ for the infimum per unit length in this class. Assume the total gap satisfies
+\[
+                     E_T-Pc(P)\le 10^{-5}.
+\]
+All distances and degrees below are taken in the planar lift, including distinct translates of one site.
+
+\head{Theorem}
+At every site the second nearest neighbour has distance strictly below $1.22$. Thus joining all pairs at distance below $1.22$ gives a connected plane graph of minimum degree at least two. No contact window, lattice labelling at the surface or condition on holes is required.
+
+\head{With the contact rule}
+If in addition all distances belong to $[.98,1.02]\cup(1.22,\infty)$, each site has at least two contacts. This excludes every attached finite tree extending off the rest of the graph, at every perimeter and every reconstruction depth. For $P\ge3$ the degree statement passes to the quotient since two such neighbours cannot be translates.
+
+\head{Idea}
+At a site with only one close neighbour move the orbit a short distance in both perpendicular directions. The second difference controls attraction in the two lateral sectors. Around the remaining directions use angular packing, with overlapping annuli sharing the attraction instead of counting the full cost in both. Deleting the orbit then saves a fixed positive amount. All checks in this paper use finite displacements.
+\topic{move}{1. Two displacements and one deletion}
+By \GG, \S\S543,552 (CM, CO), the separation is greater than $a=.88$ and the graph below $1.147$ is connected in the lift. Every edge shorter than $1.22$ has empty closed diameter disk apart from the endpoints since $1.22^2<2a^2$. This gives planarity as in \GG, \S553. For $P=1$ two neighbours at distance one are already present.
+
+Suppose $P\ge2$ and the conclusion fails at $X$. Its only neighbour below $1.22$ is at radius $r_0\in(.88,1.147)$. Use polar coordinates about $X$ with angle zero towards this neighbour. Put
+\[
+    h=.016,\qquad w=1/5,\qquad \phi=-V,\qquad A(s)=V(\sqrt s).
+\]
+For each other orbit, count all its translates. For one such point at $(r,\theta)$ put $s=r^2$, $z=2rh\sin\theta$ and
+\[
+ H=\frac{A(s+h^2+z)+A(s+h^2-z)-2A(s)}{h^2},
+               \qquad W=\phi(r)+wH .
+\]
+Moving the whole orbit of $X$ up or down by $h$ in this frame preserves separation above $.855$ since $.88-h>.855$. The change of energy per repeat is the corresponding sum of pair changes over the other orbits. The self interactions are unchanged. Thus $\sum H\ge-2\cdot10^{-5}/h^2$. The sums converge absolutely by separation and the decay of $V$.
+
+Let $D$ be the attraction lost by deleting the orbit of $X$. Its self images have half weight. Therefore
+\[
+ D\le\sum W+\frac{2w\cdot10^{-5}}{h^2}
+             +\frac{2(1.060912)}{2^6}
+                    \left(1+2^{-6}+\frac1{5\cdot2^5}\right).
+\]
+The last term uses $P\ge2$ and an integral bound on $\sum_{j\ge3}j^{-6}$. By \GG, \S571, deletion reduces the excess by $|e_*|-D$ with $|e_*|>3.38212$. We will obtain $D<3.38$.
+\topic{taylor}{2. The transverse difference}
+For $q=\alpha/s^3$ direct differentiation gives
+\[
+ \begin{aligned}
+ A'&=6q(1-q)/s,& A''&=6q(7q-4)/s^2,\\
+ A'''&=24q(5-14q)/s^3,& A''''&=24q(126q-30)/s^4 .
+ \end{aligned}
+\]
+At the nearest neighbour $z=0$. Use $\phi(r_0)+2w\sup A'$ with the derivative on $[r_0^2,r_0^2+h^2]$. Divide the radius into bins of width $.0001$. On each bin upper bound the two numerators $1-(1-q)^2$ and $3-12(1/2-q)^2$ of $\phi$ and $2A'$ respectively by the distance of $1$ or $1/2$ from the corresponding $q$ interval. For the second numerator divide by the smaller squared radius if nonnegative and the larger one otherwise.
+
+\head{All other orbits}
+Take $r\ge1.22$. On $[(r-h)^2,(r+h)^2]$, $q<4/7$, so $A$ is concave. Taylor expansion at $s+h^2$ through degree three, followed by the tangent bound at $s$, gives
+\[
+ H\le 2 A'(s)+4s\sin^2\theta
+          \big[A''(s)+h^2(C_3+s C_4/3)\big],
+\]
+where $C_3,C_4\ge0$ bound the third derivative on $[s,s+h^2]$ and the fourth on the full interval, from above. Indeed the two remainders before division by $h^2$ sum to at most $C_4 z^4/12$, and $\sin^4\theta\le\sin^2\theta$.
+
+For a radius bin $[r_-,r_+]$ bound each nonnegative factor of $C_3,C_4$ separately using the formulas above with positive parts of the brackets. The maximum of $A''$ on the bin and parameter interval is bounded by its four corners. It is convex in $\alpha$ and its only possible interior critical point in $s$ is a minimum.
+\topic{bins}{3. Sharing the annuli}
+On each bin of width $.005$ from $1.22$ to $4.30$, the bracket in Section 2 is bounded above by a negative number $c_2$, using $r_+^2$ for $s$ multiplying $C_4$. Set $q_+=1.060912/r_-^6$. Since $q_+<1/2$ we use
+\[
+ W\le q_+(2-q_+)+12w q_+(1-q_+)/r_-^2
+                         +4w r_-^2 c_2\sin^2\theta .
+\]
+Round the constant up, and the magnitude of the negative coefficient down, at scale $10^{10}$. Use only positive upper prices. The annuli are
+\[
+ [1.22,1.90],\ [1.75,2.50],\ [2.35,3.10],\
+ [2.95,3.70],\ [3.55,4.30].
+\]
+In each overlap let the share of the earlier annulus decrease linearly from one to zero and set the other share to its complement. Elsewhere take share one. A point contributes at its actual shares. On each radius bin use the largest share on the bin. This yields an upper bound by addition of five separate packing estimates.
+
+\head{Exterior}
+For $r>R=4.30$ concavity alone gives $H\le2 A'(s)$, hence
+\[
+                 W\le2(1.060912)(1+6w/R^2)\,r^{-6}.
+\]
+The disks of radius $a/2$ centred at these sites have disjoint interiors. The disk mean of $|x|^{-6}$ dominates the central value by subharmonicity away from zero. Integrating outside $R-a/2$ bounds the whole exterior contribution by
+\[
+                    \frac{4(1.060912)(1+6w/R^2)}{a^2(R-a/2)^4}.
+\]
+Only points from other orbits are priced. We may disregard all remaining exclusions involving the self images of $X$.
+\topic{packing}{4. Angular packing}
+Measure angle in half degrees. Use $720$ bins of width one, starting at $-90$ degrees and ending at $270$ degrees. Assign a point on any boundary to one bin. All estimates allow their closed endpoints.
+
+For radius bins $I,J$ take
+\[
+          z_{IJ}=\max_{u,v}\frac{u^2+v^2-a^2}{2uv}
+\]
+over the four corners. Choose $k_{IJ}$ as the largest integer from $0$ to $360$ at which the lower cosine bound is at least $z_{IJ}$, or zero if none qualifies. In each annulus all $k_{IJ}\ge1$. Two sites in those bins must have unsigned angle greater than $k_{IJ}$ by separate convexity of the squared distance in the two lengths. Hence at most one point can occupy an angular bin in a given annulus. In increasing angular order, the bin indices of successive points differ by at least $k_{IJ}$, since a smaller index difference would permit angular distance at most $k_{IJ}$.
+
+\head{The one known neighbour}
+For the first two annuli do the same comparison against the entire specified interval of $r_0$. If the largest unsigned angle to the zero axis in the angular bin is at most this cutoff, the location is impossible. A zero cutoff removes no bin. Later annuli need no such comparison.
+
+\head{Summation}
+Use the minimum of $\sin^2$ on each angular bin, rounded down. Multiply the resulting nonnegative upper price by the upper share of Section 3 and round upwards. Write $p_{iI}$ for that amount, or zero for an impossible location. Start with $D_{jJ}=0$ for $j\le0$. For $i=1,\ldots,720$ put
+\[
+  D_{iI}=\max\left(D_{i-1,I},\
+                p_{iI}+\max_J D_{i-k_{IJ},J}\right)
+\]
+when the price is positive. At zero carry over the earlier value. By induction this bounds every list of positive prices ending in radial bin $I$ by angle index $i$, after omitting the other points. We only use necessary separations between retained sites, with no condition across the cut. Use $\max_I D_{720,I}$ for this annulus.
+\topic{certificate}{5. Integer certificate and conclusion}
+The program \texttt{verify\_terminal.py} uses rational endpoints. It checks $3.141592653<\pi<3.141592654$ by alternating bounds in Machin's arctangent identity. For bin angle $i$ from zero through $359$ substitute the upper value of $\pi$ into $i\pi/360$, still below $\pi$. Use the cosine series through degree $26$ and round down at scale $10^{10}$. At $360$ use $-1$. Reflection gives the upper absolute cosine at the nearer endpoint to a multiple of $180$ degrees, and hence the required lower sine square.
+
+\head{Totals}
+The following bounds on $D$ include the nearest neighbour, all five annuli, the motion allowance, the self-image allowance and the exterior. All are rounded upwards.
+\begin{center}
+\begin{tabular}{@{}cr@{}}
+\toprule
+Interval for $r_0$&Bound on $D$\\ \midrule
+$[.880,1.000]$&$2.9906218438$\\
+$[1.000,1.035]$&$3.2698625787$\\
+$[1.035,1.070]$&$3.3467037285$\\
+$[1.070,1.105]$&$3.3340950534$\\
+$[1.105,1.147]$&$3.3018329955$\\ \bottomrule
+\end{tabular}
+\end{center}
+Consequently the deletion would save more than $.0354$ per repeat, contradicting the hypothesis. This proves the theorem. \sq
+
+\head{Reproduction and scope}
+Run \texttt{python -I -B verify\_terminal.py} with Python 3.10 or newer. The exact outputs are in \texttt{verify\_terminal.log}. This is a result about the full distance graph before any pruning. A cycle attached by a bridge need not have a leaf. Excluding leaves alone does not exclude all repeated visits, holes or failure of the contact rule.
+
+\head{Reference}
+\GG\ J. Qiu, \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex}{\emph{Triangular Grids}}, version \texttt{d2e8539}, especially \S\S157,214,543--544,552--553 and 571. The argument uses its energy normalization and its estimates before any lattice labelling.
+\end{document}

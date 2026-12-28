@@ -4,6 +4,8 @@
 
 Jiangjie Qiu，2026 年 12 月 28 日独立工作稿，数学审读待定。OpenAI Codex 协助推导、核算、撰写及排版。本稿沿用 [d2e8539 的第 157、518、565、614 至 629 节](https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex) 的归一化与几何约定。既有存档及其署名不变。
 
+**不预设两段距离的第二邻居界**　[6 页论文](second-neighbour/No-Terminal-Contacts.pdf) · [中文与整数证书](second-neighbour/README.md)。任意水平整数周期，总近优差不超过 $10^{-5}$ 时，每个点至少有两个距离小于 1.22 的邻居。加上两段距离规则后排除所有单叶。
+
 **单向两层回折的任意周期能量界**　[23 页论文](two-layers/Two-Layer-Returns.pdf) · [中文导读与整数核验](two-layers/README.md)。同一段上坡可连续两次后退。带标号情形另查三类短路径。无标号情形在接触、环带和步序条件下得到至少 $0.021(h-P)$ 的能量差，并恢复完整三角半网格。
 
 **单向一层回折的任意周期能量界**　[19 页论文](columns/One-Layer-Returns.pdf) · [中文导读与整数核验](columns/README.md)。每列允许比前向主体多一个点，排除单边悬挂。不限制回折次数和间距。带标号情形只测单位边长和三角形定向。无标号情形在接触、环带和步序条件下得到完整恢复。
