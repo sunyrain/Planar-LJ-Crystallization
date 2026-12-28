@@ -1,0 +1,4 @@
+PASS scalar bounds and 3355 complementary-walk counts
+PASS exterior {'nodes': 89, 'gain': 45} max depth 10
+PASS pentagon {'nodes': 709, 'geometry': 117, 'gain': 238} max depth 20
+PASS all bounds and complete real-box covers

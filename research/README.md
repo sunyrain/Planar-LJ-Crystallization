@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Merged pores · 28 December 2026
+
+**[Finite clusters of touching pores](2026-12-28/merged-pores/Merged-Pores.pdf)** · [Proof and all numerical checks · 中文](2026-12-28/merged-pores/README.md)
+
+Join pores sharing even one vertex. At every horizontal integer period $P\ge3$, any maximal cluster finite in the plane lift and disjoint from the upper face has exterior perimeter at least nine and total member excess $Q=\sum_F(p_F-3)\ge6$, under the stated two distance windows and near-optimality. At every length, $|2Q-\sum_X(6-d_X)|<V/11$ for the $V$ distinct member vertices. The estimates allow repeated visits and enclosed pockets. Clusters touching the upper face and infinite chains in the lift are outside the theorem.
+
 ## Short pores · 28 December 2026
 
 **[Short pores in a two-window Lennard-Jones surface](2026-12-28/pores/Short-Pores.pdf)** · [Proof, scope and reproducible checks · 中文](2026-12-28/pores/README.md)

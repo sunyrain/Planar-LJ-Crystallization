@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Finite components of pores in a Lennard-Jones surface},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent working supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Finite components of pores}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.17}
+\newcommand{\head}[1]{\par\addvspace{4pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\G}{\textup{[G]}}
+\newcommand{\SP}{\textup{[S]}}
+\newcommand{\sa}{\mathcal A}
+\newcommand{\ssq}{\hfill$\square$}
+\newcommand{\degm}{^{\circ}}
+\newcommand{\code}{\texttt{verify\_merged.py}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Finite components of pores in a Lennard-Jones surface}{title}
+{\color{navy}\LARGE\bfseries Finite components of pores in a\\[3pt] Lennard--Jones surface\par}
+{\color{sea}\large Outer perimeters and face excess at every horizontal period\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement. Mathematical review is pending. OpenAI Codex assisted with derivations, proof checks, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+A pore can share vertices, edges and even a dangling path with other exposed sectors. We group touching bounded nontriangular faces in the planar lift. The shortest new case is an octagon with a particle inside. The comparison there replaces one particle orbit by two. A separate count on all complementary walks controls the total face excess of each group.
+
+\head{Theorem}
+Use the horizontal problem of \G, \S157, with either tail specified in Section 1 below. Assume an integer period $P\ge3$ and
+\begin{equation}
+ E_T-Pc(P)\le10^{-5},\qquad
+ |X-Y|\in[.98,1.02]\cup(1.22,\infty)
+ \quad\text{for distinct sites in the lift}.
+ \label{env}
+\end{equation}
+Contacts are all pairs in the first window. Call a bounded nontriangular face of this graph a pore. Join pores whenever their boundaries share a vertex. Take a nonempty \emph{finite connected component} $\mathcal C$ of this adjacency graph in the lift. Suppose no vertex of its pores is incident to the upper unbounded face.
+
+Let $\Gamma$ consist of all the boundary edges and vertices of the pores in $\mathcal C$. Let $n$ count the edge sides in the unbounded face walk of $\Gamma$. For each pore $F$ let $p_F$ count its boundary edge sides, including both sides of any bridge on that face. Then
+\begin{equation}
+ \boxed{\displaystyle n\ge9,\qquad Q=\sum_{F\in\mathcal C}(p_F-3)\ \ge6.}
+ \label{bounds}
+\end{equation}
+For the $V$ distinct vertices of $\Gamma$, let $d_X$ be their degrees in the full contact graph. At every perimeter there is also a two-sided estimate
+\begin{equation}
+ \left|2Q-\sum_{X\in\Gamma}(6-d_X)\right|<V/11 .
+ \label{introdefect}
+\end{equation}
+Thus $Q>5V/11$. For $V\le11$ the integer inside the absolute value vanishes.
+
+\head{What is counted}
+A single perimeter can surround several faces and occupied sites. The two bounds concern different quantities. The sum $Q$ credits only the member faces, even if the component surrounds other pores. It gives at least six units per translation class of such components in the pore excess per repeat.
+
+\head{Scope}
+The earlier isolated-face theorem \SP\ gives ten sides if every other sector at each visit is triangular. We use it as an input. Neither bound in \eqref{bounds} assumes isolation. We leave open optimality of the constants, larger components, components meeting the upper face, those infinite in the lift, and removal of the two-window hypothesis in \G, \S629.
+
+\topic{lift}{1. The lift and the competing energy}
+The period vector is $(P,0)$. Above a finite band there is vacuum. At depth use the standard horizontal triangular lattice of unit spacing, or a displacement of a translate of that lattice summable per repeat, as in \G, \S157. In \eqref{env}, $E_T$ is the excess energy per repeat and $c(P)$ the infimum per unit length with the exact bulk tail and separation $.855$.
+
+\head{Inputs from \G\ and \SP}
+The comparison and potential bounds are those of \G, \S\S157, 306, 348, 540, 544, 571, in the normalization of \SP, Section 1. Write $e_*<0$ for the bulk energy per site and $\phi=-V$ for attraction. Then
+\[
+ \phi(r)=2\alpha r^{-6}-\alpha^2r^{-12},\qquad
+ 1.06091<\alpha<1.060912,\qquad |e_*|<3.385 .
+\]
+A finite edit per repeat preserving separation $.855$ competes with $Pc(P)$, by truncation at depth for the summable tail. For a net addition of one orbit the bulk cost is $|e_*|$. All pairs between an edited orbit and the unchanged part are counted by fixing the edited representative and summing over the unchanged lift. Pairs within one orbit have weight one half in the corresponding image sum. The finite edits need not preserve the two windows.
+
+By \G, \S\S552, 565, the contact graph is connected and plane with empty contact triangles. Indeed the cutoff $1.147$ in that result selects exactly our contacts. Separation gives local finiteness. As in \G, \S\S242, 327, cut at a sufficiently deep complete row, keeping that row. The graph remains connected since paths below can be replaced along the row. Cap the two ends of the cylinder. The two cap faces are distinct. Other faces lift to bounded faces since their interiors are disks disjoint from the caps with finite boundary walks. Restoring the full triangulation at depth leaves the vacuum side as the only unbounded face in the lift.
+
+\head{One period}
+No nonzero period translation can stabilize a finite nonempty $\mathcal C$. Two translates sharing a pore or even a boundary vertex would coincide by maximality. Thus each translation class contributes exactly its $Q$ to the sum of $p_F-3$ over pore orbits. Distinct classes contribute disjointly. No strip cut is used to draw $\Gamma$. A component can cross the chosen period seam. An infinite chain of touching pores remains outside our theorem even if its projection is finite.
+
+For example, let $V_0,E_0$ be the vertex and edge counts of the cut graph on the cylinder, and $R_0$ the number of component classes satisfying the theorem. With $h_0$ the upper walk length in edges, \eqref{bounds} implies
+\[
+ 3V_0-E_0-P=h_0+\sum_{\text{pore orbits}}(p_F-3)
+                   \ \ge\ \lceil P/1.02\rceil+6R_0 .
+\]
+Indeed the bottom walk has length $P$ and the upper walk winds once. Count edge sides and apply Euler's formula on the sphere. For the last bound use horizontal projection.
+
+\head{Isolation}
+We shall invoke \SP\ only in the same setting \eqref{env}. Its isolated pore means that at every visit all other sectors of the original graph at that vertex are contact triangles.
+
+\topic{boundary}{2. Which walks carry triangles?}
+Each member face survives as a bounded face of the finite connected plane graph $\Gamma$. Its entire boundary is present and its interior contains no edges or sites. Every edge of $\Gamma$ is incident to at least one member. Call all other faces of $\Gamma$ complementary, including its exterior and any bounded pockets it surrounds. These pockets can contain original contact triangles, particles and even separate components of pores. A bridge in $\Gamma$ borders one member twice and cannot occur on a complementary walk.
+
+Orient every complementary walk with the complementary side on the right. At a visit, the angle on the right consists of $k\ge1$ successive triangle sectors of the original graph. Indeed no other pore can touch the vertex by maximality and the upper face is excluded there. Rays in the open fan are precisely the original incident contacts omitted from $\Gamma$ in this sector. They number $k-1$. There can be several such fans at a vertex.
+
+\head{Angles}
+Set $\ell=.98$, $h=1.02$, $z=1.22$. The angle with arms $a,b$ and opposite side $c$ is $\sa(a,b;c)$. Every triangle angle lies in $[m,M]$, where
+\begin{align*}
+ 1.00220357<m&=\sa(h,h;\ell)<1.00220358,
+   &v&=\pi/3-m<.044994,\\
+ 1.09465774<M&=\sa(\ell,\ell;h)<1.09465775,
+   &u&=M-\pi/3<.047461 .
+\end{align*}
+The turn at a complementary visit is $\tau=\sum_{j=1}^k\theta_j-\pi$, where the $\theta_j$ are the fan angles. The sum of turns is $2\pi$ on the exterior walk and $-2\pi$ on each bounded complementary walk. Indeed one can round the corners separately on the complementary side inside disjoint small vertex disks. A thin regular neighbourhood of the connected plane graph has one Jordan boundary for each face. The signed rotation at each rounded visit is its original turn. This also counts repeated visits correctly.
+
+\head{Degree and privacy}
+Every original nontriangular opening exceeds $73^\circ$ by \G, \S565. This includes the full opening at a tip. Five other sectors already contribute at least $5m>287^\circ$. Each vertex of $\Gamma$ is on a member and has full contact degree $d\le5$. In particular $k\le4$ at a complementary visit since the fan has distinct extreme edges. For $k=4$ the remaining angle is at most $2\pi-4m<146^\circ$. An intervening ray would require two member sectors there, one along each extreme edge. Thus there is no such ray. The vertex belongs to just one pore at one visit, has $d=5$ and has degree two in $\Gamma$. We call this a private four. For $k=3$ there is at most one intervening ray, by $d\le5$.
+
+\topic{angles}{3. An integer turn count on each walk}
+On \emph{any} complementary walk let $N$ count visits. Let $x,y,w,r$ count visits with $k=1,2,3,4$ respectively, and write $q=\sum(k-3)=r-y-2x$. Put $\varepsilon=+1$ for the exterior and $-1$ for a bounded complementary face. We claim
+\begin{equation}
+  \left|q-6\varepsilon\right|
+   \le \kappa(N-x),\qquad
+   \kappa=6u/\pi<1/11 .
+ \label{turn}
+\end{equation}
+In particular, by integrality,
+\begin{equation}
+ q=6\varepsilon\qquad\text{whenever } N-x\le11 .
+ \label{sharp}
+\end{equation}
+
+\head{Packing the triangle angles}
+Across each walk edge one original triangle lies on the complementary side. The sum of its two endpoint angles differs from $2\pi/3$ by a quantity in $[-u,v]$. When there is a neighbouring fan angle at each end, include one such angle at each. The sum of the four then differs from $4\pi/3$ by a quantity in $[-2u,2u]$, by \SP, Section 2, equation (2). These estimates depend only on the adjacent filled triangles. We have $v<u$ by Section 2.
+
+A one requires its two incident edges to see the same triangle. If a triangle on the complementary side has all three edges on the walk, it is itself a bounded complementary face, by emptiness of contact triangles. Then $k=1$ throughout and \eqref{turn} holds exactly. Otherwise no two ones are consecutive. Count all three angles of each triangle at a one at once, with total $\pi$. These groups have disjoint angle incidences. For each remaining edge count its endpoint pair. This uses $N-2x$ pairs, all disjoint, since a visit with at least two triangles has separate first and last angles.
+
+Of those pairs retain at least $J=\max(0,N-2x-2y-w)$ to be enlarged to four angles. Discard edges meeting a two and then at most one per three to give each three at most one retained edge. There is one unused internal angle at a three and two at a four, so the enlargements are disjoint.
+
+\head{Total error}
+From the nominal turn $q\pi/3$ a raw absolute error bound would be $(3N+q)u$. Save $3u$ per triple, $u$ per pair and a further $u$ for each enlargement. Since $J\ge q+x$,
+\[
+ |2\pi\varepsilon-q\pi/3|
+    \le \bigl(3N+q-3x-(N-2x)-J\bigr)u
+    \le 2(N-x)u .
+\]
+This proves \eqref{turn}, with the strict constant bound from $22u<\pi/3$. In particular the estimate applies with repeated vertices without counting an angle twice.
+
+\topic{pinch}{4. Repeated vertices of the exterior walk}
+Let $B$ consist of the edges of the unbounded face walk of $\Gamma$. Every edge of $B$ occurs just once on the walk since the opposite side belongs to a member. Thus $B$ is connected without bridges, and each edge lies on its exterior. Its blocks are simple cycles. Indeed the outer boundary of a two-connected plane block is a simple cycle, and no edge strictly inside that cycle could be exterior. Equivalently, an interior path joining points of the cycle would have an edge with neither side exterior. Different cycles meet only in cut vertices. If there are $t$ cycles and $b$ distinct vertices, then
+\begin{equation}
+ b=n-t+1,\qquad n\ge4t .
+ \label{cactus}
+\end{equation}
+A triangle block would be an empty triangle on the member side. This explains the minimum four.
+
+\head{Short runs}
+For use below we recall the bounds of \SP, Sections 2--3, on the sum of $j$ consecutive turns at fours.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}\toprule
+$j$&1&2&3&4\\ \midrule
+Lower & .8672 &1.8194&2.7717&3.7240\\
+Upper &1.2371&2.3792&3.5213&4.6640\\ \bottomrule
+\end{tabular}
+\end{center}
+For instance, use the four-angle estimate at all $j-1$ shared edges and the single-angle bounds for the remaining four angles. Six edges with five internal fours have chord shorter than $.951$ by the projection bound of \SP, Section 3, so their ends coincide by separation. Five edges with four internal fours have chord longer than $.14$. Indeed align the middle edge horizontally. The two extreme points have horizontal coordinates on opposite sides of its midpoint with magnitudes at least
+$\ell/2+\ell\cos(1.238)+h\cos(2.38)>.07$,
+as in \SP, Section 8. Neither chord calculation needs privacy of the endpoints.
+
+\head{End cycles}
+If $t\ge2$ there are at least two cycles each attached to the rest at just one cut vertex, by the tree of blocks and cut vertices. On such an end cycle every other vertex has interior angle at least $2\pi-4M>109^\circ$. At the cut vertex the angle exceeds $73^\circ$ since it contains a member sector. A four-cycle is impossible by the angle sum. In a five-cycle all four ordinary vertices must be fours, since
+\[
+  3(4M-\pi)+(3M-\pi)+107^\circ<2\pi .
+\]
+This contradicts the five-edge chord bound. Thus $t\ge2$ gives $n\ge4t+4\ge12$.
+
+\topic{oct}{5. Exterior perimeters up to eight}
+Suppose $n\le8$. The exterior is a simple polygon by Section 4. Equation \eqref{sharp} gives $q=6$, hence $n\ge6$. At six every vertex is a private four. No ray goes into the polygon, which is therefore empty by connectedness. This is an isolated six-face, excluded by \SP. At seven at most one vertex is not a four. Five consecutive fours would force a six-edge return on a longer simple cycle.
+
+At eight the same return bound permits at most six fours. Hence there are exactly six and two threes. Up to cyclic order and reflection the words are $34434444$ and $34443444$, according to the split of the six fours between the threes. Privacy at the threes has not been assumed.
+
+\head{The split two and four}
+For $34434444$ index the visits from zero. Give edge $i$ leaving visit $i$ its nominal heading from the list
+\[
+         \tfrac\pi3(-1,0,1,1,2,3,-2,-1)
+\]
+modulo $2\pi$. Write $\beta_i$ for the actual heading less the nominal one, unwrapping the nominal turns as $0$ or $\pi/3$. Thus $\beta_i-\beta_{i-1}$ is the turn error at visit $i$. The errors sum to zero. Rotate so that $\beta_3+\beta_7=0$.
+
+The arc $3443$ gives $|\beta_3-\beta_7|\le8u$ by using three four-angle groups and two single angles. Each of $34,43$ gives absolute error at most $5u$. Consequently
+\[
+ |\beta_3|,|\beta_7|\le4u,\quad
+ |\beta_1|\le5u<.238,\quad
+ |\beta_4|,|\beta_6|\le8u<.38 .
+\]
+Here we used $v\le u$, directly from the contact angle bounds. By the two threes, $|(\beta_2+\beta_0)/2|\le3u<.143$. The two arcs $44$ give
+\[
+ \beta_2-\beta_0\le6u,\qquad \beta_4-\beta_6\le2u+4v .
+\]
+Pair the horizontal projections of edges $2,0$ and $3,7$, all positive, then those of $4,6$, both negative. Use the cosine addition formula with the half-difference and the mean. For the negative pair a mean cosine at most one suffices. For edge $5$ allow $-h$. The full horizontal displacement is at least
+\[
+ \ell\bigl(\cos .238+2\cos(\pi/3+3u)\cos .143+2\cos(\pi/3+4u)\bigr)
+     -h\bigl(1-2\cos(2\pi/3+u+2v)\bigr)>.043 .
+\]
+This contradicts closure and leaves just the equal split.
+
+\topic{pent}{6. Two pentagons in a common frame}
+Let $A,B,C,D,E,B',C',D'$ be the vertices of $34443444$ in order, with threes at $A,E$. On the arc $ABCDE$ put $C=(0,0)$ with the inward bisector pointing up. Take $\theta=\tau_C/2$, $\beta=\theta+\tau_B$, $\gamma=\theta+\tau_D$. With $s,t,r,v_0\in[\ell,h]$ write
+\begin{align*}
+ B&=(-t\cos\theta,t\sin\theta),& D&=(r\cos\theta,r\sin\theta),\\
+ A&=B+(-s\cos\beta,s\sin\beta),& E&=D+(v_0\cos\gamma,v_0\sin\gamma).
+\end{align*}
+By Section 4, $.4336\le\theta\le.61855$ and $1.343<\beta,\gamma<1.809$, averaging one- and two-turn bounds. The extreme horizontal coordinates extend past $\pm.54$. The height difference of $A,E$ is at most
+\[
+       (h-\ell)\sin .619+h-\ell\min(\sin1.343,\sin1.809)<.091 .
+\]
+Thus $|AE|>1.08$, and the inclination $\omega$ of $AE$ satisfies $|\omega|<.088$. The closing angles $\gamma_A=\beta+\omega$, $\gamma_E=\gamma-\omega$ are in $[1.255,1.897]$. These angles and the internal turns give a strictly convex pentagon. Indeed the five positive turns sum to $2\pi$. The other arc gives a second such pentagon, on the opposite side of the chord by the reverse traversal. Their union is the closed octagon.
+
+No interior boundary chord can be a contact. Only $A,E$ admit inward rays, and $|AE|>h$. If there are no interior particles we have the isolated octagon excluded by \SP. For any interior particle we now derive strong restrictions.
+
+\head{Chord coordinates}
+Write $A=(-a,0)$, $E=(a,0)$ and take positive height toward one chosen pentagon. In this frame write $B=(-p,b_1),D=(q_1,d_1),C=(g,k_1)$. Then
+\begin{align}
+ |a-p|,|a-q_1|&\le.34,& .92&<b_1,d_1\le h,\notag\\
+ 1.59< |BD| &<1.852,&1.58&<p+q_1\le1.852 .
+ \label{frame}
+\end{align}
+Use the closing angles for the first row. The length $|BD|$ is between $2\ell\cos .619$ and $2h\cos .4336$. The horizontal difference is positive by $2a>1.08$ and loses at most $.10^2$ on squaring. The distance of $C$ to the midpoint of $BD$ is at most $\sqrt{h^2-1.59^2/4}<.64$. Thus $C$ lies horizontally between $B,D$ and has height below $1.66$.
+
+At either endpoint the two closing angles sum to at least $2\pi-3M>2.999$. Some pentagon therefore has $\gamma_A+\gamma_E\ge2.999$. On that side
+\[
+ 2a=p+q_1+s\cos\gamma_A+v_0\cos\gamma_E
+      \le1.852+2\cos(1.4995)+.04<2h
+\]
+by adding cosines and paying $.02$ per length error. This bound holds for the common chord.
+
+\topic{particle}{7. There is just one interior particle}
+Take \emph{any} interior site $I=(X,T)$ and use the side in which $T\ge0$. If on the chord either side will do. It is farther than $z$ from every four, since a contact from inside would enter a private four through its member sector. If $T\ge.23$, then $|T-b_1|,|T-d_1|\le.79$. Hence
+\[
+ |p+X|,\ |q_1-X|>\sqrt{z^2-.79^2}>.926 .
+\]
+Both horizontal differences must be positive. By convexity and \eqref{frame} the pentagon extends at most $.34$ beyond $B,D$ on their respective sides. Adding contradicts $p+q_1\le1.852$. We obtain $|T|<.23$ in a fixed frame.
+
+Separation from $A,E$ now gives $a\pm X>\sqrt{\ell^2-.23^2}>.95$, using the same $.34$ bound on extensions beyond $A,E$. Thus $a>.95$ and both distances are at most $\sqrt{(2h-.95)^2+.23^2}<z$. They must be contacts. Subtract their squares to get
+\begin{equation}
+ .95<a<h,\qquad |X|\le(h^2-\ell^2)/(4\cdot.95)<.022,\qquad
+ |T|< .23 .
+ \label{old}
+\end{equation}
+The box for $(X,T)$ has diameter below $\ell$. This proves uniqueness without assuming that the member faces exhaust the disk. The two contacts to $A,E$ are the only contacts of $I$. No contacts to exterior points can cross the polygon.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.78]
+\foreach \s/\caption in {0/{Old lift},3.95/{Local replacement}}{
+ \begin{scope}[shift={(\s,0)}]
+ \fill[sea!6] (-1,0)--(-.82,1)--(0,1.5)--(.88,1)--(1,0)--(.90,-1)--(0,-1.5)--(-.85,-1)--cycle;
+ \draw[sea,very thick] (-1,0)--(-.82,1)--(0,1.5)--(.88,1)--(1,0)--(.90,-1)--(0,-1.5)--(-.85,-1)--cycle;
+ \draw[muted,dashed] (-1,0)--(1,0);
+ \foreach \x/\y/\z/\dir in {-1/0/A/left,-.82/1/B/left,0/1.5/C/above,.88/1/D/right,1/0/E/right,.90/-1/{B'}/right,0/-1.5/{C'}/below,-.85/-1/{D'}/left}
+   \fill[navy] (\x,\y) circle(.036) node[\dir] {\small $\z$};
+ \ifdim \s pt=0pt
+   \draw[navy,thick] (-1,0)--(.015,.13)--(1,0);
+   \fill[navy] (.015,.13) circle(.045) node[above] {$I$};
+ \else
+   \foreach \x/\y/\lab in {.075/.465/+,-.05/-.465/-}
+     \fill[rust] (\x,\y) circle(.048) node[right] {$W_{\lab}$};
+ \fi
+ \node[muted] at (0,-2.10) {\small\caption};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}Schematic positions only. The dashed chord defines the coordinate frame. The two new horizontal offsets can be chosen independently. No claim of feasibility is made for the sketched old boundary.}
+
+\topic{remote}{8. Replacing one orbit by two}
+Remove the orbit of $I$ and insert the orbits of
+\[
+ W_\pm=(\sigma_\pm,\pm H),\qquad H=.465,\quad |\sigma_\pm|\le.10 .
+\]
+Each moves less than $.706$ from $I$. Their mutual distance is in $[.93,.952]$, where $\phi$ is positive and increasing. Distinct images across repeats stay at least $3-2\cdot.706$ apart, so the two new orbits are distinct and all their further mutual and self attractions help. The self attraction lost from the removed orbit is bounded by
+\begin{equation}
+ \frac{2\alpha}{3^6}\sum_{j\ge1}j^{-6}<.0035 ,
+ \label{self}
+\end{equation}
+using $\sum_{j\ge1}j^{-6}\le6/5$. Every boundary point lies less than $3$ from $I$ by \eqref{frame}--\eqref{old} and the midpoint estimate for $C$. Thus no boundary point is removed. Repeated representatives of a surviving orbit count as distinct points in the sums against $I,W_\pm$.
+
+\head{All other surviving sites}
+For a surviving site $Z$ off the octagon, the segment from $I$ to $Z$ meets a boundary edge. One endpoint is a four, at distance greater than $z$ from $I$. At parameter $t$ on the edge toward this endpoint the squared distance from $I$ is at least
+\[
+ (1-t)\ell^2+tz^2-t(1-t)h^2
+ \ \ge\ \ell^2-(h^2+\ell^2-z^2)^2/(4h^2)>.947^2 .
+\]
+This is the squared-distance identity for an affine average. On the other side the distance to $Z$ is at least $\sqrt{\ell^2-h^2/4}>.836$. Hence $r=|Z-I|>1.78$ and $|Z-W_\pm|>1.07$. We show
+\begin{equation}
+            \phi(|Z-W_+|)+\phi(|Z-W_-|)\ge\phi(r).
+ \label{pointwise}
+\end{equation}
+
+Reflect the vertical coordinate if necessary so $y=(Z_y-T)/r\ge0$. Put $s=1/r$. The normalized squared distances are at most
+\[
+ U_\pm=1+2s\bigl(.122\sqrt{1-y^2}+y(T\mp H)\bigr)
+                      +s^2\bigl(.122^2+(T\mp H)^2\bigr).
+\]
+For any larger upper bounds $\overline U_\pm$ the decreasing branch of $\phi$ applies. After dividing by $2\alpha/r^6$ it suffices that
+\[
+ \sum_{\pm}\overline U_\pm^{-3}
+       (1-.531\,\bar s^6/\overline U_\pm^3)\ge1
+\]
+where $\bar s\ge s$. The test \texttt{outside} checks this on $[0,.562]\times[0,1]\times[-.23,.23]$ for $(s,y,T)$ by outward interval evaluation. All terms of the new and old attraction sums converge absolutely by separation.
+
+\topic{offset}{9. Enclosures in one pentagon}
+Consider either half, with its chosen pentagon at positive height. Here $T$ is signed. Suppress the subscripts on $q_1,b_1,d_1,k_1$ in Sections 9--10 only. By reflection we may take $p\le q$. Since $2a>1.90$, Section 6 improves to $|\omega|<.049$, both closing angles in $[1.294,1.858]$, and
+\begin{equation}
+ |a-p|,|a-q|\le.29,\qquad b,d\in[.93,h].
+ \label{better}
+\end{equation}
+
+\head{A direction bound}
+Put $\lambda=\angle CBD$ and let $\psi$ be the inclination of $BD$. In the original frame of Section 6,
+\[
+ |\tan(\lambda-\theta)|=\frac{|t-r|}{t+r}\tan\theta
+ \le(.02/\ell)\tan .619<.015 .
+\]
+The angle difference is acute in magnitude. In the new frame the heading of $BC$ is $\psi+\lambda$ and $\gamma_A=\tau_B+\lambda+\psi$. Thus
+\[
+ \gamma_A\ge1.328-(b-d)_+/1.58,\qquad
+ a-p\le .25+.65(b-d)_+ ,
+\]
+using $h\cos1.328<.25$ and the unit Lipschitz bound on cosine. The reflected inequality gives $a-q\le .25+.65(d-b)_+$.
+
+\head{The middle vertex}
+Relative to the midpoint of $BD$, use a tangent coordinate $\zeta$ toward $D$ and an inward coordinate $L$ toward $C$, perpendicular to $BD$. With $R=|BD|$,
+\begin{equation}
+ |\zeta|\le(h^2-\ell^2)/(2R)<.026,\quad
+ \max\{.427,\sqrt{\ell^2-R^2/4}\}\le L
+ \le\min\{.575,\sqrt{h^2-R^2/4}\}.
+ \label{central}
+\end{equation}
+Indeed the squared distances to $B,D$ are $L^2+(R/2\pm\zeta)^2$, giving the radical bounds. The vector from $C$ to the midpoint has bisector projection in $[.428,.571]$ by the single-corner estimate of \SP, Section 4, with adjacent side mean $(t+r)/2$. Its transverse projection has magnitude at most $.02\cos .4336<.0182$. Squaring and using $|\zeta|<.026$ gives the constants in \eqref{central}. With $e=|b-d|/1.58$, $|\sin\psi|\le e$ and $\cos\psi>.99$. Resolving into coordinates gives
+\[
+ |g-(q-p)/2|\le .026+.575e,\qquad
+ |k-(b+d)/2-L|\le .026e+.575e^2/1.99 .
+\]
+
+Finally $T\le\min(.23,\sqrt{h^2-a^2})$ by the contact constraints. For each $B,C,D$ at coordinates $(x,y)$, we also have $T\le y-\sqrt{z^2-(|x|+.022)^2}$ when the root is real, since $y>T$ and the distance to $I$ exceeds $z$.
+
+\topic{pay}{10. The gain on the boundary}
+Fix a pentagon as in Section 9. For $U\in\{B,C,D\}$ write its coordinates as $(x_U,y_U)$. Let $W=(w,H)$ be the new site on this side. For the opposite new site use only $|\sigma|\le.10$. Define
+\begin{align}
+ \mathcal D(w)={}&\sum_{U\in\{A,B,C,D,E\}}\phi(|U-W|)
+       +\tfrac12\phi(2H)-1\notag\\
+ &+\sum_{U\in\{B,C,D\}}
+ \left[\phi\left(\sqrt{(|x_U|+.10)^2+(y_U+H)^2}\right)-\phi(|U-I|)\right].
+ \label{gain}
+\end{align}
+We charge one for half the original attraction to $A,E$, since $\phi\le1$. The opposite new site is at least $.93+H$ from each of $B,C,D$, so the upper radius used in \eqref{gain} gives a lower attraction. The term $\phi(2H)/2$ credits half the minimum mutual attraction.
+
+\head{Certificate}
+The test \texttt{half} proves that some $w\in\{0,.025,.05,.075,.10\}$ satisfies
+\begin{equation}
+ \mathcal D(w)\ge1.76,\qquad |U-W|\ge.855\quad(U=A,B,C,D,E).
+ \label{half}
+\end{equation}
+It covers $(a,p,q,b,d)$ in the box
+\[
+ [.948,1.02]\times[.64,.926]\times[.64,1.25]\times[.93,1.02]^2 .
+\]
+This contains every case by \eqref{frame}, \eqref{old}, \eqref{better}, $p\le q$ and $q\le1.852-p$. The code tightens the box by these linear inequalities, the length constraints on $AB,DE$ and the direction bounds of Section 9. It encloses $R^2=(p+q)^2+(b-d)^2$ and applies \eqref{central} and the two coordinate bounds. A common upper bound on $T$ gives lower radii for the old attractions, always at least $z$. For the new radii we square coordinate intervals, take their sum and its square root, and use the smaller endpoint attraction since $\phi$ has only one maximum.
+
+\head{Both choices at once}
+The reflection choosing $p\le q$ may be different in the two halves. Each proposal allows every opposite offset in $[-.10,.10]$, so the two choices are compatible. Adding \eqref{half} counts all boundary gains and the new mutual pair once. With \eqref{self}, \eqref{pointwise} and the bulk cost, the improvement per repeat exceeds
+\[
+                2(1.76)-.0035-3.385>.13 .
+\]
+All new separations exceed or equal $.855$. This contradicts \eqref{env} and completes the proof of $n\ge9$.
+
+\topic{Euler}{11. An identity for all complementary walks}
+Return to the full component $\mathcal C$. From here on $q$ denotes the turn count of Section 3 and $b$ the number of distinct exterior vertices. Let the bounded complementary walks have lengths $m_i$ and turn counts $q_i=\sum(k-3)$, for $1\le i\le g$. Write $m_*=\sum_i m_i$. The full degrees $d_X$ count original contacts. Then
+\begin{equation}
+ \boxed{\displaystyle
+  2Q=\sum_{X\in\Gamma}(6-d_X)+q-6+\sum_{i=1}^g(q_i+6).}
+ \label{Euler}
+\end{equation}
+Indeed let $\Gamma$ have $V$ vertices, $E$ edges and $f$ member faces. By Euler's formula $f=E-V+1-g$. The sum of the member perimeters is $2E-n-m_*$. In $\sum_X d_X-2E$ each omitted spoke at a vertex is counted once there, even when both endpoints belong to $\Gamma$. These omitted ends are exactly the $k-1$ interior rays of each complementary fan. Thus
+\[
+ 2Q=6V-2E-6+6g-2(n+m_*),
+ \qquad \sum_X d_X-2E=q+\sum_iq_i+2(n+m_*) .
+\]
+This proves \eqref{Euler} including bridges and all pockets.
+
+\head{A bound uniform in the number and size of pockets}
+Let $\nu$ count all complementary visits with $k\ge2$ across the exterior and every bounded complementary face. Summing \eqref{turn} in \eqref{Euler} gives
+\begin{equation}
+ \left|2Q-\sum_{X\in\Gamma}(6-d_X)\right|
+      \le \kappa\nu\le\kappa V<V/11 .
+ \label{defect}
+\end{equation}
+Indeed a fan counted by $\nu$ uses at least three distinct rays at its vertex. Two complementary fans cannot share a ray. An interior ray lies strictly inside one sector of $\Gamma$, and each extreme edge of such a sector has a member face on its opposite side. Since $d_X\le5$, there is at most one counted fan per vertex. This proves $\nu\le V$ and explains why small bounded pockets or a bound on their number are unnecessary.
+
+In particular
+\begin{equation}
+ Q>5V/11,\qquad
+ 2Q=\sum_{X\in\Gamma}(6-d_X)\quad\text{if }\nu\le11 .
+ \label{tight}
+\end{equation}
+The lower bound uses $6-d_X\ge1$ everywhere. The equality uses integrality and holds, in particular, whenever $V\le11$. Both statements involve the member faces alone. Pores behind a complementary walk have contributed no excess to this calculation.
+
+\topic{last}{12. Small excess forces an impossible dissection}
+Suppose $Q\le5$. Equation \eqref{tight} gives $V\le10$ with $2Q=\sum_X(6-d_X)$. The exterior walk must be simple. If $t\ge2$, Section 4 gives $V\ge b=n-t+1\ge3t+5\ge11$. Thus $9\le n\le10$ and $q=6$ by \eqref{sharp}.
+
+\head{Short arcs}
+On a path of two to four exterior edges whose internal visits are all fours, or all fours except for one three, the chord is longer than $h$. A two-edge chord is at least $2\ell\cos .619$. For three edges project on the middle edge to get at least $\ell(1+2\cos1.238)$. For four edges project on the bisector of the two middle headings. Together they contribute at least $2\ell\cos .619$. With all fours each outer heading has deviation at most $1.809$ by Section 6, so the total is at least $2\ell\cos .619+2h\cos1.82>h$. With a central three both outer projections are positive since $|\tau|<.143$ at a three. With a three at one end the two deviations are at most $.762$ and $1.857$, giving $2\ell\cos .619+\ell\cos .762+h\cos1.857>h$.
+
+\head{Nine}
+Any chord of $\Gamma$ between nonconsecutive exterior vertices would have two endpoints with $k\le3$. As $\sum(4-k)=9-q=3$, a shortest arc of two to four edges between them contains at most one internal non-four, necessarily a three. The short-arc estimate prevents the chord. Thus all edges besides the cycle can only form a star from a single interior vertex to at most three exterior non-fours. No bounded complementary face is possible. Its boundary would require a cycle entirely off the exterior edges. An interior vertex would therefore have full degree at most three and cost at least three in \eqref{tight}, besides the nine exterior units. Otherwise the cycle alone bounds an isolated nine-face excluded by \SP.
+
+\head{Ten}
+Here $V=10$, $q=6$ and every $d_X=5$ by \eqref{Euler}--\eqref{tight}. Without chords the single decagon costs $Q=7$. Otherwise the dissection by noncrossing chords has at least two terminal polygons, each with one chord, since successive cuts give a tree of pieces. All internal vertices of their exterior arcs have degree two in $\Gamma$ and hence $k=4$. Each arc has length at least five by the chord bound and at most five by the six-edge return. Two such arcs exhaust the cycle, with the same two endpoints. There is just one chord. Its endpoints have $k=3$ by $d_X=5$, giving $q=8$, a contradiction. This proves $Q\ge6$.\ssq
+
+\topic{check}{13. Reproducibility and scope}
+Use \texttt{python -B verify\_merged.py} with Python 3.10 or later and the standard library. Keep assertions enabled. The expected output is in \texttt{verify\_merged.log}.
+
+\head{Real intervals}
+All constants are rational in the checker. Trigonometric evaluations use Taylor polynomials through degree 36 with remainder at most $4^{37}/37!$. The bracket on $\pi$ follows from the sine signs near $3.141593$. Square roots are rounded out using integer square roots on a grid of $10^{-6}$. For a positive argument $r$, lower and upper bounds for attraction use
+\[
+   2\alpha_-r^{-6}-\alpha_+^2 r^{-12},\qquad
+   2\alpha_+r^{-6}-\alpha_-^2 r^{-12},
+    \qquad(\alpha_-,\alpha_+)=(1.06091,1.060912).
+\]
+For an upper or lower radius on the decreasing branch we first use monotonicity of the true attraction. A new distance below $.855$ in the lower enclosure prevents certification for that proposal.
+
+\head{Coverage}
+The exterior test uses the upper endpoint of each coefficient linear in $T$ and both ends of the square term. The pentagon test discards boxes only by necessary inequalities, including $p\le q$ and the two side length bounds. It evaluates every bound on the surviving closed intervals. When the position or geometry is impossible, the box needs no gain. Each other terminal box admits a single certified gain for every point in it. A test that cannot decide bisects a coordinate into two closed children and checks both. Exceeding the depth guard would abort the run. There is no stored search tree.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Test & Nodes & Excluded & Gain leaves & Max depth\\ \midrule
+Exterior sites &89&0&45&10\\
+One pentagon &709&117&238&20\\ \bottomrule
+\end{tabular}
+\end{center}
+The checker additionally verifies scalar bounds and $3\,355$ complementary-walk counts in \eqref{sharp}, including the special triangle and all candidate counts with $N-x\le11$, $N\ge3$, $2x\le N$. The reductions to the real boxes and graph arguments still require mathematical review. The earlier isolated-face checks are in \SP.
+
+\head{References}
+\G\ J.~Qiu, \emph{Refined triangular grids and surface relaxation},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539/research/2026-12-25/Triangular-Grids.tex}{revision \texttt{d2e8539}}, 27 December 2026.
+\href{https://doi.org/10.5281/zenodo.25635207}{Archived working revision v4}.
+
+\SP\ J.~Qiu, \emph{Short pores in a two-window Lennard--Jones surface},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/tree/main/research/2026-12-28/pores}{working supplement and verifier}, 28 December 2026. See Sections 1--4, 8, 11 and the isolated-pore theorem.
+\end{document}

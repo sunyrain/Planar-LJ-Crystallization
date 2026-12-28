@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [Finite clusters of touching pores](research/2026-12-28/merged-pores/Merged-Pores.pdf)** · [Proof and all numerical checks · 中文](research/2026-12-28/merged-pores/README.md)
+
+Join pores sharing even one vertex. At every horizontal integer period $P\ge3$, any maximal cluster finite in the plane lift and disjoint from the upper face has exterior perimeter at least nine and total member excess $Q=\sum_F(p_F-3)\ge6$, under the stated two distance windows and near-optimality. At every length, $|2Q-\sum_X(6-d_X)|<V/11$ for the $V$ distinct member vertices. The estimates allow repeated visits and enclosed pockets. Clusters touching the upper face and infinite chains in the lift are outside the theorem.
+
 **28 December 2026 · [Short pores in a two-window Lennard-Jones surface](research/2026-12-28/pores/Short-Pores.pdf)** · [Proof, scope and reproducible checks · 中文](research/2026-12-28/pores/README.md)
 
 Every isolated pore of a near-minimizer in the stated distance windows has at least ten sides, at every horizontal integer period $P\ge3$. A second local exclusion applies to four successive fans of four triangles each, with single exposed sectors at both flanking visits on a single exposed walk, including the upper boundary. Isolation means all other sectors at every pore vertex are contact triangles. Long pores and vertices with multiple exposed sectors remain open.
