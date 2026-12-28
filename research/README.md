@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Nested returns · 28 December 2026
+
+**[Nested returns on periodic crystal slopes](2026-12-28/layers/Nested-Returns.pdf)** · [Proof and rational checks · 中文](2026-12-28/layers/README.md)
+
+A single strict ascent can contain arbitrarily many consecutive backward steps. On the marked slopes of the shared-peak theorem, supported layers satisfying the stated clearance cost at least $0.33I-0.121W$ above the base per mark, where $I$ counts their row intervals and $W$ is the first-layer size. No area bound is needed. The base pays this cost, so all-period recovery continues to hold under the distance and topology assumptions. This still leaves the general equality $c(P)=H_\infty$ open.
+
 ## Merged pores · 28 December 2026
 
 **[Finite clusters of touching pores](2026-12-28/merged-pores/Merged-Pores.pdf)** · [Proof and all numerical checks · 中文](2026-12-28/merged-pores/README.md)

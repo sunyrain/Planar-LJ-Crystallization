@@ -1,0 +1,14 @@
+base sites, stacks, area, intervals 1 1 0 0
+base sites, stacks, area, intervals 2 2 1 1
+base sites, stacks, area, intervals 3 5 7 5
+base sites, stacks, area, intervals 4 14 37 21
+base sites, stacks, area, intervals 5 42 176 84
+base sites, stacks, area, intervals 6 132 794 330
+base sites, stacks, area, intervals 7 429 3473 1287
+base sites, stacks, area, intervals 8 1430 14893 5005
+base sites, stacks, area, intervals 9 4862 63004 19448
+base sites, stacks, area, intervals 10 16796 263950 75582
+geometry tests 23713
+eight triangular stacks through height 128
+direct covariance, directions, crossing events 11613 1332252
+PASS

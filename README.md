@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [Nested returns on periodic crystal slopes](research/2026-12-28/layers/Nested-Returns.pdf)** · [Proof and rational checks · 中文](research/2026-12-28/layers/README.md)
+
+A single strict ascent can contain arbitrarily many consecutive backward steps. On the marked slopes of the shared-peak theorem, supported layers satisfying the stated clearance cost at least $0.33I-0.121W$ above the base per mark, where $I$ counts their row intervals and $W$ is the first-layer size. No area bound is needed. The base pays this cost, so all-period recovery continues to hold under the distance and topology assumptions. This still leaves the general equality $c(P)=H_\infty$ open.
+
 **28 December 2026 · [Finite clusters of touching pores](research/2026-12-28/merged-pores/Merged-Pores.pdf)** · [Proof and all numerical checks · 中文](research/2026-12-28/merged-pores/README.md)
 
 Join pores sharing even one vertex. At every horizontal integer period $P\ge3$, any maximal cluster finite in the plane lift and disjoint from the upper face has exterior perimeter at least nine and total member excess $Q=\sum_F(p_F-3)\ge6$, under the stated two distance windows and near-optimality. At every length, $|2Q-\sum_X(6-d_X)|<V/11$ for the $V$ distinct member vertices. The estimates allow repeated visits and enclosed pockets. Clusters touching the upper face and infinite chains in the lift are outside the theorem.

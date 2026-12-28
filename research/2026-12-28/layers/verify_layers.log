@@ -1,0 +1,14 @@
+unit gain, lower in millionths 37523825
+far price per column, upper in millionths 4710
+bridge checks 441
+base shells [(3, 3), (4, 3), (7, 6), (9, 3), (12, 3), (13, 6), (16, 3), (19, 6), (21, 6), (25, 3), (27, 3), (28, 6), (31, 6), (36, 3), (37, 6), (39, 6), (43, 6)]
+new interior price in trillionths 486293761495
+oriented directions 11613
+mean variance MW VW MI VI FW FI omitted-linear
+through 80 in trillionths 13719675069942 14803515667827 18132182080 35344691033 29328534468 47425544118 58579897538 81542010586 60313054332
+tails B, W or I, omitted-linear 23528455714 2668056447 1122659
+interior costs B W I in trillionths 28546719193483 114724827098 221278322610
+short detours 3597 states 621 record (1, 1, 1, 1, 1, 1, 1, 1)
+blocked in trillionths 242815616307 152131887641 3586338323
+rounded allowances per W, I 121/1000 33/50
+PASS

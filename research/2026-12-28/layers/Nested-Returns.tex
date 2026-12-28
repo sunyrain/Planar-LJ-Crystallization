@@ -1,0 +1,514 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Nested returns on periodic crystal slopes},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Nested returns on periodic crystal slopes}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.39}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\Ear}{\textup{[E]}}
+\newcommand{\Wing}{\mathsf W}
+\newcommand{\CapB}{\mathsf C}
+\newcommand{\hatt}[1]{\overline{#1}}
+\newcommand{\Strips}{\textup{[S]}}
+\newcommand{\Peaks}{\textup{[P]}}
+\newcommand{\spn}{\mathcal A}
+\newcommand{\str}{\mathcal E}
+\newcommand{\divv}{\mathcal I}
+\newcommand{\run}{\mathcal C}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\eps}{\varepsilon}
+\pdfbookmark[0]{Nested returns on periodic crystal slopes}{title}
+{\color{navy}\LARGE\bfseries Nested returns on periodic crystal slopes\par}
+{\color{sea}\large A boundary estimate independent of the number of added sites\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+A single ascent can run backwards for arbitrarily many consecutive steps. A bound on the energy loss per removed site then has the wrong scale. We compare the added layers to the bulk lattice using the same sites as origins of all the linear terms. Only translations of the boundary of this set need to be paid for.
+
+\head{Setting}
+Use \revs, \S157, at any horizontal integer period $P\ge3$ with either deep tail convention. Distinct sites in the lift have distances in $[.98,1.02]\cup(1.22,\infty)$. Join all pairs in the first interval. Above a deep cut the contact graph triangulates an embedded annulus with simple upper cycle. Write
+\[
+ \delta=E_T-Pc(P)\ge\Delta=E_T-P\HH,\qquad \delta\ge0 .
+\]
+
+\head{Theorem}
+Take a boundary described in Sections 1 and 2. Start with the simple strips and joined peaks of \Peaks. On any of their sides of length $K$ one may insert any stack of supported layers with the following clearance. In nominal half-unit columns measured from the ascending end, a site of layer $\ell\ge1$ must lie in
+\[
+             \boxed{160(\ell+1)\le x\le K-160(\ell+1).}
+\]
+Neither the number of layers nor their total area has a separate upper bound. There is no buffer required between successive layers.
+
+If any step is backward then $\delta>.0000116$. If $\delta\le10^{-5}$ the full triangular half-mesh is recovered and $\Delta\ge13\Bcal$ in the notation of \revs, \S254. At this gap the no-pore and simple-cycle hypotheses of \revs, \S629, suffice in place of the annulus hypothesis.
+
+\head{Scope}
+The theorem retains the distance, word and topology restrictions. It leaves the unrestricted equality $c(P)=\HH$ open. Section 17 gives a family of simple surfaces for which the number of added sites grows quadratically in $P$.
+
+\topic{base}{1. The boundary before adding layers}
+Use coordinates $(x,n)$ for $(x/2,\sqrt3 n/2)$, depth positive downwards. Develop the mesh from depth. The six headings starting at zero are
+\[
+ (2,0),\ (1,1),\ (-1,1),\ (-2,0),\ (-1,-1),\ (1,-1).
+\]
+On reflection reverse the word and negate the headings modulo six. We give the word test in the lift. All markings and choices are repeated periodically.
+
+\head{Blocks}
+Use single letters $0,1,5$ and the following blocks from \Peaks, \S1, with their mirrors,
+\begin{align*}
+ W_K&=54\,5^{K-2}0,& C_K&=54\,5^{K-1}1
+                         &&(K\ge2),\\
+ J^\omega_{K,L}&=54\,5^{K-1}M_\omega 1^{L-1}21,&
+ M_0&=0,\qquad M_1=51 &&(K,L\ge1,\ K+L\ge3).
+\end{align*}
+The sequence of blocks with no layers is the base word. Each single strip gives one mark and a joined block gives two, one on each side. Require the base word to pass the two tests in \Peaks, namely no $3$ and at most one backward diagonal per strict ascent or descent, breaking at every horizontal step. One can use the decomposition there. The replacement paths are $5^K,5^K,5^K1^L$ in the displayed order, with the reflected rules on reflection.
+
+\head{A mark}
+Orient the side upwards, taking its length to be $K$. The coordinates of its initial vertices and its list are
+\[
+ B=(0,2),\qquad C=(1,1),\qquad X_j=(j,-j)\quad(0\le j<m)
+\]
+where $m=K-1$ for $W_K$, and $m=K$ for $C_K$ and for either side of a joined block in its own orientation. The edges $X_j X_{j+1}$ have heading 5. The core of \Peaks\ replaces the side by the line of sites $(x,2-x)$ from $x=0$ through $K$. A joined summit has a separate site $H$ at $x=K$ when $\omega=1$. All changes in this paper lie strictly inside the horizontal interval of a mark.
+
+Use $b$ for the number of marks per period. The core and estimates from \Peaks\ will be used after verifying the deletion in Section 3.
+
+\topic{layer}{2. A word test by successive insertions}
+For each mark use
+\[
+             Z_{\ell,j}=(j-\ell,-j-\ell),\qquad Z_{0,j}=X_j .
+\]
+Take $A_0=[0,m-1]\cap\mathbb Z$ and finite index sets $A_\ell$ for $\ell\ge1$. For each maximal interval $[u,v]$ of $A_\ell$ require
+\[
+ [u,v+1]\subset A_{\ell-1},\qquad
+ 160(\ell+1)\le u-\ell\le v-\ell\le K-160(\ell+1).
+\]
+Integer intervals are understood. In increasing order of $\ell$ make the substitutions
+\[
+ \underbrace{5^{v-u+1}}_{\text{from }Z_{\ell-1,u}\text{ to }Z_{\ell-1,v+1}}
+       \quad\longmapsto\quad 4\,5^{v-u}0 .
+\]
+The new intermediate sites are $Z_{\ell,j}$ for $u\le j\le v$. Intervals in one row have at least one absent index between them. Thus their support paths are vertex-disjoint. All new layers taken together on one mark are denoted by $\spn$.
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.75cm,thick]
+\foreach \a/\b/\t in {0/10/0,1/6/1,8/9/1,1/3/2,5/5/2,1/2/3}{
+\foreach \i in {\a,...,\b}{
+ \ifnum\t>0
+   \draw[muted!45] (\i+.5*\t,\t)--++(-.5,-1);
+   \draw[muted!45] (\i+.5*\t,\t)--++(.5,-1);
+ \fi
+ \ifnum\i<\b \draw[muted!45] (\i+.5*\t,\t)--++(1,0);\fi
+}}
+\draw[sea,very thick] (0,0)--(10,0);
+\draw[rust,very thick] (1,0)--(2.5,3)--(3.5,3)--(4.5,1)--(5.5,1)--(6,2)--(7,0);
+\draw[rust,very thick] (8,0)--(8.5,1)--(9.5,1)--(10,0);
+\foreach \a/\b/\t in {0/10/0,1/6/1,8/9/1,1/3/2,5/5/2,1/2/3}{
+\foreach \i in {\a,...,\b}\fill[navy] (\i+.5*\t,\t) circle(2pt);}
+\foreach \t in {0,1,2,3}\node[anchor=west,font=\small] at (10.6,\t){$\ell=\t$};
+\end{tikzpicture}
+
+{\small\color{muted}A portion of one list turned through $60\ang$. The ends of the mark lie beyond the picture. The top run at left uses three successive backward steps.}
+\end{center}
+For example, the picture uses $A_1=[1,6]\cup[8,9]$, $A_2=[1,3]\cup\{5\}$ and $A_3=[1,2]$, up to a common shift far from the ends. It has eight occupied columns, five row intervals and fourteen added sites. The number of backwards steps it inserts is five.\par
+
+Write $W=|A_1|$ and $I=\sum_{\ell\ge1}\#\{\text{intervals in }A_\ell\}$. We will bound the additional energy from below by $.33I-.121W$, independently of $|\spn|$.
+
+\topic{peel}{3. Actual contacts and deletion}
+Start with the outermost intervals and undo the substitutions. We verify that each operation deletes the indicated disk from the actual mesh. This matters since development of an annulus need not at the outset separate all its vertices.
+
+\head{The two rows}
+Fix an outermost interval and write $T_j=Z_{\ell,j}$, $D_j=Z_{\ell-1,j}$ for its listed and supporting sites. The fan at a boundary vertex has three triangles less the signed turn in units of $60\ang$, by \revs, \S565. A single new site has just the triangle $D_uT_uD_{u+1}$. Otherwise the two end fans have two triangles each and the intermediate fans have three. Starting with the known edge $D_uT_u$ these force precisely
+\[
+ D_j T_j D_{j+1}\quad (u\le j\le v),\qquad
+ T_j T_{j+1}D_{j+1}\quad (u\le j<v).
+\]
+Indeed the fan orders determine successive headings. On the common row edge the triangle supplied by the preceding fan is the very same incident face. At the last fan the outgoing edge ends at the given $D_{v+1}$. This determines all incident edges of the sites to be removed.
+
+\head{Distinctness}
+Each new support in the open path from $D_u$ to $D_{v+1}$ has its own developed pair $(x,n)$. In the open columns of this mark, $x+n=-2\ell'$ identifies the layer $\ell'$ and $x-n=2j$ the index. Interior supports have no current boundary visits there. The only base visits there before the insertions are on the list, and an interior support in that list has been bypassed. Clearance avoids the ends, other marks and all their translates. Distinct pairs force distinct vertices, so the new supports were interior.
+
+\head{Remaining fans}
+Each newly exposed support loses three consecutive triangles out of six. Each endpoint loses one end triangle. Before removal the entering letter at $D_u$ was $5$ or $4$ and the outgoing letter at $D_{v+1}$ was $5$ or $0$. Thus the endpoints retain at least two triangles. The disk cuts leave a triangulated annulus with simple top and the induced contacts. Iteration gives exactly the base of Section 1. In particular \Peaks, \S\S2--3, applies to the base, with no energy assumption on it.
+
+\topic{plane}{4. The rotated lattice}
+Rotate nominal and physical frames together so that heading $5$ is horizontal to the right. Reflect both frames first when the mark descends. In this part of the proof write
+\[
+     e=(1,0),\qquad g=(-1/2,\sqrt3/2),\qquad f=e+g .
+\]
+Thus $Z_{\ell,j}=j e-\ell g$ relative to $X_0$. Inward steps $g$ and $f$ go to the two supports. Complete the nominal picture to a set
+\[
+   D=\spn\cup\{je+ng:j\in\mathbb Z,\ n\ge0\}.
+\]
+Its height graph is forward in the rotated frame. Indeed each substitution replaces a string of horizontal edges by a rise, horizontal edges and a fall, preserving inward closure. A fall immediately followed by a rise cannot occur since disjoint support paths have an edge between them and every substitution keeps its endpoints. In this frame the new heading sequence is $5\,0^{v-u}1$. At its ends it can only meet a preceding $5$ or $0$ and a following $1$ or $0$. Hence there is no $15$. Attaching the rows to the flat half-plane fills exactly the region on and below the new graph.
+
+\head{Where the completion is real}
+Throughout $2\le x\le K-2$ in the original coordinates, $D$ describes exactly the sites there. The half-plane starting at rotated depth one gives $n_{\rm old}\ge2-x$, the upper line of the core here. The row at rotated depth zero is the list. All unit edges and all elementary triangles in this region are present, by the forward core of \Peaks, \S3, the list incidences and Section 3 above. The statement is local in the lifted columns. We never give physical coordinates to the rest of the completion.
+
+\head{Two counting parameters}
+Each occupied index column of $\spn$ starts at layer 1 and has no interruption, since $A_{\ell+1}\subset A_\ell$. There are $W$ such columns. A translation $z=le+t g$ therefore satisfies
+\[
+         |(\spn+z)\setminus\spn|\le |t|W+|l|I.
+\]
+The other directed difference has the same size. Translate one coordinate at a time and telescope the unit estimates. This bound is the source of the two terms in our result.
+
+\topic{range}{5. Which pairs are local}
+Charge interactions separately from those on the base. For a new source of layer $\ell$ put $s=\ell+1\ge2$. Count all targets on the base or on lower layers, and none on higher layers. At equal layer count within the same lifted mark only to the right in its frame. Use half weight for all other equal-layer targets. With one representative of each mark this counts each pair orbit exactly once. All relative translates are retained.
+
+\head{Reduction by the core}
+Every charged site reaches a core site in at most $s$ bonds. For an added site follow the $g$ steps to the list and then to the core. In the base only a summit $H$ may need two steps. Write $r$ for a nominal distance and $d_Y$ for its physical counterpart. By \revs, \S621, applied on the single reduced forward core,
+\[
+             d_Y\ge .34(r-2s)-2.04s .
+\]
+This holds also for coincident supports. If $r>18s$ we have $d_Y>3.4s$. All charges with $r\le18s$ lie inside the actual part of Section 4 since $|\Delta x|\le2r$. They are precisely the occupied ends in $D$ of the nominal vectors
+\[
+      p=i e+k g,\qquad
+       k>0\ \text{or}\ (k=0,\ i>0),\qquad |p|\le18s .
+\]
+
+\head{Far pairs}
+For $d_Y\ge R$ bound the attraction by the disk estimate
+\[
+   \mathcal T(R)=\frac{4(1.061)}{.98^6}\,w^{-4},\qquad w=R/.98-1/2 .
+\]
+Indeed divide the coordinates by $.98$ and put disjoint disks of radius $1/2$ about the targets. The mean of $|x|^{-6}$ on each is at least its central value by subharmonicity. Integrate over $|x|\ge w$ and divide by the disk area. This uses only the original minimum separation in the lift. With $R=3.4s$ we have $w>3.21s$ and $4(1.061)/.98^6<4.8$. At most $W$ sources lie in each layer. Since $\sum_{s\ge2}s^{-4}\le1/16+1/24$, the whole far cost on the mark is below $.005W$ when $W>0$.
+
+The bound uses only one reduction to the original core. No inequality is iterated from one layer to the next.
+
+\topic{local}{6. Local use of the two chord estimates}
+For every occupied end in Section 5 with $1<r\le18s$ we use
+\[
+ d_Y\ge .34 r,\qquad
+ d_Y\ge .75 r\quad\text{if the nominal segment lies in the solid of }D .
+\]
+These are \revs, \S\S620--625, in the rotated frame. We spell out the localization. In the solid of $D$ the needed faces have all their vertices within $4r+2$ of the source. This fits in the actual region since
+\[
+         2(4r+2)\le144s+4<160s-2.
+\]
+In particular every local affine map used there has positive orientation and the same two percent bounds. No extension of its values is required.
+
+\head{Contained segment}
+For a segment of length $l$, the right triangle in \revs, \S620, and its tests are within distance $l$ of the shallower end. In the steep case use row IV of \revs, \S617. Its foci have norm at most $l$ about that end. The ellipses stay within $1.38l$ by the minor semiaxis estimate of \revs, \S623. The local inverse test of \revs, \S616, needs only these ellipses and arbitrarily small open neighbourhoods inside the actual region.
+
+\head{A gap}
+Let $O$ be the meeting point and $l$ the larger of the two end radii in \revs, \S621. Then $l\le2r/\sqrt3$. The end triangles are in the disk of radius $l$ about $O$. Intermediate radii are at most $l$ and all foci have norm at most $l$, so the ellipses stay within $1.38l$. Consecutive even directions are $60\ang$ apart. Their tips are at most $l$ apart. The preceding contained-segment test for those pairs therefore stays within $2.38l$ of $O$. The same is true on all common contractions. Thus $3.38l<4r$ about the source suffices, before adding room for face vertices.
+
+The short detours used later have at most $k+2j\le2r$ unit steps in the notation of Section 12. The adjacent fans lie in the same available region. These checks include segments that leave the occupied graph between their ends.
+
+\topic{linear}{7. A common linear comparison}
+From here through Section 13 work on one added set $\spn$ in its own frame. In ordinary energy units put
+\[
+ V(r)=\alpha^2r^{-12}-2\alpha r^{-6},\quad
+ 1.060911<\alpha<1.060912,\quad A=1.061,\quad u=.0202.
+\]
+Let $w_a(z)=(|Y(z+a)-Y(z)|^2-1)/2$ for the three unit edges $a=e,f,g$ in the actual chart, zero elsewhere on the whole lattice. Thus $|w_a|\le u$. Write
+\[
+                 \str=\sum_{z\in\spn}\sum_{a=e,f,g}w_a(z)^2.
+\]
+For each $p=ie+kg$ of Section 5, now at all lengths, put $T=r^2=i^2-ik+k^2$. The coefficients of a directional metric evaluation are
+\[
+         \lambda=(i(i-k),ik,k(k-i))/T .
+\]
+They sum to one, have Euclidean norm one and absolute sum at most $5/3$.
+
+\head{Definition at every start}
+Use the straight nominal segment in the entire plane. On every crossed triangle take the three edge values, each with its proper origin, and average $\lambda\cdot w$ over the segment to obtain $m_p(z)$. On an axial step this uses just its consecutive edges. The formula uses zero values also at missing edges. It is a linear function everywhere, independent of the decision to use the physical chord. Put
+\[
+            L_p(z)=rV'(r)m_p(z),\qquad
+            Q_p(z)=V(r)+L_p(z) .
+\]
+For $T>1$, $|L_p|\le .43r^{-6}$ while $-V(r)\ge(2\alpha-A^2/27)r^{-6}$. Thus $Q_p<0$ even for an absent or distant end.
+
+\head{Bulk reference}
+By \revs, \S1, $\sum_p V(r)=e_*$ and $\sum_p rV'(r)=0$, taking one member of every opposite pair. Rotational symmetry gives $\sum_p rV'(r)\lambda_a=0$ for each $a$. These sums converge absolutely. If all three edge origins in each linear term were $z$, its sum over $p$ would vanish.
+
+\topic{trans}{8. Transfer and the unit gain}
+For $a=i_a e+k_a g$ in the order $e,f,g$, the index pairs are $(1,0),(1,1),(0,1)$. The time-weighted mean absolute offsets of the origin of its edge, when $\lambda_a\ne0$, are
+\[
+                |i-i_a|/2,\qquad |k-k_a|/2 .
+\]
+To see this, first consider a nonaxial $p$. In the coordinates of the basis $e,g$, the lines of integer first or second coordinate are grid lines. All positive-time triangles therefore have their vertices in the coordinate box of $0,p$. Central inversion about $p/2$ exchanges the triangles on the chord and sends the edge origin $d$ to $p-a-d$. Each coordinate of $d$ has constant weak sign, proving the claim. On an axial chord use the consecutive unit edges directly.
+
+\head{Transfer cost}
+By the two directed differences in Section 4, the total linear error of a nonunit $p$, relative to using the same origin $z$, is bounded by $F_W(p)W+F_I(p)I$, with
+\[
+ (F_W,F_I)=12Au\,r^{-6}\sum_a|\lambda_a|
+                         (|k-k_a|,|i-i_a|).
+\]
+Indeed $|rV'(r)|\le12A r^{-6}$ and each edge sum changes by at most $2u$ times the one-sided difference of the start sets. Unit steps need no transfer.
+
+\head{Unit steps}
+All inward unit steps exist. Exactly $I$ positive horizontal unit steps are absent. Their linear terms are zero, so these absences save more than $.996 I$ if $I>0$. For a present unit step,
+\[
+                  V(d_Y)\ \ge\ Q_p(z)+37w_p(z)^2 .
+\]
+With $U(x)=\alpha^2x^{-6}-2\alpha x^{-3}$, the remainder divided by $w^2$ decreases as $x=1+2w$ increases, since $U'''<0$. It increases with $\alpha$ since $U''$ does. At $x=1.02^2$, $\alpha=1.060911$ the coefficient exceeds $37.52$. This proves the unit contribution $.996 I+37\str$ above the comparison. Nonunit missing ends and omitted far terms may use zero against the negative $Q_p$, with actual far attraction already allowed in Section 5.
+
+\topic{good}{9. A good chord}
+Write $j=\max(0,i-k,-i)$. For $i\ge k$ use $p=je+kf$. For $i\le0$ reflect, obtaining the same formula. Call a start good if all $j$ horizontal steps outwards from the start occur in its row. In the middle sector $0\le i\le k$ there is no test. The inward cones of the row segment contain the whole comparison chord, including its endpoint. In the right sector take the base from zero to $je$ and descend in $f$. The other side is the reflection and the middle sector uses just the cone from zero. The real chart contains all faces in this argument by Section 6.
+
+\head{Local variables}
+Use a good chord with $1<r\le18s$. On its actual faces let $F=\nabla Y$, $E=(F^\top F-\mathrm{Id})/2$ and $\sigma^2=\sum_a w_a^2$. With $q=p/r$ average in nominal time and write
+\[
+ m=m_p(z)=\langle q^\top E q\rangle,\quad
+ v=\langle |Fq|^2\rangle-|\langle Fq\rangle|^2,\quad
+ y=d_Y^2/r^2=1+2m-v .
+\]
+Take $a_0=.932$. Every squared singular value is at least $1-10u/3>a_0$, so $1+2m\ge a_0$. Section 6 gives $y\ge .75^2$.
+
+\head{A secant bound}
+For any $0<Y\le y$, in ordinary energy units,
+\begin{align*}
+ V(d_Y)&\ge Q_p(z)-r^{-6}\{73m^2+S(Y)v\},\\
+ S(Y)&=2A\left(\frac1{a_0Y^3}+\frac1{a_0^2Y^2}+
+                                        \frac1{a_0^3Y}\right).
+\end{align*}
+Indeed Taylor expansion in squared length first at $1+2m$ from $1$ costs at most $48A/a_0^5<73$ on $m^2$, after taking out $r^{-6}$. In decreasing $1+2m$ by $v$, the repulsion increases. Factor the difference of inverse cubes for the attraction. This is \revs, \S233, in the flat bulk metric.
+
+It remains to sum $m^2$ and $v$ over a set of starts that changes with $p$. In particular the edges beyond the first layer can contribute to the error even when their origins lie on the base.
+
+\topic{jumps}{10. A closed formula for the crossing weights}
+The three families of grid lines give $d=k,|i|,|i-k|$. In each family use the times $t=m/d$, $1\le m<d$, with weight $\eta=\sqrt3 d/(2r)$. Count ties separately. At an interior vertex take a parallel limiting line inside the downward closure of the required row segment. For each $p$ translate by a common generic vector tending to zero strictly inside the downward cone. The closure in Section 4 permits this same choice at every good start, so the triangle offsets are independent of the start. For a chord along an edge this picks one side. The edge value of $Fq$ agrees on both sides, and crossings tending to an endpoint have zero limiting covariance.
+
+\head{Jumps}
+At each crossing of triangles $T,T'$ the jump $a_t$ of $Fq$ satisfies, with $C=5.8$,
+\[
+           |a_t|^2\le C\eta^2(\sigma_T^2+\sigma_{T'}^2).
+\]
+Indeed the normal projection of $q$ has absolute value $\eta$. The gradient difference has only a normal column in a tangent-normal frame. Multiplying this column by the transposed mean gradient gives the pair of metric differences $(2\Delta E_{12},\Delta E_{22})$. Its square is at most $16(\sigma_T^2+\sigma_{T'}^2)/3$ by \revs, \S147. The mean inverse is a convex combination of inverses, since determinant is affine along a rank-one difference and the adjugate is linear. Thus $16/(3a_0)<C$ suffices.
+
+\head{Covariance}
+With $B(t,t')=\min(t,t')-tt'$ one has
+\begin{align*}
+ v&=\sum_{t,t'}B(t,t') a_t\cdot a_{t'},\\
+ Z&=\sum_{t,t'} B(t,t')\eta_t\eta_{t'}
+   =\frac{4T^2-10T+6\gcd(i,k)^2}{16T}\le \frac{T}{4}.
+\end{align*}
+The first identity follows by writing the vector along the segment as a constant plus step functions. The second is proved on the next page. Here $T=r^2$ in the scalar formula. In particular $v\le6Cu^2 Z$, since $\sigma^2\le3u^2$. Thus Section 9 can use
+\[
+                    Y_p=\max(.75^2,a_0-6Cu^2 Z).
+\]
+
+\topic{weights}{11. Summing the squared errors}
+Let $P_d(t)=\{dt\}-1/2$ for $d\ge1$, where braces denote fractional part. The sum of the centered step functions for the times $m/d$, multiplied by $d$, is $d^2P_1-dP_d$ almost everywhere. For $a,b\ge1$,
+\[
+               12\int_0^1P_aP_b=\frac{\gcd(a,b)^2}{ab}.
+\]
+Remove the common divisor by periodicity. In the coprime case write $t=(l+x)/(ab)$ with $0\le x<1$. Averaging over $l$ gives independent residues modulo $a,b$ and conditional product $(x-1/2)^2/(ab)$. Thus the sum of $B$ between families $a,b$ times $12ab$ equals
+\[
+                  a^2 b^2-a^2-b^2+\gcd(a,b)^2 .
+\]
+It is zero also for an empty family, using $\gcd(0,0)=0$. Sum over all nine ordered pairs. The sum of the three squares is $2T$, and the off-diagonal gcd values are all $\gcd(i,k)$. This proves the formula for $Z$.
+
+\head{Changing origins in the squares}
+For a triangle met at time $t$, each edge origin has first index in absolute value at most $|i|t+1$. Each second index is nonnegative and at most $kt+1$. The two oblique edges start one row above the deepest row of that triangle. Consequently Section 4 bounds the sum of its $\sigma^2$ over good starts by
+\[
+    \str+u^2\big((3kt+1)W+(3|i|t+3)I\big)=:D(t).
+\]
+Each orientation occurs once per triangle. Summing translated squares outside $\spn$ uses $u^2$ per new origin. This argument uses no estimate of the strain on the base beyond the original unit bounds.
+
+Jensen and $|\lambda|=1$ give $\sum m^2\le D(1/2)$. For jumps, bound each dot product by the weighted arithmetic mean of the two squared norms, with factors $\eta_{t'}/\eta_t$ and $\eta_t/\eta_{t'}$. Section 10 gives
+\[
+  \sum v\le2C\sum_{t,t'}B(t,t')\eta_t\eta_{t'} D(t)
+          =2C Z D(1/2)
+\]
+by time reversal. The two sums on the left range over good local starts.
+
+\topic{blocked}{12. The first missing site}
+For a start failing Section 9 there are at most $jI$ possibilities at this $p$. The linear cost in Section 7 is then at most $.43 j r^{-6} I$. To bound the remaining increase of attraction in ordinary units we use a short version of the record argument of \revs, \S\S607--610, without any credit from missing ends. Work to the right in $e,f$ coordinates, so $p=je+kf$ with $j>0$. Reflect for the left. For the extra attraction alone split each occupied horizontal pair equally between the two directions. Both ends are in the same layer with the same cutoff, and a missing intermediate site is detected both ways. Each direction now has weight $1$ for $k>0$ and $1/2$ at $k=0$.
+
+\head{Records}
+Fix a first missing site at the right end of a row interval. Set this column to zero and the row to level zero. Write $y_m$ for the first occupied level of column $m$ in $D$ and $z_m=\max_{0\le l\le m}y_l$. Thus $y_0\ge1$, and $y_{l+1}\ge y_l-1$ by descent. For fixed $j,k$ the possible end columns are $0\le m<j$, with start at $m-j$. If $z_m$ was first reached at $i_m$, then
+\[
+             k< z_m-(m-i_m)
+             \quad\Longrightarrow\quad\text{missing end}.
+\]
+For an occupied end use the path $f^{k+t}e^{j-t}(-g)^t$ where
+\[
+                  t=\min\{m,(z_m-k)_+\}.
+\]
+Indeed at this $t$ the horizontal portion is present, by the earlier occupied part and the record, or by stopping in column zero and using $y_0\le k+m$. The arms follow by descent from the two ends. The price in Section 13 maximizes over all smaller detours as well, including any that are unavailable.
+
+\head{Distance for a detour}
+For $r<25$ use \revs, \S626. The heading errors between steps separated by $h$ joins with $a$ turns differ by at most $.048(2h+a+1)$, by pairing two angles of the same triangle at the intermediate edges. With clock $d$ starting at zero and increasing by two at straight joins and three at turns, a common rotation bounds each error by $.048(|d-d_{\rm last}/2|+1/2)$. The allowed rotation intervals intersect pairwise, hence jointly.
+
+\topic{records}{13. Costs for a whole interval}
+For headings $h=60,0,-60$ in degrees use axes $s=0,5,\ldots,60$. Along each axis sum the lower projections
+\[
+   \min_{.98\le v\le1.02}v\cos\min\{\pi,\,
+       |h-s|\pi/180+.048(|d-d_{\rm last}/2|+1/2)\}.
+\]
+For the detour in question take $L_t$ to be the maximum of the axis sums and $.34r$. Use just $.34r$ when $r\ge25$. The local argument of Section 6 applies to the actual short paths. The finite tests give $L_t>1.59$ throughout. For $u\le j-1$ put
+\[
+      Q_{jk}(u)=(1+\mathbf1_{\{k>0\}})\,2A
+             \max_{0\le t\le u}(L_t^{-6}-r^{-6})_+ .
+\]
+This bounds the increase of attraction with the two directions combined. For a shortened chord drop the increased repulsion. For a longer one use monotonicity. Apply the record bound separately at each end of an interval, with half of every displayed price at each end.
+
+\head{Finite maximization}
+Keep $m<8$, $k\le10$, $1<r\le80$. Starting with $(z,i)=(0,0)$ choose the next record $x=\max(1,z),\ldots,18$, replacing $i$ by $m$ on a strict increase. The price at $m$ is
+\[
+ \sum_{\substack{j\ge m+1,\ 0\le k\le10\\1<r\le80,\ k\ge x-(m-i)}}
+                      Q_{jk}\big(\min(m,(x-k)_+)\big)
+\]
+with the updated $i$. Add the maximal continuation from $(x,i)$, stopping at $m=8$. Reaching 18 excludes every remaining end since $18-7>10$. This permits any record, including one from an arbitrarily deep gap. Outside the window through radius 80 use $Q_{jk}(m)$ for each $m<j$.
+
+\head{Totals}
+The 621 states give less than $.243$ per interval. Outside the window through 80 costs less than $.153$. Beyond it, $j\le r$ gives the bound $2A(.34)^{-6}\sum_{r>80}r^{-5}<.004$. We allow $.410 I$ in all. Absent starts or ends can only reduce the price.
+
+\topic{balance}{14. A price independent of area}
+Compute the change in excess on adding one mark's layers, with cross interactions assigned as in Section 5. It is the sum of all its charged potentials minus $|\spn|e_*$. Subtract and add $\sum_{z,p}Q_p(z)$. The difference of the latter sum from $|\spn|e_*$ is controlled by Section 8. For good chords, Sections 9--11 give the following loss per direction,
+\[
+       \frac{73+2C Z S(Y_p)}{r^6}
+       \left\{\str+u^2\left[\left(1+\tfrac32 k\right)W+
+                        \left(3+\tfrac32 |i|\right)I\right]\right\}.
+\]
+The table gives upward bounds in ordinary units. The first four rows are sums over $1<r\le80$. The last includes all their tails.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & $\str$ & $W$ & $I$\\ \midrule
+Mean &13.720&.01814&.02933\\
+Variance &14.804&.03535&.04743\\
+Transfer &0&.05858&.08155\\
+Omitted linear term at a gap &0&0&.06032\\
+Tails &.024&.00267&.00268\\ \midrule
+Allowed &29&.116&.250\\ \bottomrule
+\end{tabular}
+\end{center}
+For $r>80$ the prefactor is at most $77r^{-4}$ using $Z\le r^2/4$, $S(Y_p)<26$. Each factor in the square brackets is at most $1.78r$. Transfer costs at most $.51r^{-5}$ per coefficient, and the omitted linear term at most $.43r^{-5}$. Use the centered cell bound of \revs, \S149,
+\[
+    \sum_{r>R} r^{-a}\le
+       \frac{(22/7)(1+1/R)^a}{.866(a-2)(R-1)^{a-2}} .
+\]
+Adding the far allowance $.005W$ and blocked allowance $.410 I$, and retaining the unit gain, gives the bound
+\[
+     \boxed{37\str+.996 I-29\str-.121 W-.660 I
+                        \ \ge\ 8\str+.33 I-.121W .}
+\]
+All constants so far are geometric or use the potential only. No force condition has been used on any configuration.
+
+\topic{reserve}{15. Two reserves on the base}
+Use \Peaks, \S\S4--12, on the base. Let $K$ be the length of a mark bearing new layers. The marks with layers have $K\ge640$. There are two savings beyond the bound $.031 b$ in the small-force case.
+
+\head{Length}
+The fixed interior price in \Peaks, \S11, is $.541057$ at $X_j$, once $j>16$, $K-j>17$. The old increase beyond length 40, for every type of side, is $.382120+.247-.541057=.088063$ per site. In the lower bound of \Peaks, \S12, one may therefore retain
+\[
+                            .088063(K-40).
+\]
+The two side categories of any joined peak stay unchanged. This is a statement about the old bounds, including the bonuses and the transfers across troughs. It does not require a competing shorter surface.
+
+\head{A smaller interior price}
+At every $X_j$ with $100\le j\le K-100$ reprice its noncontact attraction on the base. Its force multiplier is zero. A target within physical distance 6 has nominal distance $r<34$, by the core bound of Section 5 with $s=2$. On the base the inward half-disk of radius $1.38r$ here, including its face vertices, fits strictly inside the open columns since $2(1.38\cdot34+2)<98$. The target is in the flat half-plane of Section 4. Use the contained-segment argument of Section 6 and \revs, \S620. Thus $d_Y\ge.75r$ and it suffices to check $r<8$.
+
+Use $d_Y^2\ge r^2 Y_p$ from Section 10. At $r^2=3$ the two triangles sharing the middle edge give $d_Y^2\ge4(.98)^2-1.02^2>1.673^2$. At $r^2=4$ the two collinear steps meet at a fan of three triangles, so $d_Y\ge2(.98)\cos(3\cdot.048/2)>1.954$. For each bound $D<6$ sum $2(1.060912)D^{-6}-1.060911^2D^{-12}$. The horizontal half weights combine to one by reflection. Including $\mathcal T(6)$ gives less than $.487$. At least $K-200$ sites therefore save $.054057$ each.
+
+\topic{force}{16. The force belongs to the original surface}
+Consider all the selected $X_0$ of \Peaks, \S4, in their respective orientations. Their contact lists are unchanged. No inserted site is within physical distance $3.5$ of any such vertex. Indeed if the added site belongs to layer $\ell$ and $s=\ell+1$, its nominal distance to the ends of its mark and to every mark start in the lift is at least $80s$, by the disjoint horizontal interiors. Its own $X_0$ has abscissa zero. Section 5 applies with a base target.
+
+\head{The split}
+If any of the original forces tested has norm greater than $.11$, the orbit perturbation of \Strips, \S3, on the full configuration gives
+\[
+                           \delta>.0000116 .
+\]
+Otherwise use the base energy with precisely these original forces in the small-force argument of \Peaks. In detail, at a corrected site bound
+\[
+                  D_X^{\rm base}+\lambda\nu\cdot F_X^{\rm original}
+\]
+and then recover the base attraction by paying $.11\lambda$. For distances below $3.5$ the two target lists agree. For larger distances the nonnegative upper bound of \Strips, \S11, already uses all sites with full weight in both terms, replacing a negative force contribution by zero. It includes the force of every added site, whose attraction in this comparison has weight zero. Thus the old tail fee suffices. This avoids assuming any small force after deletion.
+
+\head{Conclusion}
+For each modified mark one has $W\le K-320$. By Sections 14--15,
+\begin{align*}
+ .088063(K-40)+.054057(K-200)-.121W
+    &\ge .021(K-320).
+\end{align*}
+Consequently the small-force case with $b>0$ gives
+\[
+        \Delta>.031 b+
+              \sum_{\rm modified}\bigl(8\str+.33I+.021(K-320)\bigr).
+\]
+Each case excludes backward steps at the stated gap. When there are no marks the forward result of \revs, \S614, gives recovery. The reduction to an annulus at small gap is \revs, \S629. This proves the theorem. \sq
+
+\topic{example}{17. A single long backward run}
+For any integer $H\ge1$ put
+\[
+        K=400(H+1),\qquad P=K+2,\qquad u=200(H+1).
+\]
+Use $J^0_{K,K}00$ on the ideal lattice as in \Peaks, \S13. For clarity fill all rows of depth at least two, the odd abscissas from 1 through $2K-1$ at depth one and the following abscissas at depths $-j$,
+\[
+          j,j+2,\ldots,2K-j,\qquad 0\le j<K .
+\]
+Take abscissas modulo $2P$. On the ascending list insert
+\[
+              A_\ell=[u,u+H-\ell],\qquad 1\le\ell\le H.
+\]
+All support requirements and clearances hold. This replaces the path of $H$ consecutive steps $5$ from $X_u$ to $X_{u+H}$ by $4^H0^H$. In particular one strict ascent contains the initial $4$ of the joined block and $H$ further consecutive backward diagonals.
+
+\head{Realization}
+The added triangular region is in the open columns of this mark. In the rotated lattice its vertices have unit neighbours only in their own row and the two adjacent rows. The interval rule includes exactly the two inward edges, all horizontal neighbours and the reverse edges to the next layer. Thus all unit pairs are accounted for, including across a period seam. Inserting the rows successively attaches triangulated disks along their support paths. This gives a simple top and every other distance is at least $\sqrt3$. The configuration meets the deep condition by taking the ideal continuation.
+
+\head{Size}
+Here $W=I=H$ but $|\spn|=H(H+1)/2$. In particular no estimate of the form $|\spn|\le C K$ with fixed $C$ covers this family. The example shows geometric realizability. The theorem rules out near optimality.
+
+The clearance in Section 2 was chosen to allow one direct comparison with the original core. It still excludes layers reaching a summit, a narrow trough or an adjacent mark. Backward horizontal steps and nonsimple boundaries require additional arguments.
+
+\linespread{1.29}\selectfont
+\topic{reproduce}{18. Reproduction and dependencies}
+Run the following in the paper directory using Python 3.10 or later with assertions enabled. No external data files or third-party packages are needed for this calculation.
+\begin{center}
+ \texttt{python -I -B verify\_layers.py}\\
+ \texttt{python -I -B check\_layers.py}
+\end{center}
+The calculation is rational. It verifies the scalar bounds, the interior price and the sums of Section 14 over $11\,613$ oriented nonunit directions. It checks the elementary covariance formula independently for $441$ pairs of family sizes, including zero. The proof in Section 11 applies to all sizes.
+
+\head{Rounding}
+For the $3\,597$ short detours use the upper bound $3.14159265358980$ for $\pi$ in the angle, checked by the arctangent series and Machin's identity. If this angle reaches the lower bound for $\pi$, use $-1.02$ for that projection. Otherwise take the cosine polynomial through degree 26 as a lower bound and round each projected length down to a multiple of $10^{-8}$. Compare squared length bounds exactly. Positive prices are rounded up to multiples of $10^{-12}$. The record search and all accumulated rounded sums are integer computations.
+
+\head{Independent tests}
+The second script checks $23\,713$ stacks on base intervals of one through ten vertices, comparing unit incidences with the triangle insertions and tracing the top independently. It tests eight triangular additions up to height 128. For every direction through radius 80 it also sums the covariance directly in time order, with $1\,332\,252$ crossing events in total.
+
+\head{Inputs}
+The earlier papers below give the geometric chord estimates, the disk and force bounds and the price of the base. Their numerical tests are separate from the new verifier. In particular the present calculation uses no new linear programming certificates. The reduction from actual contacts and the application to all periods require mathematical review, as do those earlier arguments.
+
+\medskip
+\revs\ J.~Qiu, \emph{Refined triangular grids and surface relaxation},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539/research/2026-12-25/Triangular-Grids.tex}{revision \texttt{d2e8539}}, 27 December 2026.
+
+\Strips\ J.~Qiu, \emph{Return strips on periodic Lennard--Jones surfaces},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/67926fd/research/2026-12-28/strips/Strip-Recovery.tex}{revision \texttt{67926fd}}, 28 December 2026.
+
+\Peaks\ J.~Qiu, \emph{Opposing slopes at a shared peak},
+\href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/2733fc7/research/2026-12-28/peaks/Peak-Recovery.tex}{revision \texttt{2733fc7}}, 28 December 2026.
+\end{document}
