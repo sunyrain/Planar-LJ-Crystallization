@@ -1,0 +1,4 @@
+direction -1 unmarked words 49152 optimum (224682, '01111155550115')
+direction 1 unmarked words 1536 optimum (654041, '5555555555')
+core columns 145414 total 1024137
+PASS

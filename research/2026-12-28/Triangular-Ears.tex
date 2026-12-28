@@ -1,0 +1,401 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Triangular ears on periodic Lennard-Jones surfaces},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Triangular ears on periodic surfaces}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.16}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Triangular ears on periodic surfaces}{title}
+{\color{navy}\LARGE\bfseries Triangular ears on periodic\\Lennard--Jones surfaces\par}
+\vspace{2pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}An independent supplement to the triangular grid comparison.
+The results are for mathematical review. Codex assisted with derivations, code and typesetting.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+A periodic boundary can turn back once in every few steps, many times per period. We prove a recovery theorem allowing a triangular ear at each of arbitrarily many such turns. The proof compares all ears together. It also treats every simple top of developed height at most two lattice spacings between rows, under the contact assumptions below.
+
+\head{Setting}
+Use the horizontal orientation and either tail convention of \revs, \S157, with integer period $P\ge3$. Write $E_T$ for excess energy per repeat, $c(P)$ for the unrestricted infimum per length at this period and $\HH$ for relaxed flat tension. Thus
+\[
+   \delta=E_T-Pc(P)\ \ge\ \Delta=E_T-P\HH,\qquad \delta\ge0 .
+\]
+Require all distinct distances in the planar lift to lie in
+\[
+             [0.98,1.02]\ \cup\ (1.22,\infty).
+\]
+The first interval defines the contacts. Assume that above a deep cut the contact complex is an embedded triangulated annulus with a simple upper cycle. Develop its equilateral metric from depth. Directions $0,1,\ldots,5$ are counted from the right towards depth in steps of $60\ang$.
+
+\head{Theorem 1}
+Suppose the cyclic upper word is a concatenation of
+\[
+                    \boxed{\quad 0,\quad1,\quad5,\quad540,\quad021.\quad}
+\]
+If a three-letter block occurs, then $\delta>0.000113$. Consequently at $\delta\le10^{-5}$ the contact graph recovers the complete triangular half-mesh and $\Delta\ge13\Bcal$ with the recovered labels of \revs, \S254. The same conclusions hold if the word condition is replaced by a vertical span of at most two rows, with the first assertion applying when a backward step occurs.
+
+\head{Scope}
+No bound is placed on the length of the cycle or on the number or separation of the blocks. The word version permits arbitrary height. For recovery at small gap one can equivalently assume no pores and a simple upper walk under the distance test, by \revs, \S\S565 and 629. The condition $c(P)=\HH$ for every $P$ without these restrictions remains open.
+
+\topic{geometry}{1. Removing all the ears}
+Use coordinates $(x,n)$ for $(x/2,\sqrt3\,n/2)$ with $n$ increasing downwards. The six increments are
+\[
+            (2,0),\ (1,1),\ (-1,1),\ (-2,0),\ (-1,-1),\ (1,-1).
+\]
+The lift develops with translation $(2P,0)$ in these coordinates. Interior degrees are six by the elementary angle bounds. A boundary fan has between one and four triangles, since five would close its opening by the distance test (\revs, \S565). Its change of heading in sixths of a turn is three minus its fan size.
+
+\head{The left ear}
+At a block $540$ use $B=(0,2)$, $C=(1,1)$, $X=(0,0)$ and $E=(2,0)$ in traversal order. The turn at $X$ leaves just the triangle $CXE$. In particular $X$ has exactly the contacts $C,E$. Delete it and replace the block by $55$. Reflection and reversal give $021\mapsto11$.
+\begin{center}
+\begin{tikzpicture}[scale=1.3,thick]
+\foreach \t in {0,4.7}{
+ \begin{scope}[xshift=\t cm]
+ \fill[sea!7] (-1,-1.732)--(0,-1.732)--(1,0)--(2,0)--(3,-1.732)--cycle;
+ \draw[muted!60] (-1,-1.732)--(3,-1.732) (0,-1.732)--(1.0,0)--(2,0)
+    (1,-1.732)--(2,0)--(3,-1.732) (0.5,-.866)--(2.5,-.866)
+    (.5,-.866)--(1,-1.732) (1,0)--(2,-1.732);
+ \draw[sea,very thick] (-1,-1.732)--(0,-1.732)--(.5,-.866) (1,0)--(2,0);
+ \foreach \x/\y/\z/\p in {0/-1.732/B/below,.5/-.866/C/left,1/0/E/above}{
+    \fill[navy] (\x,\y) circle(1.65pt) node[\p] {$\z$};
+ }
+ \end{scope}}
+\fill[rust!10] (.5,-.866)--(0,0)--(1,0)--cycle;
+\draw[rust,very thick] (.5,-.866)--(0,0)--(1,0);
+\fill[rust] (0,0) circle(1.65pt) node[above] {$X$};
+\draw[sea,very thick] (5.2,-.866)--(5.7,0);
+\draw[muted,dashed] (4.2,-.866) circle (.08) node[above] {$D$};
+\draw[->,navy] (2.3,-.3)--(3.4,-.3);
+\end{tikzpicture}
+\end{center}
+The blocks are disjoint. Even if one starts from the local occurrence test, an overlap $54021$ would give two one-triangle vertices on the same edge. Its unique inside triangle would force the walk to return to $C$ after three steps in the lift, contradicting simplicity.
+
+\head{The remaining complex}
+Each cut deletes a triangle on a base already present. The remaining boundary is simple, and its fans have at most four triangles. Indeed the ear vertices are disjoint and nonadjacent, so these elementary cuts may be made successively. We obtain a triangulated annulus. Its forward word has no $15$, which would require five triangles. By the face multiplicity argument of \revs, \S518, the core fills the closed solid below this path, bijectively on the lift. All occupied unit pairs are contacts and all elementary triangles have positive orientation.
+
+\head{Marking the inverse operation}
+Mark the pairs $55,11$ produced by cuts. At a marked $55$ the core excludes $X$ and $D=(-1,1)$. Indeed the left neighbour of $B$ cannot enter it by a $1$ just before $5$. A marked $11$ obeys the reflected rule. Equal labels for two ears of the same type would give the same marked segment. Opposite types at the same label would require the forbidden site $D$. Thus all sites are indexed without assuming injectivity before the cut.
+
+
+\topic{comparison}{2. Where the energy gap enters}
+Let $\orb$ be the set of deleted sites in the lift, $s$ their number per period and $q$ the number of rises on the remaining path per period. Rises and falls balance. Each left ear uses two rises and each right ear two falls, so $q\ge s$. The original upper length is $P+q+s$. The labelled comparison DA in \revs, \S614, applies to the core with its original positions and tail. In particular $\Delta_{\rm core}\ge .066q+5.4\Bcal_{\rm core}$.
+
+\head{Pair accounting}
+In the normalization of \revs,
+\[
+ V(r)=\alpha^2 r^{-12}-2\alpha r^{-6},\quad
+ 1.060911<\alpha<1.060912,\quad \phi=-V,\quad |e_*|>3.382120 .
+\]
+For $X\in\orb$ sum over every other site $T$ of the lift, including all nonzero images of $X$. Set $r=|Y_T-Y_X|$, with $Y$ denoting physical positions, and use $h_T=1/2$ on $\orb$, $h_T=1$ elsewhere. With the outer sum over representatives, put
+\[
+  D=\sum_X\sum_{T\ne X}h_T\phi(r),\qquad
+  F_X=\sum_{T\ne X} V'(r)(Y_T-Y_X)/r .
+\]
+Then $\Delta=\Delta_{\rm core}+s|e_*|-D$ by the excess convention of \revs, \S571. Self-image forces cancel, while self-image energies retain half weight.
+
+\head{Corrected attraction}
+For a left ear take the physical direction $\nu_X$ of $C$ to $B$ rotated by $-144\ang$. For a right ear reflect the prescription. Its nominal angle for a left ear is $-24\ang$. The estimate proved below is
+\[
+      D+.28\sum_X \nu_X\cdot F_X\ \le\ 3.350373\,s .                 \tag{1}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.33,thick]
+ \fill[sea!6] (0,0)--(.5,-.866)--(1,0)--cycle;
+ \draw[muted] (0,-1.732)--(.5,-.866)--(1,0);
+ \draw[rust] (.5,-.866)--(0,0)--(1,0);
+ \draw[muted,densely dashed] (0,0)--(2,0);
+ \draw[->,sea,very thick] (0,0)--(1.82,.81) node[above right] {$\nu_X$};
+ \draw[sea] (.68,0) arc[start angle=0,end angle=24,radius=.68];
+ \node[sea] at (1.06,.30) {\small $24\ang$};
+ \foreach \x/\y/\z/\p in {0/-1.732/B/below,.5/-.866/C/left,1/0/E/below right,0/0/X/left}{
+   \fill[navy] (\x,\y) circle(1.25pt) node[\p] {$\z$};
+ }
+ \node[muted,align=left,text width=7.7cm,anchor=west] at (2.55,-.40)
+   {\small The green arrow gives the nominal direction. In the physical surface it follows the rotation of $CB$. This sign reduces the charge across the opening on the left.};
+\end{tikzpicture}
+\end{center}
+If all $|F_X|\le .30$, this gives
+\[
+ \Delta> .066(q-s)+.013747\,s+5.4\Bcal_{\rm core}\qquad(s>0).
+\]
+If every force is at most $.10$, deletion alone lowers the excess by more than $.003747s$.
+
+\head{A separate comparison}
+If some $|F_X|>.30$, moving its entire orbit in its force direction gives $\delta>.000113$ by the next page. Hence the claimed uniform gap concerns $\delta$. The larger lower bound for $\Delta$ requires the force hypothesis. If there are no ears, a nonflat forward path costs at least $.066$ by DA. A flat path gives the recovered full mesh with $\Delta\ge13\Bcal$ by \revs, \S528. This proves the word assertion once (1) is established.
+
+\topic{move}{3. Displacing one orbit and bounding the exterior}
+\head{A one-sided second derivative}
+Move the whole chosen orbit by $.98t$ in a fixed direction, $0\le t\le .00075$. Separation stays above $.855$ and the tail is unchanged. For a summable tail, truncate the original and moved competitors back to the exact crystal far below. Separation stays above $.855$ for sufficiently deep truncations. The discarded displacement has vanishing $\ell^1$ norm per period and the row sums of absolute potential derivatives are uniformly bounded by separation and decay. Thus the energies converge and the comparison is valid for $c(P)$ in either tail convention. Interactions within the orbit are constant. For each remaining interaction at current distance $u$ write $z=\alpha/u^6$. The two eigenvalues relevant to the second derivative in $t$ are
+\[
+  (.98/u)^2(156z^2-84z),\qquad (.98/u)^2\,12z(1-z).
+\]
+There are two contacts. With $u\ge .98(1-t)$ and $Z=1.20/(1-t)^6$, each costs at most $128$ in this upper bound. Indeed $\alpha/.98^6<1.20$ and $(156Z^2-84Z)/(1-t)^2<128$. For original distances $r>1.22$ the first eigenvalue is negative, since $7(1.22-.98t)^6>13\alpha$. The second is bounded above by $14.58(.98/r)^8$ using $u\ge r(1-t)$.
+
+In coordinates scaled by $.98$, average the subharmonic function $|z|^{-8}$ on disjoint disks of radius $1/2$ around the noncontacts. Integrating over the enclosing exterior gives
+\[
+ \sum_{r>1.22}(.98/r)^8\le
+ \frac43(1.22/.98-1/2)^{-6}<7.81 .
+\]
+The second derivative is bounded above by $2(128)+14.58(7.81)<380$. The same packing estimate justifies differentiation. Moving in the force direction therefore saves at least $.98t|F_X|-190t^2$. At force $.30$ and $t=.00075$ this is $.000113625$. At force $.10$ and $t=.00025$ it exceeds $10^{-5}$.
+
+\head{The exterior for (1)}
+Write $\lambda=.28$, $R=3.5$ and $U=1.060912$. Each corrected term at $r\ge R$ is at most $2U(1+6\lambda/R)r^{-6}$. The positive disk bound of \revs, \S\S547 and 571, with $w=R/.98-1/2$, gives per ear
+\[
+       \frac{2U}{.98^6}(1+6\lambda/R)\,2w^{-4}
+       \left(1-\frac1{2w^2}\right)\ \le\ .075446 .             \tag{2}
+\]
+For clarity, after scaling by $.98$ use the density $4(t^{-6}-3t^{-8}/4)/\pi$ on $t\ge w$. Its integral over each whole disk of radius $1/2$ at scaled radius $r'\ge R/.98$ is at least $(r')^{-6}$ by the disk means in \revs, \S547. The integral of the density over this entire exterior is $2w^{-4}(1-1/(2w^2))$.
+
+The bound applies to arbitrary subsets. In particular no exterior term has to be subtracted a second time when handling the inner disk.
+
+\topic{angular}{4. A linear constraint shared by adjacent triangles}
+Independent angle intervals lose information on long detours. Instead assign to each undirected unit edge $e$ a length change $s_e$ and a residual angle $w_e/\sqrt3$ in radians. The latter is the physical direction minus its nominal direction after a common rotation. Reversal leaves this difference unchanged. Choose one base edge with $w=0$.
+
+\head{Consistent lifting}
+Pass between edges through oriented triangle corners, using the signed angle error. These increments sum to zero around a triangle, and around an interior vertex with six triangles. These cycles suffice on the simply connected lifted band. Indeed the graph joining edge midpoints in each triangle has as bounded cells the midpoint triangles and polygons about interior vertices. The remaining pieces meet the exterior along the boundary. Equivalently, any finite loop may be considered in a larger finite triangulated disk of the lifted band. Thus the residual angles lift consistently to real numbers. They restrict to any patch used below.
+
+\head{A uniform estimate}
+For consecutive outgoing rays in increasing order let the adjacent edges be $a,b$ and the opposite edge $c$. Then
+\[
+ |s_e|\le .02,\qquad
+   |w_b-w_a+s_a+s_b-2s_c|\le \epsilon,\qquad \epsilon=.00225.       \tag{3}
+\]
+To check the second inequality, take $u,v,z$ to be the lengths of $c,a,b$. If $A$ is the included angle and $y=\sqrt3(A-\pi/3)$, then
+\[
+ f(y)=1-2\cos(\pi/3+y/\sqrt3)=(u^2-v^2-z^2+vz)/(vz).
+\]
+For $|y|\le .08225$, Taylor's formula gives
+$|f(y)-y-y^2/6|\le |y|^3/(9\sqrt3)<.00004$.
+For each $\sigma=\pm1$ put $t=2u-v-z+\sigma\epsilon$. The polynomial
+\[
+ \sigma\left[(t+t^2/6)vz-(u^2-v^2-z^2+vz)\right]-.00004vz
+\]
+is positive on $[.98,1.02]^3$. Its tensor Bernstein coefficients in degrees $(2,3,3)$ have minimum $8962801/240000000000$. The verifier converts values on the equally spaced grid by rational elimination. The Bernstein basis is nonnegative and sums to one. Monotonicity of $f$ on the relevant angles proves (3).
+
+Every adjacent difference is therefore bounded by $.08225<.083$. A crude bound for $|w_e|$ is $.083$ times graph distance to the base in the edge midpoint graph of the patch. Connectivity is checked in every instance.
+
+\topic{dual}{5. Verifying projections without trusting an optimizer}
+Let $A$ be the matrix with one row for each signed expression in (3), in variable order $(w,s)$. Put $b_e=.083$ times the graph distance just described. Every real vector $v$ indexed by rows gives a rigorous lower bound on any linear objective. With $\rho=c-A^\top v$,
+\[
+  c\cdot(w,s)\ \ge\ -\epsilon\sum_j|v_j|
+              -\sum_e b_e|\rho_{w,e}|-.02\sum_e|\rho_{s,e}| .       \tag{4}
+\]
+This follows by expansion. The dual vectors in the accompanying file are signed integers divided by $10^{10}$. No equality or optimality of a solver output is needed. By symmetry a lower bound on $w_e$ supplies an upper bound on $|w_e|$ after negation.
+
+\head{One edge}
+Choose a projection axis $\gamma$ after aligning the base edge. Let $\beta=60\ang j-\gamma$ for nominal heading $j$, $c=\cos\beta$, $d=-\sin\beta/\sqrt3$. Obtain $a\ge |w_e|/\sqrt3$ from (4), rounded up to a millionth. A lower bound for the projected displacement is
+\[
+            c(1+s_e)+d w_e
+            -\max(c,0)a^2/2-a^3/6-.02a .                        \tag{5}
+\]
+Use $\cos t\ge1-t^2/2$, $\cos t\le1$, $|\sin t-t|\le |t|^3/6$ and the Lipschitz bound for cosine on the length perturbation. For a path, sum the affine parts first and apply (4) once. Several axes or bases can be used independently. Each lower projection bounds the distance from below.
+
+\head{Rounding}
+Let $K=10^{10}$. The program verifies $|Kc-u|,|Kd-v|\le1$ for the chosen integers $u,v$ using alternating series for cosines and Machin's formula for $\pi$. In (5) it uses $\max(0,(u+1)/K)$ in the penalty. The subtracted $6/K$ per edge covers both coefficient errors since $|1+s_e|\le1.02$ and $|w_e|\le2\sqrt3$ by the checked $a\le2$. All projections are rounded down in millionths. For upper projections the axis is reversed.
+
+\head{A simple check on the dual}
+For consecutive edges $a,b$ use the objective $w_b-w_a$, taking the multiplier $1$ at their common angle and $0$ elsewhere. This cancels both angular coefficients. The residual length coefficients $-1,-1,2$ cost $.08$ in (4). One recovers the one-corner bound $.08225$. Longer paths permit simultaneous cancellation of several length coefficients by the same construction.
+
+\head{Physical reference}
+For the force bound at a left ear we align $CB$ with $120\ang$. Then the negative of the projection on $156\ang$ is exactly the projection on $\nu_X$. The other orientation uses reflected coordinates throughout.
+
+
+\topic{arms}{6. A finite window even across a deep notch}
+Put the tested left ear at $X=(0,0)$. The target $T=(x,n)$ has type $\tau=0$ for a core site and $\tau=1,-1$ for a left or right ear. Its core support is $W=(x+2\tau,n)$. An ear has the additional core support $(x+\tau,n+1)$. Each ear is within $1.02$ of either support. All estimates below ignore periodic identifications and keep the relative translation.
+
+\head{The first cutoff}
+For any choice of core supports let their difference be $(u,v)$ and $r_0=\sqrt{u^2+3v^2}/2$. To have $|Y_T-Y_X|<3.5$ their distance must be less than
+$L=3.5+1.02(1+|\tau|)$. By the uniform estimate of \revs, \S621, it is at least $.34r_0$. Taking $E,W$ gives $|x|\le38$, $|n|\le20$ as safe bounds. If $|u|\le |v|$, the core segment is contained in a descending cone, so $.75r_0$ is available by \revs, \S620.
+
+\head{Two arms}
+For $|u|>|v|$ use a descending arm, a horizontal edge, then an ascending arm. Up to reflection and reversal the arm lengths are
+\[
+        m=(|u|+|v|-2)/2,\qquad l=m-|v|,\qquad 0\le l\le m .
+\]
+Here $r_0^2=(m+1)^2-(m+1)(l+1)+(l+1)^2$. Thus $.34r_0<L$ implies $m\le17$. Normalize the horizontal edge to join $(0,0)$ to $(2,0)$. The end sites are $(-m,-m)$ and $(2+l,-l)$. The two descending cones from them, cut at row 2, consist of core sites. Every unit pair in them is an edge. Align the horizontal edge and traverse from left to right.
+
+\begin{center}
+\begin{tikzpicture}[scale=.73,thick]
+\fill[sea!7] (-2,3.464)--(0,0)--(1,0)--(2,1.732)--(4,-1.732)--(-5,-1.732)--cycle;
+\draw[muted!65] (-2,3.464)--(-5,-1.732)--(4,-1.732)--(2,1.732);
+\draw[muted!65] (-4,0)--(3,0) (-4.5,-.866)--(3.5,-.866)
+  (-3.5,.866)--(-.5,.866) (1.5,.866)--(2.5,.866)
+  (-3,1.732)--(-1,1.732) (-2.5,2.598)--(-1.5,2.598);
+\draw[navy,dashed] (-2,3.464)--(2,1.732);
+\draw[sea,very thick] (-2,3.464)--(0,0) (1,0)--(2,1.732);
+\draw[rust,very thick] (0,0)--(1,0);
+\foreach \x/\y in {-2/3.464,-1.5/2.598,-1/1.732,-.5/.866,0/0,1/0,1.5/.866,2/1.732}
+  \fill[navy] (\x,\y) circle(2.3pt);
+\node[above] at (-2,3.464) {\small $(-4,-4)$};
+\node[above right] at (2,1.732) {\small $(4,-2)$};
+\node[below,rust] at (.5,0) {\small base};
+\node[anchor=west,text width=5.1cm,muted] at (4.5,.6) {\small A detour with $m=4$ and $l=2$. The dashed segment may cross empty space. All solid sites used for the estimate are forced by descent.};
+\end{tikzpicture}
+\end{center}
+For the $i$th edge out from the middle use the angle bound from the patch with arms $(i,0)$, reflecting for the right. These smaller patches are contained in the required cones. The resulting errors in quarter degrees for $1\le i\le17$ are
+\[
+ 44,\ 55,\ 66,\ 73,\ 78,\ 83,\ 87,\ 91,\ 95,\ 100,\ 104,\
+ 107,\ 110,\ 112,\ 115,\ 118,\ 121 .
+\]
+For a projection on $\gamma=0,5,\ldots,90$ degrees sum the lower values
+\[
+  \min_{a\in\{.98,1.02\}} a
+     \cos\big(\min(180\ang,|60\ang j-\gamma|_{\rm circ}+e_i)\big)
+\]
+with the corresponding error $e_i$ and zero error in the middle. The headings are $1,0,5$.
+
+\topic{pairs}{7. Patches for the remaining pairs}
+\head{A second projection}
+Use also the horizontal projection of the symmetric patch on the first $i=\min(l,8)$ edges of both arms with their central edge. Joint application of (4)--(5) gives the following lower bounds in millionths.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$i$&0&1&2&3&4\\
+Projection&979999&1684202&2402495&3001487&3584327\\
+\midrule
+$i$&5&6&7&8&\\
+Projection&4143725&4683780&5140764&5582859&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Add the remaining arm terms separately on that same axis, retaining any negative lower bounds. A pair is outside the open disk as soon as any support test reaches $L$.
+
+\head{The forced patch}
+For each surviving target take the union of the descending cones of $E$ and $W$ down to row
+\[
+     \max\{n,0,(|x+2\tau-2|+n-2)/2\}+2.
+\]
+Include the ear triangles for $X$ and, if applicable, $T$. Reject as impossible any ear whose label or forbidden support belongs to the core cones. Exclude $X$ itself and the separately priced core contacts $C,E$. We use every unit pair among the core sites and just the two specified contacts at each ear. Thus a unit segment across empty space cannot enter the calculation.
+
+For an explicit path run $XE$, then from $E$ to $W$ by the arms above or by the two descending directions in the contained case, reversing if needed. For a target ear append $WT$. The program shortens a two-edge turn by two direction units only when the direct edge is present. It checks every step and endpoint. The distance estimate uses the middle edge as base, trying a direction close to the nominal displacement and shifts by $\pm10\ang,\pm20\ang$. Direction selection affects only the strength of the estimate.
+
+\head{Two lower bounds}
+For every remaining noncontact use $r>1.22$. For $T=(3,1)$ only a core site survives. The two triangles on $CE$ have opposite third vertices $X,T$. Their altitudes give $r\ge\sqrt{4(.98)^2-(1.02)^2}>1.673$. An altitude bound follows by taking the nearer base endpoint to the perpendicular foot, which lies inside the base by the length intervals.
+
+There are $93,102,104$ local patches of types $0,1,-1$. After the distance test 116 directed estimates remain. All force projections use the original ear and physical frame of Section 5.
+
+\topic{charges}{8. Pricing the inner disk}
+\head{The contacts}
+An individual triangle angle differs from $60\ang$ by at most $2.75\ang$ (\revs, \S309). Relative to $\nu_X$, the directions $XC,XE$ are $84\ang\pm11\ang$, $24\ang\pm13.75\ang$ by the four-triangle fan at $C$ and the ear triangle. On the contact interval $-2.899<V'<.643$ and $\phi\le1$. Thus the sum is bounded by
+\[
+  2+.28\big(.643+\max(.643\cdot.293,2.899\cdot.08716)\big)
+            \le 2.250790 .
+\]
+
+\head{Opposing ears}
+For $T=(-2,0)$ only $\tau=-1$ survives. Use the path $12345$ joining the ears via $C,B,(-2,2),(-3,1)$. It lies on the two marked segments and the joining horizontal edge. At each turn the four triangles on the material side are present, by descent and the two ear triangles. Align the middle edge. The successive angular errors in quarter degrees are bounded by $77,44,0,44,77$. Indeed over two turns the two angles of the shared triangle sum to the negative of its third error after subtraction of the nominal angles, leaving seven errors (\revs, \S626).
+
+The chord points to the left and its transverse displacement has magnitude at most $.588$ by the individual projections. The angle of $\nu_X$ to the rightward axis has magnitude at most $35\ang$. Hence the upper bound for $p=(Y_T-Y_X)\cdot\nu_X$ is
+\[
+    -\sqrt{1.22^2-.588^2}\cos35\ang+.588\sin35\ang<-.538 .
+\]
+
+\head{Pairing the two directions}
+For a target ear the reciprocal description is $(-\tau x,-n,\tau)$, after putting the other ear on the left by reflection if necessary. Use the larger of the two lower distance bounds $d$, and the mean of the upper projections $p$ for the two directions. Give each incidence the same resulting bound for
+\[
+      \max\{0,h_T\phi(r)+\lambda V'(r)\min(1,p/r)\},\qquad d\le r<R .
+\]
+This bounds their sum because $V'(r)>0$ and each actual projection is at most $r$. The same rule pairs opposite images of a single orbit. If the reciprocal estimate is absent, that pair is impossible or exterior. Core sites use only the direct estimates.
+
+For $p\ge0$ use monotonicity at $d$. For $p<0$ split $[d,R)$ at spacing $.001$. Bound $\phi$ at each left endpoint and $V'(r)/r$ from below at the right. Both functions decrease here. Round positive prices up to millionths. This leaves 115 directed entries.
+
+\topic{recurrence}{9. Counting mutually compatible contributions}
+Let $W(x,n,\tau)$ be the table just obtained, zero at all other entries. A contribution inside the disk is bounded by its entry after the indicated pairing. All entries are nonnegative, so sites outside the disk can safely be counted again when maximizing this table. Put
+\[
+                 C(x,n)=\sum_{j\ge n} W(x,j,0).
+\]
+Only the correct parity contributes. The marked central $55$ accounts for the three core columns at $x=0,1,2$ starting at levels $2,1,0$. Their total is $145414$ in millionths.
+
+\head{Unrolling the sides}
+For the right side start at $(2,0)$ with sign $b=1$ and previous heading $5$. For the left side traverse backwards and reflect, starting at $(0,2)$ with $b=-1$ and previous heading $1$. Use the five continuations $0,1,5,11,55$, where pairs denote marked segments. Unmarked repetitions are available by two single choices. Forbid a previous $1$ followed by an initial $5$. For a choice $u$ write $j=2$ for $0$ and $j=|u|$ otherwise, $v=\#1-\#5$ within $u$. Move from $(x,n)$ to $(x',n')=(x+bj,n+v)$. Add
+\[
+\begin{aligned}
+   &C(x',n')+\mathbf1_{\{j=2\}}C(x+b,n+v/2)\\
+   &\quad+\mathbf1_{\{u=11\}}W(x',n,-b)
+             +\mathbf1_{\{u=55\}}W(x,n-2,b),
+\end{aligned}
+\]
+where a term with zero indicator is omitted. The first line counts all newly passed columns including the column between the ends of a horizontal edge. The second counts the attached ear. Maximize this sum plus the value at the next state, recording the last heading of $u$. Stop once $bx>38$.
+
+The lift of every periodic path gives two admissible continuations. Maximizing separately may count incompatible choices, which increases the bound. In particular it never identifies two translates merely because their orbit representatives agree. This matters already at $P=3$.
+
+\head{Closing (1)}
+Left and right maxima are $224682$ and $654041$. The total in ordinary units per deleted orbit, after summing paired incidences, is at most
+\[
+    2.250790+\underbrace{(.145414+.224682+.654041)}_{1.024137}
+                   +.075446 = 3.350373 .
+\]
+This proves (1) and the first part of Theorem 1.\sq
+
+
+\topic{height}{10. Recovering every simple top of span at most two}
+Shift the row labels so the upper cycle lies in $0\le n\le2$. Extend the deep rows if necessary. There is no vertex at $n<0$, since a shallowest vertex exists modulo the period and an interior vertex has all six rays. At a boundary vertex the rays form a consecutive fan of one to four triangles. Two present rays one step apart therefore always bound a triangle. We use this observation before making any assumption of injectivity.
+
+\head{The full base}
+All vertices of labels $n\ge3$ are interior. Continuing a fixed descending direction to the complete deep rows, and reversing it, proves existence and uniqueness at these labels. At level 2 take the vertices obtained from row 3 by the two upward rays. Adjacent rays from neighbouring sites determine the same vertex by the triangle on their common edge. This gives one complete row of canonical vertices at level 2, with all its horizontal edges. Call a level 1 vertex an anchor if reached from that row. Its incident ray at level 2 lies next to a horizontal ray. The triangle between them gives both downward contacts at the anchor and uniqueness at its label. Neighbouring anchors are connected through their common lower vertex.
+
+\head{Classifying the upward rays}
+Every lateral neighbour of an anchor is another anchor, by the triangle with a downward ray. Suppose an anchor $C$ has an upward ray $4$ to $X$. If it has a ray $3$, the triangle gives $X$ two anchors. Otherwise $C$ has rays $4,1,2$ and lacks $3$. Its only possible fan is $4,5,0,1,2$ in this order. Its ray $5$ ends at a site $E$ supported by two anchors. At $X$ the rays $0,1$ to $E,C$ are present. A ray $2$ would give the missing ray $3$ at $C$. A ray $3$ cannot skip $2$ because there are no sites above level zero. Thus $X$ has precisely two contacts and is the ear of $540$. The other upward ray is treated by reflection.
+
+\head{Exhaustion}
+A top vertex with two anchors can have only these downward contacts and lateral neighbours. Each lateral edge makes a triangle with the nearer anchor, so all these neighbours have already been classified. The listed vertices are now closed under adjacency, including all neighbours of the canonical row at level 2. Connectivity exhausts the graph, ruling out detached copies at any label.
+
+After the one-triangle ears are deleted, both downward neighbours of each surviving site remain present with their edges. The fan starts at the outgoing ray and contains $1,2$, so an outgoing $2$ or $3$ would need more than four sectors. An outgoing $4$ requires exactly $4,5,0,1,2$, missing $3$. At the next vertex its two downward rays would bound a triangle forcing that missing ray at the original vertex. Thus the upper boundary runs forward. At each removed ear the forward pair is exactly the marked $55$ or $11$ just proved. Applying the word case finishes Theorem 1.\sq
+
+\topic{check}{11. Examples, verification and the remaining question}
+\head{A family with many turns}
+At ideal lattice positions repeat blocks
+\[
+                  54011\,0^{p_i-2},\qquad p_i\ge3 .
+\]
+Take all rows from level 2 downwards. Above each block start put anchors $(1,1),(3,1)$ and sites $(0,0),(2,0)$ relative to the horizontal origin of that block. The start is at $(0,2)$. Successive starts differ by $(2p_i,0)$. Distinct such groups have no additional unit contacts between them, and every nonunit distance is at least $\sqrt3$. For $k$ blocks the period is $\sum_i p_i$ and the length is $P+3k$. The $p_i$ need not coincide. This gives genuine examples outside any fixed upper-length excess. They satisfy the geometric assumptions and are excluded at small gap.
+
+\head{Reproduction}
+Run the following command with Python 3.12 in the directory of this note, keeping \texttt{ears.json.gz} beside the script.
+\begin{center}
+\texttt{python -I -B verify\_ears.py}
+\end{center}
+The verifier uses only the standard library. It builds the matrices from the positions, checks the polynomial inequality, tests all projections and prints the table before the final maximization. There are 4,048 dual witnesses and 99,814 nonzero multipliers in the supplied file. For an optional fresh search with SciPy append \texttt{--build fresh.json.gz}, using a new path. Every candidate is evaluated by the same rational inequalities. Different dual choices can change outward roundings. The supplied log is from verification of the accompanying file.
+
+A second program, \texttt{check\_paths.py}, reads this table. It traverses 49,152 left and 1,536 right unmarked strings, choosing a maximum-weight set of disjoint equal-slope pairs afterwards. It recovers both maxima. Its floating point spot checks on the radial prices are only diagnostic.
+
+\head{What remains}
+If $c(P)<\HH$, large enough members of an infimizing sequence have $\delta\le10^{-5}$ and $\Delta<0$. Besides a failure of the short-distance rule or a pore, there can still be a repeated upper vertex or a simple upper word outside the class of Theorem 1. In that last case the developed vertical span must be at least three. No passage from a labelled infimum to an unrestricted infimum has been assumed.
+
+\head{Reference}
+\revs\ J.~Qiu, \emph{Refined triangular grids and surface relaxation}, working revision of 27 December 2026, \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539/research/2026-12-25/Triangular-Grids.tex}{source at revision \texttt{d2e8539}}.
+In particular, \S\S518 and 629 supply the band identification and contact reduction, \S\S544, 547 and 571 the energy conventions, and \S\S614--628 the forward comparison and the chord estimates for its core.
+\end{document}

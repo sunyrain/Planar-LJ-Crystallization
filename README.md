@@ -4,6 +4,10 @@
 
 [Paper](Planar-LJ-Crystallization.pdf) · [LaTeX](source/main.tex) · [Reproduction guide](docs/README.md) · [Lean proof guide · 中文](checks/Selection.zh-CN.md) · [Citation](CITATION.cff)
 
+**28 December 2026 · [Triangular ears on periodic surfaces](research/2026-12-28/Triangular-Ears.pdf)** · [Proof guide and checks · 中文](research/2026-12-28/README.md)
+
+The contact recovery argument now covers arbitrarily many triangular turns back at any horizontal integer period $P\ge3$. The simple upper word may be built from $0,1,5,540,021$ without any height bound. It also suffices for the developed top to span at most two row spacings. The short-distance rule, tail, no-pore and small-gap hypotheses remain. This working supplement by Jiangjie Qiu is for review. The unrestricted periodic equality remains open.
+
 **27 December 2026 · Independent working revision by Jiangjie Qiu** · [Refined triangular grids and surface relaxation](research/2026-12-25/Triangular-Grids.pdf) · [Proof guide and checks](research/2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](research/2026-12-25/Surface.zh-CN.md)
 
 [Theorems DA and DB, pp. 616–631](research/2026-12-25/Triangular-Grids.pdf#page=616) cover every forward path at two percent unit tolerance. The labelled comparison retains triangle orientation or separation and the summable tail. It removes the exposed-pair test and all run limits. [Contact recovery](research/2026-12-25/Triangular-Grids.pdf#page=631) still assumes the short-distance rule, a small gap, a pore-free graph and a simple forward cycle. The unrestricted equality at all periods remains open. [Reproduction code](research/2026-12-25/wedge.py)

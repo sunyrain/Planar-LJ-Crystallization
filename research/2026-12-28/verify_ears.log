@@ -1,0 +1,129 @@
+angle slack 8962801/240000000000
+arm caps in quarter degrees [0, 44, 55, 66, 73, 78, 83, 87, 91, 95, 100, 104, 107, 110, 112, 115, 118, 121]
+central horizontal projections [979999, 1684202, 2402495, 3001487, 3584327, 4143725, 4683780, 5140764, 5582859]
+local patches by sign 0, +1, -1 [93, 102, 104]
+surviving directed estimates 116
+dual witnesses, nonzero multipliers 4048 99814
+point -13  -1 -1  d 3479425  p -2205762  cost    233
+point -13   1 -1  d 3479425  p -2205762  cost    233
+point -12   0 -1  d 3176132  p -2090948  cost    316
+point -11  -1 -1  d 3025540  p -1964511  cost    389
+point -11   1 -1  d 3025540  p -1964511  cost    389
+point -11   1  0  d 3477553  p -2966057  cost    707
+point -10  -2 -1  d 3106959  p -1832004  cost    430
+point -10   0 -1  d 2705649  p -1816032  cost    498
+point -10   0  0  d 3149533  p -2251194  cost   1347
+point -10   2 -1  d 3106959  p -1832004  cost    430
+point -10   2  0  d 3497203  p -3351022  cost    628
+point  -9  -3 -1  d 3426917  p -1683296  cost    341
+point  -9  -1 -1  d 2525825  p -1664450  cost    648
+point  -9  -1  0  d 3015256  p -1595843  cost   1993
+point  -9  -1  1  d 3400612  p  1492732  cost    984
+point  -9   1 -1  d 2525825  p -1664450  cost    648
+point  -9   1  0  d 2934423  p -2616102  cost   1632
+point  -9   1  1  d 3249767  p  1373781  cost   1294
+point  -9   3 -1  d 3426917  p -1683296  cost    341
+point  -8  -2 -1  d 2658352  p -1525822  cost    834
+point  -8  -2  0  d 3159560  p  -936828  cost   1797
+point  -8   0 -1  d 2153244  p -1488581  cost    906
+point  -8   0  0  d 2584261  p -1930432  cost   3675
+point  -8   0  1  d 2931619  p  1215344  cost   2463
+point  -8   2 -1  d 2658352  p -1525822  cost    834
+point  -8   2  0  d 3007522  p -2943991  cost   1304
+point  -8   2  1  d 3248275  p  1120330  cost   1225
+point  -7  -3 -1  d 3053634  p -1334967  cost    681
+point  -7  -1 -1  d 2011233  p -1335961  cost   1256
+point  -7  -1  0  d 2478083  p -1241477  cost   6054
+point  -7  -1  1  d 2847140  p  1077390  cost   2878
+point  -7   1 -1  d 2011233  p -1335961  cost   1256
+point  -7   1  0  d 2380559  p -2233822  cost   3975
+point  -7   1  1  d 2687080  p   966147  cost   4078
+point  -7   3 -1  d 3053634  p -1334967  cost    681
+point  -7   3  0  d 3307642  p -3171407  cost    834
+point  -7   3  1  d 3452809  p   909978  cost    787
+point  -6  -2 -1  d 2234005  p -1142585  cost   2016
+point  -6  -2  0  d 2695911  p  -548621  cost   4823
+point  -6   0 -1  d 1584194  p -1146110  cost   1997
+point  -6   0  0  d 1997774  p -1537224  cost  11945
+point  -6   0  1  d 2339694  p   832080  cost   9729
+point  -6   2 -1  d 2234005  p -1142585  cost   2016
+point  -6   2  0  d 2525820  p -2483900  cost   2849
+point  -6   2  1  d 2698204  p   759272  cost   3707
+point  -5  -3 -1  d 2739039  p  -911776  cost   1489
+point  -5  -1 -1  d 1512213  p  -945930  cost   3579
+point  -5  -1  0  d 1931266  p  -815188  cost  25828
+point  -5   1 -1  d 1512213  p  -945930  cost   3579
+point  -5   1  0  d 1834140  p -1781269  cost   8603
+point  -5   1  1  d 2044284  p   621885  cost  21593
+point  -5   3 -1  d 2739039  p  -911776  cost   1489
+point  -5   3  0  d 2923187  p -2640231  cost   1641
+point  -5   3  1  d 3075323  p   583283  cost   1513
+point  -4  -2 -1  d 1841397  p  -703595  cost   8465
+point  -4   0 -1  d 1220000  p  -739177  cost   7644
+point  -4   0  0  d 1393028  p -1070662  cost  43389
+point  -4   2 -1  d 1841397  p  -703595  cost   8465
+point  -4   2  0  d 2054184  p -1933712  cost   6695
+point  -4   2  1  d 2209313  p   419933  cost  11695
+point  -3  -1 -1  d 1220000  p  -483161  cost  32971
+point  -3   1 -1  d 1220000  p  -483161  cost  32971
+point  -3   1  0  d 1228392  p -1225635  cost  27668
+point  -3   3  0  d 2601143  p -2045355  cost   3383
+point  -3   3  1  d 2601143  p   480621  cost   4235
+point  -2   0 -1  d 1220000  p  -538000  cost  21325
+point  -2   2  0  d 1684202  p -1331244  cost  21242
+point  -2   2  1  d 1684202  p   347854  cost  63669
+point  -2   4  0  d 3318775  p -1927831  cost   1122
+point  -1   1  1  d 1220000  p   249277  cost 392794
+point  -1   3  0  d 2420848  p -1221257  cost   6855
+point   0   2  0  d 1584762  p  -496549  cost  88147
+point   0   4  0  d 3225663  p -1010049  cost   1577
+point   1  -1  1  d 1220000  p   249277  cost 392794
+point   1   3  0  d 2486802  p  -316402  cost   8187
+point   2  -2  1  d 1684202  p   347854  cost  63669
+point   2   2  0  d 1946521  p   446920  cost  46207
+point   2   4  0  d 3426067  p   -86407  cost   1296
+point   3  -3  1  d 2601143  p   480621  cost   4235
+point   3  -1  0  d 1584762  p  1878000  cost 261944
+point   3   1  0  d 1673000  p  1231797  cost 162513
+point   3   3  0  d 2916725  p   647774  cost   3884
+point   4  -2  0  d 2420848  p  2806983  cost  17791
+point   4  -2  1  d 2209313  p   419933  cost  11695
+point   4   0 -1  d 1946521  p  1988060  cost  52325
+point   4   0  0  d 1946521  p  1988060  cost  71639
+point   4   2  0  d 2541607  p  1432055  cost  10777
+point   5  -3  0  d 3318775  p  3783310  cost   2391
+point   5  -3  1  d 3075323  p   583283  cost   1513
+point   5  -1 -1  d 2486802  p  2505463  cost  10510
+point   5  -1  0  d 2420848  p  2851132  cost  17791
+point   5  -1  1  d 2044284  p   621885  cost  21593
+point   5   1 -1  d 2486802  p  2505463  cost  10510
+point   5   1  0  d 2486802  p  2216063  cost  14329
+point   5   3  0  d 3459568  p  1636978  cost   1522
+point   6  -2 -1  d 3230448  p  3054453  cost   1851
+point   6  -2  0  d 3135269  p  3767813  cost   3429
+point   6  -2  1  d 2698204  p   759272  cost   3707
+point   6   0 -1  d 2913042  p  2975053  cost   3734
+point   6   0  0  d 2640923  p  3098392  cost  10211
+point   6   0  1  d 2339694  p   832080  cost   9729
+point   6   2 -1  d 3230448  p  3054453  cost   1851
+point   6   2  0  d 3230448  p  2419991  cost   2593
+point   7  -3  1  d 3452809  p   909978  cost    787
+point   7  -1 -1  d 3382591  p  3493215  cost   1412
+point   7  -1  0  d 3072321  p  4005621  cost   3900
+point   7  -1  1  d 2687080  p   966147  cost   4078
+point   7   1 -1  d 3382591  p  3493215  cost   1412
+point   7   1  0  d 3140852  p  3304030  cost   3390
+point   7   1  1  d 2847140  p  1077390  cost   2878
+point   8  -2  1  d 3248275  p  1120330  cost   1225
+point   8   0  0  d 3346581  p  4214330  cost   2268
+point   8   0  1  d 2931619  p  1215344  cost   2463
+point   9  -1  1  d 3249767  p  1373781  cost   1294
+point   9   1  1  d 3400612  p  1492732  cost    984
+weighted directed estimates 115
+middle, left, right 145414 224682 654041
+left maximizing extension 0 5 55 55 11 11 0 55 55 55 55 55 55 55 55 55 55 55 55 55
+right maximizing extension 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55
+contacts, inner, exterior, total 2250790 1024137 75446 3350373
+margins in billionths, small and large forces 13747000 113625
+deletion margin at force .10 in millionths 3747
+PASS

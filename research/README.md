@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Periodic triangular ears · 28 December 2026
+
+[Working supplement](2026-12-28/Triangular-Ears.pdf) · [Source](2026-12-28/Triangular-Ears.tex) · [Scope and reproducible inequalities](2026-12-28/README.md)
+
+A joint deletion and a force test cover a simple boundary assembled from $0,1,5,540,021$ at every horizontal period $P\ge3$. A separate argument covers all simple tops of span at most two under the same contact hypotheses. The [integer verifier](2026-12-28/verify_ears.py) checks 4,048 dual witnesses.
+
 ## Refined triangular grids and surface relaxation for planar Lennard–Jones crystals
 
 **Jiangjie Qiu · 27 December 2026 · Working revision** · [Preprint](2026-12-25/Triangular-Grids.pdf) · [LaTeX](2026-12-25/Triangular-Grids.tex) · [Checks](2026-12-25/README.md) · [Archived v4](https://doi.org/10.5281/zenodo.25635207) · [v3](https://doi.org/10.5281/zenodo.25633557) · [v2](https://doi.org/10.5281/zenodo.25632048) · [中文导读](2026-12-25/Surface.zh-CN.md) · [v1](https://doi.org/10.5281/zenodo.25628332)
