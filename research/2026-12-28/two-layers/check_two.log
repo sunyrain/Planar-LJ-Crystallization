@@ -1,0 +1,7 @@
+chords in joint savings tests on capped words 1121
+long windows with uncapped increments {'early': 687, 'late': 29313}
+short lifts 3543 {'horizontal': 638, 'negative': 697, 'positive': 2208}
+individual blocked chords in short lifts 782138
+direct record sums 8000
+direct floating checks of integer projections 139613
+all cross-checks passed

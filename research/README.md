@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Two-layer returns · 28 December 2026
+
+**[Two-layer returns in a triangular crystal](2026-12-28/two-layers/Two-Layer-Returns.pdf)** · [Proof and integer checks · 中文](2026-12-28/two-layers/README.md)
+
+For column graphs with at most two extra sites per column beyond the forward core and no dangling tip, the labelled bound uses unit lengths, triangle signs and three short-path separation tests. Even adjacent backward steps can now occur on one ascent at either tilt. For every horizontal $P\ge3$, under the unlabelled contact, annulus and word hypotheses, the excess is at least $0.021(h-P)$ before recovery. The count of returns is unrestricted. General short distances, pores and other upper walks remain open.
+
 ## One-layer returns · 28 December 2026
 
 **[One-layer returns in a triangular crystal](2026-12-28/columns/One-Layer-Returns.pdf)** · [Proof and integer checks · 中文](2026-12-28/columns/README.md)

@@ -1,0 +1,595 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Two-layer returns in a triangular crystal},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Two-layer returns in a triangular crystal}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.43}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\HH}{H_\infty}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\orb}{\mathcal S}
+\newcommand{\nn}{\mathbb N}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\low}{\underline}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ang}{^\circ}
+\newcommand{\pcal}{\mathcal P}
+\newcommand{\mt}{\mathcal T}
+\newcommand{\revs}{\textup{[G]}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\Vcal}{\mathcal V}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\om}{\omega}
+\newcommand{\sk}{s_K}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\bs}{\mathbf b}
+\newcommand{\len}{\ell}
+\newcommand{\One}{\textup{[I]}}
+\newcommand{\GG}{\textup{[G]}}
+\pdfbookmark[0]{Two-layer returns in a triangular crystal}{title}
+{\color{navy}\LARGE\bfseries Two-layer returns in a triangular crystal\par}
+{\color{sea}\large Controlling several short chords across the same gap\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+A triangular crystal can have an upper boundary which turns backwards twice along a single ascent. We give a surface energy bound at every period for a graph solid in one downward direction, with at most two extra sites per column beyond its forward part. No separation between the returns or clearance from the ends of the slope is required.
+
+\head{Labelled result}
+Keep the two percent unit test and the triangle signs. Test separation on just three types of short paths. Then every nonunit chord exceeds $1.22$. With the notation of Section 1 the energy satisfies
+\[
+\boxed{\displaystyle
+ E_T-P\HH\ \ge\ 3.829\Bcal+.0085x+.0057y+.021\min(x,y)+.001 S .}
+\]
+Here $x,y$ are the positive and negative variations of the column thresholds and $S$ counts the backward steps. The estimate allows either tilt.
+
+\head{Contact result}
+For horizontal periods $P\ge3$, Section 2 gives an unlabelled recovery criterion. In its class the direct excess is at least $.021(h-P)$, with $h$ the length of the upper walk. The argument imposes no upper bound on $h$.
+
+\head{Two geometric points}
+Along a long chord moving both ends into the forward part can lose four unit lengths. We keep the direction of one displacement by comparing two radii on the same ray. At a short gap we use a common frame for several chords. Their horizontal projections cannot all be as small as the separate bounds suggest. Finally, a potential on triples of column increments makes the remaining cost telescope over the repeat.
+
+Both statements are conditional. The distance rule and topology for a general near minimizer remain open.
+
+\topic{setting}{1. The labelled theorem}
+Use the planar normalization and surface energy of \GG, \S\S1,28,46,137--139,252, with
+\[
+ V(t)=\alpha^2t^{-12}-2\alpha t^{-6},\quad 1.060911<\alpha<1.060912 .
+\]
+\[
+ e=(1,0),\quad f=(1/2,b),\quad g=f-e,\quad b=\sqrt3/2 .
+\]
+Depth increases downwards. Write $(i,n)$ for $ie+nf$. Take $T=(P,bK)$ with $P$ a positive integer, $K$ even and $P>|K|/2$. Set $L=P-K/2$. The occupied labels are
+\[
+ X=\{(i,n):n\ge b_i\},\qquad b_{i+L}=b_i+K,\qquad b_i\in\mathbb Z .
+\]
+The actual positions $Y$ respect $T$ and have summable displacements over one repeat after a common translation. All geometry and distances are in the lift, including different translates of a site.
+
+\head{Column hypotheses}
+Define
+\[
+ c_i=\max_{j\le i}(b_j+j-i),\quad d_i=b_i-b_{i-1},\quad
+ H_i=c_i-b_i .
+\]
+Since $L+K>0$ the maximum is finite. Require
+\[
+ \boxed{H_i\le2,\qquad d_i\le-2\ \Longrightarrow\ d_{i+1}\le0.}
+\]
+Thus $H_i=\max(0,H_{i-1}-1-d_i)$, $d_i\ge-3$. Write
+\[
+ x=\sum (d_i)_+,\quad y=\sum(-d_i)_+,\quad S=\sum(-1-d_i)_+,
+ \quad M=x+y,\quad K=x-y .
+\]
+Sums are over a repeat. In particular $3S\le2y$.
+
+\head{Theorem 1}
+Assume every occupied unit edge has length in $[.98,1.02]$ and all occupied elementary triangles preserve orientation. In the lift, require distances greater than $1.22$ between the ends of every occupied path of the following three types.
+\[
+ f^2 e(-g)(-f)^2,\qquad f^3 e(-g)(-f)^2,\qquad
+ f^3 e(-g)^2(-f)^2 .
+\]
+All nonunit distances then exceed $1.22$, and the bound on page 1 holds. Equality at $P\HH$ forces the horizontal relaxed flat crystal. The reference energy $\HH$ and strain $\Bcal$ are as in Section 8.
+\topic{contacts}{2. Recovery under the contact rule}
+\head{Theorem 2}
+Let $P\ge3$ be a horizontal integer period, with either deep condition of \GG, \S157. Suppose that in the entire lift
+\[
+    \ell\in[.98,1.02]\cup(1.22,\infty),\qquad
+    E_T-Pc(P)\le10^{-5}.
+\]
+Use the first interval as contacts and assume no pores and a simple upper cycle. Develop the equilateral contact annulus from depth with upper displacement $Pe$. It suffices that in one mirror convention the steps are in $\{e,f,-g,-f\}$ and on \emph{every} interval of the cyclic word
+\[
+               \#(-f)-\# e-\# f\le2 .
+\]
+A crossing of the seam is allowed. The weight of a whole period is negative, so it suffices to use intervals of at most one period.
+
+Then the whole triangular half-mesh is recovered, and $E_T-P\HH\ge13\Bcal$. In fact we obtain $E_T-P\HH\ge .021(h-P)$ before concluding recovery.
+
+\head{Why count both positive headings?}
+A single $e$ removes one unit of excess height. Two successive $-f$ steps followed by an $e$ can leave one unit. Counting only the returns between consecutive $e$ steps would miss such residual height. Section 20 proves the word criterion by summing the increments.
+
+\head{Example}
+Take the block $(3,-3,0)$ of increments. It gives
+\[
+                        f^3 e\,(-g)(-f)^2\,e .
+\]
+Repeat $m$ times and add one zero increment. The ideal lattice realizes this simple contact profile with $P=3m+1$, $h=8m+1$, $S=2m$. Its extra sites are at the end of the ascent. This is outside the one-return word test in \One\ and the interior layers in \textit{Nested Returns}. The exclusion supplied here concerns near minimizers.
+\topic{core}{3. The forward part and the rectangles}
+We use \GG\ and \One, identified on the last page. Work with ordered pairs in the lift. Keep a displacement $p=ae+kf$ if $a>0$ or $a=0,k>0$. Write $q=a^2+ak+k^2=r^2$. For $k<0$ the rectangles of \GG, \S255, are based at the right end. Throughout, a missing end refers to that choice of start. An occupied blocked step has both ends present and an incomplete rectangle.
+
+\head{Forward part}
+As in \One, \S3, the sites with $n\ge c_i$ form the greatest subset closed under $f,g$. Its reduced boundary uses $-g$ for a drop of one in $c_i$ and $f^d e$ for a change $d\ge0$. This follows from $c_i\ge c_{i-1}-1$. In particular all occupied labels shifted by $2f$ lie in the forward part. We use the geometric conclusions of \GG, \S\S615--625, there, with no assumed separation.
+
+If the left and right ends enter this part after $\xi,\eta$ steps along $f$, respectively, then
+\[
+     \ell\ge .34|p+(\eta-\xi)f|-1.02(\eta+\xi).
+\]
+The right side is at most zero if the shifted ends coincide. In particular $\ell\ge .34r-4.08$.
+
+\head{Complete rectangles}
+If the rectangle is complete, the segment translated by $2f$ is in the forward part since all its elementary triangles are present there. So
+\[
+                       \ell\ge .75r-4.08 .
+\]
+The same estimate holds at $a=0$ or $k\le-a$, since the translated ends are comparable along the cone of $f,g$. At complete rectangles of radius below $12$ we also use the nominal bound of \GG, \S528, giving $\ell>1.59$ for nonunit steps. Beyond that range the last display suffices.
+\topic{detour}{4. The path using four headings}
+For $a>0$ take columns $0,\ldots,a$ and occupied ends $(0,l),(a,l+k)$. Form the local records
+\[
+ B=\max_i b_i,\qquad C=\max_i(b_i+i-a),\qquad
+ U=B-b_0,\quad Z=B-b_a,\quad H=C-b_a .
+\]
+Use only $0\le i\le a$ in these maxima, so $H$ can differ from $H_a$. We have
+\[
+     0\le H\le2,\quad H+\ind_{\{H>0\}}\le Z\le a+H .
+\]
+Indeed $B-a\le C\le B$, and if $H>0$ the maximum for $C$ comes from a column earlier than $a$. Every maximizing index for $B$ satisfies $i\le a-Z+H$. In particular $Z-H<a$ if $U>0$.
+
+\head{Path}
+Set $u=B-l$, $z=u-k$. Use
+\[
+ v=\max(0,C-l-k,-a-k),\quad w=\max(0,u,k),\quad t=w-v-k .
+\]
+Then $0\le t\le a$ and
+\[
+                        f^w\,e^{a-t}(-g)^t(-f)^v
+\]
+is occupied. Indeed $w\ge k+v$ since $C\le B$. If $w=u>0$, a maximizing index for $B$ is positive, so $C\ge B+1-a$ and $t\le a-1$. For $w=k\ge0$ we have $v=t=0$. For $w=0$, $t\le a$ by definition of $v$. The depth in each intermediate column $i$ is $\min(l+w,l+k+v+a-i)$, at least $b_i$.
+
+If $v>0$, then $t\ge1$. This holds for $v=-a-k$ by $t\le a$ and $a>0$. Otherwise $C>l+k\ge b_a$ implies $C\le B-1$. These checks ensure that the headings change only by one at a turn. For $k>-a$ we always have $t<a$. Use $f^k$ alone at $a=0$.
+\topic{angle}{5. Projections along the detour}
+\head{Available fans}
+Use headings $1,0,-1,-2$ for the four runs of Section 4. At a join $d,d'$ ordinarily take the sectors from $d'$ to $d+3$ in order of increasing direction. There are three at a straight join, four at a change. Along $e,-g$ and at their common turn all are occupied by descent along $f$ from the path.
+
+For the initial $f$ run this works if $b_{-1}\le l+1$. Otherwise $d_0\le-2$, so $b_1\le b_0$. Take the opposite side for that run and its last turn. At the final $-f$ run use the ordinary side if $b_{a+1}\le l+k$. Otherwise $b_{a-1}\le b_a+1$ by Section 1. Take the opposite side for its first turn and the run. Each switch uses two sectors. These are exactly the fan conditions in \One, \S5. The initial choice also covers the $f$ axis.
+
+\head{The corrected clock}
+Give edge $i$ time $s_i$, starting at zero and adding one at a straight join and two at a turn. For lifted errors $\beta_i$ of the headings, \One, \S\S6--7, gives
+\[
+                |\beta_i-\beta_j|\le .094+.0505|s_i-s_j| .
+\]
+In fact $\beta_i$ differs by less than $.047$ from a function $.0505$-Lipschitz in this time. With $\alpha_i$ the nominal unsigned angle to the chord, a lower length for any reference time $s$ is
+\[
+ \sum_i (p_i-.02|p_i|),\qquad
+ p_i=\cos\big(\min(\pi,\alpha_i+.047+.0505|s_i-s|)\big).
+\]
+Use the midpoint and end of the entire clock and the first time of each run for $a,|k|\le42$.
+
+Use also $1.59,1.954$ on two-edge paths of squares $3,4$. For $f,e,-g,-f$ use $1.226$ by \One, \S8. Indeed $b_1=l+1$, $b_0\le l$, $b_2\le l-1$, so both outer turns have four sectors. The derivative proof there only uses these fans.
+\topic{rays}{6. Two radii with a common endpoint}
+For $a>0$, $k>-a$, moving the left end by two steps and then subtracting both displacement lengths can be costly. Write $A,D$ for the initial ends and $A',D'$ for the ends after shifts $\xi f,\eta f$ into the forward part. Put
+\[
+               m=a+k+\eta,\quad u_0=m-\xi,\quad
+               O=A+mf=A'+u_0f=D'+ag .
+\]
+Use this section only if $u_0>0$ and $m,a\le32$. The two radii from $A',D'$ are in the forward part by descent. At $O$ the sites $O-f,O-g$ are present there, so $O$ is interior by \GG, \S621. This holds whether or not the chord $A'D'$ is contained.
+
+\head{Radial bounds}
+For $1\le n\le32$ put
+\[
+ R(n)=.98\sum_{i=0}^{n-1}
+             \left[1-\tfrac12(.047+.0505|i-(n-1)/2|)^2\right] .
+\]
+Then $.85n\le R(n)\le.98n$. Section 5 at the midpoint bounds the lengths of the image radii from $A,A',D'$ below by $R(m),R(u_0),R(a)$. Indeed the full $f$ run has the fan choice even above the forward part, and the $g$ run can be read as straight $-g$ with its ordinary side. The upper bounds are $1.02$ times the respective nominal lengths.
+
+\head{The first angular interval}
+We use the ten intervals of \GG, \S\S622--625. At each end replace the old factor $.812$ by $R(n)/n$, with $n=u_0$ or $a$. This improves the bound $37.97\ang$ for that first increment. The sign and continuity argument of \GG, \S624, is used unchanged, with the old estimates on all contractions. Only at the final scale do we improve the absolute angular bounds.
+\topic{meeting}{7. Paying only for the right displacement}
+\head{Angular lower bound}
+Let $z_0=\min(u_0,a)/\max(u_0,a)$. For $z_0\ge .82^4$ use $\Delta$ in \GG, \S625, as follows.
+\[
+\begin{array}{c|rrrr}
+\text{largest listed }d\text{ with }d^4\le z_0&.82&.89&.94&.975\\
+\Delta\text{ in degrees}&19.90&22.62&23.88&24.44
+\end{array}
+\]
+Compute an upper angle $C_n\le37.97\ang$ by the test of \GG, \S616. The lower lengths are $R(n)/n$ and $.929(.947)(.8660254)$. The squared upper tip distance is $U(1-3H_*/4,bH_*/2)$ of that section, $H_*=.947$. Thus the smaller physical angle at $O$ between the rays to $A',D'$ is at least
+\[
+                 \Delta+2(37.97\ang)-C_{u_0}-C_a .
+\]
+Indeed the lower bound on the signed sweep is one radian and the improved gap is smaller. The code uses hundredths of a degree.
+
+\head{Changing a radius}
+The sine of the angle at $O$ between the image rays to $A,A'$ is at most
+\[
+       s_*=\frac{1.02^2\,\xi u_0(.094+.02525m)}{R(m)R(u_0)} .
+\]
+Expand the cross product between the first $\xi$ and the last $u_0$ steps of the straight run. Their mean index difference is $m/2$ and Section 5 applies to each pair. The angle is acute or zero since $1.02\xi<R(m)$. We have $s_*\le.18$, so subtract $1.01s_*$ radians from the preceding angular bound to obtain $\theta$. For $z_0<.82^4$ simply take $\theta=0$.
+
+\head{Length}
+Writing $F=R(m)$, $G=R(a)$, the cosine law now gives
+\[
+ \ell\ge\sqrt{\max(0,F-1.02a,G-1.02m)^2+FG(\theta^2-\theta^4/12)}
+                  -1.02\eta .
+\]
+Only the remaining displacement at $D$ has been charged in full.
+
+\topic{ledger}{8. Comparison with the relaxed half-plane}
+Count over one repeat. Section 1 gives
+\[
+ D_e=x,\quad C_e=y,\quad M=x+y,\quad K=x-y,\quad
+ D_f=0,\quad D_g=S,\quad 3S\le 2y .
+\]
+Here $D_a$ counts occupied starts with missing $a$-end, and $C_a=D_{-a}$. At $z=(i,n)$ put $n_z=n-b_i$ and
+\[
+ w_a(z)=\tfrac12(|Y_{z+a}-Y_z|^2-1),\qquad
+ \Bcal=\sum_{z\in X}\sum_{a=e,f,g}(w_a(z)-d_a(n_z))^2.
+\]
+Use $w=0$ on missing edges. The offsets $d_e(j)=0$, $d_f(j)=d_g(j)=((b+g_j)^2-b^2)/2$ use the equilibrium gap increments $g_j$ of \GG, \S137. These functions are distinct from the column increments $d_i$.
+
+\head{Inputs in doubled energy units}
+Use the comparison of \GG, \S\S254--267, with the following losses before pricing blocked steps. The tilt terms enter below.
+\begin{center}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+&$\Bcal$&$M$&$S$&\GG\\ \midrule
+Unit contributions&70&.996&1.992&\S\S254,257,488\\
+Transfer&0&.127&0&\S513\\
+Stress&23.928&.348&0&\S\S529--531\\
+Squared mean&12.624&.016&0&\S488\\
+Variance&25.789&.057&0&\S611, modified\\ \midrule
+Available&7.659&.448&1.992&\\ \bottomrule
+\end{tabular}
+\end{center}
+As in \One, \S\S9--10, the linear comparison is retained on \emph{all} steps. At missing ends start with the nominal potential, as in \GG, \S254. The transfer onto $f$-ranks cancels the diagonal linear terms. The remaining horizontal stress is included in the table.
+
+\head{Rank and tilt}
+The transfer, crossing and stress proofs of \One, \S10, use only full $f$ rays and $\sum|d_i|=M$. The two tilt terms are $-.020|K|-sK$ with $.093<s<.095$ there. Thus in addition to $7.659\Bcal$ the resource is at least
+\[
+                  .333x+.521y+.042\min(x,y)+1.992S .
+\]
+\topic{prices}{9. Variance and blocked steps}
+\head{New ratio}
+In \GG, \S611, for complete rectangles use $(.75-4.08/r)_+$ from Section 3 through radius $60$, and its value at $60$ on the tail. The other lower bound on the squared ratio, $.919-.0092Z_p$ in the crossing notation of \GG, \S528, stays in force. This choice is radial, so the inventory averaging of \GG, \S527, applies. The program rebuilds $6\,525$ steps and $556\,464$ crossings, with upper millionths $25\,788\,993$ and $56\,900$ for the two variance coefficients, including the tail. This proves the modified row of Section 8.
+
+\head{Prices}
+Keep the doubled units of Section 8. Use the best lower length $\ell_*$ available from Sections 3--7 and the three distance tests of Theorem 1. For an occupied blocked end of square $q>1$ use
+\[
+ \frac{B_0}{q^3}+\left[W(\ell_*)-W(\sqrt q)\right]_+,
+ \qquad W(z)=4.244z^{-6}-2.25z^{-12}.
+\]
+As in \One, \S11, take $B_0=.866$ except
+\begin{itemize}
+\item $.352$ for $q=3$ other than $(1,-2)$,
+\item $0$ at $(2,0)$,
+\item $.557$ on the axes $a=0$ or $k=-a$.
+\end{itemize}
+These savings depend on the remaining evaluations in the incomplete rectangle. Neither downward closure under $g$ nor a bound on the number of returns is used. At $(2,0)$ the horizontal midpoint is absent, as the top row of a complete rectangle suffices by $f$ descent.
+
+\head{Missing ends}
+At a missing end take the credit $3.134/q^3$ of \One, \S11. We keep these only for $1\le a\le3$, $1<q\le3600$. They are included once, on the prescribed orientation of the step.
+\topic{axes}{10. The axes and the middle sector}
+Through $r=60$ take the shifts $\xi=\eta=2$ here. At $a=0$ the first $e$ neighbour can fail at $x$ starts, and descent by $f$ suffices thereafter. Charge $f^k$ on that count.
+
+\head{The $g$ axis}
+At $k=-a$, $a\ge2$, attempt the $-e$ step from the right and then $a$ steps along $g$. This fills the width-one rectangle by $f$ descent except for its given start. Hence there are at most $y+aS$ failures. Charge the straight price on this count. A direct $g$ run from the right can fail on at most $aS$ starts, and then the rectangle fails too. For each such start add the detour price less the straight price. We keep this difference exactly through $a=4$.
+
+\head{Middle}
+For $k=-a-j$, $j\ge1$, the $g$ run from the right fills the remaining rectangle by descent along $f$. Again there are at most $aS$ failures.
+
+\head{Actual detours}
+Include $j=0$ for the $g$ axis. Precisely the runs obstructed along $g$ have $v_0=C-l-k>0$. For $v_0=1,\ldots,H$ use
+\[
+             z=Z-H+v_0,\quad u=z+k\le U,\quad
+             w=\max(0,u),\quad v=\max(j,v_0).
+\]
+The inequality on $u$ tests the left end. At $j=0$ the possible $(w,v)$ are $(0,1),(1,2)$ and, if $a\ge3$, $(0,2)$. Indeed $v\le2$, $1\le t=a+w-v$, and $w>0$ implies $t<a$. For $j>0$ we must have $w=0$ since otherwise $v\ge w+j+1$. Use $v=j$ or, only if $a\ge2,j=1$, $v=2$.
+
+Keep these exact counts through $a=4$. For $a\ge5$ charge the largest applicable price on $aS$ starts in each direction, dropping the subtraction. Together with both straight axis counts at \emph{all} $a$, the cost outside the exact counts is at most
+\[
+                        .0204M+.058 S .
+\]
+\topic{sides}{11. Records for the two side sectors}
+Let $a\ge1$, $k>-a$, $1<q\le3600$. With the notation of Section 4, the lower bound on $l$ for the rectangle to be complete is
+\[
+ D=\begin{cases}
+    B,&k\ge0,\\
+    \max_{0\le i\le a}(b_i+\min(i,-k)),&-a<k<0.
+ \end{cases}
+\]
+Indeed in the second case the rectangle starts on the right with directions $-e,g$. The least depth in column $i$ is $l-\min(i,-k)$.
+
+\head{A nonnegative enlargement}
+Use $u=B-l$ and $z=u-k$. The blocked steps with both ends present are covered by
+\[
+      u\le U,\qquad z\le Z,\qquad
+      \begin{cases}u\ge1,&k\ge0,\\ z\ge1,&k<0.\end{cases}
+\]
+For a known short profile use instead the exact threshold $u\ge B-D+1$. In each case sum Section 9 with
+\[
+ \begin{aligned}
+ w&=\max(0,u,k),& v&=(H+z-Z)_+,\\
+ \xi&=(2+u-U)_+,& \eta&=\max(v,\xi-a-k).
+ \end{aligned}
+\]
+Earlier columns require depth at most $b_0+2$ on the left and $b_0+2-a$ on the right for entrance into the forward part. The local requirement on the right is $C$. Thus both shifts suffice. All pairs in the enlargement have present ends, so the detour argument still applies.
+
+\head{Notation for the sum}
+Call the enlarged price $F_a(U,Z,H)$. Use $U$ capped at $73$. Indeed $z\le a+2$ gives $u\le a+k+2\le71$ by $3(a+k)^2\le4q$. Beyond the cap the shift $\xi$ is already zero and the selection is unchanged. We use this sum at $5\le a\le69$, since $3a^2\le4q$. The first four separations are treated in Section 16.
+\topic{localgap}{12. Several chords across a single gap}
+Start at a column for which
+\[
+       d_1\ge2,\qquad d_2=-3,\qquad d_3=-\varepsilon,\quad
+       \varepsilon\in\{0,1\}.
+\]
+The two choices for $d_3$ are forced by $H_2=2$ and the rule in Section 1. Put $B=b_1$, $n=\min(d_1,5)$. Take the sites
+\[
+ A=(0,B),\quad Q=(1,B),\quad D=(2,B-1),\quad
+ X_i=A-if,\quad Y_j=D-jf,\quad Z_j=Y_j-g .
+\]
+Use $1\le i\le n$, $1\le j\le2$ at $Y_j$ and $1\le j\le1+\varepsilon$ at $Z_j$. Here $b_2=B-3$, $b_3=B-3-\varepsilon$, so each site is occupied. The maximum of $b_i+i$ for either prefix ending at 2 or 3 is $B+1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.94]
+\draw[sea,very thick] (0,-3)--(0,0)--(.866,.5)--(1.732,0)--(1.732,-2)--(2.598,-2.5);
+\draw[sea] (1.732,-1)--(2.598,-1.5)--(2.598,-2.5);
+\draw[sea!60] (1.732,0)--(2.598,-.5)--(2.598,-1.5) (1.732,-1)--(2.598,-.5) (1.732,-2)--(2.598,-1.5);
+\foreach \i in {1,2}{\foreach \j in {1,2}{\draw[rust,dashed] (0,-\i)--(1.732,-\j);}}
+\foreach \i in {0,1,2,3}{\fill[navy] (0,-\i) circle (.05);}
+\foreach \j in {0,1,2}{\fill[navy] (1.732,-\j) circle (.05); \fill[navy] (2.598,-\j-.5) circle (.05);}
+\fill[navy] (.866,.5) circle (.05);
+\node[left] at (0,0) {$A$}; \node[above] at (.866,.5) {$Q$}; \node[above] at (1.732,0) {$D$};
+\node[left] at (0,-2) {$X_2$}; \node[below] at (1.732,-2) {$Y_2$};
+\node[right] at (2.598,-2.5) {$Z_2$};
+\node[align=left,text width=8cm,muted,right] at (4.1,-1.15) {\small Nominal positions for $\varepsilon=1$. The four dashed chords all have length above $1.22$ in the actual crystal. We propagate the resulting projection bounds along both sides.};
+\end{tikzpicture}
+\end{center}
+
+\head{Already charged}
+For a chord from $X_i$ to column $a=2,3$ in this list, $k=i-j-(a-1)$ and $C=B-(a-1)$. Thus $w=i$, $v=j$, $t=a-1$. It is obstructed, with $u=i>0$. It occurs in the side price, or at $i=1,j=2$ in the exact axial adjustment. No pair is shared between occurrences since its left column, relative translation and level are fixed.
+\topic{frame}{13. Four anchor distances}
+Take the horizontal in the image along the bisector of the headings $A Q,Q D$. Measure the second coordinate down the diagram, and call the components of the image displacement $Y(D)-Y(A)$ in this frame $(c,e_0)$. Since the angle between headings differs from $\pi/3$ by at most $.192$, Section 5 gives
+\[
+                         c>1.59,\qquad |e_0|<.024 .
+\]
+A step on the left to $X_i$ has components $p(\sin\alpha_i,\cos\alpha_i)$. A step on the right to $Y_j$ has components $p(-\sin\beta_j,\cos\beta_j)$. The lengths $p$ can differ. These angles are measured from the downward direction with the indicated signs.
+
+\head{Ranges}
+Along the path from $X_n$ to $Y_2$ both ordinary outer fans exist. Indeed $d_1>0$ implies $b_{-1}\le b_0+1$, and $b_3\le b_2$. Use Section 5 and average the two comparisons with $AQ,QD$. For either list of angles $\phi$ we get
+\[
+ \begin{aligned}
+  |\phi_i|&\le .094+.0505(i+2),\\
+  |\phi_i-\phi_j|&\le .094+.0505|i-j|,\qquad
+  |\phi_2-\phi_1|\le.144 .
+ \end{aligned}
+\]
+The last bound uses three angles. Thus both initial pairs lie in $[-.30,.30]^2$. A further step $Y_j Z_j$ has components $p(\cos\gamma,\sin\gamma)$ with $|\gamma-\pi/6-\beta_j|\le.096$. The two sectors through $e$ are present at $Y_j$.
+
+\head{Four anchors}
+Let $a_i,b'_j$ denote cumulative sine lengths on the left and right, and $p_i,q_j$ the cumulative cosine lengths. The chord to $Y_j$ has components
+\[
+              c-a_i-b'_j,\qquad e_0+q_j-p_i .
+\]
+For $i,j=1,2$ its first component is positive since $4(1.02)\sin(.30)<1.59$. Its length exceeds $1.22$ by Section 5 or the local tests, also verified with the individual bounds in Section 18. Thus if $d$ bounds the absolute second component, its first is at least $\sqrt{(1.22^2-d^2)_+}$.
+\topic{boxes}{14. A joint saving at the gap}
+\head{Boxes}
+Divide $[-.30,.30]$ into sixteen closed intervals of length $3/80$. For the first two angles of each list, keep interval numbers differing by at most four. A larger difference would give a gap at least $.15$. There are $124^2=15\,376$ combinations. Intersect the bound on each later left angle with the two intervals supplied by comparison to the first two in Section 13. Each resulting interval lies in $[-.45,.45]$.
+
+\head{Propagation}
+For each box, bound the sine and cosine increments separately with the length interval $[.98,1.02]$. Form prefix intervals by summation. For an anchor $(r,s)$ take the larger of the two lower bounds
+\[
+         1.59-\overline a_r-\overline b'_s,\qquad
+ \sqrt{(1.22^2-(.024+\max(\overline p_r-\underline q_s,
+                    \overline q_s-\underline p_r))^2)_+}.
+\]
+For chord $(i,j)$ add lower bounds for $a_r-a_i,b'_s-b'_j$, summing only increments between those indices with the correct sign. Maximize over the four anchors and the direct horizontal bound. For $Z_j$ add the lower horizontal component of its extra step. Use the positive part of this bound and the distance of the vertical interval from zero in the Pythagorean formula.
+
+\head{Amount saved}
+Use the better length on each charged chord of Section 12. We retain only a guaranteed saving, summing the improvements in the $W$ term of Section 9 within each box \emph{before} minimizing over boxes. The program verifies the following lower bounds.
+\begin{center}
+\begin{tabular}{c|rrrr}
+$n$&2&3&4&5\\ \hline
+$\varepsilon=0$&.79&.83&1.14&1.15\\
+$\varepsilon=1$&1.16&2.16&3.05&3.15
+\end{tabular}
+\end{center}
+All initial prices used in this subtraction employ just the Section 5 length or the floor $1.22$. The program checks that neither a core translation nor Section 7 improves these particular bounds. The charge for a straight axial path subtracted in Section 10 stays the same.
+\topic{prefix}{15. What survives on the first four columns}
+Fix $5\le a\le69$ and use Section 11. Let $J=a-Z+H$ and set
+\[
+ \gamma_a=\max\left(0,\max_{Z>0,H} F_a(0,Z,H)/Z\right)+4/(5a^4).
+\]
+Use the Section 4 ranges and $0\le U\le73$, omitting $J=0$ for $U>0$. For $5\le i\le a$ and $0\le g\le4$ respectively set
+\[
+ \begin{aligned}
+ w_{a,i}&=\max\left(0,\max_{U>0,Z,H,\,J\ge i}
+                     \frac{F_a(U,Z,H)-\gamma_a Z}{U}\right),\\
+ T_a(t,g)&=\max\left(tw_{a,5},
+                   \max_{\substack{Z,H\\g\le J\le4}}
+                        (F_a(t,Z,H)-\gamma_a Z)\right).
+ \end{aligned}
+\]
+Ignore empty maxima. Upper rounding as in Section 18 is allowed.
+
+\head{The prefix}
+Use $t=\min(73,U_4)$ and $g=4-Z_4+H^{\rm loc}_4$, where the subscript denotes the records of Section 4 on $0,\ldots,4$. Then
+\[
+       F_a(U,Z,H)\le \gamma_a Z+T_a(t,g)
+                         +\sum_{i=5}^a w_{a,i}(d_i)_+ .
+\]
+If $J\le4$, the maximum $B$ occurs in the prefix. Hence the capped $U$ is $t$ and $J=\max_{0\le i\le a}(b_i+i)-B\ge g$. Otherwise the capped $U$ is at most $t+\sum_{i=5}^J(d_i)_+$ since every maximum is attained by $J$. Use $w_{a,J}$ on this sum and the monotonicity of $w_{a,i}$.
+
+\head{All starts}
+Since $Z\le\sum_{i=1}^a(-d_i)_+$, the terms other than $T_a$ cost at most $.027x+.093y$ by the finite test. The remaining cost at one start is
+$T(t,g)=\sum_{a=5}^{69} T_a(t,g)$. Only the first four increments enter this expression.
+\topic{short}{16. Reducing to a finite word}
+Keep a word $e=(e_1,\ldots,e_4)$ obtained by capping $d_1,\ldots,d_4$ above at $6$. This local notation does not denote the lattice direction. Use the alphabet from $-3$ through $6$, the adjacent rule of Section 1, and compute the recurrence for $H$ starting from zero, retaining words which never exceed two. The local recurrence is bounded above by the actual heights by monotonicity, so these tests include all required words.
+
+\head{Capping}
+In each prefix evaluate $Z,H$ from zero by
+\[
+        Z\gets (Z-d_i)_+,\qquad H\gets (H-1-d_i)_+ .
+\]
+Before an entry of $6$ the value of $Z$ is at most $3+2=5$, so both variables reset. They are unchanged by capping. Since $U=Z+\sum d_i$, the uncapped $U$ exceeds its computed value $u$ by precisely the removed positive increments.
+
+\head{Short charges}
+For each $1\le a\le4$ use the length-$a$ prefix. Sum the following amounts.
+\begin{itemize}
+ \item Use the exact side price of Section 11 and the exact axial adjustment and middle price in Section 10.
+ \item For $a\le3$ subtract the credits of Section 9. The number of missing ends for $k\ge0$ is $(U-Z-k)_+$. For $k<0$ it is $(k-U+Z)_+$. Indeed compare the translated thresholds at the two ends. A step along $f$ alone never has a missing end.
+\end{itemize}
+When $6$ occurs in this prefix use the enlarged side price instead and maximize the total for the prefix over $u\le U\le73$. For $U>73$ the positive terms are unchanged, the axial subtractions are fixed and the credits cannot decrease because $U-Z>60$.
+
+Finally subtract the joint saving of Section 14 when applicable. Its chord list uses $n=\min(d_1,5)$, so the subtraction is valid even on capped words. Denote the resulting amount for the four prefixes by $P(e)$.
+\topic{pot}{17. A potential on triples}
+For $T$ in Section 15 use the records $u,g$ computed on all four capped increments. Here $g=4-Z+H$ denotes the prefix index, unrelated to the direction $f-e$. Put
+\[
+ R(e)=P(e)+
+ \begin{cases}
+   T(u,g),&6\text{ absent},\\
+   \displaystyle\max_{u\le t\le73}\big(T(t,g)-.065(t-u)\big),&6\text{ present}.
+ \end{cases}
+\]
+The uncapped price for these terms is at most $R(e)+.065\sum_{i=1}^4 (d_i-6)_+$. The correction uses the actual increment of the maximum above $u$, before the cap at $73$.
+
+\head{Finite inequality}
+Write $i=(e_1,e_2,e_3)$, $j=(e_2,e_3,e_4)$. There is a function $V_*$ on these triples with
+\[
+ \begin{aligned}
+ R(e)&\le Q(e_1)+V_*(j)-V_*(i),\\
+ Q(d)&=.260 (d)_++ .380(-d)_+ +1.932(-1-d)_+ .
+ \end{aligned}
+\]
+There are $718$ triples and $6\,085$ directed edges. Start with zero values. At each simultaneous pass take the larger of each current value and the maximum over incoming edges of
+\[
+                     V_*(i)+R(e)-Q(e_1).
+\]
+The seventh pass gives no changes. The largest scaled value is $630\,720\,418\,143\,557$ at scale $10^{14}$. All edge inequalities are tested again with the final values. No optimization solver is used.
+
+\head{Periodic sum}
+The potential differences cancel exactly. Each removed increment enters four windows, counted with multiplicity, and $4(.065)=.260$. This is exactly the positive coefficient of $Q$. Thus including the uncapped correction costs at most $.260 x+.380 y+1.932 S$ in all.
+\topic{finite}{18. Verifying the finite bounds}
+\head{Prices}
+The program \texttt{verify\_two.py} uses a length grid of $10^{-10}$ and a price grid of $10^{-14}$. Positive costs are rounded up and credits down. The path projection uses the integer method of \One, \S17. Trigonometric tests use alternating Taylor bounds through degrees $26,28$ for cosine and $27,29$ for sine, and square roots use integer square roots on scaled inputs.
+
+\head{Separation check}
+Before applying the $1.22$ floor, the only arguments at which the automatic bound does not exceed $1.22$ are shown below. Each row describes the Section 4 path with $t=w-v-k$.
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$a$&$k$&$w$&$v$&Least automatic lower bound\\ \midrule
+2&$-1$&2&2& $.6889362744$\\
+2&0&3&2& $.8167757134$\\
+3&$-1$&3&2& $1.1162565368$\\ \bottomrule
+\end{tabular}
+\end{center}
+These are precisely the three paths tested in Theorem 1. The table gives lower bounds and makes no claim of attainability. Complete rectangles and steps beyond radius $60$ were settled in Section 3.
+
+\head{Sums}
+At a fixed $a$ tabulate the prices of Section 11 at $(u,z)$ for $\xi,v=0,1,2$. Use $2-a\le u\le73$ with the zero row adjoined when necessary, $1-60\le z\le a+2$. Skip the impossible cases $v>0,z\le v$ and $t\notin[0,a)$. For each record only the last two rows and columns can differ from the $\xi=v=0$ prefix sum. Use $\eta=\max(v,\xi-a-k)$ throughout.
+
+The $524\,485$ large records give $2\,638\,003\,951\,109$ for $\sum_{a,i\ge5}w_{a,i}$ and $9\,270\,081\,085\,600$ for $\sum_a a\gamma_a$, scaled by $10^{14}$. Round each term of $\gamma_a$ up separately, then compute the weights and $T_a$ using that value, rounding the weights up.
+\topic{sum}{19. The tail and the energy sum}
+\head{One-sided counts in the tail}
+For $r>60$ use the larger rectangles of \GG, \S\S255,258. When $k\ge0$ the top edge extends $a+1$ steps to the right and one to the left from the chosen start. Thus at most $(a+1)x+y$ starts fail, since descent along $f$ is automatic. For $k<0$ use $x+(a+1)y$. The cost at a failure is bounded above by
+\[
+               4.244(c r-4.08)^{-6},\qquad
+ c=\begin{cases}.75,&a=0\text{ or }k\le-a,\\ .34,&\text{otherwise}.\end{cases}
+\]
+Here the nominal subtraction in Section 9 covers the base term, since $4.244-2.25/q^3>.866$ for $r>60$. Dropping all credits is allowed.
+
+Sum up to radius $240$. Beyond it use $1.19 rM$ and $\ell\ge .323r$. The remaining cost by \GG, \S149, is at most
+\[
+   1.19(4.244)(.323)^{-6} \frac{(22/7)(241/240)^5}{.866(3)239^3}\, M .
+\]
+Together the ranges beyond $60$ cost at most $.0086x+.0162y$.
+
+\head{Proof of Theorem 1}
+Collecting Sections 10, 15, 17 and this tail gives total blocked cost including the retained credits at most
+\[
+          .3160x+.5096y+1.990S .
+\]
+Section 8 therefore gives
+\[
+ \begin{aligned}
+ 2(E_T-P\HH)\ge{}&7.659\Bcal+.017x+.0114y\\
+                    &+.042\min(x,y)+.002S .
+ \end{aligned}
+\]
+This yields the stated bound. Summability passes the energy comparison from finite depth as in \GG, \S517. The same section gives the relaxed flat crystal when both variation and strain vanish. Separation is verified in Section 18. \sq
+\topic{recovery}{20. Proof of Theorem 2}
+Apply \GG, \S\S565,629, with the contact assumptions and the near-minimality hypothesis. This gives the connected embedded graph with empty contact triangles. The absence of pores and simplicity of the upper walk give a triangulated annulus to a deep cut. The development from depth has period $Pe$ and at most four incident triangles on the solid side at an upper vertex.
+
+\head{Word to profile}
+As in \One, \S16, just $e,-g$ advance a column. A run along $f$ cannot reverse. The changes $e,-f$ and $f,-g$ would use five triangles. Hence the walk between the top sites of consecutive columns has one of the forms
+\[
+     f^{d_{i+1}}e\quad (d_{i+1}\ge0),\qquad
+     (-g)(-f)^{-1-d_{i+1}}\quad (d_{i+1}<0).
+\]
+The thresholds $b_i$ are the least visited depths. In particular the developed walk is simple, and $d_i\le-2$ implies $d_{i+1}\le0$ since otherwise there would be a reversal.
+
+The block weight in Section 2 is exactly $-1-d_{i+1}$. On a block it is of one sign, allowing zero. Hence the bound on all intervals is equivalent to its bound on intervals of full blocks. The maximum ending at a column, including the empty interval, is $H_i$ of Section 1. This proves the two-layer condition.
+
+\head{Recovering contacts}
+Extend the deep cut below the walk. By the multiplicity argument of \GG, \S502, this developed band is exactly the part between its two boundary walks. Every occupied unit edge lies on the boundary or inside the band and is a contact. Triangle signs agree. Conversely each contact is a unit step of the development, so each nonunit pair in particular passes the Section 1 separation tests.
+
+There are $P$ crossings, $x=y$ extra $f$ steps and $S$ extra $-f$ steps, giving $h=P+x+S$. Theorem 1 gives at least $.0352x\ge .021(h-P)$ since $3S\le2x$. Now $c(P)\le\HH$, so the hypothesis forces $x=0$. Apply \GG, \S528, on the full mesh. \sq
+\topic{verify}{21. Reproduction and periodicity}
+Run with Python 3.10 or later and assertions enabled.
+\begin{quote}\ttfamily
+python -I -B verify\_two.py\\
+python -I -B check\_two.py
+\end{quote}
+No third-party packages are needed. The first program checks the numerical inequalities by integer and rational operations. The second tests the geometric and counting implementation.
+
+\head{Short periods}
+Choose the left column once per class modulo $L$. Each choice of $a,k$ keeps its relative translation, including for two representatives of the same site orbit. The formula $b_{i+L}=b_i+K$ is used on the entire lift. Summation of $d_i$ and of functions of any fixed window is invariant under index shift. A window longer than the repeat still counts each occurrence with multiplicity. The first four entries are capped separately, so even two copies of one large increment in the same window both enter the payment in Section 17.
+
+\head{Independent checks}
+The second program constructs the three types of rectangles on $3\,543$ short lifts, including $638$ horizontal, $697$ negative and $2\,208$ positive tilts. It tests the fans on $782\,138$ individual blocked chords. The axial adjustments on the short words are computed again by testing actual levels. There are $1\,121$ chord occurrences in the joint savings test there.
+
+It compares $8\,000$ records by direct summation against the prefix implementation and independently evaluates $139\,613$ projections using floating point. Another test uses $30\,000$ windows with increments up to $80$, including uncapped maxima above the record range. The finite samples check implementation consistency. Generality in $P$ and in the column heights comes from the proof.
+\topic{scope}{22. Dependencies and remaining cases}
+\head{Inputs}
+\GG\ is the \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex}{pinned manuscript on planar Lennard--Jones crystallization}. The geometric, rank and variance inputs retain their original proof obligations. Its programs include \texttt{holes.py}, \texttt{corners.py}, \texttt{cones.py} and \texttt{wedge.py}. The two programs here do not reprove those results.
+
+\One\ is the \href{https://github.com/sunyrain/Planar-LJ-Crystallization/tree/831e9ef706584e4ea77c75b58a3e76adcf9c3cdc/research/2026-12-28/columns}{one-layer comparison}, especially \S\S3--11 and 16--17. We have reapplied its fan argument on the paths of Section 4 and its stress estimates on the original $f$ rays. No near-optimality of an eroded core is used.
+
+\head{Other return criteria}
+The \href{https://github.com/sunyrain/Planar-LJ-Crystallization/tree/831e9ef706584e4ea77c75b58a3e76adcf9c3cdc/research/2026-12-28/peaks}{peak argument} permits both senses of return under a restriction on each slope. The \href{https://github.com/sunyrain/Planar-LJ-Crystallization/tree/831e9ef706584e4ea77c75b58a3e76adcf9c3cdc/research/2026-12-28/layers}{interior layer argument} permits arbitrarily many layers with a clearance that grows with depth. The present result allows two layers without such clearance, at every location along a one-sided profile. Its hypotheses do not cover arbitrary depth or both senses simultaneously.
+
+\head{Open problem}
+For the unlabelled theorem, near-minimality is used to recover the contact structure before development and to force flatness after the energy comparison. Dropping the distance rule might invalidate both the topology and the projection constraints. We have not proved that every general competitor satisfies that rule. Pores, more general backward walks and repeated vertices also require further estimates. Thus the identity $c(P)=\HH$ for arbitrary unrestricted periods remains open. The mathematical results and their inputs await independent review.
+\end{document}
