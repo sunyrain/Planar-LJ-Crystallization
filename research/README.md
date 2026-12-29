@@ -1,5 +1,9 @@
 # Research notes
 
+**29 December 2026 · [Uniform isoperimetry for short bonds](2026-12-29/short-bonds/Short-Bonds.pdf)** · [中文导读与复算](2026-12-29/short-bonds/README.md)
+
+An independent working supplement by Jiangjie Qiu derives a planar isoperimetric bound in the full lift of a near-minimizing horizontal surface. For every integer period, a total gap at most $10^{-5}$ and bond threshold $1.22$ give $\sqrt{|Y|}\le 200|\partial Y|$ for every finite set. No contact window or prior labelling is required. Unconditional equality of the surface tensions remains open. Review pending.
+
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
 ## No terminal contacts · 28 December 2026

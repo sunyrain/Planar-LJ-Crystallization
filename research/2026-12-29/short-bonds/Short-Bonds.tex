@@ -1,0 +1,460 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Uniform isoperimetry for short bonds},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 29 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Uniform isoperimetry for short bonds}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 29 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.43}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\GG}{\textup{[G]}}
+\pdfbookmark[0]{Uniform isoperimetry for short bonds}{title}
+{\color{navy}\LARGE\bfseries Uniform isoperimetry for short bonds\par}
+{\color{sea}\large Planar Lennard--Jones surfaces at every period\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 29 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+Join the sites of a near-minimal horizontal surface at distances strictly below $R$. Use the full planar lift, even for sets containing many translates of the same sites. Write $\partial Y$ for the vertices outside $Y$ with a neighbour in $Y$.
+
+\head{Main result}
+For $R=1.22$ and excess within $10^{-5}$ of the infimum \emph{per repeat}, every finite set $Y$ satisfies
+\[
+ \boxed{\quad\sqrt{|Y|}\le 200\,|\partial Y|,\qquad
+           3|Y|-e(Y)\le444\,|\partial Y|.\quad}
+\]
+Here $e(Y)$ counts edges with both endpoints in $Y$. The exponent $1/2$ is sharp. The sum of the intrinsic diameters of the components of $Y$ is at most $1100\,|\partial Y|$. The same boundary controls strain and the count of sites failing a two-window distance rule. No contact rule, restriction on holes or surface labelling enters the hypotheses.
+
+\head{Shorter bonds}
+At gap $10^{-7}$, even $R=1.13353$ gives a connected graph with uniform two-dimensional isoperimetry. This radius is below the sign change of the Laplacian of the pair potential. The constants here are large.
+
+\head{Method}
+Delete a periodic separator. Combine deletion of the detached material with an average over rigid translations of that material. Estimate the residual interaction by areas swept out across faces of a finite graph. Finally count orbit multiplicities at every level to obtain a bound for sets that cannot themselves be moved independently under the period constraint.
+
+\topic{statement}{1. Setting and quantitative statements}
+Use the horizontal surface class of \GG, \S157. In units of the optimal triangular spacing take $T=(P,0)$, $P$ a positive integer, vacuum above, the prescribed horizontal triangular lattice below, and finitely many sites per bounded set. Allow finite reconstruction or a displacement summable per repeat in the lower tail after translation. Sites are distinct. Put
+\[
+ V(r)=\alpha^2r^{-12}-2\alpha r^{-6},\quad \phi=-V,\qquad
+  1.060911<\alpha<1.060912.
+\]
+The normalization is that of \GG, \S8. The bulk energy per site $e_*$ is half the lattice sum about one site. The excess $E_T$ sums, per repeat, half the interaction row minus $e_*$ at each site. Let $c(P)$ be the infimum per length of \GG, \S157 with this tail orientation. Write $g=E_T-Pc(P)$.
+
+\head{Theorem}
+For each row below assume $g\le\eta$. Let $H_R$ have all pairs at distance strictly below $R$ as edges in the lift. It is connected and plane. For finite $Y$ in the lift let
+\[
+ \partial Y=\{x\notin Y:\ \exists y\in Y,\ |x-y|<R\}
+\]
+with $x$ ranging over lifted sites. Use the induced edge set $E(Y)$ and write
+\[
+ d(Y)=3|Y|-e(Y),\qquad W(Y)=\sum_{uv\in E(Y)} w_0(|u-v|),
+\]
+where $w_0$ is the nonnegative bond cost of Section 2. Then
+\[
+ d(Y)+W(Y)/w_R\le(D+4)|\partial Y|,\qquad
+ \sqrt{|Y|}\le C|\partial Y|.
+\]
+\begin{center}
+\begin{tabular}{@{}cccrr@{}}
+\toprule
+$R$&$\eta$&$w_R$&$D$&$C$\\ \midrule
+$1.22$&$10^{-5}$&$.355$&440&200\\
+$1.14$&$10^{-5}$&$.247$&80\,000&40\,000\\
+$1.13353$&$10^{-7}$&$.235$&1\,600\,000\,000&700\,000\,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any finite set of orbits with no outside neighbours except in $s$ other orbits, the first bound holds per repeat with right side $Ds$. Edges in that statement are edge orbits, including loops and parallel edges.
+
+\topic{input}{2. Inputs and elementary geometry}
+\head{Periodic comparisons}
+We use \GG, \S\S157, 214, 543--544 and 571. Our configurations and competitors cost at least $Pc(P)$. Each original distance exceeds $a=.88$ by Theorem CM. Deleting or moving finitely many orbits is allowed. Removing one orbit decreases the excess by $|e_*|$ minus the attraction lost per repeat, where $|e_*|>3.38212$. All sums affected by these edits converge absolutely by separation and decay.
+
+\head{Finite energy bound}
+For a finite set $Z$ of separation at least $a$, let $\Delta(Z)$ be its internal unordered pair energy minus $e_*|Z|$. Take $G$ to consist of the pairs of length at most $b=1.31$ with closed diameter disk containing no third point of $Z$. The comparison in [V], proof of Lemma 2 after (4), gives
+\[
+ \Delta(Z)\ge .445(3|Z|-|E(G)|)+\sum_{e\in E(G)} w_0(\ell_e),
+\quad
+ w_0(t)=\begin{cases}
+ 32(t-1)^2/t^8&t<.93,\\
+ 36(t-1)^2/t^8&.93\le t<b,\\
+ .445&t=b.
+ \end{cases}
+\]
+We drop the positive semidefinite form and the blocked-pair credit. This precedes triangulation and applies also to collinear sets, as in \GG, \S\S154, 197 and 551.
+
+\head{Short graph}
+The graph $G$ is plane since crossing would produce an angle at least $90$ degrees subtending an edge. We use $G$ with its closed length cutoff $b$ and $H_R$ with its strict cutoff $R$, including neither ties at $R$ nor any pruning of shorter pairs in $H_R$. Every edge of $H_R[Z]$ belongs to $G$ since $R^2<2a^2$. The maximum degree of $H_R$ is at most eight, or seven if $R\le1.14$. Indeed for nine or eight directions a gap is at most $2\pi/9$ or $2\pi/8$, respectively. At the four corners of $[a,R]^2$ the cosine rule gives squared distance below $a^2$, using cosine lower bounds $.76$ or $.707$. Separate convexity covers the rectangle.
+
+As $w_0(t)\ge w_R$ on $[R,b]$ by monotonicity up to $b$ and the endpoint value, planarity gives
+\[
+                  \Delta(Z)\ge w_R d(Z)+W(Z).
+\]
+
+\topic{motion}{3. Moving the detached material}
+Delete any set $S$ of $s$ site orbits. Let $X$ be the component of $H_R$ in the remaining lift containing the deep tail. The tail is connected sufficiently far down since displacements tend to zero. Hence $X$ is periodic. The remaining sites outside $X$ form a periodic set $U$ with finitely many orbits. All $U,X$ distances are at least $R$.
+
+Write $g_S$ for the gap after deleting $S$. A full attraction row, counting only its positive terms, is at most $8.66$ by Section 4. Sum these rows over the deleted representatives. This can overcount removed pairs and self images, and discarding repulsion is safe. Thus
+\[
+                      0\le g_S\le g+5.28s .
+\]
+Let $\Delta_T(U)$ be the internal excess per repeat with bulk subtraction, including interactions with all translates at half row weight. Use $\sum_\times$ for the sum over one representative of each orbit in $U$ against all of $X$. Deleting $U$ gives
+\[
+                 \Delta_T(U)\le g_S+\sum_\times\phi(r).
+\]
+Now translate all of $U$ by a vector of length $h$ with uniform direction. With $r=|v|$, put
+\[
+ G_h(r)=\frac{1}{2\pi}\int_0^{2\pi}\!
+       \phi(|v+h(\cos t,\sin t)|)\,dt-\phi(r).
+\]
+For the three rows of Section 1 take respectively
+\[
+ (h,w)=(.24,20),\quad (.05,2600),\quad (.005,50\,000\,000).
+\]
+Every cross distance remains above $.855$. Internal energies do not change. The mean decrease is at most $g_S$, so $\sum_\times G_h\le g_S$. The decay is uniform on the translation circle. Combining the tests gives
+\[
+ \Delta_T(U)\le(1+w)g_S+\sum_\times\big(\phi(r)-wG_h(r)\big). \tag{1}
+\]
+
+\topic{row}{4. The cost of a deleted site}
+Price the positive part $\phi_+$ on the annuli below. In each overlap of width $.15$ give the earlier annulus a linear share falling from one to zero and the later one the complementary share. Elsewhere in the union the share is one. Use radial cells of width $\delta=.005$.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Inner radius&$.88$&$1.51$&$2.11$&$2.71$&$3.31$\\
+Outer radius&$1.66$&$2.26$&$2.86$&$3.46$&$4.06$\\
+Price $L$&$7.07$&$1.18$&$.26$&$.081$&$.033$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a cell starting at $u$ let $p_u$ be its maximum share times
+\[
+ \max\{0,\,1-\operatorname{dist}(1,I)^2\},\qquad
+ I=[1.060911/(u+\delta)^6,\,1.060912/u^6].
+\]
+This bounds the shared attraction since $\phi=1-(1-\alpha r^{-6})^2$.
+
+\head{Pairs around the circle}
+For successive sites in an annulus, including the wrap, the angular gap is at least
+\[
+ 2\sqrt z\,(1+z/6+3z^2/40+5z^3/112),\qquad
+ z=\frac{a^2-(|u-v|+\delta)^2}{4(u+\delta)(v+\delta)}.
+\]
+Here $u,v$ are their radial cell starts. Use the cosine rule and the first four terms of $\arcsin$. For a lone site its full turn also suffices. For every cell pair the displayed lower bound times $L$ is at least $\pi(p_u+p_v)$, as checked by squaring. Sum to get the price $L$.
+
+Outside $4.06$ use the disk mean of $2\alpha r^{-6}$ on disjoint disks of radius $\rho=a/2=.44$. The integral outside $4.06-\rho$ divided by $\pi\rho^2$ gives at most
+\[
+                \frac{4\alpha}{a^2(4.06-\rho)^4}<.032 .
+\]
+The total is at most $8.656$.
+
+\topic{circle}{5. A radial remainder after translation}
+Set $\lambda=10.35$ and $L(r)=2\alpha r^{-6}(1-\lambda/r^2)_+$, where the subscript denotes positive part. We prove
+\[
+             \sum_\times (\phi-wG_h)\le\sum_\times L. \tag{2}
+\]
+In the first two rows the pointwise inequality holds on $r\ge R$. In the last it holds on $r\ge1.14$. We give the exact scalar certificate here and handle the remaining pairs in Section 6.
+
+Put $x=r^{-2}$, $z=h^2x$ and $q=\alpha x^3$. The circle mean of the inverse power $r^{-2p}$ is $r^{-2p} M_p(z)$ with
+\[
+ M_p(z)=\sum_{j\ge0}\binom{p+j-1}{j}^2 z^j
+       =\frac{\sum_{j=0}^{p-1}\binom{p-1}{j}^2 z^j}{(1-z)^{2p-1}}.
+\]
+The series follows by expanding the two conjugate factors and integrating. For $p=3,6$ the rational identity follows by multiplication, since the series coefficients are polynomials in $j$ of degree $2p-2$. Thus
+\[
+       G_h=q\{2(M_3-1)-q(M_6-1)\}.
+\]
+Multiply $(L-\phi+wG_h)/q$ by $(1-z)^{11}$. On $[0,1/\lambda]$ and $[1/\lambda,1/\max\{R,1.14\}^2]$ separately this gives polynomials affine in $\alpha$, extended at zero. At both parameter endpoints all transformed coefficients are nonnegative on each interval.
+
+\head{Exact interval check}
+For a degree at most $n$ polynomial $p$ on $[u,v]$ we test coefficients of
+\[
+                 (1+t)^n p\big((u+vt)/(1+t)\big).
+\]
+Nonnegative coefficients prove the claim by $0\le t<\infty$ and continuity. The same test with bisection if needed is used below. The code uses rational numbers throughout.
+
+\topic{witness}{6. Passing the Laplacian threshold}
+For $R=1.13353$ the attractive kernel satisfies
+\[
+ \Delta\phi(r)=72\alpha r^{-8}(1-2\alpha r^{-6}),\qquad
+                        R<(2\alpha)^{1/6}.
+\]
+Some cross pairs can therefore lose attraction on small translation circles. Use $h=.005$ and the two bounds
+\[
+ \begin{array}{c|c}
+       r& G_h(r)\ \text{at least}\\ \hline
+       [1.13353,1.14]&-7.31\cdot10^{-8}\\
+       {[1.14,2.274]}&6.55\cdot10^{-7}.
+ \end{array}
+\]
+For each constant $c$ in this table test $(G_h-c)(1-z)^{11}$ in $x$ by Section 5. The endpoint tests suffice because $M_6\ge1$ makes $G_h$ concave in $\alpha$. For $r\ge1.14$ we also have $G_h\ge0$ since $\phi\ge L$ there. Indeed when $r^2>\lambda$ this last comparison reduces to $\alpha\le 2\lambda r^4$.
+
+\head{One extra pair}
+Fix a representative $y$ of $U$ with a point of $X$ closer than $1.14$. There are at most seven such points by the degree bound at $1.14$. Starting at one of them, follow a path in $X$ into the deep tail. Its first point at distance at least $1.14$ from $y$ is at distance below $1.14+R<2.274$. Use this one pair with the entire group of closer pairs. The joint gain is at least
+\[
+            6.55\cdot10^{-7}-7(7.31\cdot10^{-8})
+                    =1.433\cdot10^{-7}.
+\]
+All attractions are below $.751$ on $[R,\infty)$. The gain times $w$ exceeds $8(.751)$, so this group contributes a nonpositive amount to the left of (2). Other representatives can reuse a point of $X$ because they use distinct pairs. This proves (2).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,font=\small]
+  \fill[sea!7] (0,0) circle (2.274);
+  \fill[white] (0,0) circle (1.14);
+  \draw[sea!70!black,dashed] (0,0) circle (2.274);
+  \draw[muted,densely dotted] (0,0) circle (1.14);
+  \draw[navy,thick,->] (1.136,0)--(2.06,.25)--(3,.45)--(3.65,.54);
+  \draw[rust,densely dashed] (0,0)--(1.136,0);
+  \fill[navy] (0,0) circle (2pt) node[left] {$y$};
+  \fill[rust] (1.136,0) circle (2.3pt) node[below right] {$x$};
+  \fill[sea] (2.06,.25) circle (2.6pt) node[above right] {$x'$};
+  \fill[navy] (3,.45) circle (2pt);
+  \node[anchor=west,align=left,text width=6.9cm,navy] at (4,0) {
+    Path in $X$ towards depth.\\[3pt]
+    \textcolor{rust}{$x$} starts inside radius $1.14$.\\
+    \textcolor{sea}{$x'$} is the first point outside the open disk. It must still lie within radius $2.274$.};
+\end{tikzpicture}
+\end{center}
+
+\topic{disks}{7. A comparison on two disks}
+We next show that for any finite $Z$ of separation at least $a$ and any other such set $X$ at distance at least $1.13353$ from $Z$,
+\[
+        \sum_{y\in Z,\,x\in X} L(|x-y|)\le .29\Delta(Z). \tag{3}
+\]
+Use $K(t)=2\alpha t^{-6}(1-9/t^2)_+$ with $K(0)=0$. For independent uniform points $A,B$ in the disk of radius $\rho=.44$ about zero, we claim
+\[
+           \mathbb E\,K(|v+B-A|)\ge L(r),\qquad r=|v|>0.
+\]
+It suffices to take $r^2>\lambda$. Drop the positive part inside the mean. The angular series of Section 5 gives
+\[
+ \begin{aligned}
+ \mathbb E\,|v+B-A|^{-2p}&=r^{-2p}U_p(\rho^2/r^2),\\
+ U_p(z)&=\sum_{j\ge0} c_{p,j}z^j,\quad
+ c_{p,j}=\binom{p+j-1}{j}^{\!2}\frac{\binom{2j+2}{j}}{(j+1)^2}.
+ \end{aligned}
+\]
+Indeed the radial moment $\mathbb E|B-A|^{2j}/\rho^{2j}$ equals
+$\sum_{k=0}^j\binom jk^2/((k+1)(j-k+1))$ by angular cancellation. Vandermonde's identity gives the last factor of $c_{p,j}$.
+
+Put $x=r^{-2}$. We need
+\[
+      \lambda + (U_3(\rho^2x)-1)/x-9U_4(\rho^2x)\ge0.
+\]
+All positive-degree coefficients are negative since
+$c_{3,j+1}/c_{4,j}<36/(j+1)^2$ and $36\rho^2<9$. At $z=\rho^2/\lambda$ the program checks $\lambda U_3(z)-9U_4(z)>.02$. Keep terms through degree ten and bound the tail of $U_4$ from term eleven by a geometric series of ratio $4(15/12)^2z$. This proves the minimum bound at $x=1/\lambda$.
+
+\topic{faces}{8. How much of a face can a disk reach?}
+Use the graph $G$ of Section 2 on $Z$. Consider each connected component separately, drawing only that component. For a component with at least two vertices, write $m_F$ for the number of edge sides of a face $F$, including both sides of any bridge on the walk, and $l_F$ for their total length.
+
+\head{The receiving face}
+Each $x$ of $X$ belongs to an open face with its entire $\rho$-disk. Its distance from an edge is at least
+$\sqrt{1.13353^2-(b/2)^2}>\rho$ by using the nearer endpoint to the perpendicular foot, or the endpoint distance directly. If this face is bounded then $m_F\ge6$. In fact the angle subtended at $x$ by any side is at most
+\[
+        2\arcsin \frac{b}{2(1.13353)}<2\pi/5
+\]
+by the cosine rule. Its boundary must surround $x$, with a full turn in signed angles. Omit bounded faces receiving no points of $X$.
+
+\head{Disk pairs}
+Use $u$ in the disk about a vertex $y$ of the component and $w'$ in the disk about an $x$ received by $F$. Section 7 bounds the corresponding pair contribution by the integral of $K(|w'-u|)$ over this product divided by $\pi^2\rho^4$. The products for distinct pairs are disjoint up to null sets. Fix $v=w'-u$. If $u$ is outside $F$, the segment to $w'$ enters $F$ for the last time across a side with inward unit normal $n$. For this side of length $\ell$ the possible starting positions occupy area at most
+\[
+                             \ell\,(v\cdot n)_+ .
+\]
+They lie in the parallelogram swept by the side under $-[0,v]$. For fixed $v$ passage through a vertex is a null exception. No enlargement of the parallelogram by the disk radius is needed.
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=.91]
+ \fill[sea!8] (-2,0)--(5.2,0)--(5.2,1.65)--(-2,1.65)--cycle;
+ \fill[navy!8] (0,0)--(3.4,0)--(1.4,-2.0)--(-2,-2.0)--cycle;
+ \draw[muted,dashed] (0,0)--(-2,-2)--(1.4,-2)--(3.4,0);
+ \draw[navy,line width=1pt] (0,0)--(3.4,0) node[midway,above] {$\ell$};
+ \draw[sea,thick,->] (.3,0)--(.3,1) node[above] {$n$};
+ \draw[rust,thick,->] (1.15,-1.2)--(3.15,.8) node[midway,right=3pt,below] {$v$};
+ \fill[navy] (1.15,-1.2) circle (2pt) node[left] {$u$};
+ \fill[navy] (3.15,.8) circle (2pt) node[above] {$w'$};
+ \node[sea] at (-1.2,.76) {$F$};
+ \node[navy,anchor=west,align=left,text width=6.6cm] at (5.5,0) {Fix the displacement $v$. The side swept backwards contains all starting points entering $F$ through this side. The area used is $\ell(v\cdot n)_+$.};
+\end{tikzpicture}
+\end{center}
+
+\topic{pay}{9. The face charges}
+For $u$ inside $F$, its disk centre must be a boundary vertex of $F$. Indeed a nonincident edge stays at least $\sqrt{a^2-(b/2)^2}>\rho$ from the vertex. Inside the disk the incident edges cut out exactly the face sectors. Their area in total is
+\[
+               \frac{\pi\rho^2}{2}(m_F\pm2)
+\]
+with plus for the outer face and minus for a bounded face. This is the polygon angle sum with each occurrence of a vertex counted. One can follow the boundary just inside the face by thickening the connected graph by a sufficiently small distance. Each facial walk gives a simple contour with signed turn $\pm2\pi$ and limiting turn $\pi-\theta$ at a sector of angle $\theta$, including $\theta=2\pi$ at a leaf, with the face on the left.
+
+Integrate the two area bounds over $v$ in polar coordinates. The total charge to the face is at most $A_0 l_F+B_0(m_F\pm2)$, where
+\[
+ \begin{aligned}
+ A_0&=\frac{2\int_3^\infty K(t)t^2\,dt}{\pi^2\rho^4}
+     =\frac{8\alpha}{15\cdot27\pi^2\rho^4}<.05666=A,\\
+ B_0&=\frac{\int_3^\infty K(t)t\,dt}{\rho^2}
+     =\frac{2\alpha}{12\cdot81\rho^2}<.01128=B.
+ \end{aligned}
+\]
+For an isolated vertex allow a full disk, costing at most $2B$.
+
+\head{Payment}
+For $a\le t\le b$ the test of Section 5 after multiplication by $t^8$ gives
+\[
+         At+2B/3\le .145\big(.445+w_0(t)\big).
+\]
+Split at $.93$ and check $b$ separately. Summing over sides gives
+\[
+ A l_F+B(m_F\pm2)\le
+   .29\bigg(.445(m_F\pm3)+\frac12\sum_{\text{sides of }F}w_0(\ell)\bigg).
+\]
+Indeed $m_F\pm3\ge0$ and $B/3<.145(.445)$, with equality of the required side counts at $m_F=6$ for a bounded face.
+
+\topic{period}{10. The periodic deficit}
+For a connected finite plane graph with $n\ge2$ vertices and $e$ edges,
+\[
+             3n-e=3+m_{\rm out}+\sum_{F\ {\rm bounded}}(m_F-3).
+\]
+Each bounded face has at least three sides. Sum Section 9 using this identity on each component of $G$. Each edge pays for at most two sides. An isolated vertex has $2B<.29(.445)3$. Section 2 now proves (3).
+
+Take $q$ consecutive copies of representatives of $U$ against the entire $X$ and divide (3) by $q$. The left becomes $\sum_\times L$. Internally each period offset $j$ has weight $(1-|j|/q)_+$. Absolute summability gives $\Delta_T(U)$ in the limit. For a finite union of orbits write $d_T,W_T$ for $d,W$ per repeat with edge orbits counted once. Applying the same limit to Section 2 and using (1)--(3) gives
+\[
+ 0\le w_R d_T(U)+W_T(U)\le\Delta_T(U)
+        \le\frac{1+w}{.71}(g+5.28s). \tag{4}
+\]
+Here $d_T$ is nonnegative by planarity before the limit.
+
+\head{Nonempty sets}
+Every nonempty finite union of orbits has $d_T\ge1$. Fix one orbit among them. In the finite copies a component of $H_R$ containing $k\ge2$ of its sites has outer walk length at least $2(k-1)P$ by projection. Its deficit is at least $3+2(k-1)P/R\ge k$. For $k=1$ the same conclusion holds even for an isolated vertex. Sum over components and pass to the limit.
+
+If the set contains a path from a site to its translate by $jT$, $j\ne0$, then $d_T\ge2P/R$. Concatenate translated copies of that fixed path, reversing if needed. All but a bounded number of repeats fit between the two ends of the $q$-copy sample, giving a connected horizontal span $(q-O(1))P$. Apply the same projection bound.
+
+\topic{lift}{11. From periodic cuts to the lift}
+\head{Connectivity}
+Take $s=0$. In the first two rows $(1+w)\eta<.71w_R$ forces $U$ empty by (4). In the third row the second row already gives connectivity below $1.14$. If $U$ were nonempty, a cross pair below $1.14$ would exist. Section 6 then gives $\sum_\times G_h\ge1.433\cdot10^{-7}>g$, because all groups have nonnegative gain. This contradicts Section 3.
+
+\head{Periodic cuts}
+For $s\ge1$ the constants satisfy $(1+w)(5.28+\eta)<.71w_RD$. Thus $d_T(U)+W_T(U)/w_R\le Ds$. This bounds any finite set of orbits with exterior neighbours only in $S$. Indeed it cannot reach the tail after deletion of $S$, so is a union of components in $U$. The quantities are additive and nonnegative on the selected and remaining orbits. A detached path to a nonzero translate therefore requires $Ds\ge 2P/R$.
+
+\head{Arbitrary sets}
+Take finite $Y$ in the lift and write $S'=\partial Y$. On each orbit $o$ let $m_o=|Y\cap o|$, $s_o=|S'\cap o|$. For $j=1,2,\ldots$ use orbit sets
+\[
+   Y_j=\{o:m_o\ge j\},\qquad S_j=\{o:m_o<j\le m_o+s_o\}.
+\]
+An edge from $o$ to $p$ matches distinct translates to distinct translates, so $m_o\le m_p+s_p$. Thus $S_j$ contains the exterior neighbours of $Y_j$, and $\sum_j|S_j|=|S'|$.
+
+Each edge orbit between $o,p$ supplies at most $\min(m_o,m_p)$ internal edges of $Y$, also for a loop. Hence $W(Y)\le\sum_j W_T(Y_j)$. For the deficit, count degrees in the ambient graph, loops twice in the quotient. With $\delta_E$ the crossing edges,
+\[
+ d(Y)=\sum_{y\in Y}(3-\deg(y)/2)+|\delta_EY|/2
+       \le \sum_j d_T(Y_j)+4|S'|.
+\]
+The vertex sums agree exactly and $|\delta_EY|\le8|S'|$. This proves the first assertion of Section 1.
+
+\topic{size}{12. Area and distances}
+Consider a connected component $Q$ of $H_R[Y]$ with $n\ge2$ vertices. Its outer walk has $m$ sides. The convex hull perimeter is at most $Rm$ since the walk visits every extreme vertex, counting a segment twice in the collinear case. Its diameter is at most $Rm/2$. Enlarge this hull by a disk of radius $\rho$. Its perimeter increases by $2\pi\rho$ by summing the circular arcs. The enlarged hull contains $n$ disjoint open $\rho$-disks, so planar isoperimetry gives
+\[
+       \sqrt n\le1+\frac{Rm}{2\pi\rho}
+               \le\frac{R\,d(Q)}{2\pi\rho}.
+\]
+The last bound holds also for a singleton since $3R>2\pi\rho$. Sum over the components and use $R(D+4)\le 2\pi\rho C$ to finish Section 1.
+
+\head{Graph distance}
+Give every edge length one. Connect any two vertices by a straight chord. Inside a triangular face replace the segment by the two pieces through the common vertex of the sides it meets. Every triangle angle $\theta$ satisfies
+$\sin(\theta/2)\ge a/(2R)$. Indeed at the proposed minimum angle the cosine rule gives opposite length at most $a$ at the four corners of $[a,R]^2$, using $R^2<aR+a^2$. By the same rule the two pieces together have Euclidean length at most $2R/a$ times the chord piece. Their graph cost is thus at most $2R/a^2$ times that piece. This covers pieces along edges as well.
+
+On encountering a nontriangular or exterior face, shortcut from the current entry to its last exit on the chord along the shorter part of its boundary walk. The cost is at most $m_F/2$ even with repeated vertices. Ignore skipped segments, so each such face pays at most once. This constructs a walk in the metric graph, bounding the usual edge distance between vertices. Consequently
+\[
+ \diam_{Q} Q\le (R^2/a^2+1/2)m+
+       2\sum_{F\ {\rm bounded}}(m_F-3)\le2.43\,d(Q),
+\]
+using $m_F/2\le2(m_F-3)$ for $m_F\ge4$.
+
+\topic{rays}{13. Consequences for separators and paths}
+\head{Finite separators}
+For $R=1.22$ sum Section 12 over $Y$. The sums of Euclidean and induced graph diameters are at most $271|\partial Y|$ and $1100|\partial Y|$ respectively. After deleting any finite set $S$ in the lift, take $Y$ to consist of \emph{all} finite remaining components. Only finitely many components can meet $S$ by an edge, and each such finite component must do so by connectivity. Thus their combined population is at most $40000|S|^2$, and both diameter bounds apply with $|S|$.
+
+\head{Growth}
+For every row of Section 1, a ball $B_n$ of radius $n$ in the graph metric satisfies
+\[
+       (1+n/(3C))^2\le |B_n|\le (1+Rn/\rho)^2 .
+\]
+Indeed the next layer contains at least $\sqrt{|B_n|}/C$ vertices, giving the lower bound by induction from $|B_0|=1$. Disk packing gives the upper bound. In particular volume doubling is uniform in the period and the centre.
+
+\head{Disjoint paths to infinity}
+For any nonempty finite set $A$ there are at least
+\[
+                   \left\lceil\frac{\sqrt{|A|}}{C+1}\right\rceil
+\]
+pairwise vertex-disjoint infinite simple paths starting in $A$. To see this, join $A$ to the sphere of a large graph ball containing $A$ strictly inside. A separating set $S$ may include endpoints. The vertices reachable from $A\setminus S$ inside the ball avoid its sphere, so their full exterior boundary lies in $S$. Hence $\sqrt{|A|}\le C|S|+\sqrt{|S|}\le(C+1)|S|$. The finite vertex form of Menger's theorem, with endpoints charged, gives the claimed number of disjoint paths to the sphere. Equivalently split each vertex into an input and output with capacity one and put larger capacity on all other arcs. Local finiteness gives the desired infinite paths by a diagonal subsequence as the radius tends to infinity.
+
+\topic{strain}{14. Local strain and the distance windows}
+Take $R=1.22$, $g\le10^{-5}$. In any finite $Y$,
+\[
+      6\sum_{uv\in E(Y)} (|u-v|-1)^2\le W(Y)
+                        \le .355(444)|\partial Y|.
+\]
+The first inequality uses $32/1.22^8>6$. Call a site regular if in the \emph{full lift} it has six neighbours in $[.999,1.001]$ and no other site at distance at most $1.72$. Then
+\[
+ \#\{\text{nonregular sites of }Y\}\le244\,000\,000\,|\partial Y|. \tag{5}
+\]
+This also bounds the number of sites involved in a failure of the distance rule of \GG, \S553. The constant is deliberately conservative.
+
+\head{Marking edges}
+Write $l=.999$, $u=1.001$. Each induced edge with length outside $[l,u]$ costs at least $.000035$ by the formula for $w_0$. Mark both endpoints and all their neighbours in $Y$. The number $M$ of marked sites is at most $18 W(Y)/.000035$.
+
+At an unmarked site every induced neighbour is at distance in $[l,u]$ and any two such neighbours are at least $l$ apart. The angle between their directions is at least $\theta_0=\arccos(.502)$ by the four corners of $[l,u]^2$ in the cosine rule. Thus there are at most six neighbours since $\theta_0>2\pi/7$. The induced degree is at most eight at marked sites. From the identity $\sum_{y\in Y}(6-\deg_Y y)=2d(Y)$, at most $2d(Y)+2M$ unmarked sites have fewer than six neighbours.
+
+Discard also those sites at graph distance at most two from $\partial Y$, at most $(8+8^2)|\partial Y|$. Every remaining unmarked site with six neighbours has its entire two-step neighbourhood in $Y$.
+
+\topic{density}{15. Excluding an extra site and sharpness}
+For such a centre the six successive directional gaps are at most $2\pi-5\theta_0$. Any further point within $1.72$ would have distance $t\in[1.22,1.72]$ from the centre and angular distance at most $\beta=\pi-5\theta_0/2$ from some neighbour. Here $\beta<\pi/2$ and
+\[
+   \cos^2\beta=\tfrac12(1+16c^5-20c^3+5c)>.863^2,\qquad c=.502 .
+\]
+At the four corners $t\in\{1.22,1.72\}$, $z\in\{l,u\}$ we have
+$t^2+z^2-2tz(.863)<l^2$. By separate convexity the extra point is closer than $l$ to that neighbour. It would belong to $Y$ at distance two in the graph and mark the centre. Thus the centre is regular. The bound $2d(Y)+3M+72|\partial Y|$ proves (5).
+
+\head{Every disk}
+For $Y$ the sites in a Euclidean disk of radius $t$, the exterior neighbours lie in the outer annulus of width $R$, hence
+\[
+   |\partial Y|\le
+   \frac{(t+R+\rho)^2-(t-\rho)_+^2}{\rho^2}.
+\]
+So the strain and the number of irregular sites are $O(1+t)$ uniformly in the disk, period and reconstruction depth. This conclusion also holds for edges incident to the disk by applying the strain estimate to the disk enlarged by $R$.
+
+\head{Exponents}
+In a fixed admissible near-minimizer, arbitrarily large $m$ by $m$ triangular lattice patches sufficiently deep have exactly the nearest-neighbour graph, up to the small displacements. Their $m^2$ vertices have at most $4m+2$ exterior neighbours. Thus no larger power of $|Y|$ can hold in Section 1. For the irregular count take a topmost site and its translates in that fixed surface. None can be regular, since six points in the stated shell in a closed half-plane force an angular gap at most $\pi/5$, contradicting separation $.88$ by the cosine rule. Their count grows linearly in disks centred at one of them.
+
+\topic{scope}{16. Dependencies, limits and reproduction}
+\head{Scope}
+The results are uniform in all horizontal integer periods. They apply before pruning edges or assigning crystal labels. They exclude arbitrarily large finite regions behind a bounded number of cut vertices and winding regions behind $o(P)$ deleted orbits. They allow small regions of either kind when the relevant bound permits them. They do not exclude every bridge, pore, repeated boundary visit or off-window distance. They do not prove equality of the unrestricted and fixed-period surface tensions.
+
+\head{Inputs and comparison}
+[V] J. Qiu, Y. Li, W. Li and H. Chen,
+\href{https://doi.org/10.5281/zenodo.25434874}{\emph{Single-crystal selection and the Wulff shape for the planar Lennard--Jones potential}}, version 4. The finite graph bound in Section 2 uses the inequality for $G$ in the proof of Lemma 2.
+
+\GG\ J. Qiu, \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex}{\emph{Triangular Grids}}, version \texttt{d2e8539}. See Sections 1--2 here for the precise inputs. The present proof develops the detached-set and circle arguments of \S\S154--156 and 552. It uses the separation theorem CM and does not need the connectivity theorem CO.
+
+J. Qiu, \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/8c212e83c7874fdc3148c57fba0805b7ff8a0972/research/2026-12-28/second-neighbour/No-Terminal-Contacts.tex}{\emph{No terminal contacts}}, 28 December 2026. That independent result gives minimum degree two at $1.22$. The present proof adapts its overlapping annuli and gives bounds for arbitrary separators without using the minimum degree theorem.
+
+\head{Checks}
+Run \texttt{python -I -B verify\_short\_bonds.py} with Python 3.10 or newer. The script checks the scalar inequalities by rational arithmetic, including the Machin bounds $3.141592<\pi<3.141593$. Run \texttt{python -I -B check\_lifts.py} for independent finite tests of the orbit accounting. The tests do not certify the geometric reasoning or the external inputs. Those parts require mathematical review.
+\end{document}

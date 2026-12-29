@@ -1,0 +1,18 @@
+Machin bounds: 392699/125000 < pi < 3141593/1000000
+Circle R = 61/50 certified polynomial subintervals: 4
+Circle R = 57/50 certified polynomial subintervals: 4
+Circle R = 113353/100000 certified polynomial subintervals: 8
+One witness pays for seven weak pairs. Net gain >= 1433/10000000000
+Two-disk comparison: lambda*U3 - 9*U4 > .02 at endpoint
+Face budget 29/100 certified. Polynomial subintervals: 6
+R 61/50 quotient deficit 440 lift deficit 444 root 200
+R 57/50 quotient deficit 80000 lift deficit 80004 root 40000
+R 113353/100000 quotient deficit 1600000000 lift deficit 1600000004 root 700000000
+Six-neighbour and empty-annulus implication verified.
+Annulus 880 1660 price 707/100 cell pairs 12246
+Annulus 1510 2260 price 59/50 cell pairs 11325
+Annulus 2110 2860 price 13/50 cell pairs 11325
+Annulus 2710 3460 price 81/1000 cell pairs 11325
+Annulus 3310 4060 price 33/1000 cell pairs 11325
+Row positive attraction <= 1082/125 < 8.66
+PASS. All scalar certificates verified using rational arithmetic.
