@@ -1,5 +1,9 @@
 # Research notes
 
+**29 December 2026 · [Annular exclusion of crystal defects](2026-12-29/annular/Annular-Exclusion.pdf)** · [中文导读与复算](2026-12-29/annular/README.md)
+
+A defect-free annulus with sufficiently small total strain excludes defects in the disk it surrounds, for every horizontal integer period in the near-minimal surface class. Sublogarithmic defect count plus strain gives a separate whole-plane rigidity result under compact changes of both positions and population. The large radii and very small strain threshold matter. Equality of the surface tensions is open. Independent research supplement, mathematical review pending.
+
 **29 December 2026 · [Uniform isoperimetry for short bonds](2026-12-29/short-bonds/Short-Bonds.pdf)** · [中文导读与复算](2026-12-29/short-bonds/README.md)
 
 An independent working supplement by Jiangjie Qiu derives a planar isoperimetric bound in the full lift of a near-minimizing horizontal surface. For every integer period, a total gap at most $10^{-5}$ and bond threshold $1.22$ give $\sqrt{|Y|}\le 200|\partial Y|$ for every finite set. No contact window or prior labelling is required. Unconditional equality of the surface tensions remains open. Review pending.

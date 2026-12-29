@@ -1,0 +1,394 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tikz,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{123551}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Annular exclusion of crystal defects},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 29 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Annular exclusion of crystal defects}
+\fancyhead[R]{\small\color{muted}Planar Lennard--Jones crystallization}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 29 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.43}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\GG}{\textup{[G]}}
+\pdfbookmark[0]{Annular exclusion of crystal defects}{title}
+{\color{navy}\LARGE\bfseries Annular exclusion of crystal defects\par}
+{\color{sea}\large A local test at every period and a plane rigidity theorem\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 29 December 2026}\par
+{\small\color{muted}Independent working supplement for mathematical review. OpenAI Codex assisted with proofs, programming and typesetting. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+
+A near-minimal surface may have a sparse set of defective sites. Can such sites be isolated in the interior of a region that is almost a crystal? We give a sufficient test using only distances in the surrounding annulus. The test needs neither a lattice assignment nor information about the size, structure or population of the region inside.
+
+\head{Periodic surfaces}
+Take any positive integer horizontal period. At total gap at most $10^{-5}$ per repeat, call a site defective unless it has six neighbours in $[.999,1.001]$ and no other point within $1.72$. Surround a disk of radius $r\ge10^8$ by the annulus out to radius $20r$. If the annulus has no defects and the sum of squared short-bond errors there is at most $10^{-50}$, the disk has no defects either. The constants make the assertion effective and are very conservative.
+
+\head{Across scales}
+Each isolated group forces strain on every sufficiently large surrounding scale up to the next defect. This gives a logarithmically weighted count of isolated defects using [S]. At sublogarithmic combined cost, defects disappear from every growing inner disk of fixed smaller power, uniformly over sequences of periods.
+
+\head{The whole plane}
+For infinite configurations with separation at least $.88$ stable against all compact changes at the bulk chemical potential, a sublogarithmic combined cost of defects and squared short-bond errors along a sequence of expanding disks forces an exact triangular lattice.
+
+\head{Mechanism}
+Continue local triangular charts around the annulus. Small total strain forces the rotation and then the translation after one turn to be trivial. Two complementary interpolations cancel the entire linear interaction error, leaving a plane comparison that detects defects inside the disk.
+
+\topic{setup}{1. Configurations and the two comparisons}
+Use the optimal spacing one and the potential
+\[
+ \Phi(v)=V(|v|),\qquad V(t)=\alpha^2t^{-12}-2\alpha t^{-6},
+ \qquad 1.060911<\alpha<1.060912.
+\]
+The value of $\alpha$ and the bulk energy $e_*$ are those of [V] and [G], with $e_*$ half the interaction row in the optimal triangular lattice. Write $H$ for all pairs at distance strictly below $b=1.22$ in the plane. A regular site has exactly six neighbours with distance in $[l,u]=[.999,1.001]$ and every other site at distance strictly above $1.72$. The other sites form $\mathcal D$.
+
+\head{Periodic case}
+Use the surface class of [G], \S157. The period is $T=(P,0)$, $P$ a positive integer. Take vacuum above and the prescribed horizontal triangular lattice sufficiently deep, allowing a summable displacement per repeat after translation. For the excess per repeat $E_T$ and infimum per length $c(P)$ assume
+\[
+                      0\le g=E_T-Pc(P)\le10^{-5}.
+\]
+As in [S], the lift has separation above $a=.88$, $H$ is connected, and any edit of finitely many orbits preserving separation $.855$ saves at most $g$. The graph and all regions are in the full lift.
+
+\head{Plane case}
+Let $A$ be any infinite planar set with separation at least $a$. For a compact change $A\mapsto B$, write $D(A,B)$ for the old pair energy minus the new one, subtracting $e_*$ times the old count minus the new count. Count changed unordered pairs once. Separation makes the sums absolutely convergent. Assume $D(A,B)\le0$ whenever $B$ has separation at least $.855$. Here put $g=0$. This is stability under changes of population as well as position.
+
+\topic{tests}{2. The comparison theorem}
+For any region $U$ write
+\[
+     q(U)=\sum_{\substack{xy\in H\\x,y\in U}}(|x-y|-1)^2,
+     \qquad A_r(z)=\{x:r\le |x-z|\le20r\}.
+\]
+Here $B_r(z)$ denotes the closed disk. The centre need not be an atom.
+
+\head{Annular comparison}
+In either setting of Section 1 let $r\ge r_0=10^8$. Suppose
+\[
+       A_r(z)\cap\mathcal D=\varnothing,\qquad
+       q=q(A_r(z))\le\epsilon=10^{-50}.                 \tag{1}
+\]
+Then $B_r(z)\cap\mathcal D=\varnothing$. Assume further that $B_r(z)$ contains an actual site. In the plane case, or periodically with $P>19r$, there are a rigid image $L$ of the full triangular lattice and a compact modification $C$ of $L$ agreeing with the actual set on $B_{2r}(z)$ such that
+\[
+           0\le D(C,L)\le g+10^{42}q+10^{10}r^{-2}.      \tag{2}
+\]
+A defect inside $B_r(z)$ would give $D(C,L)\ge .000035$.
+
+\head{Period reduction}
+If there is a defect in the disk and $P\le19r$, translate it successively by $T$. The first translate at distance at least $r$ from $z$ has distance at most $r+P$. This contradicts (1). Hence only $P>19r$ requires a periodic edit.
+
+\head{Plan}
+Section 3 proves the lower bounds. Sections 4--8 recover a single annular chart. Sections 9--12 prove the upper bound including interactions of different edited copies. Sections 13--15 give consequences across scales and in the whole plane. We give explicit constants for the disk estimate.
+
+\begin{center}
+\begin{tikzpicture}[scale=.61,font=\small]
+ \fill[sea!11] (1,0) rectangle (20,1);
+ \fill[rust!42] (3.6,0) rectangle (4.4,1);
+ \draw[navy,->] (0,0)--(21,0) node[right] {$|x|/r$};
+ \draw[navy] (1,1)--(1,0) node[below] {1};
+ \draw[navy] (20,1)--(20,0) node[below] {20};
+ \draw[rust] (4,0)--(4,-.6) node[below] {Collar at $4r$};
+ \node[sea] at (12,.5) {Defect-free annulus};
+ \draw[navy,thick] (0,1.65)--(2,1.65) node[right] {Agreement of $C$ and the original set};
+ \draw[navy] (0,1.4)--(0,1.9) (2,1.4)--(2,1.9);
+\end{tikzpicture}
+\end{center}
+
+\topic{ground}{3. The cost of a compact defect}
+Suppose $C$ agrees with $L$ outside a bounded region and has separation at least $a$. Let $\Delta n,\Delta e$ be the signed changes from $L$ to $C$ in the site count and the number of edges of $H$, respectively. Write
+\[
+ d=3\Delta n-\Delta e,\quad
+ W=\sum_{xy\in H(C)} w(|x-y|),\qquad
+ w(t)=\frac{(t-1)^2}{t^8}
+      \begin{cases}32&t<.93,\\36&t\ge.93.\end{cases}
+\]
+Then $d$ is a nonnegative integer and
+\[
+                       D(C,L)\ge .355d+W .               \tag{3}
+\]
+Indeed $H$ is plane by $b^2<2a^2$ and the empty diameter disk criterion. Enclose the change with a wide unchanged buffer in a lattice parallelogram. The two graphs have the same subdivided hull, and the original triangulates it. Completing the new plane graph to a triangulation requires exactly $d$ additional edges by Euler's identity, also for a disconnected graph.
+
+For the energy repeat the modification in both lattice directions with a large integer side length $N$. Apply the finite bound of [S], Section 2, to $k$ by $k$ copies of the resulting cell. That bound follows from [V], proof of Lemma 2 after (4), and is $\Delta\ge .355(3n-e)+W$ with the present $H$. Divide by $k^2$ and let $k\to\infty$. At each fixed cell offset the pair weights tend to one. Absolute summability gives the periodic internal excess with bulk subtraction. The deficit tends to $d$ since the unmodified periodic lattice has degree six and the change is buffered. The weight tends to $W$. Now let $N\to\infty$. The original lattice has zero bulk excess. For the fixed compact edit, interactions between distinct changed copies vanish by $O(N^{-6})$ decay summed over the nonzero cell offsets. This proves (3).
+
+\topic{fan}{4. Triangles and defects}
+\head{Angle bounds}
+Whenever six neighbours have radii in $[l,u]$ and mutual distances at least $l$, the directional gaps are at least $\theta=\arccos(.502)>2\pi/7$. Check the four corners of $[l,u]^2$ in the cosine rule and use separate convexity. Thus every gap is at most $2\pi-5\theta$. The chord between successive neighbours is shorter than $b$, since with $c=.502$ and $c_5=16c^5-20c^3+5c$ one has
+\[
+      2u^2-2l^2 c_5<b^2,\qquad \cos(\pi-5\theta/2)>.863 .
+\]
+A further point at distance $t\in[b,1.72]$ must be closer than $l$ to some neighbour. Indeed $t^2+s^2-2ts(.863)<l^2$ at the four corners for $s\in[l,u]$.
+
+\head{If (3) costs less than $.000035$}
+We have $d=0$, so the plane is triangulated. All its short edges are in $[l,u]$ because any other such edge has weight at least $.000035$. Triangle angles are at least $\theta$ and below $2\pi/5$ by $2l^2(1-\cos(2\pi/5))>u^2$. There must be six neighbours at each vertex. The extra-point test proves that every site is regular.
+
+\head{The annular mesh}
+Assume a site in $B_r(z)$, as we may for both assertions. Set $z=0$ by translation. The annulus $1.5r<|x|<9r$ is covered by near-unit triangles of $H$. Indeed every site there, with two steps to spare, has six regular neighbours. These are mutually at least $l$ apart. Successive neighbours are joined by the chord test and complete the fan. The triangles are empty by separation, and planarity prevents overlap. The union of the closed triangles is relatively closed and open in this annulus since every incident vertex has a full fan. Nonemptiness follows on the next page.
+
+\topic{local}{5. Local development on disks}
+There is a site in the annulus just used. In the periodic case connectivity gives a path from the site in $B_r$ to arbitrarily large distances.
+
+In the plane case every component of $H$ is infinite. If a finite one existed, translating it on a small circle of radius $.02$ would strictly increase the average attraction to its nonempty complement. Indeed at all cross distances along the translation disk,
+\[
+ \Delta(-V)(t)=72\alpha t^{-8}(1-2\alpha t^{-6})>0,\qquad t\ge1.20.
+\]
+The mean inequality applies pairwise and summation is absolute. This contradicts stability. In either case the component of a site in $B_r$ therefore reaches beyond $9r$ with steps shorter than $b$, proving nonemptiness.
+
+\head{Local coordinates}
+Use 64 open disks of radius $2r$ with centres
+\[
+             z_j=4r\big(\cos(2\pi j/64),\sin(2\pi j/64)\big).
+\] On each disk send one oriented triangle to a unit equilateral triangle of a fixed triangular lattice $\Lambda$ by an orientation-preserving affine map. Continue across an edge by putting the next third vertex on the other side. This gives a continuous piecewise affine map $f$ on the disk. Indeed a crossing followed by its reverse cancels, and a small loop around a vertex develops through exactly six triangles and closes identically. These generate the continuation tests in a disk punctured by finitely many vertices, as in [V], Appendix D.2.
+
+Two such maps on overlapping disks differ on the overlap by a single orientation-preserving symmetry of $\Lambda$. Match one triangle portion and use connectedness of the overlap. No global injectivity has been assumed.
+
+\begin{center}
+\begin{tikzpicture}[scale=.41,font=\small]
+ \fill[sea!12] (0,0) circle (4.8);
+ \fill[white] (0,0) circle (3.2);
+ \draw[muted,dashed] (0,0) circle (4);
+ \foreach \i in {0,...,63}{\fill[navy] (5.625*\i:4) circle (.061);}
+ \fill[rust!10,opacity=.50] (4,0) circle (2);
+ \draw[rust] (4,0) circle (2);
+ \draw[rust,dashed] (5.625:4) circle (2);
+ \draw[navy] (4,0) circle (1);
+ \fill[navy] (0,0) circle (.07);
+ \draw[navy,->] (0,0)--(-135:4) node[midway,above left] {$4r$};
+ \node[anchor=west,align=left,text width=8.2cm,navy] at (7,0) {The centres lie on a circle. Two adjacent development disks of radius $2r$ are outlined in red. The smaller comparison disks of radius $r$ cover the shaded annulus.};
+\end{tikzpicture}
+\end{center}
+
+\topic{disk}{6. An explicit interior rigidity estimate}
+Write $\delta=\sqrt q$. On a disk of Section 5,
+\[
+      D_0=\|\operatorname{dist}(\nabla f,SO(2))\|_2\le200\delta .
+\]
+Use Frobenius norms. A full triangle has area above $.4$ by Heron's formula and below one. For its two-edge matrix $M$ one has $\|M^{-1}\|<3$. With $N$ the ideal matrix, the Gram difference $N^{\mathsf T}N-M^{\mathsf T}M$ has norm at most ten times the root sum of the three squared side errors by the cosine rule. For $F=NM^{-1}$ the distance to rotations is at most $|F^{\mathsf T}F-I|$. Integrate and use that each edge occurs at most twice.
+
+\head{Harmonic replacement}
+Identify the plane with $\mathbb C$ and use $\partial=(\partial_x-i\partial_y)/2$, $\bar\partial=(\partial_x+i\partial_y)/2$. The squared distance to rotations is
+$2((|\partial f|-1)^2+|\bar\partial f|^2)$. Take the harmonic map $h$ with boundary values $f$, equivalently the Dirichlet minimizer in $f+H^1_0$. Testing $\Delta(f-h)=4\partial\bar\partial f$ against $f-h$ and integrating by parts gives
+\[
+ \|\nabla(f-h)\|_2\le4\|\bar\partial f\|_2\le4D_0.
+\]
+The function $\partial h$ is holomorphic. Rescale its argument from this disk to the unit disk, writing $G(w)=\partial h(z_j+2rw)$. Then
+\[
+      \|\,|G|-1\,\|_{L^2(B_1)}\le \lambda=5D_0/(2r)<10^{-4}.
+\]
+On $B_{.9}$, subharmonicity gives $|G|\le1+10\lambda$. Cauchy's estimate yields $|G'|\le20$ on $B_{.8}$. A value of modulus at most $1/2$ on $B_{.75}$ would give modulus at most $.7$ on a disk of radius $.01$, contradicting this $L^2$ bound.
+
+\topic{rotation}{7. Rigidity and the discrete rotation}
+On $B_{.75}$ the harmonic function $\log |G|$ has $L^2$ norm at most $2\lambda$. Disk means of radius $.1$ bound its modulus by $12\lambda$ on $B_{.625}$. The gradient on $B_{.5}$ is bounded by $240\lambda$ by differentiating the Poisson formula on disks of radius $.1$. Hence $|G'|\le480\lambda$ there, and $G$ differs from $G(0)/|G(0)|$ by at most $300\lambda$. Returning to the original disk gives a rotation $Q_j$ with
+\[
+       \|\nabla f-Q_j\|_{L^2(B_r(z_j))}
+              \le5000D_0\le K\delta,\qquad K=10^7 .
+\]
+Indeed the $L^2$ error of $\partial f$ is at most $4D_0+300\lambda\sqrt\pi r$, and that of $\bar\partial f$ at most $D_0$.
+
+\head{One turn}
+Choose developments $f_j$ successively to agree on consecutive overlaps, including a last copy $f_{64}$ of the first disk. Consecutive centres are less than $.4r$ apart. The radius-$r$ disks overlap in a disk of radius $r/2$, giving
+\[
+        |Q_{j+1}-Q_j|\le 4K\delta/r.
+\]
+Write $f_{64}=H_0 f_0+t_0$ on the initial disk, with $H_0$ a rotation by a multiple of $\pi/3$ and $t_0\in\Lambda$ for $\Lambda$ containing zero. Comparing gradients on the inner disk gives $|H_0Q_0-Q_{64}|\le 2K\delta/r$. Consequently
+\[
+               |H_0-I|\le258K\delta/r<1 .
+\]
+Thus $H_0=I$. This test uses the linear part alone and makes no assumption on the centre of a rotation.
+
+Use each map on the sector nearest its centre in angle, cutting the annulus along one starting ray. For $3.2r\le|x|\le4.8r$ these sectors lie within $.85r$ of their respective centres. The maps agree across intervening rays.
+
+\topic{chart}{8. Translation and a single inverse chart}
+On the cut annulus the resulting map satisfies
+\[
+       \|\nabla f-Q_0\|_2\le 8(1+256\sqrt\pi)K\delta<10^{11}\delta
+\]
+for $\delta>0$, with zero error if $\delta=0$. For some circle of radius in $[3.8r,4.2r]$, the integral of the squared error is at most $(10^{11}\delta)^2/(.4r)$. Integrate the tangential derivative of $f-Q_0x$ once round it. The jump has length $|t_0|$ by consecutive agreement and Section 7. By Cauchy--Schwarz,
+\[
+             |t_0|\le \sqrt{2\pi(4.2)/.4}\,10^{11}\delta<1 .
+\]
+Hence $t_0=0$. The map is single-valued.
+
+On $3.25r\le|x|\le4.75r$ set $\varphi(x)=Q_0^{\mathsf T} f(x)+c=x+v(x)$, choosing $c$ to make the mean of $v$ in $(|x|/r,\arg x)$ coordinates zero. Full triangles touching this smaller annulus lie in the preceding one. The area lower bound gives $|\nabla v|\le2\cdot10^{11}\delta$. Bypassing the inner disk by a shorter circular arc costs at most $\pi/2$ times the chord. Thus
+\[
+ \operatorname{Lip}v\le4\cdot10^{11}\delta,\qquad
+       |v|\le4\cdot10^{12}r\delta,\qquad
+       \|v\|_2\le10^{13}r\delta .
+\]
+For the last bound use the rectangle mean inequality with norm constant $2\pi$ from integration along coordinate lines. Changing back costs at most $4.75r\sqrt{4.75/3.25}$.
+
+Put $L=Q_0^{\mathsf T}\Lambda+c$. For $3.4r\le|p|\le4.6r$ the map $x\mapsto p-v(x)$ contracts the closed disk of radius $.05r$ about $p$ into itself. The unique inverse is $x=p+u(p)$. Every such $p$ in $L$ corresponds to an actual atom since a unit lattice triangle contains only its three vertices as lattice points.
+
+\topic{collar}{9. Two complementary changes}
+By inversion and the change of variables on triangles, on $3.4r\le|p|\le4.6r$ we have
+\[
+ \begin{aligned}
+  \operatorname{Lip}u&\le10^{12}\delta,&\quad |u|&\le10^{13}r\delta,\\
+  \|\nabla u\|_2&\le5\cdot10^{11}\delta,& \|u\|_2&\le2\cdot10^{13}r\delta .
+ \end{aligned}
+\]
+Indeed the singular values of $\nabla\varphi$ lie in $[1-h,1+h]$ with $h=4\cdot10^{11}\delta$. The inverse is affine on the unit lattice triangles in the interior of its domain by the development.
+
+Write $J$ for the sites of $L$ with $3.6r\le|p|\le4.4r$. Match them to the actual atoms $p+u(p)$. Any actual site with radius between $3.61r$ and $4.39r$ has an index in $J$ by Section 8. Partition the remaining actual sites into $I_A$ of radius below $3.61r$ and $O_A$ above $4.39r$. Likewise partition $L\setminus J$ into $I_L,O_L$. Take $\chi$ linear in $|p|/r$ between $3.8$ and $4.2$, zero below that interval and one above it. Here is the full assignment.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Configuration & Inside & Sites indexed by $J$ & Outside\\ \midrule
+Actual $A$ & $I_A$ & $p+u(p)$ & $O_A$\\
+Single edit $B_0$ & $I_L$ & $p+\chi(p)u(p)$ & $O_A$\\
+Compact change $C$ & $I_A$ & $p+(1-\chi(p))u(p)$ & $O_L$\\
+Reference $L$ & $I_L$ & $p$ & $O_L$\\ \bottomrule
+\end{tabular}
+\end{center}
+Each has separation at least $a$. In the collar $J$ the displacement has Lipschitz constant below $.1$. Against the inside or outside, pairs either agree with one original configuration or have distance above $.1r$ by the two margins of width $.19r$ before displacement. Also $C=A$ on $B_{2r}$.
+
+\topic{sample}{10. What the interpolation costs}
+We compare $D(A,B_0)$ with $D(C,L)$. The counts cancel exactly. For a pair indexed by $J$ the linear term in Taylor expansion at the ideal difference cancels pointwise since $\chi u+(1-\chi)u=u$. We estimate the three quadratic remainders.
+
+Multiply $u,\chi u,(1-\chi)u$ individually by a cutoff equal to one on $[3.6,4.4]$ in radius divided by $r$, zero off $[3.5,4.5]$ and linear on both transitions. Extend each by zero and sample on $L$, writing $w$ for any one result. Then
+\[
+ \operatorname{Lip}w\le10^{15}\delta,\qquad
+  \sum_{\substack{p\in L\\ |d|=1}}|w(p+d)-w(p)|^2\le10^{34}q,       \tag{4}
+\]
+where $d$ ranges over the six lattice steps. For the first bound use Section 9 and cutoff slope at most $13/r$ for the combined multiplier. The zero extension satisfies the same bound by distance to the support boundary.
+
+For (4) only edges touching the support matter. The unit triangles there lie in the inverse chart. On one such triangle the integral of the squared affine displacement is at least its area times the sum of squared vertex values divided by twelve, by integrating the barycentric products. Each unit difference is bounded by the norm of the affine gradient. Thus the relevant sum of squared vertex values is at most $100\|u\|_2^2$ and that of squared oriented edge differences at most $20\|\nabla u\|_2^2$. Use each triangle at most three times for vertices and six times for oriented edges. The product rule for differences bounds the left of (4) by
+\[
+        40\|\nabla u\|_2^2+12(13/r)^2\,100\|u\|_2^2.
+\]
+At any nonzero lattice offset $d$, telescope along at most $2|d|$ unit steps using the two adjacent lattice directions enclosing $d$. The sum over $p$ for this offset is at most $4|d|^2\,10^{34}q$ by the triangle inequality in $\ell^2$.
+
+\topic{tails}{11. The energy comparison for a single edit}
+Along each Taylor segment of a pair at ideal offset $d$, the separation is at least $.9|d|$. By radial differentiation the Hessian has operator norm at most
+\[
+       \big(156\alpha^2/.9^{14}+84\alpha/.9^8\big)|d|^{-8}
+                  \le10^4 |d|^{-8}.
+\]
+The bound uses $|d|\ge1$. Disjoint half-unit disks and the disk mean of $|x|^{-6}$ give $\sum_{d\ne0}|d|^{-6}\le32$ by integration outside radius $1/2$. Section 10 bounds the total absolute error of all pairs in the collar by
+\[
+             3\cdot10^4\cdot4\cdot10^{34}\cdot32\,q\le10^{42}q .
+\]
+Using full oriented sums is harmless for this upper bound.
+
+\head{All other terms}
+In $D(A,B_0)-D(C,L)$, internal terms on the inside and outside cancel. For inside to collar pairs, those with $\chi=0$ cancel. The remaining indices have radius at least $3.8r$, and the physical radius is at least $3.79r$. Thus all charged distances exceed $.1r$. For outside to collar pairs those with $\chi=1$ cancel and the rest have the same lower bound. Inside to outside distances also exceed $.1r$.
+
+Each separated configuration has at most $200r^2$ sites in $B_{5r}$ by packing disks of radius $.44$. For distances at least $.1r$ the absolute interaction row against any $a$-separated set is bounded by
+\[
+          \frac{4\alpha}{a^2(.1r-.44)^4}\le10^6r^{-4}
+\]
+by the same disk mean test on $2\alpha |x|^{-6}$. Use one row estimate for each of three types in each of four configurations, with its near endpoint in $B_{5r}$. Hence
+\[
+    |D(A,B_0)-D(C,L)|\le10^{42}q+12\cdot200\cdot10^6 r^{-2}.
+\]
+
+\topic{copies}{12. Interactions of the edited copies}
+In the plane case $D(A,B_0)\le0$. In the periodic case perform the single edit at every translate, obtaining $B$. The disks of radius $5r$ are separated by more than $9r$ since $P>19r$. Separation is preserved and only finitely many orbits change. Write $D_T(A,B)=E_T(A)-E_T(B)\le g$.
+
+Let $U,V'$ be the old and new counting measures in $B_{5r}$. Write $\sigma=U-V'$ and $\sigma_j$ for its translate by $jT$. Let $\mathcal I$ denote the bilinear cross interaction with kernel $\Phi$. The exact correction is
+\[
+    D_T(A,B)-D(A,B_0)
+                 =-\frac12\sum_{j\ne0}\mathcal I(\sigma,\sigma_j).
+                                                        \tag{5}
+\]
+Indeed for the periodic edit the interactions among disks contribute
+\[
+ \frac12\sum_{j\ne0}
+ \big(\mathcal I(U,U_j)-\mathcal I(V',V'_j)\big).
+\]
+For the single edit the contribution is $\sum_{j\ne0}\mathcal I(\sigma,U_j)$. Subtract and pair $j$ with $-j$. Terms involving the unchanged exterior, the counts, and all within-disk terms agree. This derivation allows a change of population in each disk.
+
+Each of the four expanded sums before its half weight is bounded by $200r^2\,10^6r^{-4}$ using Section 11 against the entire corresponding family of other disks. We obtain (2) since
+\[
+                (12+2)\cdot200\cdot10^6<10^{10}.
+\]
+For the parameters of (1), the right side of (2) is at most $.00001101<.000035$. A defect in $B_r$ remains a defect in $C$, as the two configurations agree through $B_{2r}$. Sections 3--4 therefore prove the annular exclusion. \hfill$\square$
+
+\topic{multiscale}{13. Isolated groups at many scales}
+For $r_k=64^k r_0$ with $k\ge0$, connect the defects to one another at distances at most $21r_k$. Let $N_k(t)$ count those components of this graph that meet a fixed disk $B_t$ and have diameter at most $r_k/2$. These components may contain many defects. We claim, for $t\ge r_0$,
+\[
+          \epsilon\sum_{k:\,r_k\le t} N_k(t)
+                         \le 9 q(B_{21t}).                 \tag{6}
+\]
+Choose an actual defect $x\in B_t$ from each counted component at each scale. The annulus $A_{r_k}(x)$ contains no defect, so its strain exceeds $\epsilon$ by Section 2. It lies inside $B_{21t}$. At this scale the selected centres are separated by more than $21r_k$. A point is in at most nine of these annuli by packing disks of radius $10.5r_k$ into a disk of radius $30.5r_k$.
+
+Every point of such an annulus has distance from $\mathcal D$ in $[r_k/2,20r_k]$. The lower bound uses the component diameter for defects in the selected component and the $21r_k$ gap for all others. The intervals for distinct scales are disjoint. Thus each strained edge is used at most nine times in total, proving (6).
+
+\head{A logarithmic weight}
+For a defect $x$, let $d_x$ be its distance to the nearest other defect, with value $+\infty$ if there is none. It is a singleton component whenever $r_k\le d_x/22$. In particular
+\[
+ \epsilon\sum_{x\in\mathcal D\cap B_t}
+      \log_{64}^{+}\!\left(\frac{\min\{t,d_x/22\}}{r_0}\right)
+                  \le9 q(B_{21t}).
+\]
+Here $\log_{64}^{+}$ denotes the nonnegative part. In the periodic problem the right side is $O(1+t)$ uniformly in the disk and period by [S], Sections 14--15. The same bound holds for the sum of group counts in (6).
+
+\topic{growing}{14. Growing disks at arbitrary periods}
+Consider a sequence in the periodic setting, allowing $P$ and the gap $g$ to vary. Centre each disk at an actual site and suppose, as $t\to\infty$ along the sequence, that
+\[
+             M_t=\#(\mathcal D\cap B_t)+q(B_t)=o(\log t).
+\]
+For any fixed $0<\theta<1$, eventually $B_{t^\theta}$ contains no defect. Moreover
+\[
+     6q(B_{t^\theta})\le
+       \sum_{\substack{xy\in H\\ x,y\in B_{t^\theta}}} w(|x-y|)
+                       \le g+o(1).                          \tag{7}
+\]
+Thus when the total gap tends to zero the total squared error tends to zero on these growing disks, without a relation between their radii and the periods.
+
+\head{Proof}
+Set $\beta=(1+\theta)/2$. There are at least $c_\theta\log t$ disjoint annuli of Section 13 with $t^\theta\le r_k\le t^\beta$ inside $B_t$, for large $t$. The smallest combined cost among them tends to zero. Choose one such radius $r$. Its annulus has no defect eventually, and (1) holds. This proves the defect assertion for every period.
+
+When $P>19r$, (2) and (3) give (7) since all the indicated edges belong to $C$. The factor six uses $32/b^8>6$. Otherwise choose the least integer $m$ with $mP>2t^\theta$. Then $mP\le2t^\theta+19t^\beta\le21t^\beta$. At least $c\,t^{1-\beta}$ disjoint translates of the inner disk at this spacing fit inside $B_t$. They have identical strain, hence $q(B_{t^\theta})\le c^{-1} t^{\beta-1}M_t=o(1)$. The weight sum is at most $36a^{-8}q(B_{t^\theta})$.
+
+In particular, for $g\to0$ every rooted limit in this regime is a full triangular lattice up to a rigid motion. On every fixed disk the six neighbours of each site approach distance one, all pair distances have lower limit at least one, and the six directions must become equally spaced. The star continuation in Section 15 applies.
+
+\topic{plane}{15. Sublogarithmic growth in the whole plane}
+In the plane setting of Section 1 assume for disks centred at a fixed point that
+\[
+       \liminf_{t\to\infty}
+         \frac{\#(\mathcal D\cap B_t)+q(B_t)}{\log t}=0 .
+\]
+Then the entire configuration is a rigid image of the optimal triangular lattice. In particular the assertion applies when the defect count and total squared short-bond error are finite.
+
+\head{Proof}
+Use disjoint annuli $A_{r_k}$ about that point. The count of those with $20r_k\le t$ grows as $(\log t)/\log64$. The hypothesis yields a sequence of these annuli with radii tending to infinity, no defect, and strain tending to zero. Otherwise the combined cost on all sufficiently late annuli would have a positive lower bound.
+
+The inner disks eventually contain a site. Apply (2) with $g=0$ along this sequence. Every fixed site is regular by Section 2. For any fixed edge, its cost $w$ is bounded by $D(C,L)$ by (3) once the edge lies in the agreement disk. The latter tends to zero. This proves that every short edge has length exactly one.
+
+Each site has six such neighbours, and any two distinct neighbours are at distance at least one. Their six angular gaps are all $\pi/3$. Following one initial star through neighbouring sites therefore gives an entire triangular lattice. There is no room for any further site, since this lattice covers the plane by disks of radius $1/\sqrt3<a$. \hfill$\square$
+
+\head{Scope}
+The plane conclusion concerns changes at the specified chemical potential. Stability with a fixed number of sites alone does not supply the test in Section 12. The argument gives a logarithmic obstruction to isolation. It gives no classification at logarithmic growth, no effective test at atomic radii and no exclusion of a defect adjoining other defects on every scale. Neither the optimality of the logarithmic rate nor equality of all horizontal surface tensions is claimed.
+
+\topic{sources}{16. Dependencies and checks}
+[V] J. Qiu, Y. Li, W. Li and H. Chen,
+\href{https://doi.org/10.5281/zenodo.25434874}{\emph{Single-crystal selection and the Wulff shape for the planar Lennard--Jones potential}}, version 4. Section 3 here uses the finite graph inequality in the proof of Lemma 2. Sections 5--10 adapt the local triangular development and displacement estimates of Appendix D.2 to a ring. The elementary harmonic replacement gives explicit disk constants.
+
+[G] J. Qiu, \href{https://github.com/sunyrain/Planar-LJ-Crystallization/blob/d2e8539d9bb4561dbb409ee07afc14dee1d9ffa5/research/2026-12-25/Triangular-Grids.tex}{\emph{Triangular Grids}}, version \texttt{d2e8539}. The normalization and periodic comparison class are from \S\S8, 157 and 214. The separation estimate is Theorem CM, \S543.
+
+[S] J. Qiu, \emph{Uniform isoperimetry for short bonds}, independent working supplement dated 29 December 2026, file \texttt{Short-Bonds.tex}. The periodic argument uses only connectivity below $1.22$ in Section 1, also implied by [G], \S552. The final uniform $O(1+t)$ bound in Section 13 uses the local strain estimate of [S]. The comparison (6) itself and the plane result do not need that estimate.
+
+\head{Reproduction}
+Run the following in the folder of this supplement with Python 3.10 or newer. No external packages or data are required.
+\begin{quote}
+\texttt{python -I -B verify\_annular.py}\\
+\texttt{python -I -B check\_copies.py}
+\end{quote}
+The first checks the stated scalar margins by rational arithmetic. The second tests (5) on finite symmetric interaction sums with changes of population, and the exact cancellation of the interpolation's linear term on rational test pairs. The logs carry the same stems. Neither program establishes the analytic or geometric arguments, which remain subject to mathematical review.
+\end{document}

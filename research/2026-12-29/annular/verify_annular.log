@@ -1,0 +1,6 @@
+Plane geometry, compact-edit charge and disk distortion passed.
+Interior rigidity constant < 10000000 for square-root strain.
+64 sectors, rotation independent of centre, translation and chart passed.
+Collar comparison at limiting parameters <= 1101/100000000 < 7/200000.
+The multiscale annuli have multiplicity at most nine.
+PASS. Analytic and geometric steps require independent review.
